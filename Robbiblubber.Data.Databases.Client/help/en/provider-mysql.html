@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MySQL – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-mysql.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-mysql.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-mysql.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html" class="current">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>MySQL</h1>
+
+<p class="lead">The MySQL provider connects to MySQL 8.0 and later. It offers editors for databases, tables, indexes, views,
+triggers, events, functions and procedures, users and roles with their privileges, the process list, statistics, and export and
+import of SQL scripts. <a href="provider-mariadb.html">MariaDB</a> has a provider of its own that works the same way.</p>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>The server and its port (3306).</td></tr>
+	<tr><td><span class="ui">Default database</span></td><td>The database for unqualified names. Empty connects without a default
+		database.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>The account.</td></tr>
+	<tr><td><span class="ui">SSL</span></td><td>From <span class="ui">Off</span> to <span class="ui">Required, certificate of a
+		trusted authority for the host</span>; the default is <span class="ui">If the server supports it</span>.
+		<span class="ui">CA certificate</span> (empty uses the certificate store of Windows), <span class="ui">Client
+		certificate</span>, <span class="ui">Client key</span> and <span class="ui">Client certificate password</span> for servers
+		that require them.</td></tr>
+	<tr><td><span class="ui">Allow public key retrieval</span></td><td>Only needed without SSL, for accounts with
+		<code>caching_sha2_password</code>.</td></tr>
+</table>
+
+<p>Under <span class="ui">Advanced</span>: <span class="ui">Connection</span> (<span class="ui">TCP/IP</span>,
+<span class="ui">Named pipe (Windows)</span> with <span class="ui">Pipe name</span>, or <span class="ui">Unix socket</span>),
+<span class="ui">Character set</span> (empty: <code>utf8mb4</code>), <span class="ui">Application name</span>,
+<span class="ui">Connection timeout</span> and <span class="ui">Statement timeout</span> (0: no limit).</p>
+
+<p>If you change the type of a new connection between MySQL and MariaDB, its settings are kept. A provider connected to the other
+product works, but says so: most things work, the matching provider fits better.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Strings in <code>'...'</code> and <code>"..."</code>, names in <code>`...`</code>, comments with <code>--</code>,
+		<code>#</code> and <code>/* */</code>.</li>
+	<li>Procedures, functions and triggers with <code>BEGIN ... END</code> run as one statement. <code>DELIMITER //</code> changes
+		the delimiter until the next <code>DELIMITER</code> line or the end of the executed script, as in the <code>mysql</code>
+		client.</li>
+	<li>User variables (<code>@u</code>) stay variables of the server; bind variables are written <code>:name</code>.</li>
+	<li>Warnings of the server appear as messages of their statement; a syntax error marks the position the server names.</li>
+	<li>The auto completion knows the statements and functions of MySQL with their parameters. Typing <code>USE </code> lists the
+		databases; after <code>USE</code>, names refer to the new database. Objects of other databases are loaded when they are
+		named.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) shows the plan of the server as a tree.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>The explorer shows the server with its databases and the folders <span class="ui">Users</span> and <span class="ui">Roles</span>.
+A database has <span class="ui">Tables</span>, <span class="ui">Views</span>, <span class="ui">Functions</span>,
+<span class="ui">Procedures</span> and <span class="ui">Events</span>; a table has columns, constraints, indexes, triggers,
+partitions and <span class="ui">Referenced by</span>. With system objects shown, <code>information_schema</code>,
+<code>mysql</code>, <code>performance_schema</code> and <code>sys</code> appear as well. Definitions are those of <code>SHOW
+CREATE</code>.</p>
+
+<p><span class="ui">New › ...</span> and <span class="ui">Properties...</span> open editors for databases, tables (with engine,
+collation, generated columns, unique keys, check constraints and foreign keys), indexes (also with expressions and invisible),
+views, triggers, events, functions, procedures, users (with limits and roles) and roles.</p>
+
+<h3>Actions</h3>
+
+<p>Depending on the object: <span class="ui">Drop</span>, <span class="ui">Truncate</span>, <span class="ui">Analyze</span>,
+<span class="ui">Optimize</span>, <span class="ui">Check</span> and <span class="ui">Rebuild</span> for tables and partitions,
+<span class="ui">Make Invisible</span> and <span class="ui">Make Visible</span> for indexes, <span class="ui">Enable</span> and
+<span class="ui">Disable</span> for events. Before a drop, rqoon lists what depends on the object, for example foreign keys of
+other tables or views whose definer is a user.</p>
+
+<h3>Commands</h3>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="ui">Process List...</span></td><td>On the server or a database: the connections with user, host,
+		database, state, time and query. <span class="ui">Kill Query</span>, <span class="ui">Kill Connection...</span> and
+		<span class="ui">Copy Query to Editor</span>.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>Tables with engine, sizes, rows and use; indexes with their use.
+		<span class="ui">Only problems</span> shows only what needs attention.</td></tr>
+	<tr><td><span class="ui">Privileges...</span></td><td>Grants and revokes the privileges on the object, the database or the
+		server.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>Grants or revokes privileges on many objects at once.</td></tr>
+</table>
+
+<h2>Export and import</h2>
+
+<p><span class="ui">Export...</span> on the server, a database, a folder or an object writes the structure, the data (with a number
+of rows per <code>INSERT</code>) and the triggers into a SQL script file or a new script tab. It can drop objects first and start
+with <code>CREATE DATABASE IF NOT EXISTS</code> and <code>USE</code>. <span class="ui">Import...</span> runs such a script, also
+with <code>DELIMITER</code>, in one transaction if you like; the tab <span class="ui">Result</span> lists the errors.</p>
+
+<div class="tip">
+	<p>The SQL statements of MySQL are described at
+	<a href="https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html">dev.mysql.com</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-sqlserver.html"><small>Previous</small>SQL Server</a>
+				<a class="next" href="provider-mariadb.html"><small>Next</small>MariaDB</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

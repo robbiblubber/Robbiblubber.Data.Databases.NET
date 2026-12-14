@@ -1,0 +1,83 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.shell;
+    lang = en;
+    name = databases.shell.en;
+    prefixes = dbshell;
+    version = 1.0;
+}
+
+data
+{
+    answer.no = n;
+    answer.once = o;
+    answer.yes = y;
+    error.cancelled = Cancelled.;
+    error.choose = The connection file contains several connections\; give a connection path.;
+    error.commit = Commit failed: $message;
+    error.connect = Connection failed: $message;
+    error.connectusage = Usage: $usage;
+    error.empty = The connection file contains no connections.;
+    error.file = The file $file could not be read: $message;
+    error.history = The history is not available: $message;
+    error.locked = The connection file could not be unlocked.;
+    error.noconnection = A connection file or --provider is required.;
+    error.notconnected = Not connected. Open a connection with $command.;
+    error.notexecuted = Not executed.;
+    error.notfound = Connection "$path" not found.;
+    error.plugin = Plug-in $name not loaded: $message;
+    error.pluginlist = The plug-in list could not be read: $message;
+    error.provider = Unknown provider "$key".;
+    error.rollback = Rollback failed: $message;
+    error.runusage = Usage: $usage;
+    error.secret = Wrong secret.;
+    error.signin = Sign-in failed: $message;
+    error.unexpected = Unexpected error: $message\nDetails are in the error log: $file;
+    help.clear = Removes the closed transactions from the transaction log.;
+    help.connect = Opens a connection file or an ad-hoc connection instead of the current connection.;
+    help.exit = Ends the shell.;
+    help.log = Shows the transaction log.;
+    help.run = Executes a script file.;
+    help.shell = Shell commands:;
+    prompt.bind = Value for $name:;
+    prompt.choose = Connection:;
+    prompt.commit = Commit $count changes? [y\/n];
+    prompt.commit1 = Commit 1 change? [y\/n];
+    prompt.password = Password for $user:;
+    prompt.passwordonly = Password:;
+    prompt.secret = Secret for $file:;
+    prompt.setting = $setting for $name:;
+    prompt.user = User:;
+    prompt.userdefault = User [$user]:;
+    ssh.hostkey.changed = WARNING: The host key of $server has changed. Someone could be intercepting the connection.;
+    ssh.hostkey.known = Known key:;
+    ssh.hostkey.new = New key:;
+    ssh.hostkey.replace = Replace the known key? [y \= always\, o \= once\, n \= no];
+    ssh.hostkey.trust = Trust the key? [y \= always\, o \= once\, n \= no];
+    ssh.hostkey.unknown = The host key of $server is unknown.;
+    ssh.passphrase = Passphrase for $file:;
+    ssh.passphrase.wrong = The passphrase is wrong.;
+    ssh.password = SSH password for $user@$server:;
+    ssh.password.wrong = The SSH sign-in has failed.;
+    text.committed = Committed.;
+    text.connected = Connected to $name ($provider). Type \/help for help.;
+    text.elapsed = $time s;
+    text.log.affected = $count rows affected;
+    text.log.affected1 = 1 row affected;
+    text.log.cleared = Closed transactions removed.;
+    text.log.committed = Committed;
+    text.log.connectionclosed = Connection closed\, rolled back;
+    text.log.ddlcommitted = Committed (DDL);
+    text.log.done = Done;
+    text.log.empty = The transaction log is empty.;
+    text.log.rolledback = Rolled back;
+    text.log.savepoint = Savepoint $name;
+    text.log.savepointreleased = Savepoint $name (released);
+    text.log.undone = (undone);
+    text.notconnected = Not connected. Open a connection with $command\; type $help for help.;
+    text.rolledback = Rolled back.;
+}

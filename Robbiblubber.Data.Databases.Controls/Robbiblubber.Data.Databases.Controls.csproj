@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.Controls</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\res\Catalog\16\*.png" Link="Resources\Catalog\16\%(Filename)%(Extension)" LogicalName="Robbiblubber.Data.Databases.Controls.Catalog.16.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="..\res\Catalog\32\*.png" Link="Resources\Catalog\32\%(Filename)%(Extension)" LogicalName="Robbiblubber.Data.Databases.Controls.Catalog.32.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Resources\CatalogTreeView.bmp" />
+    <EmbeddedResource Include="Resources\ConnectionTreeView.bmp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locale\databases.client.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="locale\databases.client.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Robbiblubber.Spellbook.NET\Robbiblubber.Spellbook.Controls\Robbiblubber.Spellbook.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Core\Robbiblubber.Data.Databases.Core.csproj" />
+  </ItemGroup>
+
+</Project>

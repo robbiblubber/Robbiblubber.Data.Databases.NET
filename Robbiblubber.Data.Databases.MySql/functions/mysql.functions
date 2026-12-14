@@ -1,0 +1,25 @@
+﻿# Signatures of the built-in functions of MySQL that MariaDB does not have.
+# The functions that both share are in mysqlbase.functions.
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+
+any_value(value) -> ANY | Returns the value, avoiding ONLY_FULL_GROUP_BY errors.
+bin_to_uuid(bytes) -> VARCHAR | Converts a binary UUID to text.
+bin_to_uuid(bytes, swap) -> VARCHAR | Converts a binary UUID to text, with swapped time parts.
+format_bytes(count) -> VARCHAR | Formats a number of bytes, for example 1.50 KiB.
+format_pico_time(time) -> VARCHAR | Formats a time in picoseconds.
+grouping(column, more...) -> INT | Returns 1 for super-aggregate rows of WITH ROLLUP.
+icu_version() -> VARCHAR | Returns the version of the ICU library.
+is_uuid(text) -> INT | Returns 1 if the text is a valid UUID.
+json_pretty(json) -> VARCHAR | Formats a JSON document.
+json_schema_valid(schema, json) -> INT | Returns 1 if the document is valid against the JSON schema.
+json_schema_validation_report(schema, json) -> JSON | Returns the result of a validation against a JSON schema.
+json_storage_free(json) -> INT | Returns the free space in the binary representation.
+json_storage_size(json) -> INT | Returns the size of the binary representation.
+ps_current_thread_id() -> BIGINT | Returns the thread ID of the Performance Schema for the connection.
+regexp_like(text, pattern) -> INT | Returns 1 if the text matches the pattern.
+regexp_like(text, pattern, match_type) -> INT | Returns 1 if the text matches the pattern, with options such as 'i'.
+roles_graphml() -> VARCHAR | Returns the role graph as GraphML.
+statement_digest(statement) -> VARCHAR | Returns the digest of a statement.
+statement_digest_text(statement) -> VARCHAR | Returns the normalized text of a statement.
+uuid_to_bin(text) -> VARBINARY | Converts a UUID to 16 bytes.
+uuid_to_bin(text, swap) -> VARBINARY | Converts a UUID to 16 bytes, with swapped time parts.

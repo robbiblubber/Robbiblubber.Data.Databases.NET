@@ -1,0 +1,88 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    delimiter.comma = Koma (\,);
+    delimiter.semicolon = Titik koma (\;);
+    delimiter.tab = Tab;
+    encoding.ansi = ANSI ($CODEPAGE);
+    encoding.utf8 = UTF-8 tanpa BOM;
+    encoding.utf8bom = UTF-8 dengan BOM;
+    error.nofile = Masukkan nama file.;
+    error.read = Data tidak dapat dibaca: $MESSAGE;
+    error.write = File tidak dapat ditulis: $MESSAGE;
+    import.askcommit = Baris yang diimpor belum di-commit. Apakah Anda ingin melakukan commit?;
+    import.assign = &Tetapkan Kolom:;
+    import.automatic = Otomatis;
+    import.byname = Berdasarkan Nama;
+    import.byposition = Berdasarkan Posisi;
+    import.cancelled = Impor dibatalkan\; tidak ada baris yang diimpor.;
+    import.cancelledcommitted = Impor dibatalkan\; $ROWS baris sudah di-commit sebelumnya.;
+    import.column = Kolom $N;
+    import.commit = &Commit Setiap;
+    import.commitfailed = Baris tidak dapat di-commit: $MESSAGE;
+    import.commitrows = Baris;
+    import.committed = $ROWS baris sudah di-commit sebelumnya dan tetap diimpor.;
+    import.docommit = &Commit;
+    import.done = $ROWS baris telah diimpor ke $NAME.;
+    import.dorollback = &Rollback;
+    import.error = File tidak dapat diimpor: $MESSAGE;
+    import.explicit = Commit E&ksplisit;
+    import.failed = Baris $LINE: $MESSAGE;
+    import.filecolumn = Kolom File;
+    import.import = &Impor;
+    import.importing = Mengimpor…;
+    import.info = $COLUMNS kolom\, pemisah $DELIMITER\, pengodean $ENCODING;
+    import.invalid = Baris $LINE\, kolom $COLUMN: "$VALUE" bukan nilai yang valid.;
+    import.mapping = &Kolom:;
+    import.nocolumn = Tetapkan setidaknya satu kolom file ke satu kolom tabel.;
+    import.nofile = Pilih file CSV yang dapat dibaca.;
+    import.none = (Tidak ada);
+    import.pending = $ROWS baris telah diimpor tetapi belum di-commit.;
+    import.preview = &Pratinjau:;
+    import.progress = $ROWS baris diimpor…;
+    import.rollbackfailed = Impor ke $NAME tidak dapat di-rollback: $MESSAGE;
+    import.rolledback = Tidak ada baris yang diimpor.;
+    import.rolledbackexplicit = Impor ke $NAME telah di-rollback.;
+    import.tablecolumn = Kolom Tabel;
+    import.title = Impor CSV ke $NAME;
+    import.unreadable = File tidak dapat dibaca: $MESSAGE;
+    import.utf8 = UTF-8;
+    menu.export = &CSV…;
+    menu.exportresult = &Ekspor ke CSV…;
+    menu.import = &CSV…;
+    menu.importtable = &Impor CSV…;
+    message.cancelled = Ekspor dibatalkan.;
+    message.exported = $ROWS baris telah diekspor ke $FILE.;
+    quoting.all = Semua Nilai;
+    quoting.asneeded = Sesuai Kebutuhan;
+    quoting.texts = Semua Teks;
+    window.cancel = Batal;
+    window.columnnames = &Nama Kolom di Baris Pertama;
+    window.delimiter = &Pemisah:;
+    window.encoding = &Pengodean:;
+    window.export = &Ekspor;
+    window.exporting = Mengekspor…;
+    window.file = &File:;
+    window.filter = File CSV (*.csv)|*.csv|File Teks (*.txt)|*.txt|Semua File (*.*)|*.*;
+    window.info = $ROWS baris\, $COLUMNS kolom;
+    window.infoall = Semua baris $NAME dibaca dari database.;
+    window.morerows = Kueri memiliki lebih banyak baris\; hanya baris yang telah dibaca yang diekspor.;
+    window.progress = $ROWS baris diekspor…;
+    window.quoting = &Kutipan:;
+    window.regional = &Format Angka Regional;
+    window.replace = $FILE sudah ada. Apakah Anda ingin menggantinya?;
+    window.title = Ekspor Hasil ke CSV;
+    window.titleitem = Ekspor $NAME ke CSV;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.csvsupport;
+    lang = id;
+    name = databases.csvsupport.en;
+    prefixes = dbcsv;
+    version = 1.0;
+}

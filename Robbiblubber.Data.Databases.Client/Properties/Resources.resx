@@ -1,0 +1,663 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="_Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\About\_Icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuCloseWindow" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuCloseWindow.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuCloseWindow_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuCloseWindow_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuConnectConnect" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuConnectConnect.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataAddRow" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataAddRow.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataAddRow_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataAddRow_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataApply" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataApply.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataApply_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataApply_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataDeleteRows" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataDeleteRows.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataDeleteRows_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataDeleteRows_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataDiscard" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataDiscard.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataDiscard_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataDiscard_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataEdit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataEdit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataEditTable" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataEditTable.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataEditTable_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataEditTable_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataEditValue" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataEditValue.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataEditValue_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataEditValue_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataEdit_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataEdit_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataSetNull" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataSetNull.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataSetNull_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataSetNull_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataShowSql" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataShowSql.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuDataShowSql_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuDataShowSql_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditCopy" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditCopy.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditCopyName" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditCopyName.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditCopyName_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditCopyName_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditCopy_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditCopy_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditCut" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditCut.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditCut_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditCut_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditDelete" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditDelete.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditDelete_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditDelete_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditFind" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditFind.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditFindNext" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditFindNext.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditFindNext_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditFindNext_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditFindPrevious" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditFindPrevious.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditFindPrevious_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditFindPrevious_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditFind_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditFind_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditPaste" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditPaste.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditPaste_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditPaste_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditRedo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditRedo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditRedo_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditRedo_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditReplace" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditReplace.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditReplace_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditReplace_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditSelectAll" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditSelectAll.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditSelectAll_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditSelectAll_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditUndo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditUndo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuEditUndo_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuEditUndo_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileClose" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileClose.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileCloseFile" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileCloseFile.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileCloseFile_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileCloseFile_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileCloseTab" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileCloseTab.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileCloseTab_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileCloseTab_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileClose_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileClose_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileConnect" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileConnect.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileConnect_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileConnect_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileConnectionAdHoc" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileConnectionAdHoc.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileConnectionAdHoc_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileConnectionAdHoc_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileConnections" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileConnections.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileConnections_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileConnections_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileDisconnect" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileDisconnect.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileDisconnect_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileDisconnect_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileExit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileExit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileExit_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileExit_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileLock" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileLock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileLock_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileLock_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewConnection" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewConnection.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewConnection_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewConnection_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewFolder" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewFolder.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewFolder_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewFolder_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewScript" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewScript.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewScript_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewScript_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewWindow" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewWindow.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileNewWindow_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileNewWindow_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileOpenFile" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileOpenFile.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileOpenFile_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileOpenFile_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileRemovePassword" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileRemovePassword.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileRemovePassword_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileRemovePassword_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileSave" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileSave.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileSaveAs" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileSaveAs.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileSaveAs_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileSaveAs_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileSave_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileSave_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileSetPassword" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileSetPassword.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuFileSetPassword_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuFileSetPassword_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpAbout" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpAbout.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpAbout_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpAbout_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpLog" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpLog.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpLog_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpLog_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpUpdate" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpUpdate.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpUpdate_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpUpdate_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpShowHelp" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpShowHelp.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpVisit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpVisit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuHelpShowHelp_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuHelpShowHelp_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuNewTab" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuNewTab.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuNewTab_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuNewTab_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuNewWindow" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuNewWindow.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuNewWindow_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuNewWindow_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectAttach" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectAttach.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectAttach_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectAttach_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectBackup" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectBackup.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectBackup_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectBackup_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectCheck" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectCheck.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectCheck_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectCheck_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectDetach" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectDetach.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectDetach_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectDetach_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectExport" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectExport.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectExport_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectExport_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectImport" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectImport.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectImport_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectImport_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectNew" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectNew.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectNew_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectNew_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectProperties" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectProperties.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectProperties_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectProperties_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectQuery" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectQuery.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectQuery_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectQuery_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectRename" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectRename.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectRename_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectRename_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectRestore" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectRestore.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectRestore_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectRestore_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectShowData" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectShowData.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectShowData_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectShowData_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectShowDefinition" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectShowDefinition.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuObjectShowDefinition_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuObjectShowDefinition_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuOpen" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuOpen.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuOpen_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuOpen_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryCancel" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryCancel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryCancel_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryCancel_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryCommit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryCommit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryCommit_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryCommit_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryExecute" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryExecute.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryExecuteStatement" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryExecuteStatement.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryExecuteStatement_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryExecuteStatement_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryExecute_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryExecute_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryExplain" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryExplain.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryExplain_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryExplain_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryFavorite" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryFavorite.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryFavorite_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryFavorite_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryRecall" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryRecall.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryRecall_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryRecall_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryRollback" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryRollback.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuQueryRollback_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuQueryRollback_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsClearHistory" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsClearHistory.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsClearHistory_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsClearHistory_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsCopyToEditor" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsCopyToEditor.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsCopyToEditor_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsCopyToEditor_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsEdit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsEdit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsEdit_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsEdit_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsNewShell" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsNewShell.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsNewShell_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsNewShell_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsPlugIns" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsPlugIns.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsPlugIns_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsPlugIns_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsPreview" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsPreview.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsPreview_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsPreview_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsSettings" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsSettings.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsSettings_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsSettings_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsShell" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsShell.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuToolsShell_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsShell_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewBindVariables" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewBindVariables.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewBindVariables_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewBindVariables_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewExplorer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewExplorer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewExplorer_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewExplorer_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewFavorites" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewFavorites.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewFavorites_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewFavorites_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewHistory" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewHistory.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewHistory_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewHistory_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewOutput" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewOutput.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewOutput_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewOutput_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewPinResult" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewPinResult.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewPinResult_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewPinResult_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewRefresh" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewRefresh.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewRefresh_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewRefresh_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewRunLog" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewRunLog.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewRunLog_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewRunLog_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewTransactionLog" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewTransactionLog.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_MenuViewTransactionLog_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuViewTransactionLog_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_Name" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\About\_Name.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_Robbiblubber" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\About\_Robbiblubber.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_StateAutoCommit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Status\_StateAutoCommit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_StateChanges" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Status\_StateChanges.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_StateConnected" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Status\_StateConnected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_StateConnecting" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Status\_StateConnecting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_StateDisconnected" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Status\_StateDisconnected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="_StateManual" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Status\_StateManual.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+</root>

@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Verbindungen – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/connections.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/connections.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/connections.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html" class="current">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Verbindungen</h1>
+
+<p class="lead">Verbindungen werden in Verbindungsdateien aufbewahrt und im Dialog <span class="ui">Verbindungen</span>
+verwaltet. Diese Seite beschreibt den Dialog, den Verbindungseditor, Kennwörter und die Anmeldung.</p>
+
+<h2>Der Dialog Verbindungen</h2>
+
+<p><span class="menu">Datei › Verbindungen...</span> (<kbd>F12</kbd>) öffnet den Dialog des aktuellen SQL-Fensters. Er zeigt
+die Verbindungsdateien mit ihren Ordnern und Verbindungen als Baum. Eine Datei, die nur eine Verbindung und keine Ordner enthält,
+wird als diese Verbindung angezeigt.</p>
+
+<table>
+	<tr><th>Um</th><th>tun Sie Folgendes</th></tr>
+	<tr><td>das Fenster zu verbinden</td><td>Doppelklicken Sie auf die Verbindung, drücken Sie <kbd>Enter</kbd> oder klicken Sie
+		auf <span class="ui">Verbinden</span>. Das Fenster trennt sich zuerst von seiner bisherigen Verbindung.</td></tr>
+	<tr><td>ein neues Fenster zu öffnen</td><td><kbd>Strg</kbd>+Doppelklick, <span class="keys"><kbd>Strg</kbd>+<kbd>Enter</kbd></span> oder
+		<span class="ui">In neuem Fenster</span>. Das aktuelle Fenster behält seine Verbindung.</td></tr>
+	<tr><td>die Shell zu öffnen</td><td><span class="menu">Verbinden › In Shell öffnen</span> startet die
+		<a href="shell.html">rqoon Shell</a> mit der ausgewählten Verbindung; der Dialog bleibt offen.</td></tr>
+	<tr><td>eine Verbindung zu bearbeiten</td><td><span class="menu">Bearbeiten › Eigenschaften...</span>
+		(<span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span>) oder die Schaltfläche <span class="ui">Eigenschaften...</span>.</td></tr>
+</table>
+
+<p>Der Dialog merkt sich Größe und Position, und der Baum merkt sich, welche Dateien und Ordner aufgeklappt waren.</p>
+
+<h2>Verbindungsdateien</h2>
+
+<p>Eine Verbindungsdatei (<code>.rqoon</code>) enthält beliebig viele Verbindungen, auf Wunsch in Ordnern. Der Dialog listet alle
+Dateien, die Sie angelegt oder geöffnet haben; die Liste wird in den Einstellungen von rqoon gespeichert.</p>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><span class="menu">Datei › Neu › Datei...</span></td><td>Legt eine neue Verbindungsdatei an.</td></tr>
+	<tr><td><span class="menu">Datei › Öffnen...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>O</kbd></span>)</td><td>Nimmt eine vorhandene
+		Verbindungsdatei in die Liste auf, zum Beispiel eine, die Sie von einer Kollegin bekommen haben.</td></tr>
+	<tr><td><span class="menu">Datei › Schließen</span></td><td>Entfernt die Datei aus der Liste. Die Datei selbst wird nicht
+		gelöscht.</td></tr>
+	<tr><td><span class="menu">Datei › Neu › Ordner</span></td><td>Legt einen Ordner in der ausgewählten Datei oder im
+		ausgewählten Ordner an.</td></tr>
+	<tr><td><span class="menu">Bearbeiten › Umbenennen</span> (<kbd>F2</kbd>)</td><td>Benennt eine Verbindung, einen Ordner oder
+		eine Datei um. Eine Datei wird dabei auch auf der Festplatte umbenannt.</td></tr>
+	<tr><td><span class="menu">Bearbeiten › Löschen</span> (<kbd>Entf</kbd>)</td><td>Löscht nach Rückfrage eine Verbindung oder
+		einen Ordner mit allen seinen Verbindungen.</td></tr>
+</table>
+
+<p>Verbindungen und Ordner lassen sich mit Drag &amp; Drop verschieben, innerhalb einer Datei und zwischen Dateien; Dateien lassen
+sich ebenso umordnen. Jede Änderung wird sofort in ihrer Datei gespeichert.</p>
+
+<h2>Eine Verbindung anlegen und bearbeiten</h2>
+
+<p><span class="menu">Datei › Neu › Verbindung...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>N</kbd></span>) legt eine Verbindung in der ausgewählten
+Datei oder im ausgewählten Ordner an; <span class="menu">Bearbeiten › Eigenschaften...</span> bearbeitet die ausgewählte. Der
+Verbindungseditor zeigt:</p>
+
+<ul>
+	<li><span class="ui">Typ</span>: die Art der Datenbank. Sie kann nur bei einer neuen Verbindung gewählt werden. Wenn Sie den
+		Typ wechseln, bleiben der Name und die Einstellungen erhalten, die beide Typen haben, zum Beispiel der Port.</li>
+	<li><span class="ui">Name</span>: der Name im Baum und im Titel des SQL-Fensters.</li>
+	<li>Die Einstellungen des Providers, gruppiert und jeweils mit einer Beschreibung darunter. Welche Einstellungen es gibt, hängt
+		vom Typ ab; siehe die Seite des Providers unter <a href="providers.html">Provider</a>. Pflichtfelder dürfen nicht leer
+		sein; die Statuszeile des Editors sagt, was fehlt.</li>
+	<li>Unter <span class="ui">Erweitert</span>:
+		<ul>
+			<li><span class="ui">Connection String</span>: ein vollständiger Connection String des Treibers, der die Einstellungen
+				oben ersetzt. Verwenden Sie ihn für Optionen, die der Editor nicht anbietet.</li>
+			<li><span class="ui">Kennwörter speichern</span>: ob die Kennwörter der Verbindung in der Datei gespeichert werden
+				(siehe unten).</li>
+			<li><span class="ui">History</span>: <span class="ui">Ein</span>, <span class="ui">Aus</span> oder
+				<span class="ui">Verschlüsselt</span>; siehe <a href="history.html">History und Favoriten</a>.</li>
+		</ul></li>
+</ul>
+
+<p><span class="ui">Testen</span> versucht, sich mit der aktuellen Eingabe zu verbinden, ohne die Verbindung zu ändern.
+<span class="ui">OK</span> speichert die Verbindung in ihrer Datei. Relative Pfade, etwa einer SQLite-Datei, beziehen sich auf den
+Ordner der Verbindungsdatei.</p>
+
+<div class="tip">
+	<p>Wenn Sie eine Verbindung nur einmal brauchen, öffnet <span class="menu">Datei › Verbinden...</span> im SQL-Fenster denselben
+	Editor und verbindet das Fenster, ohne die Verbindung irgendwo zu speichern.</p>
+</div>
+
+<h2>Kennwörter und verschlüsselte Dateien</h2>
+
+<p>Eine Verbindungsdatei lässt sich mit einem Kennwort schützen: <span class="menu">Datei › Kennwort festlegen...</span>
+verschlüsselt sie, <span class="menu">Datei › Kennwort entfernen</span> entschlüsselt sie wieder. Eine verschlüsselte Datei ist
+nach dem Start von rqoon gesperrt; sie wird mit einem Schloss angezeigt und fragt nach ihrem Kennwort, wenn Sie sie aufklappen oder
+sich mit einer ihrer Verbindungen verbinden. <span class="menu">Datei › Sperren</span> sperrt sie wieder, bevor Sie Ihren Computer
+verlassen.</p>
+
+<p>Neue Verbindungen in einer verschlüsselten Datei speichern ihre Kennwörter und führen eine verschlüsselte History; neue
+Verbindungen in einer unverschlüsselten Datei tun beides nicht, und rqoon fragt beim Verbinden nach dem Kennwort. Sie können das
+pro Verbindung mit <span class="ui">Kennwörter speichern</span> und <span class="ui">History</span> ändern.</p>
+
+<div class="note">
+	<p>In einer unverschlüsselten Datei werden gespeicherte Kennwörter für Ihr Windows-Benutzerkonto verschlüsselt. Auf einem
+	anderen Computer oder unter einem anderen Benutzer lassen sie sich nicht lesen: rqoon fragt dann beim Verbinden nach dem Kennwort
+	und behält den gespeicherten Wert, solange Sie das Kennwort leer lassen. Wenn Sie das Kennwort einer verschlüsselten Datei
+	vergessen, lässt sich ihr Inhalt nicht wiederherstellen.</p>
+</div>
+
+<p>Wird eine Verbindung in eine unverschlüsselte Datei verschoben, werden ihre gespeicherten Kennwörter und ihre verschlüsselte
+History abgeschaltet. Eine verschlüsselte History gehört zu ihrer Datei: Nach dem Verschieben in eine andere verschlüsselte Datei
+lassen sich die alten Einträge nicht mehr lesen.</p>
+
+<h2>Anmelden</h2>
+
+<p>Scheitert das Verbinden, weil Benutzername oder Kennwort fehlen oder falsch sind, zeigt rqoon den Dialog
+<span class="ui">Anmelden</span> mit dem Fehler, dem Benutzer der Verbindung und einem leeren Kennwort. Eine falsche Eingabe lässt
+sich im Dialog korrigieren; die richtige verbindet. Sie können sich auch als anderer Benutzer anmelden.</p>
+
+<p>Die eingegebenen Anmeldedaten gelten für die ganze Sitzung dieser Verbindung: Explorer, Skript-Tabs und andere Fenster
+derselben Verbindung fragen nicht noch einmal. Sie werden nie gespeichert, und die Verbindungsdatei wird nicht geändert.
+Verbindungen, die sich ohne Kennwort anmelden, etwa mit Microsoft Entra ID, AWS IAM oder Kerberos, zeigen nur den Fehler.</p>
+
+<h2>Verbindungszustand</h2>
+
+<p>Die Statusleiste des SQL-Fensters zeigt, ob das Fenster verbunden ist, und rechts den Provider und die Verbindungsdatei
+(<span class="ui">nicht gespeichert</span> bei einer Verbindung über <span class="menu">Datei › Verbinden...</span>).
+<span class="menu">Datei › Trennen</span> schließt die Verbindungen des Fensters, <span class="menu">Datei › Erneut verbinden</span>
+öffnet sie wieder; der Explorer stellt dann seine aufgeklappten Knoten und die Auswahl wieder her. Führen Sie ein Skript aus,
+während das Fenster getrennt ist, fragt rqoon, ob es sich verbinden soll, oder verbindet sich ohne Rückfrage, wenn
+<span class="ui">Beim Ausführen automatisch neu verbinden</span> in den <a href="settings.html">Einstellungen</a> eingeschaltet
+ist.</p>
+			<div class="pager">
+				<a class="prev" href="concepts.html"><small>Zurück</small>Grundlagen</a>
+				<a class="next" href="editor.html"><small>Weiter</small>SQL-Editor</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

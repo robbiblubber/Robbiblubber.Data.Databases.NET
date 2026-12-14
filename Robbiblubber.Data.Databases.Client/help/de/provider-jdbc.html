@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JDBC – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-jdbc.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-jdbc.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-jdbc.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html" class="current">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>JDBC</h1>
+
+<p class="lead">Der JDBC-Provider verbindet mit jeder Datenbank, für die es einen JDBC-Treiber gibt. Er startet im Hintergrund den
+Java-Host <code>rqhost</code>, der mit rqoon geliefert wird; der Host öffnet die Datenbank mit dem Treiber. Datenbanken, die rqoon
+kennt, übergibt er wie der <a href="provider-odbc.html">ODBC-Provider</a> als Gast an den passenden Provider. Andere Datenbanken
+erscheinen mit einem allgemeinen Katalog.</p>
+
+<h2>Voraussetzungen</h2>
+
+<ul>
+	<li>Java 21 oder neuer. Verwendet wird <code>java</code> im Pfad, außer <span class="ui">Java-Laufzeit</span> nennt ein anderes.</li>
+	<li>Der JDBC-Treiber der Datenbank, eingetragen in der Host-Konfiguration (siehe unten). SQLite funktioniert ohne
+		Konfiguration.</li>
+</ul>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">JDBC-URL</span></td><td>Die URL des Treibers, zum Beispiel
+		<code>jdbc:postgresql://localhost:5432/shop</code> oder <code>jdbc:sqlite:C:/Data/shop.db</code>.</td></tr>
+	<tr><td><span class="ui">Benutzer</span>, <span class="ui">Kennwort</span></td><td>Werden an den Treiber übergeben; leer, wenn
+		die URL sie enthält. Das Kennwort wird nicht im Klartext gespeichert.</td></tr>
+	<tr><td><span class="ui">Behandeln als</span></td><td><code>auto</code> (Vorgabe) erkennt die Datenbank beim Verbinden;
+		<code>generic</code> verwendet nur die Metadaten des Treibers; ein Provider-Schlüssel wie <code>postgresql</code> verwendet
+		diesen Provider ohne Erkennung.</td></tr>
+	<tr><td><span class="ui">Zeitlimit für die Verbindung</span><br><span class="ui">Zeitlimit für Anweisungen</span></td><td>In
+		Sekunden. Das Zeitlimit für die Verbindung schließt den Start von Java ein; 0 wartet ohne Limit. Ein Zeitlimit für Anweisungen
+		von 0 verwendet die Vorgabe des Hosts, meist ohne Limit.</td></tr>
+	<tr><td><span class="ui">Java-Laufzeit</span>, <span class="ui">Java-Optionen</span></td><td>Das Java-Programm und weitere
+		Optionen dafür, zum Beispiel <code>-Xmx512m</code>.</td></tr>
+	<tr><td><span class="ui">Host (rqhost.jar)</span></td><td>Leer für den Host, der mit rqoon geliefert wird.</td></tr>
+	<tr><td><span class="ui">Host-Konfiguration</span></td><td>Die Konfigurationsdatei des Hosts. Leer für
+		<code>rqhost.config</code> neben der Optionsdatei von rqoon, falls vorhanden, sonst <code>rqhost.config</code> neben
+		<code>rqhost.jar</code>.</td></tr>
+</table>
+
+<h2>Treiber konfigurieren</h2>
+
+<p>Treiber werden in einem Ordner <code>drivers</code> neben <code>rqhost.jar</code> (im rqoon-Ordner) oder neben der
+Host-Konfiguration gefunden. Es genügt, die Jars des Treibers dorthin zu kopieren, zum Beispiel <code>derby.jar</code>,
+<code>derbyshared.jar</code> und <code>derbytools.jar</code> für <code>jdbc:derby:...</code>; jeder Treiber nimmt die URLs an, die
+er erkennt.</p>
+
+<p>Ein Abschnitt in <code>drivers</code> der Host-Konfiguration ist nur für Jars an anderer Stelle oder für weitere Einstellungen
+nötig. Der Name des Abschnitts ist das Subprotokoll der URL, <code>postgresql</code> für <code>jdbc:postgresql:...</code>:</p>
+
+<pre><code>drivers
+{
+    postgresql { jar = C:/Jdbc/postgresql-42.7.4.jar; parameters = POSITIONAL; }
+}</code></pre>
+
+<p>Pfade sind relativ zur Konfigurationsdatei. Hat der Host keinen Treiber für eine URL, nennt die Meldung der Verbindung die
+Konfigurationsdatei. Die weiteren Einstellungen eines Abschnitts, zum Beispiel die Zugriffsregeln, beschreibt das README von
+<code>rqhost</code>.</p>
+
+<h2>Gäste</h2>
+
+<p>Mit <code>auto</code> erkennt rqoon die Datenbank an dem Namen, den der Treiber meldet, zum Beispiel PostgreSQL, SQL Server,
+MySQL, MariaDB oder Oracle. Die Statusleiste zeigt dann zum Beispiel <span class="ui">JDBC → PostgreSQL 17.2</span>. Die erkannte
+Datenbank wird gemerkt, sodass der Editor ihr SQL beim nächsten Mal schon vor dem Verbinden hervorhebt. Wie bei ODBC sind einige
+Funktionen eines Gasts eingeschränkt, zum Beispiel Masseneinfügungen und Benachrichtigungen.</p>
+
+<h2>Allgemeines JDBC</h2>
+
+<p>Ohne Gast arbeitet der Provider mit den Metadaten des Treibers:</p>
+
+<ul>
+	<li>Der Explorer heißt nach der Datenbank und ihrer Version. Darunter liegen die Datenbanken oder Schemas, oder direkt die Ordner,
+		wenn es keine gibt. Jede hat <span class="ui">Tabellen</span>, <span class="ui">Sichten</span>,
+		<span class="ui">Prozeduren</span> und <span class="ui">Funktionen</span>. Tabellen haben Spalten, Constraints (Primär- und
+		Fremdschlüssel), Indizes und die Tabellen, die auf sie verweisen; Sichten haben Spalten.</li>
+	<li>Die Definition einer Tabelle ist <code>CREATE TABLE</code> mit Spalten und Schlüsseln, gefolgt von <code>CREATE INDEX</code>;
+		Sichten und Routinen zeigen, was der Treiber meldet.</li>
+	<li>Aktionen: <span class="ui">Löschen</span> für Tabellen, Sichten, Routinen und benannte Constraints,
+		<span class="ui">Leeren</span> für Tabellen.</li>
+	<li>Der Editor hebt ANSI-SQL mit den Bezeichner-Anführungszeichen und Datentypen der Datenbank hervor. Bindevariablen werden
+		<code>:name</code> oder <code>$name</code> geschrieben; sie werden dem Treiber als <code>?</code> übergeben.</li>
+	<li>Warnungen des Treibers erscheinen als Meldungen der Anweisung.</li>
+</ul>
+
+<h2>Der Host-Prozess</h2>
+
+<p>Alle Fenster einer Verbindung teilen sich einen Java-Prozess; er endet, wenn das letzte davon geschlossen wird. Kann Java nicht
+gestartet werden oder endet es vorzeitig, zeigt die Meldung der Verbindung die letzten Zeilen seiner Ausgabe.</p>
+
+<div class="tip">
+	<p>JDBC selbst ist in der <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/package-summary.html">Dokumentation
+	von java.sql</a> beschrieben; die URL und die Einstellungen eines Treibers in seiner Dokumentation.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-odbc.html"><small>Zurück</small>ODBC</a>
+				<a class="next" href="provider-pdo.html"><small>Weiter</small>PDO</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

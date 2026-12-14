@@ -1,0 +1,179 @@
+﻿# Signatures of the built-in functions of SQL Server 2017 and later.
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+# Functions that are called without parentheses (CURRENT_TIMESTAMP, @@ROWCOUNT) are written without them: name -> TYPE | Description.
+
+# conditional and conversion
+
+coalesce(value, more...) -> ANY | Returns the first argument that is not NULL.
+isnull(value, replacement) -> ANY | Returns the value, or the replacement if the value is NULL.
+nullif(value1, value2) -> ANY | Returns NULL if value1 equals value2, otherwise value1.
+iif(condition, if_true, if_false) -> ANY | Returns if_true if the condition is true, otherwise if_false.
+choose(index, value, more...) -> ANY | Returns the value at the index (starting with 1).
+greatest(value, more...) -> ANY | Returns the largest of the values (SQL Server 2022 and later).
+least(value, more...) -> ANY | Returns the smallest of the values (SQL Server 2022 and later).
+convert(type, expr) -> ANY | Converts the expression to a type.
+convert(type, expr, style) -> ANY | Converts the expression to a type with a style, for example 126 for ISO 8601.
+try_convert(type, expr) -> ANY | Converts the expression to a type, or returns NULL if it cannot be converted.
+try_convert(type, expr, style) -> ANY | Converts the expression to a type with a style, or returns NULL.
+parse(text AS type) -> ANY | Converts a text to a date, time or number type, optionally USING a culture.
+try_parse(text AS type) -> ANY | Converts a text to a date, time or number type, or returns NULL.
+isnumeric(expr) -> INT | Returns 1 if the expression can be converted to a numeric type.
+isdate(expr) -> INT | Returns 1 if the expression is a valid date or time.
+
+# strings
+
+ascii(text) -> INT | Returns the code of the first character.
+char(code) -> CHAR | Returns the character of an ASCII code.
+charindex(search, text) -> INT | Returns the position of the first occurrence of search in text, 0 if there is none.
+charindex(search, text, start) -> INT | Returns the position of search in text from a start position.
+concat(value, value, more...) -> NVARCHAR | Concatenates the values; NULL counts as empty string.
+concat_ws(separator, value, value, more...) -> NVARCHAR | Concatenates the values with a separator, skipping NULL.
+datalength(expr) -> INT | Returns the number of bytes of the value.
+difference(text1, text2) -> INT | Returns the difference of the SOUNDEX values (0 to 4).
+format(value, format) -> NVARCHAR | Formats a value with a .NET format string.
+format(value, format, culture) -> NVARCHAR | Formats a value with a .NET format string and culture.
+left(text, length) -> NVARCHAR | Returns the first characters of the text.
+len(text) -> INT | Returns the number of characters without trailing blanks.
+lower(text) -> NVARCHAR | Returns the text in lower case.
+ltrim(text) -> NVARCHAR | Removes leading blanks.
+nchar(code) -> NCHAR | Returns the Unicode character of a code.
+patindex(pattern, text) -> INT | Returns the position of the first match of a LIKE pattern.
+quotename(name) -> NVARCHAR | Returns the name in brackets, with ] doubled.
+quotename(name, quote) -> NVARCHAR | Returns the name quoted with a character: [, ', " and others.
+replace(text, search, replacement) -> NVARCHAR | Replaces all occurrences of search.
+replicate(text, count) -> NVARCHAR | Repeats the text.
+reverse(text) -> NVARCHAR | Returns the text in reverse order.
+right(text, length) -> NVARCHAR | Returns the last characters of the text.
+rtrim(text) -> NVARCHAR | Removes trailing blanks.
+soundex(text) -> CHAR | Returns the SOUNDEX code of the text.
+space(count) -> VARCHAR | Returns a string of blanks.
+str(number) -> VARCHAR | Converts a number to text.
+str(number, length, decimals) -> VARCHAR | Converts a number to text with a length and decimals.
+string_agg(expr, separator) -> NVARCHAR | Concatenates the values of a group with a separator (WITHIN GROUP (ORDER BY …) for the order).
+string_escape(text, type) -> NVARCHAR | Escapes special characters, type 'json'.
+stuff(text, start, length, replacement) -> NVARCHAR | Deletes characters and inserts the replacement.
+substring(text, start, length) -> NVARCHAR | Returns a part of the text.
+translate(text, characters, translations) -> NVARCHAR | Replaces characters one by one.
+trim(text) -> NVARCHAR | Removes leading and trailing blanks.
+unicode(text) -> INT | Returns the Unicode code of the first character.
+upper(text) -> NVARCHAR | Returns the text in upper case.
+
+# numbers
+
+abs(n) -> ANY | Returns the absolute value.
+ceiling(n) -> ANY | Returns the smallest integer greater than or equal to n.
+floor(n) -> ANY | Returns the largest integer less than or equal to n.
+power(n, exponent) -> FLOAT | Returns n raised to the exponent.
+rand() -> FLOAT | Returns a random number between 0 and 1.
+rand(seed) -> FLOAT | Returns a random number for a seed.
+round(n, length) -> ANY | Rounds to a number of decimals.
+round(n, length, truncate) -> ANY | Rounds or, with a non-zero third argument, truncates.
+sign(n) -> ANY | Returns -1, 0 or 1.
+sqrt(n) -> FLOAT | Returns the square root.
+square(n) -> FLOAT | Returns the square.
+exp(n) -> FLOAT | Returns e raised to n.
+log(n) -> FLOAT | Returns the natural logarithm.
+log(n, base) -> FLOAT | Returns the logarithm to a base.
+log10(n) -> FLOAT | Returns the logarithm to base 10.
+pi() -> FLOAT | Returns pi.
+
+# date and time
+
+getdate() -> DATETIME | Returns the current date and time of the server.
+getutcdate() -> DATETIME | Returns the current UTC date and time.
+sysdatetime() -> DATETIME2 | Returns the current date and time with 100 ns precision.
+sysutcdatetime() -> DATETIME2 | Returns the current UTC date and time with 100 ns precision.
+sysdatetimeoffset() -> DATETIMEOFFSET | Returns the current date and time with the offset of the server.
+current_timestamp -> DATETIME | Returns the current date and time of the server.
+dateadd(part, number, date) -> ANY | Adds a number of units (year, month, day, hour, …) to a date.
+datediff(part, start, end) -> INT | Returns the number of unit boundaries between two dates.
+datediff_big(part, start, end) -> BIGINT | Returns the number of unit boundaries between two dates.
+datename(part, date) -> NVARCHAR | Returns the name of a part of a date, for example the month.
+datepart(part, date) -> INT | Returns a part of a date as number.
+datefromparts(year, month, day) -> DATE | Builds a date.
+datetime2fromparts(year, month, day, hour, minute, seconds, fractions, precision) -> DATETIME2 | Builds a datetime2 value.
+datetimefromparts(year, month, day, hour, minute, seconds, milliseconds) -> DATETIME | Builds a datetime value.
+date_bucket(part, number, date) -> ANY | Returns the start of the bucket of the date (SQL Server 2022 and later).
+datetrunc(part, date) -> ANY | Truncates a date to a part (SQL Server 2022 and later).
+day(date) -> INT | Returns the day of the month.
+eomonth(date) -> DATE | Returns the last day of the month.
+eomonth(date, months) -> DATE | Returns the last day of a month after adding months.
+month(date) -> INT | Returns the month.
+switchoffset(value, offset) -> DATETIMEOFFSET | Changes the offset of a datetimeoffset value.
+todatetimeoffset(date, offset) -> DATETIMEOFFSET | Adds an offset to a date and time.
+year(date) -> INT | Returns the year.
+
+# aggregate and window
+
+avg(expr) -> ANY | Returns the average of the values of a group.
+count(expr) -> INT | Returns the number of values of a group that are not NULL; COUNT(*) counts the rows.
+count_big(expr) -> BIGINT | Like COUNT, as bigint.
+max(expr) -> ANY | Returns the largest value of a group.
+min(expr) -> ANY | Returns the smallest value of a group.
+sum(expr) -> ANY | Returns the sum of the values of a group.
+stdev(expr) -> FLOAT | Returns the standard deviation of a sample.
+var(expr) -> FLOAT | Returns the variance of a sample.
+approx_count_distinct(expr) -> BIGINT | Returns the approximate number of distinct values.
+grouping(column) -> INT | Returns 1 if the column is aggregated in a ROLLUP or CUBE row.
+row_number() -> BIGINT | Returns the number of the row in its partition (OVER).
+rank() -> BIGINT | Returns the rank of the row, with gaps.
+dense_rank() -> BIGINT | Returns the rank of the row, without gaps.
+ntile(n) -> BIGINT | Distributes the rows into n groups.
+lag(expr) -> ANY | Returns the value of the previous row.
+lag(expr, offset, default) -> ANY | Returns the value of a previous row.
+lead(expr) -> ANY | Returns the value of the next row.
+lead(expr, offset, default) -> ANY | Returns the value of a following row.
+first_value(expr) -> ANY | Returns the first value of the window.
+last_value(expr) -> ANY | Returns the last value of the window.
+
+# JSON and XML
+
+isjson(text) -> INT | Returns 1 if the text is valid JSON.
+json_value(json, path) -> NVARCHAR | Returns a scalar value of a JSON text.
+json_query(json, path) -> NVARCHAR | Returns an object or array of a JSON text.
+json_modify(json, path, value) -> NVARCHAR | Changes a value of a JSON text.
+json_object(key: value, more...) -> NVARCHAR | Builds a JSON object (SQL Server 2022 and later).
+json_array(value, more...) -> NVARCHAR | Builds a JSON array (SQL Server 2022 and later).
+openjson(json) -> TABLE | Returns the elements of a JSON text as rows.
+openjson(json, path) -> TABLE | Returns the elements at a path as rows.
+
+# system
+
+db_name() -> NVARCHAR | Returns the name of the current database.
+db_name(id) -> NVARCHAR | Returns the name of a database.
+db_id() -> INT | Returns the ID of the current database.
+db_id(name) -> INT | Returns the ID of a database.
+object_id(name) -> INT | Returns the ID of an object, for example OBJECT_ID('dbo.t').
+object_id(name, type) -> INT | Returns the ID of an object of a type, for example 'U' for tables.
+object_name(id) -> NVARCHAR | Returns the name of an object.
+object_schema_name(id) -> NVARCHAR | Returns the schema of an object.
+object_definition(id) -> NVARCHAR | Returns the source of a module.
+schema_name() -> NVARCHAR | Returns the default schema of the user.
+schema_id() -> INT | Returns the ID of the default schema.
+suser_sname() -> NVARCHAR | Returns the login name.
+user_name() -> NVARCHAR | Returns the database user name.
+host_name() -> NVARCHAR | Returns the name of the client computer.
+app_name() -> NVARCHAR | Returns the application name of the session.
+newid() -> UNIQUEIDENTIFIER | Returns a new GUID.
+newsequentialid() -> UNIQUEIDENTIFIER | Returns an increasing GUID (only as column default).
+scope_identity() -> NUMERIC | Returns the last identity value inserted in the same scope.
+ident_current(table) -> NUMERIC | Returns the last identity value of a table.
+serverproperty(property) -> SQL_VARIANT | Returns a property of the server, for example 'ProductVersion'.
+databasepropertyex(database, property) -> SQL_VARIANT | Returns a property of a database.
+error_number() -> INT | Returns the number of the error in a CATCH block.
+error_message() -> NVARCHAR | Returns the message of the error in a CATCH block.
+error_line() -> INT | Returns the line of the error in a CATCH block.
+error_procedure() -> NVARCHAR | Returns the procedure of the error in a CATCH block.
+error_severity() -> INT | Returns the severity of the error in a CATCH block.
+error_state() -> INT | Returns the state of the error in a CATCH block.
+xact_state() -> SMALLINT | Returns 1 for an open transaction, -1 for a transaction that can only be rolled back, 0 for none.
+has_perms_by_name(securable, class, permission) -> INT | Returns 1 if the user has the permission.
+is_member(role) -> INT | Returns 1 if the user is a member of the role or Windows group.
+@@rowcount -> INT | Returns the number of rows of the last statement.
+@@error -> INT | Returns the number of the error of the last statement, 0 for none.
+@@identity -> NUMERIC | Returns the last identity value inserted in the session.
+@@trancount -> INT | Returns the number of open transactions of the session.
+@@spid -> SMALLINT | Returns the session ID.
+@@version -> NVARCHAR | Returns the version of the server.
+@@servername -> NVARCHAR | Returns the name of the server.

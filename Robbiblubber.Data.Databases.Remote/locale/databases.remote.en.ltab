@@ -1,0 +1,84 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.remote;
+    lang = en;
+    name = databases.remote.en;
+    prefixes = remote;
+    version = 1.0;
+}
+
+data
+{
+    definition.routine = The host does not report the body of routines.;
+    definition.view = View $NAME. The host does not report its query.;
+    error.badcodec = Unknown codec "$NAME": use msgpack or json.;
+    error.badendpoint = The endpoint is no http or https address: $URL;
+    error.nodriver = The host has no JDBC driver for "$NAME": copy its jars into $DIR or configure it in $FILE.;
+    error.nodsn = Enter a PDO DSN.;
+    error.noendpoint = Enter the endpoint of the host.;
+    error.nohost = The connection names no host.;
+    error.nopdo = PHP has no PDO driver for "$NAME": enable the extension pdo_$NAME in php.ini (php --ini shows the file).;
+    error.nopdoconfig = The host has no PDO driver for "$NAME": enable the PHP extension pdo_$NAME and the driver in $FILE.;
+    error.notarget = The connection names no database.;
+    error.nourl = Enter a JDBC URL.;
+    error.remote401 = The host rejected the token: check the token in the connection settings.;
+    error.remote403 = The host denied access: check its configuration.;
+    error.remote404 = There is no host at $URL: check the path of the endpoint.;
+    error.remotecert = The certificate of the host is not trusted: install it or the certificate of its issuer in Windows.;
+    error.remotenotarget = The host has no default connection: enter a target.;
+    error.remoteunreachable = Check the address and that the host is running and reachable from this computer.;
+    error.timeout = The host did not answer within $SECONDS seconds.;
+    property.constraint = Foreign key;
+    property.dbms = DBMS;
+    property.driver = Driver;
+    property.endpoint = Endpoint;
+    property.ondelete = On delete;
+    property.onupdate = On update;
+    property.parameters = Parameters;
+    property.predicate = Condition;
+    property.process = Host process;
+    property.remarks = Remarks;
+    property.returns = Returns;
+    property.target = Target;
+    property.version = Version;
+    setting.codec = Codec;
+    setting.codec.description = msgpack (default) or json\; json is easier to read when debugging.;
+    setting.commandtimeout = Statement timeout (seconds);
+    setting.commandtimeout.description = 0 uses the default of the host\, usually without limit.;
+    setting.dsn = PDO DSN;
+    setting.dsn.description = For example pgsql:host=localhost\;dbname=shop or sqlite:C:/Data/shop.db.;
+    setting.endpoint = Endpoint;
+    setting.endpoint.description = Address of the host\, for example https://server/rq/ or http://localhost:8080/.;
+    setting.hostconfig = Host configuration;
+    setting.hostconfig.description = Empty for rqhost.config next to the options file if it exists\, otherwise next to rqhost.jar. JDBC drivers are configured there.;
+    setting.hostjar = Host (rqhost.jar);
+    setting.hostjar.description = Empty for the host delivered with the provider.;
+    setting.hostscript = Host (rqhost.php);
+    setting.hostscript.description = Empty for the host delivered with the provider.;
+    setting.java = Java runtime;
+    setting.java.description = java uses the runtime on the path. Java 21 or later.;
+    setting.javaoptions = Java options;
+    setting.javaoptions.description = For example -Xmx512m.;
+    setting.password = Password;
+    setting.php = PHP interpreter;
+    setting.php.description = php uses the interpreter on the path. PHP 8.2 or later.;
+    setting.phphostconfig = Host configuration;
+    setting.phphostconfig.description = Empty for rqhost.config.php next to the options file if it exists. Without configuration every PDO driver of PHP is available.;
+    setting.phpoptions = PHP options;
+    setting.phpoptions.description = For example -d extension=pdo_pgsql or -c C:/PHP/php.ini.;
+    setting.target = Target;
+    setting.target.description = Connection string the host opens\, for example sqlite:Data Source=shop.db (.NET)\, jdbc:postgresql://db/shop (Java) or pgsql:host=db\;dbname=shop (PHP). Empty leaves the choice to the host.;
+    setting.timeout = Connection timeout (seconds);
+    setting.timeout.description = Includes the start of the host. 0 waits without limit.;
+    setting.token = Token;
+    setting.token.description = Bearer token of the host\, empty if the host needs none.;
+    setting.treatas = Treat as;
+    setting.treatas.description = auto recognizes the database when connecting\, generic uses the metadata of the host only\, a provider key\, such as postgresql\, uses that provider.;
+    setting.url = JDBC URL;
+    setting.url.description = For example jdbc:postgresql://localhost:5432/shop or jdbc:sqlite:C:/Data/shop.db.;
+    setting.username = User;
+}

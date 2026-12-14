@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Explorer – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/explorer.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/explorer.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/explorer.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html" class="current">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Explorer</h1>
+
+<p class="lead">The explorer on the left of a SQL window shows the catalog of the database: databases or schemas, tables, views,
+columns, constraints, indexes, triggers and the other objects the provider knows. Its context menus show definitions and data and
+create, change, export and import objects.</p>
+
+<h2>The tree</h2>
+
+<p>The explorer has a connection of its own, so it stays usable while a script runs. Folders are read when you expand them.
+Which objects there are depends on the provider; most providers show:</p>
+
+<ul>
+	<li>the database or its schemas, with folders such as <span class="ui">Tables</span>, <span class="ui">Views</span> and
+		further object types;</li>
+	<li>in a table the folders <span class="ui">Columns</span>, <span class="ui">Constraints</span>, <span class="ui">Indexes</span>
+		and <span class="ui">Triggers</span>;</li>
+	<li><span class="ui">Referenced by</span> (the views, triggers and foreign keys that use the object) and, for views,
+		<span class="ui">Uses</span> (the objects the view reads). Double-click an entry to go to the object itself.</li>
+</ul>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="menu">View › Explorer</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span>)</td><td>Shows, focuses or hides the
+		explorer.</td></tr>
+	<tr><td><span class="menu">View › Refresh Explorer</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span>)</td><td>Reads the selected item
+		again, or the whole catalog.</td></tr>
+	<tr><td><span class="menu">View › System Objects</span></td><td>Shows or hides the objects of the database system.</td></tr>
+	<tr><td><span class="menu">View › Data Types</span></td><td>Shows or hides the data types behind the column names.</td></tr>
+</table>
+
+<p>After <code>CREATE</code>, <code>ALTER</code> or <code>DROP</code> statements, the explorer refreshes itself, in all windows of
+the same connection, and keeps the expanded nodes and the selection. In manual transaction mode this happens after the commit. You
+can switch the automatic refresh off in the <a href="settings.html">settings</a>.</p>
+
+<h2>Definitions and details</h2>
+
+<p>When you select a table, view, column, index, trigger or constraint, its definition (for example the
+<code>CREATE TABLE</code> statement) appears in the tab <span class="ui"><i>name</i> - Definition</span> of the results, colored
+like the editor. Double-click or <kbd>Enter</kbd> brings the tab to the front. Pin it to keep it while you select other items.</p>
+
+<p><span class="ui">Show Details</span> shows the properties of an object as a list, for example the size of a table or the
+settings of an index, in the tab <span class="ui"><i>name</i> - Details</span>.</p>
+
+<h2>Context menu and Object menu</h2>
+
+<p>The context menu of an item, and the <span class="menu">Object</span> menu of the SQL window for the selected item, offer:</p>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="ui">Show Definition</span></td><td>Shows the definition (bold: the default for double-click).</td></tr>
+	<tr><td><span class="ui">Show Data</span></td><td>Executes a query of the table or view and shows the rows in a result tab;
+		the editor text does not change.</td></tr>
+	<tr><td><span class="ui">Edit Data...</span></td><td>Opens the table in the <a href="running.html">table editor</a>.</td></tr>
+	<tr><td><span class="ui">Copy Name</span><br><span class="ui">Copy Qualified Name</span><br>
+		<span class="ui">Copy Definition</span></td><td>Copy to the clipboard (<span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>,
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span>). On a <span class="ui">Columns</span> folder they copy the list of all
+		columns.</td></tr>
+	<tr><td><span class="ui">Copy ... to Editor</span></td><td>Insert the name, qualified name or definition at the cursor of
+		the editor.</td></tr>
+	<tr><td><span class="ui">Query › SELECT</span></td><td>Writes a <code>SELECT</code> of all columns into a new script tab,
+		without executing it. <span class="ui">SELECT with Joins</span> also joins the tables the foreign keys refer to.</td></tr>
+	<tr><td><span class="ui">New › ...</span></td><td>Creates an object in the selected place, for example a table, view, index
+		or trigger (see below).</td></tr>
+	<tr><td><span class="ui">Rename</span> (<kbd>F2</kbd>)</td><td>Renames the object in the tree; <kbd>Enter</kbd> renames,
+		<kbd>Esc</kbd> cancels.</td></tr>
+	<tr><td><span class="ui">Properties...</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span>)</td><td>Opens the editor of the object.</td></tr>
+	<tr><td>Actions</td><td>Commands such as <span class="ui">Drop...</span>, <span class="ui">Truncate...</span> or
+		<span class="ui">Analyze</span>. Before an action changes something, rqoon shows the statement it will execute and asks.
+		The status bar shows its progress and result.</td></tr>
+</table>
+
+<p>Commands that do not apply to the selected item are disabled in the <span class="menu">Object</span> menu and missing in the
+context menu. Plug-ins can add their own commands, for example <span class="ui">Export › CSV...</span>.</p>
+
+<p>You can also drag a table or column into the editor to insert its name.</p>
+
+<h2>Object editors</h2>
+
+<p><span class="ui">New › ...</span> and <span class="ui">Properties...</span> open an editor window for the object. The editors
+of the providers differ in their details, but work the same way:</p>
+
+<ul>
+	<li>The settings are spread over tabs, for example <span class="ui">General</span>, <span class="ui">Columns</span>,
+		<span class="ui">Constraints</span> and <span class="ui">Foreign Keys</span> for a table. Fields for SQL, such as the query
+		of a view or a condition, have syntax colors and auto completion.</li>
+	<li>The <span class="ui">SQL</span> tab shows the statements that will be executed, or <span class="ui">No changes</span>.
+		Changes a database cannot make directly, for example some changes of columns, are carried out by rebuilding the object;
+		the editor says so.</li>
+	<li>Errors in the input are shown in red below the tabs, and <span class="ui">OK</span> is disabled until they are
+		fixed.</li>
+	<li><span class="ui">OK</span> executes the statements and closes the window, <span class="ui">Apply</span> executes them and
+		keeps it open. Several statements are executed in one transaction where the database allows it: if one fails, nothing is
+		changed.</li>
+	<li><span class="ui">Copy to Editor</span> inserts the statements into the SQL editor instead of executing them.</li>
+</ul>
+
+<p>Afterwards the explorer is refreshed and the new or changed object is selected. Each kind of editor remembers its size and
+position.</p>
+
+<h2>Export, import, backup</h2>
+
+<p>Many providers offer <span class="ui">Export...</span> and <span class="ui">Import...</span> on the database, its folders and its
+tables, and some also <span class="ui">Back Up...</span> and <span class="ui">Restore...</span>. These windows work in the same
+way:</p>
+
+<ul>
+	<li>On <span class="ui">Objects</span>, you check the tables and views to export or import.</li>
+	<li>On <span class="ui">Options</span>, you choose what to export (structure, data, indexes, triggers) and how to treat objects
+		that exist already.</li>
+	<li>On <span class="ui">Target</span> or <span class="ui">Source</span>, you choose the file: a SQL script, a new script tab or,
+		depending on the provider, a database file.</li>
+	<li>While the export or import runs, the window shows its progress, and <span class="ui">Stop</span> cancels it. An import in
+		one transaction is rolled back completely if it fails.</li>
+</ul>
+
+<p>What exactly is possible is described on the page of each provider under <a href="providers.html">Providers</a>. For CSV
+files, see <a href="plugins.html">Plug-ins</a>.</p>
+
+<h2>Searching the explorer</h2>
+
+<p>The Find window (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span>) can search the explorer as well, down to the columns and also in folders you have
+never expanded; see <a href="editor.html#find">SQL editor</a>.</p>
+			<div class="pager">
+				<a class="prev" href="running.html"><small>Previous</small>Executing and results</a>
+				<a class="next" href="history.html"><small>Next</small>History and favorites</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

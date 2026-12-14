@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JDBC – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-jdbc.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-jdbc.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-jdbc.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html" class="current">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>JDBC</h1>
+
+<p class="lead">Provider JDBC terhubung ke database apa pun yang memiliki driver JDBC. Provider ini menjalankan host Java rqhost, yang disertakan bersama rqoon, di latar belakang, dan host tersebut membuka database menggunakan driver. Untuk database yang dikenali rqoon, koneksi diserahkan sebagai tamu kepada provider yang sesuai, seperti pada provider ODBC. Database lainnya ditampilkan dengan katalog generik. <code>rqhost</code>, yang disertakan bersama rqoon, di latar belakang. Host tersebut membuka database menggunakan driver. Untuk database yang dikenali rqoon, koneksi diserahkan kepada provider yang sesuai sebagai tamu, seperti pada <a href="provider-odbc.html">provider ODBC</a>. Database lain ditampilkan dengan katalog generik.</p>
+
+<h2>Persyaratan</h2>
+
+<ul>
+	<li>Java 21 atau yang lebih baru. <code>java</code> di path akan digunakan, kecuali jika <span class="ui">Java runtime</span> menentukan program Java yang lain.</li>
+	<li>Driver JDBC untuk database yang digunakan, yang dikonfigurasi dalam konfigurasi host (lihat di bawah). SQLite dapat digunakan tanpa konfigurasi.</li>
+</ul>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">URL JDBC</span></td><td>URL driver, misalnya
+		<code>jdbc:postgresql://localhost:5432/shop</code> atau <code>jdbc:sqlite:C:/Data/shop.db</code>.</td></tr>
+	<tr><td><span class="ui">Pengguna</span>, <span class="ui">Kata sandi</span></td><td>Diteruskan ke driver; kosongkan jika URL sudah memuatnya. Kata sandi tidak disimpan sebagai teks biasa.</td></tr>
+	<tr><td><span class="ui">Perlakukan sebagai</span></td><td><code>auto</code> (default) mengenali database saat koneksi dibuat;
+		<code>generic</code> hanya menggunakan metadata dari driver; kunci provider seperti <code>postgresql</code> menggunakan provider tersebut tanpa proses pengenalan.</td></tr>
+	<tr><td><span class="ui">Batas waktu koneksi</span><br><span class="ui">Batas waktu pernyataan</span></td><td>Dalam detik. Batas waktu koneksi mencakup waktu untuk memulai Java; nilai 0 berarti menunggu tanpa batas. Batas waktu pernyataan bernilai 0 berarti menggunakan default host, biasanya tanpa batas.</td></tr>
+	<tr><td><span class="ui">Java runtime</span>, <span class="ui">Opsi Java</span></td><td>Program Java beserta opsi tambahannya, misalnya <code>-Xmx512m</code>.</td></tr>
+	<tr><td><span class="ui">Host (rqhost.jar)</span></td><td>Kosongkan untuk menggunakan host yang disertakan bersama rqoon.</td></tr>
+	<tr><td><span class="ui">Konfigurasi host</span></td><td>File konfigurasi host. Jika dikosongkan, digunakan rqhost.config di samping file opsi rqoon bila ada; jika tidak ada, digunakan rqhost.config di samping rqhost.jar.
+		<code>rqhost.config</code> di samping file opsi rqoon jika ada, jika tidak <code>rqhost.config</code> di samping
+		<code>rqhost.jar</code>.</td></tr>
+</table>
+
+<h2>Mengonfigurasi driver</h2>
+
+<p>Driver dicari di folder <code>drivers</code> di samping <code>rqhost.jar</code> (di folder rqoon) atau di samping konfigurasi host. Cukup salin jar driver ke folder tersebut, misalnya <code>derby.jar</code>, <code>derbyshared.jar</code> dan
+<code>derbytools.jar</code> untuk <code>jdbc:derby:...</code>; setiap driver menerima URL yang dikenalinya.</p>
+
+<p>Bagian di <code>drivers</code> pada konfigurasi host hanya diperlukan untuk jar di lokasi lain atau untuk pengaturan tambahan. Nama bagian adalah subprotokol URL, yaitu <code>postgresql</code> untuk <code>jdbc:postgresql:...</code>:</p>
+
+<pre><code>drivers
+{
+    postgresql { jar = C:/Jdbc/postgresql-42.7.4.jar; parameters = POSITIONAL; }
+}</code></pre>
+
+<p>Path bersifat relatif terhadap file konfigurasi. Jika host tidak memiliki driver untuk suatu URL, pesan koneksi menyebutkan nama file konfigurasi. Pengaturan tambahan pada suatu bagian, misalnya aturan akses, dijelaskan dalam README
+<code>rqhost</code>.</p>
+
+<h2>Guest</h2>
+
+<p>Dengan <code>auto</code>, rqoon mengenali database dari nama yang dilaporkan driver, misalnya PostgreSQL, SQL Server, MySQL, MariaDB, atau Oracle. Bilah status kemudian menampilkan, misalnya, <span class="ui">JDBC → PostgreSQL 17.2</span>. Database yang dikenali akan diingat, sehingga pada kesempatan berikutnya editor sudah menyorot sintaks SQL-nya bahkan sebelum koneksi dibuat. Seperti pada ODBC, beberapa fungsi guest terbatas, misalnya penyisipan massal (bulk insert) dan notifikasi.</p>
+
+<h2>JDBC Generik</h2>
+
+<p>Tanpa guest, provider bekerja dengan metadata dari driver:</p>
+
+<ul>
+	<li>Explorer diberi nama sesuai database beserta versinya. Di bawahnya terdapat database atau skema, atau langsung folder jika keduanya tidak ada. Masing-masing berisi <span class="ui">Tabel</span>, <span class="ui">View</span>, <span class="ui">Prosedur</span> dan
+		<span class="ui">Fungsi</span>. Tabel memiliki kolom, constraint (primary key dan foreign key), indeks, serta tabel yang mereferensikannya; view memiliki kolom.</li>
+	<li>Definisi tabel berupa <code>CREATE TABLE</code> dengan kolom dan key, diikuti <code>CREATE INDEX</code>; untuk view dan rutin, yang ditampilkan adalah informasi yang dilaporkan driver.</li>
+	<li>Aksi: <span class="ui">Drop</span> untuk tabel, view, routine, dan constraint yang diberi nama, <span class="ui">Truncate</span> untuk tabel.</li>
+	<li>Editor menyorot sintaks ANSI SQL sesuai tanda kutip pengenal dan tipe data yang digunakan database. Bind variable ditulis sebagai
+		<code>:name</code> atau <code>$name</code>; keduanya diteruskan ke driver sebagai <code>?</code>.</li>
+	<li>Peringatan dari driver ditampilkan sebagai pesan pada statement.</li>
+</ul>
+
+<h2>Proses host</h2>
+
+<p>Semua jendela dalam satu koneksi menggunakan satu proses Java bersama, dan proses ini berakhir saat jendela terakhir ditutup. Jika Java tidak dapat dijalankan atau berhenti lebih awal, pesan koneksi menampilkan beberapa baris terakhir dari outputnya.</p>
+
+<div class="tip">
+	<p>JDBC sendiri dijelaskan dalam <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/package-summary.html">dokumentasi java.sql</a>; untuk URL dan pengaturan driver, lihat dokumentasi driver yang bersangkutan.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-odbc.html"><small>Sebelumnya</small>ODBC</a>
+				<a class="next" href="provider-pdo.html"><small>Berikutnya</small>PDO</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

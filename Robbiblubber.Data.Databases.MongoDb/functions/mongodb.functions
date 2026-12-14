@@ -1,0 +1,254 @@
+﻿# Signatures of the global functions and the methods of the shell objects of MongoDB (mongosh syntax).
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+
+# global functions and BSON types
+
+ObjectId() -> OBJECTID | Creates a new ObjectId.
+ObjectId(hex) -> OBJECTID | Creates an ObjectId from 24 hexadecimal digits.
+ISODate() -> DATE | Returns the current date and time.
+ISODate(text) -> DATE | Reads a date in ISO 8601 format, for example "2026-11-28T10:00:00Z".
+Date() -> STRING | Returns the current date and time as text; new Date() returns a date.
+NumberInt(value) -> INT | Creates a 32-bit integer.
+Int32(value) -> INT | Creates a 32-bit integer.
+NumberLong(value) -> LONG | Creates a 64-bit integer; pass large values as text.
+Long(value) -> LONG | Creates a 64-bit integer.
+NumberDecimal(text) -> DECIMAL | Creates a 128-bit decimal; pass the value as text.
+Decimal128(text) -> DECIMAL | Creates a 128-bit decimal.
+Double(value) -> DOUBLE | Creates a double.
+UUID() -> BINARY | Creates a random UUID (binary subtype 4).
+UUID(text) -> BINARY | Creates a UUID from its text.
+BinData(subtype, base64) -> BINARY | Creates binary data from Base64.
+HexData(subtype, hex) -> BINARY | Creates binary data from hexadecimal digits.
+Timestamp(seconds, increment) -> TIMESTAMP | Creates an internal timestamp.
+DBRef(collection, id) -> DBREF | Creates a reference to a document.
+DBRef(collection, id, database) -> DBREF | Creates a reference to a document of another database.
+RegExp(pattern) -> REGEX | Creates a regular expression.
+RegExp(pattern, flags) -> REGEX | Creates a regular expression with flags, for example "i".
+Code(source) -> CODE | Creates JavaScript code.
+print(value, more...) -> VOID | Writes the values as a message.
+printjson(value) -> VOID | Writes a value as indented JSON.
+sleep(milliseconds) -> VOID | Waits.
+load(file) -> BOOL | Runs a JavaScript file (needs access to local files).
+output(value, more...) -> VOID | Returns the values as results, also from loops and functions.
+
+# database
+
+getName() -> STRING | Returns the name of the database or collection.
+getSiblingDB(name) -> DATABASE | Returns another database of the server.
+getCollection(name) -> COLLECTION | Returns a collection, also one whose name is no valid JavaScript name.
+getCollectionNames() -> ARRAY | Returns the names of the collections and views.
+getCollectionNames(filter) -> ARRAY | Returns the names of the collections and views that match the filter.
+getCollectionInfos() -> ARRAY | Returns the collections and views with their options.
+getCollectionInfos(filter) -> ARRAY | Returns the collections and views that match the filter.
+createCollection(name) -> DOCUMENT | Creates a collection.
+createCollection(name, options) -> DOCUMENT | Creates a collection with options: capped, size, max, timeseries, clusteredIndex, validator, collation …
+createView(name, source, pipeline) -> DOCUMENT | Creates a view on a collection or view with an aggregation pipeline.
+createView(name, source, pipeline, options) -> DOCUMENT | Creates a view with options such as collation.
+dropDatabase() -> DOCUMENT | Drops the database with all collections.
+runCommand(command) -> DOCUMENT | Runs a database command, for example { ping: 1 }.
+adminCommand(command) -> DOCUMENT | Runs a command on the admin database.
+version() -> STRING | Returns the version of the server.
+serverStatus() -> DOCUMENT | Returns the status of the server.
+stats() -> DOCUMENT | Returns the statistics of the database or collection.
+stats(scale) -> DOCUMENT | Returns the statistics, sizes divided by the scale, for example 1024.
+hello() -> DOCUMENT | Returns the role of the server and the topology.
+hostInfo() -> DOCUMENT | Returns information about the host.
+serverBuildInfo() -> DOCUMENT | Returns the build information of the server.
+currentOp() -> DOCUMENT | Returns the running operations.
+currentOp(filter) -> DOCUMENT | Returns the running operations that match the filter.
+killOp(opid) -> DOCUMENT | Ends an operation.
+getProfilingStatus() -> DOCUMENT | Returns the level of the profiler and the threshold for slow operations.
+setProfilingLevel(level) -> DOCUMENT | Sets the level of the profiler: 0 off, 1 slow operations, 2 all.
+setProfilingLevel(level, options) -> DOCUMENT | Sets the level of the profiler with options such as slowms.
+getMongo() -> CLIENT | Returns the connection to the server.
+watch() -> CURSOR | Opens a change stream of the database or collection; runs until it is cancelled.
+watch(pipeline) -> CURSOR | Opens a change stream with a pipeline that filters the changes.
+watch(pipeline, options) -> CURSOR | Opens a change stream with options such as fullDocument.
+getGridFS() -> GRIDFS | Returns the GridFS bucket fs.
+getGridFS(bucket) -> GRIDFS | Returns a GridFS bucket.
+
+# users and roles
+
+createUser(user) -> DOCUMENT | Creates a user: { user, pwd, roles }.
+createUser(user, writeConcern) -> DOCUMENT | Creates a user with a write concern.
+updateUser(name, update) -> DOCUMENT | Changes a user: pwd, roles, customData.
+dropUser(name) -> DOCUMENT | Drops a user.
+dropAllUsers() -> DOCUMENT | Drops all users of the database.
+getUser(name) -> DOCUMENT | Returns a user.
+getUsers() -> DOCUMENT | Returns the users of the database.
+grantRolesToUser(name, roles) -> DOCUMENT | Grants roles to a user.
+revokeRolesFromUser(name, roles) -> DOCUMENT | Revokes roles from a user.
+changeUserPassword(name, password) -> DOCUMENT | Changes the password of a user.
+createRole(role) -> DOCUMENT | Creates a role: { role, privileges, roles }.
+updateRole(name, update) -> DOCUMENT | Changes a role.
+dropRole(name) -> DOCUMENT | Drops a role.
+dropAllRoles() -> DOCUMENT | Drops all roles of the database.
+getRole(name) -> DOCUMENT | Returns a role.
+getRoles() -> DOCUMENT | Returns the roles of the database.
+grantRolesToRole(name, roles) -> DOCUMENT | Grants roles to a role.
+revokeRolesFromRole(name, roles) -> DOCUMENT | Revokes roles from a role.
+grantPrivilegesToRole(name, privileges) -> DOCUMENT | Grants privileges to a role.
+revokePrivilegesFromRole(name, privileges) -> DOCUMENT | Revokes privileges from a role.
+
+# collection: reading
+
+find() -> CURSOR | Returns all documents.
+find(filter) -> CURSOR | Returns the documents that match the filter, for example { age: { $gt: 30 } }.
+find(filter, projection) -> CURSOR | Returns the fields of the projection of the matching documents, for example { name: 1, _id: 0 }.
+find(filter, projection, options) -> CURSOR | Returns the matching documents with options: sort, limit, skip, collation, hint …
+findOne() -> DOCUMENT | Returns the first document.
+findOne(filter) -> DOCUMENT | Returns the first document that matches the filter.
+findOne(filter, projection) -> DOCUMENT | Returns the fields of the projection of the first matching document.
+aggregate(pipeline) -> CURSOR | Runs an aggregation pipeline, for example [{ $match: … }, { $group: … }].
+aggregate(pipeline, options) -> CURSOR | Runs an aggregation pipeline with options: allowDiskUse, collation, hint, let …
+countDocuments(filter) -> LONG | Counts the documents that match the filter.
+countDocuments(filter, options) -> LONG | Counts the matching documents with options: limit, skip, hint.
+estimatedDocumentCount() -> LONG | Returns the number of documents from the metadata, without reading them.
+count() -> LONG | Counts the documents; on a cursor, counts its documents.
+count(filter) -> LONG | Counts the documents that match the filter.
+distinct(field) -> ARRAY | Returns the distinct values of a field.
+distinct(field, filter) -> ARRAY | Returns the distinct values of a field in the matching documents.
+distinct(field, filter, options) -> ARRAY | Returns the distinct values with options such as collation.
+
+# collection: writing
+
+insertOne(document) -> DOCUMENT | Inserts a document.
+insertOne(document, options) -> DOCUMENT | Inserts a document with options such as writeConcern.
+insertMany(documents) -> DOCUMENT | Inserts documents.
+insertMany(documents, options) -> DOCUMENT | Inserts documents with options: ordered, writeConcern.
+insert(documents) -> DOCUMENT | Inserts one document or several documents.
+updateOne(filter, update) -> DOCUMENT | Changes the first matching document, for example { $set: { age: 31 } }.
+updateOne(filter, update, options) -> DOCUMENT | Changes the first matching document with options: upsert, arrayFilters, collation, hint.
+updateMany(filter, update) -> DOCUMENT | Changes all matching documents.
+updateMany(filter, update, options) -> DOCUMENT | Changes all matching documents with options: upsert, arrayFilters, collation, hint.
+update(filter, update) -> DOCUMENT | Changes the first matching document (legacy).
+update(filter, update, options) -> DOCUMENT | Changes matching documents with options: multi, upsert (legacy).
+replaceOne(filter, replacement) -> DOCUMENT | Replaces the first matching document.
+replaceOne(filter, replacement, options) -> DOCUMENT | Replaces the first matching document with options such as upsert.
+deleteOne(filter) -> DOCUMENT | Deletes the first matching document.
+deleteOne(filter, options) -> DOCUMENT | Deletes the first matching document with options: collation, hint.
+deleteMany(filter) -> DOCUMENT | Deletes all matching documents; {} deletes all documents.
+deleteMany(filter, options) -> DOCUMENT | Deletes all matching documents with options: collation, hint.
+remove(filter) -> DOCUMENT | Deletes the matching documents (legacy).
+remove(filter, justOne) -> DOCUMENT | Deletes the matching documents or only the first (legacy).
+findOneAndUpdate(filter, update) -> DOCUMENT | Changes the first matching document and returns it as it was before.
+findOneAndUpdate(filter, update, options) -> DOCUMENT | Changes and returns a document with options: returnDocument, projection, sort, upsert.
+findOneAndReplace(filter, replacement) -> DOCUMENT | Replaces the first matching document and returns it as it was before.
+findOneAndReplace(filter, replacement, options) -> DOCUMENT | Replaces and returns a document with options: returnDocument, projection, sort, upsert.
+findOneAndDelete(filter) -> DOCUMENT | Deletes the first matching document and returns it.
+findOneAndDelete(filter, options) -> DOCUMENT | Deletes and returns a document with options: projection, sort.
+bulkWrite(operations) -> DOCUMENT | Runs several writes: insertOne, updateOne, updateMany, replaceOne, deleteOne, deleteMany.
+bulkWrite(operations, options) -> DOCUMENT | Runs several writes with options: ordered, writeConcern.
+
+# collection: structure
+
+drop() -> BOOL | Drops the collection with its indexes.
+renameCollection(name) -> DOCUMENT | Renames the collection.
+renameCollection(name, dropTarget) -> DOCUMENT | Renames the collection; drops an existing target first.
+getFullName() -> STRING | Returns the name with the database.
+createIndex(keys) -> STRING | Creates an index, for example { name: 1 } or { location: "2dsphere" }.
+createIndex(keys, options) -> STRING | Creates an index with options: unique, name, sparse, partialFilterExpression, expireAfterSeconds, collation, hidden.
+createIndexes(indexes) -> ARRAY | Creates several indexes.
+createIndexes(indexes, options) -> ARRAY | Creates several indexes with common options.
+getIndexes() -> ARRAY | Returns the indexes.
+getIndexKeys() -> ARRAY | Returns the keys of the indexes.
+dropIndex(index) -> DOCUMENT | Drops an index by name or keys.
+dropIndexes() -> DOCUMENT | Drops all indexes except _id.
+dropIndexes(indexes) -> DOCUMENT | Drops indexes by names.
+hideIndex(index) -> DOCUMENT | Hides an index from the query planner.
+unhideIndex(index) -> DOCUMENT | Shows a hidden index to the query planner again.
+validate() -> DOCUMENT | Checks the collection and its indexes.
+validate(options) -> DOCUMENT | Checks the collection with options such as full.
+isCapped() -> BOOL | Returns if the collection is capped.
+exists() -> DOCUMENT | Returns the collection info if the collection exists.
+dataSize() -> LONG | Returns the size of the documents.
+storageSize() -> LONG | Returns the storage size of the documents.
+totalIndexSize() -> LONG | Returns the size of the indexes.
+totalSize() -> LONG | Returns the storage size of documents and indexes.
+explain() -> EXPLAINABLE | Explains the following find, aggregate, count, distinct, update or delete.
+explain(verbosity) -> EXPLAINABLE | Explains with a verbosity: queryPlanner, executionStats or allPlansExecution.
+export(file) -> DOCUMENT | Exports the documents to a file: JSON, CSV, TSV or BSON (needs access to local files).
+export(file, options) -> DOCUMENT | Exports the documents with options: filter, projection, sort, format.
+import(file) -> DOCUMENT | Imports documents from a file (needs access to local files).
+import(file, options) -> DOCUMENT | Imports documents with options: format, mode, drop.
+
+# cursor
+
+sort(order) -> CURSOR | Sorts the documents, for example { age: -1 }.
+limit(count) -> CURSOR | Returns at most this number of documents.
+skip(count) -> CURSOR | Skips documents.
+projection(projection) -> CURSOR | Returns only the fields of the projection.
+project(projection) -> CURSOR | Returns only the fields of the projection.
+hint(index) -> CURSOR | Uses an index by name or keys.
+collation(collation) -> CURSOR | Compares strings with a collation, for example { locale: "de", strength: 2 }.
+comment(text) -> CURSOR | Adds a comment that the profiler and currentOp show.
+maxTimeMS(milliseconds) -> CURSOR | Ends the operation after a time.
+batchSize(count) -> CURSOR | Reads this number of documents per batch.
+allowDiskUse() -> CURSOR | Lets the sort use temporary files.
+min(keys) -> CURSOR | Lower bound of the index keys.
+max(keys) -> CURSOR | Upper bound of the index keys.
+size() -> INT | Counts the documents with skip and limit.
+toArray() -> ARRAY | Returns all documents as an array.
+pretty() -> CURSOR | Has no effect; documents are always shown formatted.
+itcount() -> INT | Counts the documents by reading them.
+hasNext() -> BOOL | Returns if the cursor has more documents.
+next() -> DOCUMENT | Returns the next document.
+
+# sessions and transactions
+
+startSession() -> SESSION | Returns the session of the connection.
+startSession(options) -> SESSION | Returns the session of the connection.
+getDB(name) -> DATABASE | Returns a database.
+getDBNames() -> ARRAY | Returns the names of the databases.
+startTransaction() -> VOID | Begins a transaction, as Query > Begin Transaction does.
+startTransaction(options) -> VOID | Begins a transaction; rqoon ignores the options.
+commitTransaction() -> VOID | Commits the transaction.
+abortTransaction() -> VOID | Rolls back the transaction.
+getDatabase(name) -> DATABASE | Returns a database in the session.
+withTransaction(function) -> ANY | Runs a function in a transaction and commits it; rolls back on errors (JavaScript).
+withTransaction(function, options) -> ANY | Runs a function in a transaction with options.
+endSession() -> VOID | Has no effect on the session of the connection.
+
+# replica set (rs) and sharding (sh)
+
+status() -> DOCUMENT | Returns the status of the replica set or of the sharded cluster.
+conf() -> DOCUMENT | Returns the configuration of the replica set.
+config() -> DOCUMENT | Returns the configuration of the replica set.
+initiate() -> DOCUMENT | Initiates a replica set.
+initiate(config) -> DOCUMENT | Initiates a replica set with a configuration.
+reconfig(config) -> DOCUMENT | Changes the configuration of the replica set.
+add(host) -> DOCUMENT | Adds a member to the replica set.
+stepDown() -> DOCUMENT | Makes the primary step down.
+stepDown(seconds) -> DOCUMENT | Makes the primary step down for a time.
+freeze(seconds) -> DOCUMENT | Keeps a secondary from becoming primary for a time.
+printReplicationInfo() -> VOID | Writes the oplog information.
+printSecondaryReplicationInfo() -> VOID | Writes the replication lag of the secondaries.
+enableSharding(database) -> DOCUMENT | Enables sharding for a database.
+shardCollection(namespace, key) -> DOCUMENT | Shards a collection by a key.
+shardCollection(namespace, key, unique) -> DOCUMENT | Shards a collection by a unique key.
+addShard(host) -> DOCUMENT | Adds a shard.
+removeShard(name) -> DOCUMENT | Removes a shard.
+getBalancerState() -> BOOL | Returns if the balancer is enabled.
+isBalancerRunning() -> DOCUMENT | Returns if the balancer is running.
+startBalancer() -> DOCUMENT | Starts the balancer.
+stopBalancer() -> DOCUMENT | Stops the balancer.
+
+# GridFS
+
+list() -> ARRAY | Returns the files of the bucket.
+list(prefix) -> ARRAY | Returns the files whose names start with the prefix.
+get(file) -> DOCUMENT | Returns a file with its data.
+put(name, data) -> DOCUMENT | Stores data as a file.
+getFile(file, path) -> DOCUMENT | Writes a file of the bucket to a local file.
+putFile(path) -> DOCUMENT | Stores a local file.
+putFile(path, name) -> DOCUMENT | Stores a local file under a name.
+rename(file, name) -> DOCUMENT | Renames a file.
+delete(file) -> DOCUMENT | Deletes a file.
+
+# dump and restore
+
+dump(directory) -> DOCUMENT | Writes the database to a directory (needs access to local files).
+dump(directory, options) -> DOCUMENT | Writes the database with options: collections, gzip.
+restore(directory) -> DOCUMENT | Restores the database from a directory.
+restore(directory, options) -> DOCUMENT | Restores with options: collections, drop.

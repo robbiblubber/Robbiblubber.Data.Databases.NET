@@ -1,0 +1,12 @@
+
+#meta																			// metadata section
+{
+	version = 2.0;																// installer/file version
+	type = vsig.kangaroo;														// installer/file type
+}
+
+
+installdir = <InstallationDirectory>;											// installation directory
+repository = <RepositoryLocation>;												// repository location
+
+version = <Version>;															// installed version

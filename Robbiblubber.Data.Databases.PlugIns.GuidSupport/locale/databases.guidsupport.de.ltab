@@ -1,0 +1,33 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.guidsupport;
+    lang = de;
+    name = databases.guidsupport.de;
+    prefixes = dbguid;
+    version = 1.0;
+}
+
+data
+{
+    command.description = Schreibt neue GUIDs.;
+    command.syntax = Ungültige Syntax. Verwendung: $syntax (Anzahl von 1 bis $max);
+    menu.guid = &GUID;
+    menu.guid.copy = &Kopieren;
+    menu.guid.insert = &Einfügen;
+    menu.unique = Eindeutige &Zeichenfolge;
+    menu.unique.copy = &Kopieren;
+    menu.unique.create = Er&zeugen…;
+    menu.unique.insert = &Einfügen;
+    message.copied = Eine neue GUID wurde in die Zwischenablage kopiert.;
+    message.uniquecopied = Eine eindeutige Zeichenfolge wurde in die Zwischenablage kopiert.;
+    window.close = Schließen;
+    window.copy = &Kopieren;
+    window.create = Er&zeugen;
+    window.insert = &Einfügen;
+    window.length = &Länge:;
+    window.title = Eindeutige Zeichenfolge;
+}

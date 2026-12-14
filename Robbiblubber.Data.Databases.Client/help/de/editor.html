@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQL-Editor – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/editor.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/editor.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/editor.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html" class="current">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQL-Editor</h1>
+
+<p class="lead">Jeder Skript-Tab eines SQL-Fensters hat einen eigenen SQL-Editor. Er färbt das SQL ein, hebt die Anweisung an der
+Cursorposition hervor, schlägt beim Tippen Namen und Schlüsselwörter vor und zeigt die Parameter von Funktionen.</p>
+
+<h2>Skript-Tabs</h2>
+
+<p>Ein SQL-Fenster hat einen oder mehrere Skript-Tabs. Jeder Tab hat einen eigenen Editor, eigene Ergebnisse, eine eigene
+Verbindung und eine eigene Transaktion; eine lange Abfrage in einem Tab blockiert die anderen also nicht.</p>
+
+<table>
+	<tr><th>Befehl</th><th>Tasten</th><th>Wirkung</th></tr>
+	<tr><td><span class="menu">Datei › Neuer Tab</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>T</kbd></span></td><td>Öffnet einen neuen leeren
+		Tab <span class="ui">Skript n</span>.</td></tr>
+	<tr><td><span class="menu">Datei › Tab schließen</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>F4</kbd></span></td><td>Schließt den ausgewählten Tab; ebenso das Kreuz am Tab und ein
+		Klick mit der mittleren Maustaste. Wird der letzte Tab geschlossen, öffnet sich ein neuer leerer.</td></tr>
+	<tr><td>Nächster oder voriger Tab</td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Tab</kbd></span>,
+		<span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Tab</kbd></span></td><td>Wechseln zum nächsten oder vorigen Tab und setzen den Cursor in
+		dessen Editor.</td></tr>
+</table>
+
+<p>Bevor ein Tab geschlossen wird, fragt rqoon der Reihe nach, ob ein laufendes Skript abgebrochen, offene Änderungen
+festgeschrieben oder zurückgenommen und ungespeicherte Änderungen gespeichert werden sollen.</p>
+
+<h2>Skripte und Dateien</h2>
+
+<p>Ein Skript lässt sich in einer Datei speichern und wieder öffnen:</p>
+
+<ul>
+	<li><span class="menu">Datei › Öffnen...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>O</kbd></span>) öffnet ein Skript in einem neuen Tab oder im
+		ausgewählten Tab, wenn dieser leer ist und keine Datei hat. Sie können <code>.sql</code>-Dateien auch aus dem
+		Windows-Explorer auf den Editor oder die Tab-Reiter ziehen.</li>
+	<li><span class="menu">Datei › Speichern</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>S</kbd></span>) und
+		<span class="menu">Datei › Speichern unter...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>S</kbd></span>) speichern das
+		Skript.</li>
+	<li><span class="menu">Datei › Zuletzt geöffnet</span> listet die zuletzt geöffneten Skripte, für alle Fenster. Mit einem
+		Rechtsklick auf einen Eintrag heften Sie ihn an die Liste an oder entfernen ihn.</li>
+</ul>
+
+<p>Der Tab und der Fenstertitel zeigen den Dateinamen oder <span class="ui">Skript n</span> für ein Skript ohne Datei, mit einem
+<code>*</code>, solange es ungespeicherte Änderungen gibt. Ein Skript, das schon offen ist, wird nicht zweimal geöffnet: Sein Tab
+wird ausgewählt, auch in einem anderen Fenster, und aus der Datei neu geladen, wenn er keine ungespeicherten Änderungen hat.</p>
+
+<p>rqoon behält die Codierung und die Zeilenumbrüche einer Datei bei. Neue Skripte werden als UTF-8 mit Windows-Zeilenumbrüchen
+(CRLF) gespeichert.</p>
+
+<h3>Infoleiste</h3>
+
+<p>Unter dem Editor zeigt die Infoleiste Zeile und Spalte des Cursors, in welcher Anweisung der Cursor steht (zum Beispiel
+<span class="ui">Anweisung 2 von 5</span>), die Größe des Skripts und der Markierung sowie Codierung und Zeilenumbrüche der
+Datei.</p>
+
+<h2>SQL schreiben</h2>
+
+<p>Der Editor verwendet eine Schrift mit fester Breite und fügt nur reinen Text ein: Aus Word oder einer Webseite eingefügter Text
+verliert seine Formatierung. Rückgängig (<span class="keys"><kbd>Strg</kbd>+<kbd>Z</kbd></span>) und Wiederholen (<span class="keys"><kbd>Strg</kbd>+<kbd>Y</kbd></span>) arbeiten
+wortweise.</p>
+
+<ul>
+	<li><strong>Syntaxfarben</strong>: Schlüsselwörter, Funktionen, Datentypen, Strings, Zahlen, Kommentare, Parameter, Namen in
+		Anführungszeichen und Client-Befehle haben jeweils eine eigene Farbe. Ein nicht abgeschlossener String oder Kommentar wird
+		bis zum Ende des Skripts in der Farbe für ungültigen Text angezeigt.</li>
+	<li><strong>Aktuelle Anweisung</strong>: Die Anweisung an der Cursorposition hat einen hellen Hintergrund; sie ist es, die
+		<span class="menu">Abfrage › Anweisung ausführen</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>Enter</kbd></span>) ausführt.</li>
+	<li><strong>Klammern</strong>: Die Klammer am Cursor und ihr Gegenstück werden hervorgehoben; eine Klammer ohne Gegenstück ist
+		rötlich.</li>
+	<li><strong>Namen aus dem Explorer</strong>: Ziehen Sie eine Tabelle oder Spalte aus dem Explorer in den Editor, um ihren
+		Namen einzufügen, oder verwenden Sie im Kontextmenü des Explorers <span class="ui">Namen in den Editor kopieren</span> und
+		<span class="ui">Qualifizierten Namen in den Editor kopieren</span>.</li>
+</ul>
+
+<h2>Autovervollständigung</h2>
+
+<p>Beim Tippen öffnet sich eine Liste mit Vorschlägen: nach <code>FROM</code> die Tabellen und Sichten, nach einem Tabellenalias und
+einem Punkt dessen Spalten, nach <code>WHERE</code> die Spalten und danach die Operatoren, am Anfang einer Anweisung die
+Schlüsselwörter für Anweisungen. Mit <span class="keys"><kbd>Strg</kbd>+<kbd>Leertaste</kbd></span> öffnen Sie die Liste jederzeit. Sie verwendet den
+Katalog der Verbindung und kennt Aliase, Unterabfragen und Common Table Expressions (<code>WITH</code>).</p>
+
+<table>
+	<tr><th>Taste</th><th>Wirkung</th></tr>
+	<tr><td>Tippen</td><td>Filtert die Liste; die Buchstaben müssen nicht zusammenhängen, <code>cord</code> findet also
+		<code>customer_orders</code>.</td></tr>
+	<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Fügt den ausgewählten Vorschlag ein.</td></tr>
+	<tr><td><kbd>.</kbd> <kbd>,</kbd> <kbd>(</kbd> <kbd>)</kbd></td><td>Fügen den ausgewählten Vorschlag und das Zeichen ein. Nach
+		einer Tabelle oder einem Schema öffnet <kbd>.</kbd> sofort die Liste ihrer Spalten oder Objekte.</td></tr>
+	<tr><td><kbd>Leertaste</kbd></td><td>Fügt den ausgewählten Vorschlag und ein Leerzeichen ein, außer das Wort sieht wie ein
+		Alias aus (<code>FROM customers c</code>). Das lässt sich in den Einstellungen abschalten.</td></tr>
+	<tr><td><kbd>Esc</kbd></td><td>Schließt die Liste.</td></tr>
+</table>
+
+<p>Einige Einzelheiten:</p>
+
+<ul>
+	<li>Funktionen werden mit Klammern eingefügt, der Cursor steht dazwischen; Schlüsselwörter und Funktionen in Großbuchstaben
+		(einstellbar).</li>
+	<li>Nach <code>JOIN</code> kommen Tabellen zuerst, die über einen Fremdschlüssel verbunden sind; nach <code>ON</code> wird die
+		ganze Join-Bedingung angeboten, zum Beispiel <code>o.customer_id = c.id</code>.</li>
+	<li>Eine Spalte, die in mehreren Tabellen der Anweisung vorkommt, wird mit ihrem Alias eingefügt.</li>
+	<li>Namen, die Anführungszeichen brauchen, werden mit Anführungszeichen eingefügt.</li>
+	<li>Ein <code>/</code> am Zeilenanfang listet die Client-Befehle.</li>
+	<li>Vorschläge, die Sie oft wählen, rücken in der Liste nach oben.</li>
+	<li>In Strings und Kommentaren öffnet sich keine Liste.</li>
+</ul>
+
+<h2>Parameterhilfe</h2>
+
+<p>Wenn Sie die öffnende Klammer eines Funktionsaufrufs tippen, zeigt ein kleines Fenster die Parameter der Funktion mit dem
+aktuellen Parameter hervorgehoben sowie ihre Beschreibung. Funktionen mit mehreren Varianten zeigen einen Zähler;
+<kbd>Nach oben</kbd> und <kbd>Nach unten</kbd> wechseln zwischen ihnen. Bei <code>INSERT ... VALUES (</code> zeigt das Fenster die
+Spalten der Tabelle mit ihren Datentypen. <kbd>Esc</kbd> schließt das Fenster,
+<span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Leertaste</kbd></span> zeigt es wieder.</p>
+
+<h2 id="find">Suchen und Ersetzen</h2>
+
+<p><span class="menu">Bearbeiten › Suchen...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>F</kbd></span>) öffnet das Fenster Suchen. Es bleibt vor den
+SQL-Fenstern und arbeitet immer mit dem Fenster, das zuletzt aktiv war.</p>
+
+<ul>
+	<li><span class="ui">Suchen in</span> legt fest, was durchsucht wird: der Editor des ausgewählten Tabs,
+		<span class="ui">Ausgabe</span>, die Ergebnistabellen, das <span class="ui">Protokoll</span>, Definitionen und der
+		Explorer. Der Explorer wird bis zu den Spalten durchsucht, auch Knoten, die noch nie aufgeklappt waren; bei einer großen
+		Datenbank dauert die erste Suche einen Moment und lässt sich anhalten.</li>
+	<li>Optionen: <span class="ui">Groß-/Kleinschreibung</span>, <span class="ui">Nur ganze Wörter</span> und
+		<span class="ui">Reguläre Ausdrücke</span> (.NET-Syntax).</li>
+	<li><span class="menu">Bearbeiten › Weitersuchen</span> (<kbd>F3</kbd>) und <span class="keys"><kbd>Umschalt</kbd>+<kbd>F3</kbd></span> suchen mit dem
+		letzten Suchtext vorwärts und rückwärts, auch wenn das Fenster geschlossen ist.</li>
+</ul>
+
+<p><span class="menu">Bearbeiten › Ersetzen...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>H</kbd></span>) öffnet das Fenster mit
+<span class="ui">Ersetzen durch</span>; es arbeitet nur im Editor. <span class="ui">Ersetzen</span> ersetzt den aktuellen Treffer
+und markiert den nächsten, <span class="ui">Alle ersetzen</span> ersetzt alle, mit <span class="ui">Nur in Auswahl</span> nur die
+im markierten Text. Mit regulären Ausdrücken fügen <code>$1</code>, <code>$2</code> usw. die Gruppen des Treffers ein. Jede
+Ersetzung lässt sich mit <span class="keys"><kbd>Strg</kbd>+<kbd>Z</kbd></span> rückgängig machen, <span class="ui">Alle ersetzen</span> in einem
+Schritt.</p>
+
+<p>Das Fenster merkt sich die letzten 10 Such- und Ersetzungstexte und seine Optionen, auch nach einem Neustart.</p>
+
+<div class="tip">
+	<p>Um eine Anweisung aus der History oder den Favoriten einzufügen, drücken Sie im Editor
+	<span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Leertaste</kbd></span>. Siehe <a href="history.html">History und Favoriten</a>.</p>
+</div>
+
+<h2>Einstellungen</h2>
+
+<p>Unter <span class="menu">Extras › Einstellungen...</span> schalten die Seiten <span class="ui">SQL-Editor</span>,
+<span class="ui">Syntaxfarben</span> und <span class="ui">Autovervollständigung</span> Syntax-Highlighting, fette Schlüsselwörter
+und die Hervorhebungen ein und aus, legen die Farben für helle und dunkle Designs fest und steuern, wann Vorschläge erscheinen, ob
+die <kbd>Leertaste</kbd> sie übernimmt, die Schreibweise eingefügter Schlüsselwörter und die Parameterhilfe. Siehe
+<a href="settings.html">Einstellungen</a>.</p>
+			<div class="pager">
+				<a class="prev" href="connections.html"><small>Zurück</small>Verbindungen</a>
+				<a class="next" href="running.html"><small>Weiter</small>Ausführen und Ergebnisse</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

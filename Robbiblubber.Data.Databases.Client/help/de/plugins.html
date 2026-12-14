@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Plug-ins – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/plugins.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/plugins.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/plugins.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html" class="current">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Plug-ins</h1>
+
+<p class="lead">Plug-ins erweitern rqoon um Funktionen: Menübefehle, Client-Befehle, Panels und Einstellungen. rqoon bringt drei
+davon mit: <a href="joey.html">Joey</a> (den AI-Assistenten), CSV Support und GUID Support. Provider für weitere Datenbanken werden
+auf dieselbe Weise installiert.</p>
+
+<h2>Plug-ins verwalten</h2>
+
+<p><span class="menu">Extras › Plug-ins...</span> öffnet den Plug-in-Dialog. Der Tab <span class="ui">Plug-ins</span> listet die
+Plug-ins mit Name, Hersteller, Version, Status und Datei; <span class="ui">Provider</span> listet die Provider auf dieselbe
+Weise.</p>
+
+<table>
+	<tr><th>Ziel</th><th>Vorgehen</th></tr>
+	<tr><td>Plug-in deaktivieren</td><td>Entfernen Sie sein Häkchen. Es wird beim nächsten Start nicht geladen; ein erneutes Häkchen
+		aktiviert es wieder.</td></tr>
+	<tr><td>Plug-in hinzufügen</td><td><span class="ui">Hinzufügen...</span> und seine DLL wählen. Es wird beim nächsten Start
+		geladen.</td></tr>
+	<tr><td>Hinzugefügtes Plug-in entfernen</td><td>Wählen Sie es aus und klicken Sie auf <span class="ui">Entfernen</span>.
+		Plug-ins, die mit rqoon kommen, lassen sich nicht entfernen, nur deaktivieren.</td></tr>
+	<tr><td>Seine Hilfe lesen</td><td><span class="ui">Hilfe anzeigen...</span> (<kbd>F1</kbd>), auch für Provider.</td></tr>
+</table>
+
+<p>Unter der Liste zeigen die Details die Beschreibung des gewählten Eintrags und, falls etwas schiefgegangen ist, den Fehler oder
+Warnungen, zum Beispiel ein Tastenkürzel, das schon ein anderer Befehl verwendet. Plug-ins, die nicht geladen werden können, werden
+beim Start von rqoon aufgelistet; rqoon funktioniert ohne sie.</p>
+
+<p>rqoon lädt die Plug-ins in seinem Programmordner, auch in einem Unterordner mit dem Namen des Plug-ins, und die, die Sie
+hinzugefügt haben. Die <a href="shell.html">rqoon Shell</a> lädt dieselben Plug-ins, ohne ihre Fenster.</p>
+
+<div class="note">
+	<p>Änderungen im Plug-in-Dialog wirken beim nächsten Start von rqoon.</p>
+</div>
+
+<p><span class="menu">Hilfe › Hilfe zu</span> listet die Provider und Plug-ins, die eine eigene Hilfe haben.</p>
+
+<h2 id="csv">CSV Support</h2>
+
+<p>CSV Support exportiert Ergebnisse, Tabellen und Sichten in CSV-Dateien und importiert CSV-Dateien in Tabellen, zum Beispiel um
+Daten mit Excel auszutauschen.</p>
+
+<h3>Export</h3>
+
+<p>Öffnen Sie den Export mit <span class="menu">Daten › Export › CSV...</span> oder mit <span class="ui">Als CSV
+exportieren...</span> im Kontextmenü einer Ergebnistabelle oder einer Tabelle oder Sicht im Explorer. Eine Ergebnistabelle
+exportiert die Zeilen, die sie zeigt; eine Tabelle oder Sicht aus dem Explorer exportiert alle ihre Zeilen, gelesen auf einer eigenen
+Verbindung.</p>
+
+<table>
+	<tr><th>Option</th><th>Wirkung</th></tr>
+	<tr><td><span class="ui">Trennzeichen</span></td><td>Komma, Semikolon oder Tabulator. Ein deutsches Excel erwartet ein
+		Semikolon.</td></tr>
+	<tr><td><span class="ui">Spaltennamen in der ersten Zeile</span></td><td>Schreibt eine Kopfzeile.</td></tr>
+	<tr><td><span class="ui">Regionales Zahlenformat</span></td><td>Schreibt Zahlen mit dem Dezimaltrennzeichen Ihrer Sprache statt
+		mit <code>.</code>.</td></tr>
+	<tr><td><span class="ui">Anführungszeichen</span></td><td><span class="ui">Bei Bedarf</span> (nur Werte, die das Trennzeichen,
+		Anführungszeichen oder Zeilenumbrüche enthalten), <span class="ui">Alle Texte</span> oder
+		<span class="ui">Alle Werte</span>.</td></tr>
+	<tr><td><span class="ui">Kodierung</span></td><td>UTF-8 mit oder ohne BOM oder ANSI (Windows-1252).</td></tr>
+</table>
+
+<p>NULL wird als leerer Wert geschrieben, Datumswerte als <code>yyyy-MM-dd HH:mm:ss</code>, binäre Werte als <code>0x...</code>.
+Ein großer Export läuft im Hintergrund und lässt sich abbrechen. Die Optionen und der Ordner werden gespeichert.</p>
+
+<h3>Import</h3>
+
+<p><span class="ui">CSV importieren...</span> im Kontextmenü einer Tabelle oder <span class="menu">Daten › Import › CSV...</span>
+mit der im Explorer ausgewählten Tabelle importiert eine Datei in die Tabelle.</p>
+
+<ul>
+	<li>Wählen Sie die Datei; <span class="ui">Trennzeichen</span> und <span class="ui">Kodierung</span> werden automatisch erkannt
+		und lassen sich ändern. Die Vorschau zeigt die ersten Zeilen.</li>
+	<li>Mit <span class="ui">Spaltennamen in der ersten Zeile</span> legt <span class="ui">Zuordnen</span> fest, ob die Spalten der
+		Datei den Tabellenspalten nach Name oder nach Position zugeordnet werden. Jede Zuordnung lässt sich unter
+		<span class="ui">Zuordnung</span> ändern; Tabellenspalten mit <span class="ui">(Keine)</span> bekommen ihre
+		Standardwerte.</li>
+	<li>Standardmäßig ist der Import eine Transaktion: Schlägt eine Zeile fehl, nennt der Fehler ihre Zeilennummer, und nichts wird
+		importiert. <span class="ui">Commit alle ... Zeilen</span> committet in Teilen, sodass die Zeilen vor einem Fehler erhalten
+		bleiben. <span class="ui">Explizites Commit</span> importiert alle Zeilen und lässt Sie dann <span class="ui">Commit</span>
+		oder <span class="ui">Rollback</span> wählen.</li>
+</ul>
+
+<p>Leere Werte ohne Anführungszeichen werden zu NULL, <code>""</code> wird zu einem leeren Text.</p>
+
+<h2 id="guid">GUID Support</h2>
+
+<p>GUID Support erzeugt GUIDs und zufällige Zeichenfolgen, zum Beispiel für Schlüssel und Testdaten. Die Befehle stehen unter
+<span class="menu">Extras › GUID</span> und <span class="menu">Extras › Eindeutige Zeichenfolge</span>:</p>
+
+<table>
+	<tr><th>Befehl</th><th>Tasten</th><th>Wirkung</th></tr>
+	<tr><td><span class="menu">GUID › Einfügen</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>G</kbd></span></td><td>Fügt eine
+		neue GUID am Cursor des Editors ein.</td></tr>
+	<tr><td><span class="menu">GUID › Kopieren</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></span></td><td>Kopiert eine neue
+		GUID in die Zwischenablage.</td></tr>
+	<tr><td><span class="menu">Eindeutige Zeichenfolge › Einfügen</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>U</kbd></span></td>
+		<td>Fügt eine zufällige alphanumerische Zeichenfolge ein.</td></tr>
+	<tr><td><span class="menu">Eindeutige Zeichenfolge › Kopieren</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd></span></td>
+		<td>Kopiert eine in die Zwischenablage.</td></tr>
+	<tr><td><span class="menu">Eindeutige Zeichenfolge › Erzeugen...</span></td><td></td><td>Öffnet ein Fenster, in dem Sie die
+		Länge wählen (Vorgabe 24) und Zeichenfolgen erzeugen, kopieren oder einfügen. Die Länge gilt auch für die anderen
+		Befehle.</td></tr>
+</table>
+
+<p>In Skripten und in der Shell schreibt der Client-Befehl <code>/guid [Anzahl]</code> eine oder mehrere neue GUIDs.</p>
+			<div class="pager">
+				<a class="prev" href="joey.html"><small>Zurück</small>Joey</a>
+				<a class="next" href="settings.html"><small>Weiter</small>Einstellungen</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PostgreSQL – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-postgresql.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-postgresql.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-postgresql.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html" class="current">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>PostgreSQL</h1>
+
+<p class="lead">Der PostgreSQL-Provider verbindet mit PostgreSQL 13 und neuer, auch in Azure und Amazon RDS. Neben dem SQL-Fenster
+bietet er Editoren für fast alle Objekte von PostgreSQL, die Datenbanken, Rollen und Tablespaces des Servers, Berechtigungen und den
+Berechtigungs-Assistenten, Serveraktivität, Statistik, Export und Import von SQL-Skripten sowie Benachrichtigungen.</p>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Der Server, zum Beispiel <code>localhost</code>, und
+		sein Port (5432).</td></tr>
+	<tr><td><span class="ui">Datenbank</span></td><td>Leer verbindet mit der Datenbank, die wie der Benutzer heißt.</td></tr>
+	<tr><td><span class="ui">Anmeldung</span></td><td><span class="ui">Benutzer und Kennwort</span>, <span class="ui">Kerberos
+		(Windows-Konto)</span>, <span class="ui">Microsoft Entra ID (Azure)</span> oder <span class="ui">AWS IAM (Amazon
+		RDS)</span>; siehe <a href="#cloud">Cloud-Anmeldung</a>.</td></tr>
+	<tr><td><span class="ui">Benutzer</span>, <span class="ui">Kennwort</span></td><td>Der Benutzername und, bei
+		<span class="ui">Benutzer und Kennwort</span>, das Kennwort.</td></tr>
+	<tr><td><span class="ui">SSL</span></td><td>Von <span class="ui">Aus</span> bis <span class="ui">Erforderlich, Zertifikat und
+		Hostnamen prüfen</span>; Vorgabe ist <span class="ui">Wenn der Server es unterstützt</span>.
+		<span class="ui">Stammzertifikat</span> (leer verwendet den Zertifikatspeicher von Windows),
+		<span class="ui">Client-Zertifikat</span>, <span class="ui">Client-Schlüssel</span> und <span class="ui">Kennwort des
+		Client-Schlüssels</span> für Server, die sie verlangen.</td></tr>
+</table>
+
+<p>Unter <span class="ui">Erweitert</span>:</p>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Nach einem Fehler in einer Transaktion<br>nur die fehlgeschlagene Anweisung zurücknehmen</span></td><td>
+		Standardmäßig an. rqoon setzt in einer offenen Transaktion vor jeder Anweisung einen Savepoint, damit ein Fehler nicht die
+		ganze Transaktion abbricht. Ohne diese Einstellung lehnt PostgreSQL alle weiteren Anweisungen ab, bis die Transaktion
+		zurückgerollt ist.</td></tr>
+	<tr><td><span class="ui">Suchpfad</span></td><td>Schemas durch Kommas getrennt, zum Beispiel <code>sales, public</code>. Leer
+		verwendet den Suchpfad des Servers.</td></tr>
+	<tr><td><span class="ui">Anwendungsname</span></td><td>Der Name in <code>pg_stat_activity</code> (<code>rqoon</code>).</td></tr>
+	<tr><td><span class="ui">Zeitlimit für die Verbindung</span><br><span class="ui">Zeitlimit für Anweisungen</span></td><td>In
+		Sekunden; ein Zeitlimit für Anweisungen von 0 lässt Anweisungen ohne Limit laufen.</td></tr>
+	<tr><td><span class="ui">Auf Benachrichtigungen prüfen</span></td><td>Wie oft eine untätige Verbindung nach Benachrichtigungen
+		von <code>LISTEN</code> fragt; 0 zeigt sie erst mit der nächsten Anweisung.</td></tr>
+	<tr><td><span class="ui">Kerberos-Dienstname</span></td><td>Leer verwendet <code>postgres</code>.</td></tr>
+</table>
+
+<h3 id="cloud">Cloud-Anmeldung</h3>
+
+<p>Für Azure Database for PostgreSQL wählen Sie <span class="ui">Microsoft Entra ID (Azure)</span>. <span class="ui">Anmeldung bei
+Entra ID</span> legt fest, wie: <span class="ui">Automatisch</span> verwendet eine vorhandene Anmeldung der Azure CLI, von Visual
+Studio oder einer verwalteten Identität; <span class="ui">Interaktiv</span> öffnet den Browser; <span class="ui">Mit einem Code auf
+einem anderen Gerät</span> zeigt einen Code, den Sie auf einem anderen Gerät eingeben; <span class="ui">Anwendung mit geheimem
+Clientschlüssel</span> verwendet das Kennwort als Schlüssel. <span class="ui">Entra-Mandant</span> und
+<span class="ui">Entra-Client-ID</span> sind für einen geheimen Clientschlüssel nötig, sonst optional.</p>
+
+<p>Für Amazon RDS und Aurora wählen Sie <span class="ui">AWS IAM (Amazon RDS)</span> mit dem Benutzernamen. rqoon erzeugt ein Token
+mit den AWS-Anmeldeinformationen des Computers; <span class="ui">AWS-Region</span> (leer: aus dem Hostnamen) und
+<span class="ui">AWS-Profil</span> (leer: die Standard-Anmeldeinformationen) lassen sich festlegen.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Der Editor kennt die Syntax von PostgreSQL, auch Zeichenketten in Dollar-Quoting (<code>$$ ... $$</code>) und Blöcke von
+		<code>DO</code> und Funktionen, die als eine Anweisung laufen. Hinweise und Warnungen, zum Beispiel von <code>RAISE
+		NOTICE</code>, erscheinen mit ihrem Hint in der Ausgabe.</li>
+	<li>Die Autovervollständigung kennt Schemas, Tabellen, Spalten und Funktionen der Datenbank und die eingebauten Funktionen mit
+		ihren Parametern.</li>
+	<li><code>/savepoints [on|off]</code> schaltet den Savepoint vor jeder Anweisung für den aktuellen Tab um (siehe oben).</li>
+	<li>Nach <code>LISTEN kanal</code> erscheinen Benachrichtigungen in der Ausgabe, zum Beispiel <code>NOTIFY orders: "4711" (PID
+		...)</code>, auch wenn das Fenster nichts ausführt.</li>
+	<li><span class="menu">Abfrage › Ausführungsplan</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span>) zeigt den Plan als Baum. Im Tab
+		<span class="ui">PostgreSQL</span> der <a href="settings.html#options">Einstellungen</a> zeigt <span class="ui">Anweisungen
+		für den Ausführungsplan ausführen (ANALYZE)</span> die tatsächlichen Zeiten und Zeilen (die Anweisung wird danach
+		zurückgerollt), <span class="ui">BUFFERS</span> die Puffernutzung und <span class="ui">SETTINGS</span> geänderte
+		Planereinstellungen.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>Die Wurzel des Explorers enthält die Datenbank der Verbindung und die Ordner <span class="ui">Datenbanken</span>,
+<span class="ui">Benutzer</span>, <span class="ui">Rollen</span> und <span class="ui">Tablespaces</span> des Servers. In PostgreSQL ist
+ein Benutzer eine Rolle, die sich anmelden kann: <span class="ui">Benutzer</span> zeigt diese Rollen, <span class="ui">Rollen</span> die
+übrigen. Die Ordner bieten <span class="ui">Neu › Benutzer...</span> bzw. <span class="ui">Neu › Rolle...</span>; ändert man
+<span class="ui">Kann sich anmelden</span>, wandert die Rolle in den anderen Ordner. Die Datenbank hat <span class="ui">Schemas</span>,
+<span class="ui">Erweiterungen</span>, <span class="ui">Ereignis-Trigger</span>, <span class="ui">Publikationen</span>,
+<span class="ui">Abonnements</span> und <span class="ui">Fremddaten</span>. Jedes Schema hat Ordner für Tabellen, Sichten,
+materialisierte Sichten, Fremdtabellen, Sequenzen, Funktionen, Triggerfunktionen, Prozeduren, Aggregate, Typen, Domänen,
+Sortierfolgen, Operatoren und Volltextsuche. Partitionen stehen unter ihrer Tabelle. <code>pg_catalog</code> und
+<code>information_schema</code> sind Systemschemas.</p>
+
+<p>Definitionen sehen aus wie die Ausgabe von <code>pg_dump</code>. <span class="ui">Neu › ...</span> und
+<span class="ui">Eigenschaften...</span> öffnen Editoren für diese Objekte, zum Beispiel Tabellen mit Spalten, Constraints,
+Partitionen, Row Level Security und Richtlinien, Indizes, Sichten, Sequenzen, Trigger, Funktionen und Prozeduren, Typen und Domänen,
+Rollen, Datenbanken und Tablespaces.</p>
+
+<h3>Aktionen</h3>
+
+<p>Je nach Objekt: <span class="ui">Löschen</span>, <span class="ui">Löschen mit CASCADE</span>, <span class="ui">Vacuum</span>,
+<span class="ui">Analysieren</span>, <span class="ui">Neu indizieren</span>, <span class="ui">Aktualisieren</span> und
+<span class="ui">Parallel aktualisieren</span> für materialisierte Sichten, <span class="ui">Aktivieren</span> und
+<span class="ui">Deaktivieren</span> für Trigger, <span class="ui">Partition abhängen</span> und <span class="ui">Löschen
+(erzwingen)</span> für Datenbanken mit Sitzungen.</p>
+
+<h3>Befehle der Datenbank und der Schemas</h3>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><span class="ui">Zu Datenbank wechseln...</span></td><td>Auf einer Datenbank unter <span class="ui">Datenbanken</span>:
+		wechselt das Fenster zu dieser Datenbank, auf Wunsch in der Verbindung gespeichert. Tabs mit offener Transaktion wechseln
+		danach.</td></tr>
+	<tr><td><span class="ui">Serveraktivität...</span></td><td>Die Sitzungen des Servers mit Benutzer, Anwendung, Status, Abfrage,
+		Wartezuständen und Sperren, alle paar Sekunden aktualisiert. <span class="ui">Abfrage abbrechen</span>,
+		<span class="ui">Sitzung beenden...</span> und <span class="ui">Abfrage in Editor kopieren</span>. Das Fenster blockiert das
+		SQL-Fenster nicht.</td></tr>
+	<tr><td><span class="ui">Statistik...</span></td><td>Tabellen mit Größen, Zeilen, toten Zeilen, Scans und dem letzten Vacuum
+		und Analyze; Indizes mit ihrer Nutzung. Tabellen, die ein Vacuum brauchen, und ungenutzte Indizes erscheinen rot;
+		<span class="ui">Nur Probleme</span> zeigt nur diese.</td></tr>
+	<tr><td><span class="ui">Benachrichtigung senden...</span></td><td>Sendet ein <code>NOTIFY</code> mit Kanal und
+		Nutzdaten.</td></tr>
+	<tr><td><span class="ui">Berechtigungen...</span></td><td>Erteilt und entzieht die Berechtigungen des Objekts, auch für einzelne
+		Spalten.</td></tr>
+	<tr><td><span class="ui">Berechtigungs-Assistent...</span></td><td>Auf einem Schema oder seinen Ordnern: erteilt oder entzieht
+		Berechtigungen auf vielen Objekten auf einmal, für eine oder mehrere Rollen.</td></tr>
+	<tr><td><span class="ui">Standardberechtigungen...</span></td><td>Die Berechtigungen, die neue Objekte einer Rolle bekommen, für
+		die Datenbank oder ein Schema.</td></tr>
+	<tr><td><span class="ui">Exportieren...</span>, <span class="ui">Importieren...</span></td><td>Siehe unten.</td></tr>
+</table>
+
+<h2>Export und Import</h2>
+
+<p><span class="ui">Exportieren...</span> schreibt die Struktur (mit Kommentaren), die Daten (auch die Werte der Sequenzen) und auf
+Wunsch die Berechtigungen der ausgewählten Objekte in eine SQL-Skriptdatei oder einen neuen Skript-Tab, in einer Reihenfolge, die
+ihre Abhängigkeiten berücksichtigt. Zeilen werden als <code>COPY ... FROM stdin</code> geschrieben, das schnell und mit
+<code>psql</code> kompatibel ist, oder als <code>INSERT</code>-Anweisungen. Objekte können vorher gelöscht und das Skript in
+<code>BEGIN</code>/<code>COMMIT</code> eingepackt werden.</p>
+
+<p><span class="ui">Importieren...</span> führt ein SQL-Skript aus, auch eines mit <code>COPY ... FROM stdin</code>, auf Wunsch in
+einer Transaktion; der Tab <span class="ui">Ergebnis</span> listet die Fehler mit ihrer Zeile. Der CSV-Import von
+<a href="plugins.html#csv">CSV Support</a> verwendet bei PostgreSQL <code>COPY</code>.</p>
+
+<div class="tip">
+	<p>Das SQL von PostgreSQL ist unter <a href="https://www.postgresql.org/docs/current/sql-commands.html">postgresql.org/docs</a> beschrieben.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-sqlite.html"><small>Zurück</small>SQLite</a>
+				<a class="next" href="provider-sqlserver.html"><small>Weiter</small>SQL Server</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

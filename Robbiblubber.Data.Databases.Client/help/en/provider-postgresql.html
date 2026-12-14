@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PostgreSQL – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-postgresql.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-postgresql.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-postgresql.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html" class="current">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>PostgreSQL</h1>
+
+<p class="lead">The PostgreSQL provider connects to PostgreSQL 13 and later, also in Azure and Amazon RDS. Besides the SQL window, it
+offers editors for nearly all objects of PostgreSQL, the databases, roles and tablespaces of the server, privileges and the grant
+wizard, server activity, statistics, export and import of SQL scripts, and notifications.</p>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>The server, for example <code>localhost</code>, and
+		its port (5432).</td></tr>
+	<tr><td><span class="ui">Database</span></td><td>Empty connects to the database with the name of the user.</td></tr>
+	<tr><td><span class="ui">Sign-in</span></td><td><span class="ui">User and password</span>, <span class="ui">Kerberos (Windows
+		account)</span>, <span class="ui">Microsoft Entra ID (Azure)</span> or <span class="ui">AWS IAM (Amazon RDS)</span>; see
+		<a href="#cloud">Cloud sign-in</a>.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>The user name and, for
+		<span class="ui">User and password</span>, the password.</td></tr>
+	<tr><td><span class="ui">SSL</span></td><td>From <span class="ui">Off</span> to <span class="ui">Required, check certificate and
+		host name</span>; the default is <span class="ui">If the server supports it</span>. <span class="ui">Root certificate</span>
+		(empty uses the certificate store of Windows), <span class="ui">Client certificate</span>, <span class="ui">Client key</span>
+		and <span class="ui">Client key password</span> for servers that require them.</td></tr>
+</table>
+
+<p>Under <span class="ui">Advanced</span>:</p>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Undo only the failed statement<br>after an error in a transaction</span></td><td>On by default. rqoon
+		sets a savepoint before each statement in an open transaction, so that an error does not abort the whole transaction.
+		Without it, PostgreSQL rejects all further statements until the transaction is rolled back.</td></tr>
+	<tr><td><span class="ui">Search path</span></td><td>Schemas separated by commas, for example <code>sales, public</code>. Empty
+		uses the search path of the server.</td></tr>
+	<tr><td><span class="ui">Application name</span></td><td>The name in <code>pg_stat_activity</code> (<code>rqoon</code>).</td></tr>
+	<tr><td><span class="ui">Connection timeout</span><br><span class="ui">Statement timeout</span></td><td>In seconds; a statement
+		timeout of 0 lets statements run without limit.</td></tr>
+	<tr><td><span class="ui">Check for notifications</span></td><td>How often an idle connection asks for notifications of
+		<code>LISTEN</code>; 0 shows them only with the next statement.</td></tr>
+	<tr><td><span class="ui">Kerberos service name</span></td><td>Empty uses <code>postgres</code>.</td></tr>
+</table>
+
+<h3 id="cloud">Cloud sign-in</h3>
+
+<p>For Azure Database for PostgreSQL, choose <span class="ui">Microsoft Entra ID (Azure)</span>. <span class="ui">Entra ID
+sign-in</span> decides how: <span class="ui">Automatic</span> uses an existing sign-in of the Azure CLI, Visual Studio or a managed
+identity; <span class="ui">Interactive</span> opens the browser; <span class="ui">With a code on another device</span> shows a code
+to enter on another device; <span class="ui">Application with client secret</span> uses the password as the secret.
+<span class="ui">Entra tenant</span> and <span class="ui">Entra client ID</span> are needed for a client secret, otherwise they are
+optional.</p>
+
+<p>For Amazon RDS and Aurora, choose <span class="ui">AWS IAM (Amazon RDS)</span> with the user name. rqoon creates a token with the
+AWS credentials of the computer; <span class="ui">AWS region</span> (empty: taken from the host name) and <span class="ui">AWS
+profile</span> (empty: the default credentials) can be set.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>The editor knows the PostgreSQL syntax, including dollar-quoted strings (<code>$$ ... $$</code>) and blocks of
+		<code>DO</code> and functions, which run as one statement. Notices and warnings, for example of <code>RAISE NOTICE</code>,
+		appear in the output with their hint.</li>
+	<li>The auto completion knows the schemas, tables, columns and functions of the database and the built-in functions with their
+		parameters.</li>
+	<li><code>/savepoints [on|off]</code> switches the savepoint before each statement for the current tab (see above).</li>
+	<li>After <code>LISTEN channel</code>, notifications appear in the output, for example <code>NOTIFY orders: "4711" (PID
+		...)</code>, also while the window is idle.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) shows the plan as a tree. On the tab
+		<span class="ui">PostgreSQL</span> of the <a href="settings.html#options">settings</a>, <span class="ui">Execute statements
+		when explaining (ANALYZE)</span> shows actual times and rows (the statement is rolled back afterwards),
+		<span class="ui">BUFFERS</span> the buffer usage and <span class="ui">SETTINGS</span> changed planner settings.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>The root of the explorer has the database of the connection and the folders <span class="ui">Databases</span>,
+<span class="ui">Users</span>, <span class="ui">Roles</span> and <span class="ui">Tablespaces</span> of the server. In PostgreSQL, a
+user is a role that can log in: <span class="ui">Users</span> shows these roles, <span class="ui">Roles</span> the others. The folders
+offer <span class="ui">New › User...</span> and <span class="ui">New › Role...</span> respectively; a role moves to the other folder when
+<span class="ui">Can log in</span> is changed. The database has
+<span class="ui">Schemas</span>, <span class="ui">Extensions</span>, <span class="ui">Event Triggers</span>,
+<span class="ui">Publications</span>, <span class="ui">Subscriptions</span> and <span class="ui">Foreign Data</span>. Each schema has
+folders for tables, views, materialized views, foreign tables, sequences, functions, trigger functions, procedures, aggregates,
+types, domains, collations, operators and text search. Partitions are shown below their table. <code>pg_catalog</code> and
+<code>information_schema</code> are system schemas.</p>
+
+<p>Definitions look like the output of <code>pg_dump</code>. <span class="ui">New › ...</span> and
+<span class="ui">Properties...</span> open editors for these objects, for example tables with columns, constraints, partitions,
+row level security and policies, indexes, views, sequences, triggers, functions and procedures, types and domains, roles,
+databases and tablespaces.</p>
+
+<h3>Actions</h3>
+
+<p>Depending on the object: <span class="ui">Drop</span>, <span class="ui">Drop Cascade</span>, <span class="ui">Vacuum</span>,
+<span class="ui">Analyze</span>, <span class="ui">Reindex</span>, <span class="ui">Refresh</span> and <span class="ui">Refresh
+Concurrently</span> for materialized views, <span class="ui">Enable</span> and <span class="ui">Disable</span> for triggers,
+<span class="ui">Detach Partition</span>, and <span class="ui">Drop (Force)</span> for databases with sessions.</p>
+
+<h3>Commands of the database and the schemas</h3>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="ui">Switch to Database...</span></td><td>On a database in <span class="ui">Databases</span>: switches the
+		window to that database, optionally saved in the connection. Tabs with an open transaction switch after it.</td></tr>
+	<tr><td><span class="ui">Server Activity...</span></td><td>The sessions of the server with user, application, state, query,
+		waits and locks, refreshed every few seconds. <span class="ui">Cancel Query</span>, <span class="ui">Terminate
+		Session...</span> and <span class="ui">Copy Query to Editor</span>. The window does not block the SQL window.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>Tables with sizes, rows, dead rows, scans and the last vacuum and analyze;
+		indexes with their use. Tables that need a vacuum and unused indexes are shown in red; <span class="ui">Only problems</span>
+		shows only those.</td></tr>
+	<tr><td><span class="ui">Send Notification...</span></td><td>Sends a <code>NOTIFY</code> with channel and payload.</td></tr>
+	<tr><td><span class="ui">Privileges...</span></td><td>Grants and revokes the privileges of the object, also for single
+		columns.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>On a schema or its folders: grants or revokes privileges on many objects
+		at once, for one or more roles.</td></tr>
+	<tr><td><span class="ui">Default Privileges...</span></td><td>The privileges that new objects of a role get, for the database
+		or a schema.</td></tr>
+	<tr><td><span class="ui">Export...</span>, <span class="ui">Import...</span></td><td>See below.</td></tr>
+</table>
+
+<h2>Export and import</h2>
+
+<p><span class="ui">Export...</span> writes the structure (with comments), the data (also the values of sequences) and, if you like,
+the privileges of the selected objects into a SQL script file or a new script tab, in an order that respects their dependencies.
+Rows are written as <code>COPY ... FROM stdin</code>, which is fast and compatible with <code>psql</code>, or as
+<code>INSERT</code> statements. Objects can be dropped first, and the script can be wrapped in
+<code>BEGIN</code>/<code>COMMIT</code>.</p>
+
+<p><span class="ui">Import...</span> runs a SQL script, also one with <code>COPY ... FROM stdin</code>, in one transaction if you
+like; the tab <span class="ui">Result</span> lists the errors with their line. The CSV import of
+<a href="plugins.html#csv">CSV Support</a> uses <code>COPY</code> for PostgreSQL.</p>
+
+<div class="tip">
+	<p>The SQL of PostgreSQL is described at <a href="https://www.postgresql.org/docs/current/sql-commands.html">postgresql.org/docs</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-sqlite.html"><small>Previous</small>SQLite</a>
+				<a class="next" href="provider-sqlserver.html"><small>Next</small>SQL Server</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

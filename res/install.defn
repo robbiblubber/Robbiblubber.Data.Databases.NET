@@ -1,0 +1,15 @@
+﻿
+#meta																			// metadata section
+{
+	version = 2.0;																// installer/file version
+	type = defn.kangaroo;														// installer/file type
+}
+
+
+key  = <InstallationKey>;														// installation key
+name = <ApplicationName>;														// application name
+
+available = <AvailableVersion>;													// available version
+required  = <RequiredVersion>;													// minimum version required
+
+icons = true;														// show package icons (default: true)

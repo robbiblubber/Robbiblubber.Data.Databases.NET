@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Jendela, tab, dan bilah sisi – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/windows.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/windows.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/windows.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Menjalankan kueri dan hasilnya</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html" class="current">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Jarak jauh</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Jendela, tab, dan bilah sisi</h1>
+
+<p class="lead">rqoon dapat menampilkan sejumlah jendela SQL sekaligus. Halaman ini menjelaskan cara jendela dan tab diatur, cara menempatkan panel seperti <a href="joey.html">Joey</a> dapat ditempatkan, serta cara menjalankan rqoon dari baris perintah.</p>
+
+<h2>Jendela SQL</h2>
+
+<p>rqoon berjalan sebagai satu program untuk setiap pengguna dan selalu menampilkan minimal satu jendela SQL. Program berakhir saat jendela terakhir ditutup. Setiap jendela bekerja dengan satu koneksi, atau tanpa koneksi, dan terpisah dari jendela lainnya.</p>
+
+<table>
+	<tr><th>Perintah</th><th>Pintasan</th><th>Fungsi</th></tr>
+	<tr><td><span class="menu">File › New Window</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span></td><td>Membuka jendela lain untuk koneksi yang sama.</td></tr>
+	<tr><td><span class="ui">Di Jendela Baru</span> di <span class="ui">Koneksi</span> dialog</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td>
+		<td>Membuka jendela untuk koneksi yang dipilih.</td></tr>
+	<tr><td><span class="menu">File › Close Window</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>F4</kbd></span></td><td>Menutup jendela.</td></tr>
+	<tr><td><span class="menu">File › Exit</span></td><td></td><td>Menutup semua jendela dan menutup rqoon.</td></tr>
+</table>
+
+<p>Judul jendela menampilkan koneksi dan skrip dari tab yang dipilih, misalnya
+<code>Shop (orders.sql*) - rqoon</code>. Jendela kedua dari koneksi yang sama diberi nomor: <code>Shop (2)</code>. Menu
+<span class="menu">Window</span> mencantumkan semua jendela SQL dan menampilkan jendela yang Anda pilih di bagian depan.</p>
+
+<p>Sebelum jendela ditutup, rqoon mengajukan pertanyaan sekali untuk semua tab yang terkait: pertama, apakah skrip yang sedang berjalan akan dibatalkan; kedua, apakah perubahan yang belum di-commit akan di-commit; ketiga, apakah skrip yang belum disimpan akan disimpan. <span class="ui">Cancel</span> pada salah satu pertanyaan tersebut akan membiarkan semuanya tetap terbuka.</p>
+
+<p>Posisi dan ukuran jendela, serta lebar explorer, akan dipulihkan pada saat rqoon dijalankan berikutnya.</p>
+
+<h2>Tab</h2>
+
+<p>Di sisi kanan jendela SQL terdapat tab skrip (lihat <a href="editor.html">SQL editor</a>), diikuti tab lain yang dapat Anda tampilkan atau sembunyikan melalui menu <span class="menu">View</span> menu:</p>
+
+<table>
+	<tr><th>Tab</th><th>Pintasan</th><th>Isi</th></tr>
+	<tr><td><span class="ui">Bind Variables</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span></td><td>Bind variable milik jendela; lihat <a href="running.html#bind">Executing and results</a>.</td></tr>
+	<tr><td><span class="ui">History</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span></td><td>Statement yang telah dijalankan; lihat
+		<a href="history.html">History and favorites</a>.</td></tr>
+	<tr><td><span class="ui">Favorites</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span></td><td>Favorit milik koneksi.</td></tr>
+	<tr><td>Panel dari plug-in</td><td>misalnya <span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span></td><td>Contohnya <a href="joey.html">Joey</a>,
+		asisten AI.</td></tr>
+</table>
+
+<p>Pintasan ini menampilkan tab yang tersembunyi, memindahkan fokus ke tab yang sedang ditampilkan, dan menyembunyikan tab yang sedang berfokus. <span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>
+dan <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span> berpindah melalui semua tab. Tombol silang pada tab atau <span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span> menyembunyikannya. Pilihan tab yang ditampilkan disimpan untuk jendela baru dan tetap berlaku setelah aplikasi dimulai ulang.</p>
+
+<h2>Panel</h2>
+
+<p>Plug-in dapat menambahkan panel, seperti Joey. Panel muncul sebagai tab dan dapat dipindahkan:</p>
+
+<ul>
+	<li><span class="ui">Undock</span> pada menu konteks tab panel menampilkan panel di jendela tersendiri di samping jendela SQL. <span class="ui">Dock</span> pada menu sistem jendela tersebut (<span class="keys"><kbd>Alt</kbd>+<kbd>Space</kbd></span>) mengembalikan panel menjadi tab.</li>
+	<li><span class="ui">Move to the Sidebar</span> menempatkan panel di samping explorer (lihat di bawah);
+		<span class="ui">Move to the Script Tabs</span> mengembalikannya.</li>
+	<li>Posisi tab sebuah panel di antara tab lainnya dapat diatur di pengaturan plug-in panel tersebut.</li>
+</ul>
+
+<p>Pilihan ini berlaku untuk semua jendela SQL dan tetap tersimpan setelah aplikasi dimulai ulang.</p>
+
+<h2>Sidebar</h2>
+
+<p>Explorer merupakan bagian dari <strong>sidebar</strong>. Selama belum ada panel di sidebar, tampilannya seperti explorer biasa. Setelah sebuah panel dipindahkan ke sidebar, sidebar menampilkan tab: <span class="ui">Explorer</span> dan panel tersebut.</p>
+
+<ul>
+	<li><span class="menu">View › Explorer</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span>) menampilkan atau menyembunyikan sidebar.</li>
+	<li><span class="menu">View › Sidebar on the Right</span> memindahkan sidebar dari sisi kiri ke sisi kanan jendela, dan sebaliknya.</li>
+	<li>Seret splitter untuk mengubah lebar sidebar. Lebar ini berlaku untuk semua jendela dan tetap tersimpan setelah aplikasi dimulai ulang.</li>
+</ul>
+
+<h2>Baris perintah</h2>
+
+<p>rqoon dapat dijalankan dengan koneksi dan skrip. Jika rqoon sudah berjalan, proses yang baru dimulai meneruskan argumennya ke instance tersebut lalu berakhir, sehingga tidak ada program kedua yang berjalan.</p>
+
+<pre><code>rqoon [options] [file [path]] [script ...]
+rqoon [options] --provider key --set name=value ... [script ...]</code></pre>
+
+<table>
+	<tr><th>Argumen</th><th>Arti</th></tr>
+	<tr><td><code>file</code></td><td>File koneksi (<code>.rqoon</code>). File ini ditambahkan ke daftar file koneksi. Jika file hanya berisi satu koneksi, sebuah jendela akan terhubung ke koneksi tersebut. Jika tidak, dialog <span class="ui">Connections</span> akan terbuka dengan file tersebut terpilih.</td></tr>
+	<tr><td><code>path</code></td><td>Koneksi di dalam file beserta folder-foldernya, dipisahkan dengan <code>/</code>, misalnya
+		<code>Archive/Old</code>.</td></tr>
+	<tr><td><code>script</code></td><td>Skrip SQL yang akan dibuka. Jika koneksi ditentukan, skrip dibuka di jendela baru untuk koneksi tersebut. Jika tidak, skrip dibuka di jendela SQL yang terakhir aktif.</td></tr>
+	<tr><td><code>-p</code>, <code>--provider key</code></td><td>Provider untuk koneksi yang tidak disimpan, misalnya
+		<code>sqlite</code>.</td></tr>
+	<tr><td><code>-s</code>, <code>--set name=value</code></td><td>Pengaturan untuk koneksi tersebut, misalnya
+		<code>--set File=C:\data\shop.db</code>. Dapat diberikan beberapa kali.</td></tr>
+	<tr><td><code>--lang key</code></td><td>Bahasa antarmuka pengguna untuk sesi ini, misalnya <code>de</code> atau
+		<code>en</code>.</td></tr>
+	<tr><td><code>-h</code>, <code>--help</code></td><td>Menampilkan cara penggunaan.</td></tr>
+</table>
+
+<p>Contoh:</p>
+
+<pre><code>rqoon work.rqoon Archive/Old
+rqoon --provider sqlite --set File=C:\data\shop.db report.sql
+rqoon report.sql other.sql</code></pre>
+
+<p>Jika file koneksi dikunci, rqoon meminta kata sandinya terlebih dahulu. Untuk menjalankan SQL tanpa jendela, gunakan
+<a href="shell.html">rqoon Shell</a>.</p>
+			<div class="pager">
+				<a class="prev" href="history.html"><small>Sebelumnya</small>Riwayat dan favorit</a>
+				<a class="next" href="joey.html"><small>Berikutnya</small>Joey</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

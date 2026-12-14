@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Oracle – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-oracle.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-oracle.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-oracle.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html" class="current">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Oracle</h1>
+
+<p class="lead">Der Oracle-Provider verbindet mit Oracle Database 19c und neuer, auch mit Pluggable Databases und Autonomous
+Database. Er führt SQL und PL/SQL mit den gängigen SQL*Plus-Befehlen aus und bietet Editoren für die Schemaobjekte, Benutzer, Rollen,
+Profile und Tablespaces, Ausführungspläne, Sitzungsaktivität, Statistik, den Papierkorb sowie Export und Import von
+SQL-Skripten.</p>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Verbinden über</span></td><td><span class="ui">Easy Connect</span> mit <span class="ui">Host</span>,
+		<span class="ui">Port</span> (1521) und <span class="ui">Dienstname</span>, zum Beispiel <code>FREEPDB1</code>; einen
+		<span class="ui">Net-Service-Name</span> aus <code>tnsnames.ora</code>; oder einen vollständigen
+		<span class="ui">Connect-Deskriptor</span>, zum Beispiel für eine SID.</td></tr>
+	<tr><td><span class="ui">Benutzer</span>, <span class="ui">Kennwort</span></td><td>Das Konto.</td></tr>
+	<tr><td><span class="ui">Anmelden als</span></td><td><span class="ui">Normaler Benutzer</span> oder mit einem administrativen
+		Recht wie <span class="ui">SYSDBA</span> oder <span class="ui">SYSOPER</span>.</td></tr>
+	<tr><td><span class="ui">Konfigurationsordner<br>(TNS_ADMIN)</span></td><td>Der Ordner von <code>tnsnames.ora</code> und
+		<code>sqlnet.ora</code>. Leer verwendet die Umgebungsvariable <code>TNS_ADMIN</code>.</td></tr>
+	<tr><td><span class="ui">Wallet-Ordner</span></td><td>Der Ordner von <code>cwallet.sso</code>, für TCPS und Autonomous
+		Database.</td></tr>
+</table>
+
+<p>Unter <span class="ui">Erweitert</span>: <span class="ui">Ausgabe von DBMS_OUTPUT anzeigen</span> (wie <code>SET SERVEROUTPUT
+ON</code>), <span class="ui">Container</span> (eine Pluggable Database oder <code>CDB$ROOT</code>, zu der die Verbindung wechselt)
+und <span class="ui">Zeitlimit für die Verbindung</span>.</p>
+
+<h2>SQL und PL/SQL</h2>
+
+<ul>
+	<li>Eine Anweisung endet mit <code>;</code> oder mit einer Zeile, die nur <code>/</code> enthält. PL/SQL-Blöcke und
+		<code>CREATE OR REPLACE</code> von Prozeduren, Funktionen, Packages, Triggern und Typen laufen bis zur <code>/</code>-Zeile
+		als eine Anweisung.</li>
+	<li>Kompilierfehler erscheinen mit Zeile und Spalte, zum Beispiel <code>PROCEDURE P has been created with compilation
+		errors</code>; ein Fehler markiert seine Stelle im Editor.</li>
+	<li>Die Ausgabe von <code>DBMS_OUTPUT</code> erscheint nach der Anweisung. <code>DBMS_SQL.RETURN_RESULT</code> zeigt implizite
+		Ergebnisse als Ergebnistabellen.</li>
+	<li>Bind-Variablen werden <code>:name</code> geschrieben; <code>:NEW</code> und <code>:OLD</code> in Triggern sind keine
+		Bind-Variablen.</li>
+	<li><code>START TRANSACTION</code> beginnt im Auto-Commit-Modus eine Transaktion; Savepoints funktionieren wie gewohnt.</li>
+</ul>
+
+<h3>SQL*Plus-Befehle</h3>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><code>EXEC</code>, <code>EXECUTE</code></td><td>Führt einen Aufruf aus, zum Beispiel <code>EXEC p(1)</code>.</td></tr>
+	<tr><td><code>DESC</code>, <code>DESCRIBE</code></td><td>Zeigt die Spalten einer Tabelle, Sicht oder eines Synonyms mit Name,
+		Null? und Typ, oder die Parameter einer Prozedur, Funktion oder eines Packages.</td></tr>
+	<tr><td><code>SHOW ERRORS</code></td><td>Listet die Fehler der letzten Kompilierung oder eines genannten Objekts.</td></tr>
+	<tr><td><code>SET SERVEROUTPUT ON|OFF</code></td><td>Schaltet die Ausgabe von <code>DBMS_OUTPUT</code>.</td></tr>
+	<tr><td><code>PROMPT</code>, <code>REM</code></td><td>Schreibt einen Text; ein Kommentar.</td></tr>
+</table>
+
+<p>Andere SQL*Plus-Befehle, zum Beispiel <code>SPOOL</code>, <code>SET LINESIZE</code>, <code>@script.sql</code> oder
+<code>VARIABLE</code>, werden mit einem Hinweis übersprungen.</p>
+
+<h3>Ausführungspläne</h3>
+
+<p><span class="menu">Abfrage › Ausführungsplan</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span>) zeigt den Plan wie <code>DBMS_XPLAN</code>,
+auch für adaptive Pläne, und hinterlässt nichts in <code>PLAN_TABLE</code>. Im Tab <span class="ui">Oracle</span> der
+<a href="settings.html#options">Einstellungen</a> zeigt <span class="ui">Anweisungen für den Ausführungsplan ausführen (tatsächlicher
+Plan)</span> die tatsächlichen Zeilen, Zeiten und Puffer; dafür ist Zugriff auf <code>V$SQL_PLAN_STATISTICS_ALL</code> nötig, und die
+Anweisung wird danach zurückgerollt.</p>
+
+<h2>Explorer</h2>
+
+<p>Unter dem Server stehen zuerst das aktuelle Schema, dann die anderen Schemas mit Objekten und die Ordner
+<span class="ui">Benutzer</span>, <span class="ui">Rollen</span>, <span class="ui">Profile</span>, <span class="ui">Tablespaces</span>,
+<span class="ui">Verzeichnisse</span> und <span class="ui">Kontexte</span>. Ein Schema hat Tabellen, Sichten, materialisierte Sichten,
+Sequenzen, Synonyme, Funktionen, Prozeduren, <span class="ui">Pakete</span> (mit ihren Funktionen und Prozeduren), Typen,
+<span class="ui">Datenbank-Links</span> und <span class="ui">Andere Objekte</span>, im eigenen Schema außerdem den
+<span class="ui">Papierkorb</span>. Ungültige Objekte, zum Beispiel eine Sicht mit Fehlern oder ein deaktivierter Trigger, sind
+markiert. Manche Details brauchen <code>SELECT_CATALOG_ROLE</code>.</p>
+
+<p><span class="ui">Neu › ...</span> und <span class="ui">Eigenschaften...</span> öffnen Editoren für Tabellen (mit Spalten,
+Constraints und Partitionen), Sichten, materialisierte Sichten, Indizes, Trigger, Sequenzen, Synonyme, Funktionen, Prozeduren,
+Packages, Typen, Benutzer (mit Kontingenten, Rollen und Systemberechtigungen), Rollen, Profile und Tablespaces.</p>
+
+<h3>Aktionen</h3>
+
+<p>Je nach Objekt: <span class="ui">Löschen</span>, <span class="ui">Löschen (Cascade)</span>, <span class="ui">Kompilieren</span>
+(listet die Fehler), <span class="ui">Aktivieren</span> und <span class="ui">Deaktivieren</span> für Trigger und Constraints,
+<span class="ui">Neu aufbauen</span>, <span class="ui">Unsichtbar machen</span> und <span class="ui">Sichtbar machen</span> für
+Indizes, <span class="ui">Aktualisieren</span> für materialisierte Sichten, <span class="ui">Konto sperren</span> und
+<span class="ui">Konto entsperren</span> für Benutzer sowie <span class="ui">Wiederherstellen</span> und <span class="ui">Endgültig
+löschen</span> im Papierkorb.</p>
+
+<h3>Befehle</h3>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><span class="ui">Sitzungsaktivität...</span></td><td>Die Sitzungen mit Benutzer, Anwendung, Status, Wartezuständen,
+		Blockierungen und Sperren. <span class="ui">Abfrage abbrechen</span>, <span class="ui">Trennen...</span> (nach der offenen
+		Transaktion), <span class="ui">Sitzung beenden...</span> und <span class="ui">Abfrage in Editor kopieren</span>. Zum Lesen
+		ist Zugriff auf <code>V$SESSION</code> nötig.</td></tr>
+	<tr><td><span class="ui">Statistik...</span></td><td>Tabellen mit Größen, Zeilen und dem Alter ihrer Statistik; Indizes mit
+		ihrer Struktur. <span class="ui">Statistik sammeln</span> und <span class="ui">Nur Probleme</span>.</td></tr>
+	<tr><td><span class="ui">Zu Container wechseln...</span></td><td>Wechselt die Verbindung zu einer anderen Pluggable Database;
+		dafür ist ein Common User mit <code>SET CONTAINER</code> nötig.</td></tr>
+	<tr><td><span class="ui">Berechtigungen...</span></td><td>Erteilt und entzieht die Berechtigungen auf ein Objekt.</td></tr>
+	<tr><td><span class="ui">Berechtigungs-Assistent...</span></td><td>Erteilt oder entzieht Berechtigungen auf vielen Objekten auf
+		einmal.</td></tr>
+</table>
+
+<h2>Export und Import</h2>
+
+<p><span class="ui">Exportieren...</span> auf dem Server, einem Schema, einem Ordner oder einem Objekt schreibt die Struktur, die
+Daten (als <code>INSERT ALL</code>-Anweisungen, große LOBs in PL/SQL-Blöcken), Indizes, Trigger und Berechtigungen und auf Wunsch
+die Speicherattribute, vorherige DROP-Blöcke und das Schema in eine SQL-Skriptdatei oder einen neuen Skript-Tab.
+<span class="ui">Importieren...</span> auf dem Server oder dem eigenen Schema führt ein solches Skript aus, auch mit PL/SQL;
+Kompilierfehler werden mit ihrer Zeile gelistet. Der CSV-Import von <a href="plugins.html#csv">CSV Support</a> importiert große
+Dateien in Sekunden.</p>
+
+<div class="tip">
+	<p>Das SQL von Oracle ist in der
+	<a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/">SQL Language Reference</a> beschrieben.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mariadb.html"><small>Zurück</small>MariaDB</a>
+				<a class="next" href="provider-mongodb.html"><small>Weiter</small>MongoDB</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

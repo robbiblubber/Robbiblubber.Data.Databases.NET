@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JDBC – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/provider-jdbc.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-jdbc.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/provider-jdbc.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">D&#233;marrage</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html" class="current">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>JDBC</h1>
+
+<p class="lead">Le fournisseur JDBC permet de se connecter &#224; toute base de donn&#233;es disposant d&#39;un pilote JDBC. Il lance en arri&#232;re-plan l&#39;h&#244;te Java rqhost, fourni avec rqoon. C&#39;est cet h&#244;te qui ouvre la base de donn&#233;es &#224; l&#39;aide du pilote. Lorsque rqoon reconna&#238;t la base de donn&#233;es, il transmet la connexion au fournisseur correspondant, en tant qu&#39;invit&#233;, comme le fait le fournisseur ODBC. Les autres bases de donn&#233;es sont pr&#233;sent&#233;es avec un catalogue g&#233;n&#233;rique. <code>rqhost</code>, fourni avec rqoon, en arri&#232;re-plan. L&#39;h&#244;te ouvre la base de donn&#233;es avec le pilote. Pour les bases de donn&#233;es que rqoon conna&#238;t, il transmet
+la connexion en tant qu&#39;invit&#233; au fournisseur correspondant, comme le <a href="provider-odbc.html">fournisseur ODBC</a>. Les autres bases de donn&#233;es sont affich&#233;es
+avec un catalogue g&#233;n&#233;rique.</p>
+
+<h2>Pr&#233;requis</h2>
+
+<ul>
+	<li>Java 21 ou version ult&#233;rieure. <code>java</code> dans le chemin d&#39;acc&#232;s (PATH) est utilis&#233;, sauf si <span class="ui">Environnement d&#39;ex&#233;cution Java</span> en d&#233;signe un autre.</li>
+	<li>Le pilote JDBC de la base de donn&#233;es, configur&#233; dans la configuration de l&#39;h&#244;te (voir ci-dessous). SQLite fonctionne sans configuration.</li>
+</ul>
+
+<h2>Param&#232;tres de connexion</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">URL JDBC</span></td><td>L&#39;URL du pilote, par exemple
+		<code>jdbc:postgresql://localhost:5432/shop</code> ou <code>jdbc:sqlite:C:/Data/shop.db</code>.</td></tr>
+	<tr><td><span class="ui">Utilisateur</span>, <span class="ui">Mot de passe</span></td><td>Transmis au pilote ; &#224; laisser vide si l&#39;URL les contient. Le mot de passe n&#39;est pas enregistr&#233; en clair.</td></tr>
+	<tr><td><span class="ui">Traiter comme</span></td><td><code>auto</code> (valeur par d&#233;faut) reconna&#238;t la base de donn&#233;es lors de la connexion ;
+		<code>generic</code> utilise uniquement les m&#233;tadonn&#233;es du pilote ; une cl&#233; de fournisseur telle que <code>postgresql</code> utilise ce fournisseur
+		sans reconnaissance.</td></tr>
+	<tr><td><span class="ui">D&#233;lai de connexion</span><br><span class="ui">D&#233;lai d&#39;ex&#233;cution des instructions</span></td><td>En secondes. Le
+		d&#233;lai de connexion inclut le d&#233;marrage de Java ; la valeur 0 attend sans limite. Avec la valeur 0 pour le d&#233;lai d&#39;ex&#233;cution des instructions, c&#39;est la valeur par d&#233;faut de l&#39;h&#244;te qui s&#39;applique, en g&#233;n&#233;ral sans limite.</td></tr>
+	<tr><td><span class="ui">Environnement d&#39;ex&#233;cution Java</span>, <span class="ui">Options Java</span></td><td>Le programme Java et les options suppl&#233;mentaires
+		&#224; lui transmettre, par exemple <code>-Xmx512m</code>.</td></tr>
+	<tr><td><span class="ui">H&#244;te (rqhost.jar)</span></td><td>&#192; laisser vide pour utiliser l&#39;h&#244;te fourni avec rqoon.</td></tr>
+	<tr><td><span class="ui">Configuration de l&#39;h&#244;te</span></td><td>Le fichier de configuration de l&#39;h&#244;te. Si le champ est vide, rqoon utilise
+		<code>rqhost.config</code> &#224; c&#244;t&#233; du fichier d&#39;options de rqoon s&#39;il existe, sinon <code>rqhost.config</code> &#224; c&#244;t&#233; de
+		<code>rqhost.jar</code>.</td></tr>
+</table>
+
+<h2>Configuration des pilotes</h2>
+
+<p>Les pilotes se trouvent dans un dossier <code>drivers</code> &#224; c&#244;t&#233; de <code>rqhost.jar</code> (dans le dossier rqoon) ou &#224; c&#244;t&#233; de la configuration de l&#39;h&#244;te. Il suffit d&#39;y copier les fichiers jar du pilote, par exemple <code>derby.jar</code>, <code>derbyshared.jar</code> et
+<code>derbytools.jar</code> pour <code>jdbc:derby:...</code>; chaque pilote accepte les URL qu&#39;il reconna&#238;t.</p>
+
+<p>Une section dans <code>drivers</code> de la configuration de l&#39;h&#244;te n&#39;est n&#233;cessaire que pour des fichiers jar situ&#233;s ailleurs ou pour des param&#232;tres suppl&#233;mentaires. Le nom de la section correspond au sous-protocole de l&#39;URL, <code>postgresql</code> pour <code>jdbc:postgresql:...</code>:</p>
+
+<pre><code>drivers
+{
+    postgresql { jar = C:/Jdbc/postgresql-42.7.4.jar; parameters = POSITIONAL; }
+}</code></pre>
+
+<p>Les chemins sont relatifs au fichier de configuration. Si l&#39;h&#244;te ne dispose d&#39;aucun pilote pour une URL, le message de connexion indique le fichier de configuration. Les autres param&#232;tres d&#39;une section, par exemple les r&#232;gles d&#39;acc&#232;s, sont d&#233;crits dans le fichier README de
+<code>rqhost</code>.</p>
+
+<h2>Invit&#233;s</h2>
+
+<p>Avec <code>auto</code>, rqoon reconna&#238;t la base de donn&#233;es d&#39;apr&#232;s le nom que signale le pilote, par exemple PostgreSQL, SQL Server, MySQL, MariaDB ou Oracle. La barre d&#39;&#233;tat affiche alors, par exemple, <span class="ui">JDBC → PostgreSQL 17.2</span>. La base de donn&#233;es reconnue est m&#233;moris&#233;e : &#224; la prochaine ouverture, l&#39;&#233;diteur applique donc la coloration syntaxique SQL correspondante avant m&#234;me la connexion. Comme avec ODBC, certaines fonctions d&#39;un invit&#233; sont limit&#233;es, par exemple les insertions en masse et les notifications.</p>
+
+<h2>JDBC g&#233;n&#233;rique</h2>
+
+<p>Sans invit&#233;, le fournisseur s&#39;appuie sur les m&#233;tadonn&#233;es du pilote :</p>
+
+<ul>
+	<li>L&#39;explorateur porte le nom de la base de donn&#233;es et de sa version. Il contient en dessous les bases de donn&#233;es ou les sch&#233;mas, ou directement les dossiers s&#39;il n&#39;y en a pas. Chacun contient <span class="ui">Tables</span>, <span class="ui">Vues</span>, <span class="ui">Proc&#233;dures</span> et
+		<span class="ui">Fonctions</span>. Les tables contiennent leurs colonnes, leurs contraintes (cl&#233;s primaires et &#233;trang&#232;res), leurs index et les tables qui les r&#233;f&#233;rencent ; les vues contiennent leurs colonnes.</li>
+	<li>La d&#233;finition d&#39;une table est une instruction <code>CREATE TABLE</code> avec les colonnes et les cl&#233;s, suivie de <code>CREATE INDEX</code>; pour les vues et les routines, rqoon affiche ce que signale le pilote.</li>
+	<li>Actions : <span class="ui">Supprimer</span> pour les tables, les vues, les routines et les contraintes nomm&#233;es, <span class="ui">Truncate</span> pour les tables.</li>
+	<li>L&#39;&#233;diteur colore la syntaxe ANSI SQL en tenant compte des guillemets d&#39;identifiants et des types de donn&#233;es de la base de donn&#233;es. Les variables de liaison s&#39;&#233;crivent
+		<code>:name</code> ou <code>$name</code>; elles sont transmises au pilote sous la forme <code>?</code>.</li>
+	<li>Les avertissements du pilote s&#39;affichent sous forme de messages de l&#39;instruction.</li>
+</ul>
+
+<h2>Le processus h&#244;te</h2>
+
+<p>Toutes les fen&#234;tres d&#39;une connexion partagent un m&#234;me processus Java, qui se termine &#224; la fermeture de la derni&#232;re d&#39;entre elles. Si Java ne peut pas d&#233;marrer ou s&#39;arr&#234;te pr&#233;matur&#233;ment, le message de la connexion affiche les derni&#232;res lignes de sa sortie.</p>
+
+<div class="tip">
+	<p>JDBC proprement dit est d&#233;crit dans la <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/package-summary.html">documentation de java.sql</a>; l&#39;URL et les param&#232;tres d&#39;un pilote sont d&#233;crits dans la documentation de celui-ci.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-odbc.html"><small>Pr&#233;c&#233;dent</small>ODBC</a>
+				<a class="next" href="provider-pdo.html"><small>Suivant</small>PDO</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

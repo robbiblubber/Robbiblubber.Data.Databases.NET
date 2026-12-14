@@ -1,0 +1,55 @@
+// Example installation with optional, required and structural packages.
+
+#meta
+{
+	version = 2.0;
+	type = defn.kangaroo;
+}
+
+key = sample;
+name = sample:app.name, Sample application;
+available = 2.0;
+required = 1.0;
+
+// Optional: one package source for the whole installation, relative to this
+// definition or an absolute file system path or HTTP(S) URL.
+// Artifacts that cannot be obtained there are requested next to this definition.
+// source = ..\/packages;
+// source = C:\\Packages;
+// source = https:\/\/example.org\/packages;
+
+packages
+{
+	application
+	{
+		required = true;
+		name = sample:application.name, Application;
+		description = sample:application.description, Application and optional documentation;
+
+		help
+		{
+			selected = true;
+			name = sample:help.name, Help;
+			description = sample:help.description, Offline documentation;
+		}
+	}
+
+	tools
+	{
+		selected = false;
+		depends = application;
+		name = sample:tools.name, Additional tools;
+	}
+
+	languages
+	{
+		// This package can be purely structural: omit languages.bag.
+		name = sample:languages.name, Languages;
+
+		german
+		{
+			selected = false;
+			name = sample:german.name, German;
+		}
+	}
+}

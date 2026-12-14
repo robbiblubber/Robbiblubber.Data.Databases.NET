@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ausführen und Ergebnisse – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/running.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/running.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/running.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html" class="current">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Ausführen und Ergebnisse</h1>
+
+<p class="lead">Diese Seite beschreibt, wie Skripte ausgeführt werden, wie rqoon Ergebnisse zeigt, wie Sie Daten in
+Ergebnistabellen und im Tabelleneditor bearbeiten und wie Bind-Variablen, Ausführungspläne und Transaktionen funktionieren.</p>
+
+<h2>Ausführen</h2>
+
+<table>
+	<tr><th>Befehl</th><th>Tasten</th><th>Führt aus</th></tr>
+	<tr><td><span class="menu">Abfrage › Ausführen</span></td><td><kbd>F5</kbd></td><td>Den markierten Text oder, wenn nichts
+		markiert ist, das ganze Skript.</td></tr>
+	<tr><td><span class="menu">Abfrage › Anweisung ausführen</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Enter</kbd></span></td><td>Die
+		Anweisung an der Cursorposition.</td></tr>
+	<tr><td><span class="menu">Abfrage › Ausführungsplan</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span></td><td>Nichts: zeigt den
+		Ausführungsplan der Anweisung an der Cursorposition oder der markierten Anweisungen (siehe unten).</td></tr>
+	<tr><td><span class="menu">Abfrage › Abbrechen</span></td><td><span class="keys"><kbd>Umschalt</kbd>+<kbd>F5</kbd></span></td><td>Bricht das laufende
+		Skript ab.</td></tr>
+</table>
+
+<p>Während ein Skript läuft, zählt die Statusleiste die Sekunden; danach zeigt sie, wie viele Anweisungen ausgeführt wurden, wie
+viele fehlgeschlagen sind und wie lange es gedauert hat. Der Editor behält den Fokus, Sie können also weitertippen. Jeder
+Skript-Tab arbeitet mit seiner eigenen Verbindung: Sie können in einem anderen Tab ein Skript starten, während eines läuft.</p>
+
+<ul>
+	<li><span class="menu">Abfrage › Bei Fehler anhalten</span> (standardmäßig ein) stoppt ein Skript beim ersten Fehler und setzt
+		den Cursor an den Anfang der fehlgeschlagenen Anweisung. Ohne diese Option geht das Skript mit der nächsten Anweisung
+		weiter.</li>
+	<li>Ist das Fenster getrennt, fragt rqoon, ob es sich zuerst verbinden soll, oder verbindet sich ohne Rückfrage, wenn
+		<span class="ui">Beim Ausführen automatisch neu verbinden</span> eingeschaltet ist.</li>
+	<li>Nach Anweisungen, die die Struktur der Datenbank ändern (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>), wird
+		der Explorer aktualisiert, auch in anderen Fenstern derselben Verbindung.</li>
+	<li>Ausgeführte Anweisungen kommen in die <a href="history.html">History</a>.</li>
+</ul>
+
+<h2>Ergebnisse</h2>
+
+<p>Die Ergebnisse des ausgewählten Skript-Tabs erscheinen in Tabs unter dem Editor:</p>
+
+<table>
+	<tr><th>Tab</th><th>Inhalt</th></tr>
+	<tr><td>Ergebnistabellen</td><td>Ein Tab je Anweisung, die Daten liefert, benannt nach ihrer Tabelle (<code>customers</code>)
+		oder <span class="ui">Ergebnis n</span>. Der Tooltip eines Spaltenkopfs zeigt den Datentyp.</td></tr>
+	<tr><td><span class="ui">Ausgabe</span></td><td>Jede Anweisung mit ihrem Ergebnis als Text, wie in der
+		<a href="shell.html">rqoon Shell</a>.</td></tr>
+	<tr><td><span class="ui">Protokoll</span></td><td>Eine Zeile je Anweisung mit ihrem Ergebnis (<code>2 Zeilen</code>,
+		<code>1 Zeile betroffen</code>, der Fehler), der Zeit und den Bind-Variablen, mit denen sie ausgeführt wurde. Ein
+		Doppelklick auf eine Zeile markiert die Anweisung im Editor.</td></tr>
+	<tr><td><span class="ui">Transaktionen</span></td><td>Die Änderungen der offenen Transaktion; siehe
+		<a href="#transactions">Transaktionen</a>.</td></tr>
+	<tr><td>Definition</td><td>Die Definition (DDL) des im Explorer ausgewählten Elements; siehe
+		<a href="explorer.html">Explorer</a>.</td></tr>
+	<tr><td>Pläne</td><td><span class="ui">Plan n</span>: die Ausführungspläne von
+		<span class="menu">Abfrage › Ausführungsplan</span>.</td></tr>
+</table>
+
+<p>Eine Ergebnistabelle zeigt standardmäßig höchstens 1.000 Zeilen; das Protokoll vermerkt dann <code>(weitere vorhanden)</code>.
+Die Grenze lässt sich in den <a href="settings.html">Einstellungen</a> ändern (0 zeigt alle Zeilen). Markieren Sie Zellen und
+drücken Sie <span class="keys"><kbd>Strg</kbd>+<kbd>C</kbd></span>, um sie tabulatorgetrennt zu kopieren, zum Beispiel nach Excel.</p>
+
+<h3>Anheften und schließen</h3>
+
+<p>Jeder Ergebnis-Tab hat im Reiter eine Pinnadel und ein Kreuz. Die nächste Ausführung ersetzt die Ergebnistabellen und Pläne des
+Tabs; <strong>angeheftete</strong> Tabs bleiben, mit der Uhrzeit ihrer Ausführung im Titel. Heften Sie einen Tab mit seiner Pinnadel,
+seinem Kontextmenü oder <span class="menu">Ansicht › Ergebnis anheften</span> an. Schließen Sie Tabs mit dem Kreuz, einem Klick mit
+der mittleren Maustaste oder <span class="menu">Ansicht › Ergebnis schließen</span>. <span class="menu">Ansicht › Ausgabe</span>
+(<span class="keys"><kbd>Alt</kbd>+<kbd>5</kbd></span>), <span class="menu">Ansicht › Protokoll</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>6</kbd></span>) und
+<span class="menu">Ansicht › Transaktionen</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span>) holen geschlossene Tabs zurück.</p>
+
+<p>Welcher Tab nach einer Ausführung nach vorne kommt, legt <span class="ui">Nach der Ausführung anzeigen</span> in den
+Einstellungen fest. Standardmäßig lässt rqoon <span class="ui">Ausgabe</span> oder <span class="ui">Protokoll</span> vorne, wenn
+einer davon vorher angezeigt war, und zeigt sonst die erste Tabelle oder, ohne Daten oder bei einem Fehler, das Protokoll.</p>
+
+<h2>Daten bearbeiten</h2>
+
+<p>Ergebnisse einer einzelnen Tabelle, die deren Schlüssel enthalten, lassen sich direkt bearbeiten. Ein Stift im Reiter des Tabs
+zeigt, ob das möglich ist; wenn nicht, sagt sein Tooltip, warum (zum Beispiel eine Sicht, ein Ausdruck oder eine fehlende
+Schlüsselspalte).</p>
+
+<ol class="steps">
+	<li>Beginnen Sie mit <kbd>F2</kbd>, einem Doppelklick, dem Stift oder <span class="menu">Daten › Daten bearbeiten</span>.</li>
+	<li>Ändern Sie Zellen durch Tippen; <kbd>Esc</kbd> bricht die Zelle ab. Geänderte Zellen werden gelb. <kbd>Einfg</kbd>
+		(<span class="menu">Daten › Zeile hinzufügen</span>) fügt eine Zeile hinzu (grün), <kbd>Entf</kbd>
+		(<span class="menu">Daten › Zeilen löschen</span>) markiert die Zeilen der ausgewählten Zellen als gelöscht,
+		<span class="keys"><kbd>Strg</kbd>+<kbd>0</kbd></span> setzt die ausgewählten Zellen auf NULL, <span class="menu">Daten › Rückgängig</span> nimmt die
+		Änderungen der ausgewählten Zellen oder Zeilen zurück.</li>
+	<li>Übernehmen Sie die Änderungen mit <span class="keys"><kbd>Strg</kbd>+<kbd>S</kbd></span> (<span class="menu">Daten › Änderungen übernehmen</span>)
+		oder verwerfen Sie sie mit <span class="menu">Daten › Änderungen verwerfen</span>.</li>
+</ol>
+
+<p>Ein Wert, der nicht zur Spalte passt, zeigt eine Meldung unter der Zelle. <span class="menu">Daten › SQL anzeigen...</span>
+zeigt die Anweisungen, die ausgeführt werden, und kann sie in den Editor kopieren. Übernehmen führt sie in der Sitzung des
+Skript-Tabs aus: Bei manuellen Transaktionen bleiben sie offen, bis Sie festschreiben. Sie können auch mehrere aus Excel oder einer
+anderen Tabelle kopierte Zellen einfügen.</p>
+
+<p>Bevor eine Zeile geändert oder gelöscht wird, prüft rqoon, dass niemand sonst sie seit dem Lesen geändert hat. Ist das doch
+geschehen, entscheiden Sie: <span class="ui">Überschreiben</span> übernimmt Ihre Änderung trotzdem, <span class="ui">Neu
+laden</span> verwirft sie und zeigt die aktuellen Werte.</p>
+
+<h3>Lange Werte und Dateien</h3>
+
+<p><span class="menu">Daten › Wert bearbeiten...</span> (<span class="keys"><kbd>Umschalt</kbd>+<kbd>F2</kbd></span>) öffnet eine Zelle in einem eigenen
+Fenster, mit Zeilenumbrüchen, Wortumbruch und der Anzahl der Zeichen; Binärwerte erscheinen als Hexadezimalziffern. Ohne Bearbeitung
+heißt der Befehl <span class="menu">Wert anzeigen...</span> und zeigt den Wert nur an. <span class="menu">Daten › Aus Datei
+laden...</span> und <span class="menu">In Datei speichern...</span> lesen einen Wert aus einer Datei oder schreiben ihn in eine,
+zum Beispiel ein Bild in einer Blob-Spalte.</p>
+
+<h3>Tabelleneditor</h3>
+
+<p><span class="ui">Daten bearbeiten...</span> im Kontextmenü einer Tabelle im Explorer oder <span class="menu">Daten › Tabelle
+bearbeiten...</span> öffnet die Tabelle in einem eigenen Fenster, das sofort bearbeitbar ist. <span class="ui">Filter</span> nimmt
+die Bedingung einer <code>WHERE</code>-Klausel auf, <span class="ui">Sortierung</span> eine Sortierreihenfolge (ein Klick auf einen
+Spaltenkopf sortiert ebenfalls), <span class="ui">Limit</span> die höchste Zeilenanzahl; <kbd>Enter</kbd> oder <kbd>F5</kbd> liest
+die Zeilen. Der Tabelleneditor hat eine eigene Verbindung und einen eigenen Transaktionsmodus mit <span class="ui">Commit</span> und
+<span class="ui">Rollback</span>. Suchen und Ersetzen funktionieren auch in seinen Zellen.</p>
+
+<h2 id="bind">Bind-Variablen</h2>
+
+<p>Der Tab <span class="ui">Bind-Variablen</span> (<span class="menu">Ansicht › Bind-Variablen</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span>)
+zeigt die Bind-Variablen des Fensters mit Name, Typ und Wert. Sie können sie dort bearbeiten oder mit <code>/set</code> in einem
+Skript setzen (siehe <a href="concepts.html">Grundlagen</a>).</p>
+
+<ul>
+	<li><span class="ui">Präfixe</span>: welche Präfixe des Providers eine Bind-Variable kennzeichnen, zum Beispiel <code>:</code>,
+		<code>@</code> und <code>$</code>.</li>
+	<li><span class="ui">Vor dem Ausführen nachfragen</span>: <span class="ui">Immer</span>, <span class="ui">Bei fehlenden
+		Variablen</span> (Standard) oder <span class="ui">Nie</span>. Wenn rqoon nachfragt, zeigt ein Dialog die Variablen des
+		Skripts und ihre Werte.</li>
+	<li><span class="ui">Aus Skript übernehmen</span> fügt die Variablen hinzu, die das ausgewählte Skript verwendet.</li>
+	<li><span class="ui">Exportieren...</span> und <span class="ui">Importieren...</span> speichern die Variablen als Skript aus
+		<code>/set</code>-Zeilen und lesen sie wieder ein. <span class="keys"><kbd>Strg</kbd>+<kbd>C</kbd></span> kopiert die ausgewählten Zeilen in derselben
+		Form.</li>
+</ul>
+
+<p>Das Protokoll zeigt die Werte, mit denen jede Anweisung ausgeführt wurde; die History behält die Anweisung so, wie sie
+geschrieben wurde.</p>
+
+<h2>Ausführungspläne</h2>
+
+<p><span class="menu">Abfrage › Ausführungsplan</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span>) fragt die Datenbank, wie sie die Anweisung an
+der Cursorposition oder jede markierte Anweisung ausführen würde, und zeigt den Plan als Baum in einem Tab
+<span class="ui">Plan n</span>. Die Anweisung wird nicht ausgeführt: Nichts wird geändert, keine Transaktion beginnt, und nichts
+kommt in die History. <span class="keys"><kbd>Strg</kbd>+<kbd>C</kbd></span> im Baum kopiert den Plan als eingerückten Text. Manche Provider können auch den
+tatsächlichen Plan einer ausgeführten Anweisung zeigen; siehe ihre Seiten unter <a href="providers.html">Provider</a>.</p>
+
+<div class="tip">
+	<p><a href="joey.html">Joey</a> kann Ihnen einen Fehler erklären oder einen Ausführungsplan analysieren.</p>
+</div>
+
+<h2 id="transactions">Transaktionen</h2>
+
+<p>Jeder Skript-Tab beginnt im Modus Auto-Commit. <span class="menu">Abfrage › Auto-Commit</span> schaltet den Tab auf manuelle
+Transaktionen; dann beenden <span class="menu">Abfrage › Commit</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) und
+<span class="menu">Abfrage › Rollback</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span>) die Transaktion. Im Modus Auto-Commit
+beginnt auch ein <code>BEGIN</code> im Skript eine Transaktion, die bis <code>COMMIT</code> oder <code>ROLLBACK</code> dauert.</p>
+
+<p>Die Statusleiste zeigt den Modus und, mit einem roten Punkt, die Anzahl der offenen Änderungen. Der Tab
+<span class="ui">Transaktionen</span> erscheint mit der ersten Änderung und listet jede Änderung mit Ergebnis und Zeit, Savepoints
+und eine Zeile für jedes Commit oder Rollback; bis zu einem Savepoint zurückgenommene Änderungen sind durchgestrichen.</p>
+
+<p>Schalten Sie zurück auf Auto-Commit, trennen Sie die Verbindung, verbinden Sie sich mit einer anderen oder schließen Sie einen
+Tab oder ein Fenster, während es offene Änderungen gibt, fragt rqoon, ob sie festgeschrieben werden sollen. Eine Transaktion ohne
+Änderungen wird ohne Rückfrage zurückgenommen.</p>
+			<div class="pager">
+				<a class="prev" href="editor.html"><small>Zurück</small>SQL-Editor</a>
+				<a class="next" href="explorer.html"><small>Weiter</small>Explorer</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

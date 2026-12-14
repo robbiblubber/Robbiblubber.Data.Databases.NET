@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>History and favorites – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/history.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/history.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/history.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html" class="current">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>History and favorites</h1>
+
+<p class="lead">rqoon remembers every statement you execute in the history of the connection, and keeps the statements you need
+often as favorites. Both can be inserted into the editor from their tabs or with a quick search at the cursor.</p>
+
+<h2>History</h2>
+
+<p>Every statement executed in a script tab is added to the history of its connection, with the time, the duration, the number of
+rows and, if it failed, the error. A script is recorded statement by statement; executing the same statement twice in a row gives
+one entry. Statements rqoon executes for the explorer, such as <span class="ui">Show Data</span>, are not recorded.</p>
+
+<p>All windows and tabs of a connection share its history, and so does the <a href="shell.html">rqoon Shell</a>. A window of
+another connection has its own history.</p>
+
+<p>The <span class="ui">History</span> tab (<span class="menu">View › History</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span>) lists the
+entries, newest first; failed statements are red.</p>
+
+<table>
+	<tr><th>To</th><th>Do this</th></tr>
+	<tr><td>Find a statement</td><td>Type into the filter above the list; case is ignored. <kbd>Down</kbd> or <kbd>Enter</kbd>
+		moves to the list, <kbd>Esc</kbd> clears the filter.</td></tr>
+	<tr><td>See the whole statement</td><td>Rest the mouse on an entry, or press <kbd>Space</kbd>: a preview with syntax colors
+		appears below the row.</td></tr>
+	<tr><td>Insert it into the editor</td><td>Double-click or <kbd>Enter</kbd>: the statement is inserted at the cursor of the
+		script tab selected last. Several selected entries are inserted oldest first.</td></tr>
+	<tr><td>Copy it</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>.</td></tr>
+	<tr><td>Keep it as a favorite</td><td><span class="ui">Add to Favorites...</span> in the context menu.</td></tr>
+	<tr><td>Remove entries</td><td><kbd>Del</kbd> deletes the selected entries; <span class="ui">Clear History...</span> deletes
+		all of them after asking.</td></tr>
+	<tr><td>Show new entries</td><td><kbd>F5</kbd> or <span class="menu">View › Refresh</span>.</td></tr>
+</table>
+
+<p>The same commands are in <span class="menu">Tools › History</span>. While the tab is selected, <kbd>F5</kbd> refreshes the list
+instead of executing.</p>
+
+<h3>Settings of the history</h3>
+
+<ul>
+	<li><span class="ui">History</span> in the connection editor (under <span class="ui">Advanced</span>) switches the history of
+		a connection <span class="ui">On</span>, <span class="ui">Off</span> or to <span class="ui">Encrypted</span>. An encrypted
+		history is only readable while its connection file is unlocked; see <a href="connections.html">Connections</a>.</li>
+	<li><span class="ui">Maximum entries per connection</span> on the page <span class="ui">Execution</span> of the
+		<a href="settings.html">settings</a> limits the history (10,000 by default; 0 for no limit).</li>
+</ul>
+
+<h2>Favorites</h2>
+
+<p>Favorites are statements or whole scripts you keep under a name. Each connection has its own favorites, shared by all its
+windows. They are kept independently of the history setting, and encrypted if the connection file is encrypted.</p>
+
+<p>To add a favorite:</p>
+
+<ul>
+	<li>In the editor, <span class="menu">Query › Add to Favorites...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span>) adds the statement at the
+		cursor, or the selected text. A dialog asks for an optional name and lets you change the statement first.</li>
+	<li>In the <span class="ui">Run Log</span> and in the <span class="ui">History</span>, <span class="ui">Add to Favorites...</span>
+		in the context menu adds the selected statements.</li>
+</ul>
+
+<p>A statement that is already a favorite is not added twice. The <span class="ui">Favorites</span> tab
+(<span class="menu">View › Favorites</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span>) lists them by name and works like the history: filter,
+preview, double-click or <kbd>Enter</kbd> to insert, <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> to copy, <kbd>Del</kbd> to delete.
+<span class="ui">Edit...</span> (<kbd>F2</kbd>) changes the name and the statement of a favorite.</p>
+
+<h2>Recall at the cursor</h2>
+
+<p>The quickest way to reuse a statement is <span class="menu">Query › Recall from History/Favorites...</span>
+(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span>) in the editor. A list opens at the cursor with the favorites (star) and the
+history (clock) that match what you have typed of the current statement, with a preview next to it.</p>
+
+<ul>
+	<li>Type to filter the list; the letters do not have to be consecutive, so <code>sel cust</code> finds
+		<code>SELECT * FROM customers</code>, and the name of a favorite is searched too.</li>
+	<li><kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> choose an entry.</li>
+	<li><kbd>Enter</kbd> or <kbd>Tab</kbd> replaces the current statement with the entry. One <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> undoes
+		it.</li>
+	<li><kbd>Esc</kbd> closes the list.</li>
+</ul>
+
+<p>A statement executed several times is listed once, and a favorite is not repeated in the history part. The list searches the
+latest 2,000 statements of the history.</p>
+			<div class="pager">
+				<a class="prev" href="explorer.html"><small>Previous</small>Explorer</a>
+				<a class="next" href="windows.html"><small>Next</small>Windows, tabs and sidebar</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

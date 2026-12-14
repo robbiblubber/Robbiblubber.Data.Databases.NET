@@ -1,0 +1,9 @@
+
+#meta																			// metadata section
+{
+	version = 2.0;																// installer version
+	type = repository;															// installer/file type
+}
+
+
+items = <InstallerKey>, <InstallerKey>, ...;									// list of installer keys

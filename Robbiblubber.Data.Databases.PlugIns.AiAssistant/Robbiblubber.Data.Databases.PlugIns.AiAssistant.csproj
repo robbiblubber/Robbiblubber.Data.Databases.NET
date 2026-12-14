@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsRidAgnostic>false</IsRidAgnostic>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.PlugIns.AiAssistant</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locale\databases.aiassistant.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="locale\databases.aiassistant.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\*.png" />
+  </ItemGroup>
+
+  <!-- The interfaces are provided by rqoon, so they are referenced but not copied next to the plug-in. The language model
+       libraries belong to the plug-in and are copied with their packages and runtimes (Copilot), because rqoon does not
+       reference them. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns\Robbiblubber.Data.Databases.PlugIns.csproj" Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Controls\Robbiblubber.Data.Databases.Controls.csproj" Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\..\Robbiblubber.Spellbook.NET\Robbiblubber.Spellbook.Controls\Robbiblubber.Spellbook.Controls.csproj" Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\..\Robbiblubber.Util.NET\Robbiblubber.Util.LanguageModels.Controls\Robbiblubber.Util.LanguageModels.Controls.csproj" />
+  </ItemGroup>
+
+</Project>

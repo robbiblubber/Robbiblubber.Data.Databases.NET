@@ -1,0 +1,45 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.odbc;
+    lang = de;
+    name = databases.odbc.de;
+    prefixes = odbc;
+    version = 1.0;
+}
+
+data
+{
+    command.switchdatabase = Zur Datenbank &wechseln…;
+    definition.routine = Der Treiber liefert den Rumpf von Routinen nicht.;
+    definition.view = View $NAME. Der Treiber liefert die Abfrage nicht.;
+    error.nosource = Wählen Sie eine Datenquelle oder einen Treiber.;
+    property.dbms = DBMS;
+    property.driver = Treiber;
+    property.remarks = Anmerkungen;
+    property.version = Version;
+    setting.attributes = Attribute;
+    setting.attributes.description = Weitere Attribute des Treibers\, ein Name=Wert pro Zeile\, zum Beispiel Server=localhost.;
+    setting.commandtimeout = Zeitlimit für Anweisungen (Sekunden);
+    setting.commandtimeout.description = 0 lässt Anweisungen ohne Limit laufen.;
+    setting.datasource = Datenquelle (DSN);
+    setting.datasource.description = Name einer Datenquelle des Benutzers oder des Systems. Leer\, um mit einem Treiber zu verbinden.;
+    setting.driver = Treiber;
+    setting.treatas = Behandeln als;
+    setting.treatas.description = auto erkennt die Datenbank beim Verbinden\, odbc verwendet nur allgemeine ODBC-Funktionen\, ein Provider-Schlüssel wie mariadb verwendet diesen Provider.;
+    setting.password = Kennwort;
+    setting.timeout = Zeitlimit für die Verbindung (Sekunden);
+    setting.username = Benutzer;
+    switch.accept = &Wechseln;
+    switch.error.guest = Die Datenbank kann hier nicht gewechselt werden\, solange ein anderer Provider mit der Verbindung arbeitet.;
+    switch.hint = Der Explorer und die Tabs des Fensters wechseln innerhalb ihrer Sitzungen zur Datenbank\, wenn der Treiber das kann. Tabs mit offener Transaktion wechseln\, wenn die Transaktion beendet ist. Ohne Speichern nutzt die Verbindung die Datenbank\, bis das Fenster geschlossen wird oder eine andere Verbindung nutzt.;
+    switch.nosave = Die Verbindung nennt keine Datenbank (Attribut Database oder Initial Catalog)\, daher kann der Wechsel nicht gespeichert werden.;
+    switch.page = Wechseln;
+    switch.question = Die Verbindung zur Datenbank $name wechseln?;
+    switch.running = Wechsel zu $name…;
+    switch.save = In der Verbindung &speichern;
+    switch.title = Zur Datenbank wechseln: $name;
+}

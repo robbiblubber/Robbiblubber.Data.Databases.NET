@@ -1,0 +1,33 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    command.description = Menulis GUID baru.;
+    command.syntax = Sintaks tidak valid. Gunakan: $syntax (jumlah dari 1 hingga $max);
+    menu.guid = &GUID;
+    menu.guid.copy = &Salin;
+    menu.guid.insert = &Sisipkan;
+    menu.unique = &String Unik;
+    menu.unique.copy = &Salin;
+    menu.unique.create = &Buat…;
+    menu.unique.insert = &Sisipkan;
+    message.copied = GUID baru telah disalin ke papan klip.;
+    message.uniquecopied = String unik telah disalin ke papan klip.;
+    window.close = Tutup;
+    window.copy = &Salin;
+    window.create = &Buat;
+    window.insert = &Sisipkan;
+    window.length = &Panjang:;
+    window.title = String Unik;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.guidsupport;
+    lang = id;
+    name = databases.guidsupport.en;
+    prefixes = dbguid;
+    version = 1.0;
+}

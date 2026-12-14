@@ -1,0 +1,88 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.csvsupport;
+    lang = en;
+    name = databases.csvsupport.en;
+    prefixes = dbcsv;
+    version = 1.0;
+}
+
+data
+{
+    delimiter.comma = Comma (\,);
+    delimiter.semicolon = Semicolon (\;);
+    delimiter.tab = Tab;
+    encoding.ansi = ANSI ($CODEPAGE);
+    encoding.utf8 = UTF-8 without BOM;
+    encoding.utf8bom = UTF-8 with BOM;
+    error.nofile = Please enter a file name.;
+    error.read = The data could not be read: $MESSAGE;
+    error.write = The file could not be written: $MESSAGE;
+    import.askcommit = The imported rows have not been committed yet. Do you want to commit them?;
+    import.assign = &Assign Columns:;
+    import.automatic = Automatic;
+    import.byname = By Name;
+    import.byposition = By Position;
+    import.cancelled = The import has been cancelled\; no rows have been imported.;
+    import.cancelledcommitted = The import has been cancelled\; $ROWS rows had been committed before.;
+    import.column = Column $N;
+    import.commit = C&ommit Every;
+    import.commitfailed = The rows could not be committed: $MESSAGE;
+    import.commitrows = Rows;
+    import.committed = $ROWS rows had been committed before and stay imported.;
+    import.docommit = Comm&it;
+    import.done = $ROWS rows have been imported into $NAME.;
+    import.dorollback = Roll&back;
+    import.error = The file could not be imported: $MESSAGE;
+    import.explicit = E&xplicit Commit;
+    import.failed = Line $LINE: $MESSAGE;
+    import.filecolumn = File Column;
+    import.import = &Import;
+    import.importing = Importing…;
+    import.info = $COLUMNS columns\, delimiter $DELIMITER\, encoding $ENCODING;
+    import.invalid = Line $LINE\, column $COLUMN: "$VALUE" is not a valid value.;
+    import.mapping = Colu&mns:;
+    import.nocolumn = Please assign a column of the file to at least one column of the table.;
+    import.nofile = Please choose a CSV file that can be read.;
+    import.none = (None);
+    import.pending = $ROWS rows have been imported but not committed yet.;
+    import.preview = &Preview:;
+    import.progress = $ROWS rows imported…;
+    import.rolledback = No rows have been imported.;
+    import.rollbackfailed = The import into $NAME could not be rolled back: $MESSAGE;
+    import.rolledbackexplicit = The import into $NAME has been rolled back.;
+    import.tablecolumn = Table Column;
+    import.title = Import CSV into $NAME;
+    import.unreadable = The file cannot be read: $MESSAGE;
+    import.utf8 = UTF-8;
+    menu.export = &CSV…;
+    menu.exportresult = &Export to CSV…;
+    menu.import = &CSV…;
+    menu.importtable = &Import CSV…;
+    message.cancelled = The export has been cancelled.;
+    message.exported = $ROWS rows have been exported to $FILE.;
+    quoting.all = All Values;
+    quoting.asneeded = As Needed;
+    quoting.texts = All Texts;
+    window.cancel = Cancel;
+    window.columnnames = &Column Names in First Row;
+    window.delimiter = &Delimiter:;
+    window.encoding = E&ncoding:;
+    window.export = &Export;
+    window.exporting = Exporting…;
+    window.file = &File:;
+    window.filter = CSV Files (*.csv)|*.csv|Text Files (*.txt)|*.txt|All Files (*.*)|*.*;
+    window.info = $ROWS rows\, $COLUMNS columns;
+    window.infoall = All rows of $NAME are read from the database.;
+    window.morerows = The query has more rows\; only the rows that have been read are exported.;
+    window.progress = $ROWS rows exported…;
+    window.quoting = &Quotes:;
+    window.regional = &Regional Number Format;
+    window.replace = $FILE exists already. Do you want to replace it?;
+    window.title = Export Result to CSV;
+    window.titleitem = Export $NAME to CSV;
+}

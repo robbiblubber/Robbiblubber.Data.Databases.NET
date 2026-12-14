@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Menjalankan dan hasil – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/running.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/running.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/running.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html" class="current">Menjalankan dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah samping</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Menjalankan dan hasil</h1>
+
+<p class="lead">Halaman ini menjelaskan cara rqoon menjalankan skrip dan menampilkan hasilnya. Halaman ini juga membahas cara mengedit data di tabel hasil dan di editor tabel, serta cara kerja variabel bind, rencana eksekusi, dan transaksi.</p>
+
+<h2>Menjalankan</h2>
+
+<table>
+	<tr><th>Perintah</th><th>Pintasan</th><th>Menjalankan</th></tr>
+	<tr><td><span class="menu">Query › Execute</span></td><td><kbd>F5</kbd></td><td>Teks yang dipilih, atau seluruh skrip jika tidak ada teks yang dipilih.</td></tr>
+	<tr><td><span class="menu">Query › Execute Statement</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td><td>Pernyataan pada posisi kursor.</td></tr>
+	<tr><td><span class="menu">Query › Explain</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span></td><td>Tidak menjalankan apa pun: menampilkan rencana eksekusi dari pernyataan pada posisi kursor atau dari pernyataan yang dipilih (lihat di bawah).</td></tr>
+	<tr><td><span class="menu">Query › Cancel</span></td><td><span class="keys"><kbd>Shift</kbd>+<kbd>F5</kbd></span></td><td>Membatalkan skrip yang sedang berjalan.</td></tr>
+</table>
+
+<p>Selama skrip berjalan, bilah status menampilkan hitungan detik. Setelah selesai, bilah status menampilkan jumlah pernyataan yang dieksekusi, jumlah yang gagal, dan lama eksekusi. Fokus tetap berada di editor sehingga Anda dapat terus mengetik. Setiap tab skrip dijalankan pada koneksinya sendiri, jadi Anda dapat memulai skrip di tab lain saat sebuah skrip masih berjalan.</p>
+
+<ul>
+	<li><span class="menu">Query › Stop on Error</span> (aktif secara default) menghentikan skrip pada kesalahan pertama dan menempatkan kursor di awal pernyataan yang gagal. Jika opsi ini dinonaktifkan, skrip dilanjutkan ke pernyataan berikutnya.</li>
+	<li>Jika jendela sedang tidak terhubung, rqoon menanyakan apakah Anda ingin terhubung terlebih dahulu, atau langsung terhubung tanpa bertanya jika opsi
+		<span class="ui">Reconnect automatically on execute</span> diaktifkan.</li>
+	<li>Setelah pernyataan yang mengubah struktur database (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>), explorer disegarkan, termasuk di jendela lain yang menggunakan koneksi yang sama.</li>
+	<li>Pernyataan yang telah dijalankan ditambahkan ke <a href="history.html">riwayat</a>.</li>
+</ul>
+
+<h2>Hasil</h2>
+
+<p>Hasil dari tab skrip yang dipilih ditampilkan dalam tab di bawah editor:</p>
+
+<table>
+	<tr><th>Tab</th><th>Isi</th></tr>
+	<tr><td>Tabel hasil</td><td>Satu tab untuk setiap pernyataan yang mengembalikan data, dengan nama tabelnya (<code>customers</code>) atau
+		<span class="ui">Result n</span>. Tooltip pada header kolom menampilkan tipe datanya.</td></tr>
+	<tr><td><span class="ui">Output</span></td><td>Setiap pernyataan beserta hasilnya dalam bentuk teks, seperti di
+		<a href="shell.html">rqoon Shell</a>.</td></tr>
+	<tr><td><span class="ui">Run Log</span></td><td>Satu baris untuk setiap pernyataan beserta hasilnya (<code>2 rows</code>,
+		<code>1 row affected</code>, error), waktu, dan variabel bind yang digunakan saat pernyataan dijalankan. Klik dua kali sebuah baris untuk memilih pernyataan tersebut di editor.</td></tr>
+	<tr><td><span class="ui">Transaction Log</span></td><td>Perubahan pada transaksi yang sedang terbuka; lihat
+		<a href="#transactions">Transaksi</a>.</td></tr>
+	<tr><td>Definition</td><td>Definisi (DDL) dari item yang dipilih di explorer; lihat
+		<a href="explorer.html">Explorer</a>.</td></tr>
+	<tr><td>Plans</td><td><span class="ui">Plan n</span>: rencana eksekusi dari <span class="menu">Query › Explain</span>.</td></tr>
+</table>
+
+<p>Secara default, tabel hasil menampilkan paling banyak 1.000 baris; jika batas ini tercapai, run log akan menampilkan <code>(more available)</code>. Anda dapat mengubah batas tersebut di <a href="settings.html">pengaturan</a> (nilai 0 menampilkan semua baris). Pilih sel, lalu tekan <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> untuk menyalinnya dengan pemisah tab, misalnya untuk ditempelkan ke Excel.</p>
+
+<h3>Menyematkan dan menutup</h3>
+
+<p>Setiap tab hasil memiliki ikon pin dan tanda silang di header-nya. Eksekusi berikutnya menggantikan tabel hasil dan rencana eksekusi di tab tersebut;
+<strong>tab yang disematkan</strong> tetap dipertahankan, dengan waktu eksekusinya ditampilkan pada judul. Sematkan tab dengan ikon pin, menu konteksnya, atau
+<span class="menu">View › Pin Result</span>. Tutup tab dengan tanda silang, klik tengah, atau
+<span class="menu">View › Close Result</span>. <span class="menu">View › Output</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>5</kbd></span>),
+<span class="menu">View › Run Log</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>6</kbd></span>) dan <span class="menu">View › Transaction Log</span>
+(<span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span>) akan membuka kembali tab yang sudah ditutup.</p>
+
+<p>Tab yang ditampilkan di depan setelah eksekusi ditentukan oleh opsi <span class="ui">Show after execution</span> di pengaturan. Secara default, rqoon tetap menampilkan <span class="ui">Output</span> atau <span class="ui">Run Log</span> di depan jika salah satunya sudah tampil sebelumnya. Jika tidak, rqoon menampilkan tabel pertama, atau run log jika tidak ada data atau terjadi error.</p>
+
+<h2>Mengedit data</h2>
+
+<p>Hasil dari satu tabel yang menyertakan kuncinya dapat diedit langsung. Ikon pensil di header tab menunjukkan apakah hasil tersebut dapat diedit. Jika tidak, tooltip pada ikon menjelaskan alasannya (misalnya hasil berasal dari view, berupa ekspresi, atau tidak memiliki kolom kunci).</p>
+
+<ol class="steps">
+	<li>Mulai mengedit dengan <kbd>F2</kbd>, klik ganda, ikon pensil, atau <span class="menu">Data › Edit Data</span>.</li>
+	<li>Ubah isi sel dengan mengetik; <kbd>Esc</kbd> membatalkan perubahan pada sel. Sel yang diubah berwarna kuning. <kbd>Ins</kbd>
+		(<span class="menu">Data › Add Row</span>) menambahkan baris (berwarna hijau), <kbd>Del</kbd> (<span class="menu">Data › Delete Rows</span>) menandai baris dari sel yang dipilih sebagai dihapus, <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> mengatur sel yang dipilih menjadi NULL,
+		<span class="menu">Data › Revert</span> membatalkan perubahan pada sel atau baris yang dipilih.</li>
+	<li>Terapkan perubahan dengan <span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> (<span class="menu">Data › Apply Changes</span>), atau buang perubahan dengan
+		<span class="menu">Data › Discard Changes</span>.</li>
+</ol>
+
+<p>Nilai yang tidak sesuai dengan kolom akan memunculkan pesan di bawah sel. <span class="menu">Data › Show SQL...</span> menampilkan pernyataan yang akan dieksekusi dan dapat menyalinnya ke editor. Saat perubahan diterapkan, pernyataan tersebut dieksekusi dalam sesi tab skrip. Pada mode transaksi manual, perubahan tetap belum di-commit sampai Anda melakukan commit. Anda juga dapat menempelkan beberapa sel yang disalin dari Excel atau tabel lain.</p>
+
+<p>Sebelum mengubah atau menghapus baris, rqoon memeriksa apakah baris tersebut sudah diubah oleh pengguna lain sejak dibaca. Jika sudah, Anda dapat memilih: <span class="ui">Overwrite</span> tetap menerapkan perubahan Anda, <span class="ui">Reload</span> membatalkan perubahan Anda dan menampilkan nilai terbaru.</p>
+
+<h3>Nilai panjang dan file</h3>
+
+<p><span class="menu">Data › Edit Value...</span> (<span class="keys"><kbd>Shift</kbd>+<kbd>F2</kbd></span>) membuka sel di jendela tersendiri, lengkap dengan jeda baris, pembungkusan teks (word wrap), dan jumlah karakter; nilai biner ditampilkan sebagai digit heksadesimal. Jika tidak untuk mengedit, gunakan
+<span class="menu">View Value...</span> yang bersifat hanya-baca. <span class="menu">Data › Load from File...</span> dan
+<span class="menu">Save to File...</span> membaca nilai dari file atau menulisnya ke file, misalnya gambar pada kolom blob.</p>
+
+<h3>Editor tabel</h3>
+
+<p><span class="ui">Edit Data...</span> di menu konteks tabel pada explorer, atau <span class="menu">Data › Edit
+Table...</span>, membuka tabel di jendela tersendiri yang langsung dapat diedit. <span class="ui">Filter</span> berisi kondisi dari klausa <code>WHERE</code> WHERE, <span class="ui">Order by</span> urutan pengurutan (mengeklik header kolom juga akan mengurutkan data),
+<span class="ui">Limit</span> jumlah maksimum baris; <kbd>Enter</kbd> atau <kbd>F5</kbd> membaca baris data. Editor tabel memiliki koneksi sendiri dan mode transaksi sendiri, lengkap dengan <span class="ui">Commit</span> dan <span class="ui">Rollback</span>. Fitur Temukan dan ganti juga berfungsi pada sel-selnya.</p>
+
+<h2 id="bind">Variabel bind</h2>
+
+<p>Tab <span class="ui">Variabel Bind</span> tab (<span class="menu">View › Bind Variables</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span>) menampilkan bind variable di jendela beserta nama, tipe, dan nilainya. Anda dapat mengeditnya di tab tersebut atau menetapkannya dengan <code>/set</code> di dalam skrip (lihat <a href="concepts.html">Basics</a>).</p>
+
+<ul>
+	<li><span class="ui">Prefixes</span>: prefiks provider yang menandai bind variable, misalnya <code>:</code>,
+		<code>@</code> dan <code>$</code>.</li>
+	<li><span class="ui">Ask Before Executing</span>: <span class="ui">Always</span>, <span class="ui">When Variables Are
+		Missing</span> (default), atau <span class="ui">Never</span>. Jika rqoon meminta konfirmasi, sebuah dialog menampilkan variabel dalam skrip beserta nilainya.</li>
+	<li><span class="ui">Add from Script</span> menambahkan variabel yang digunakan oleh skrip yang dipilih.</li>
+	<li><span class="ui">Export...</span> dan <span class="ui">Import...</span> menyimpan variabel sebagai skrip berisi baris
+		<code>/set</code> dan membacanya kembali. <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> menyalin baris yang dipilih dalam format yang sama.</li>
+</ul>
+
+<p>Log eksekusi menampilkan nilai yang digunakan untuk menjalankan setiap pernyataan, sedangkan riwayat menyimpan pernyataan apa adanya sesuai penulisannya.</p>
+
+<h2>Rencana eksekusi</h2>
+
+<p><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) meminta database menjelaskan bagaimana pernyataan pada posisi kursor, atau setiap pernyataan yang dipilih, akan dijalankan, lalu menampilkan rencananya sebagai pohon di tab <span class="ui">Plan n</span>. Pernyataan tidak dijalankan: tidak ada yang berubah, tidak ada transaksi yang dimulai, dan tidak ada yang ditambahkan ke riwayat. <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> di dalam pohon menyalin rencana sebagai teks berindentasi. Beberapa provider juga dapat menampilkan rencana aktual dari pernyataan yang telah dijalankan; lihat halaman provider terkait di bagian <a href="providers.html">Providers</a>.</p>
+
+<div class="tip">
+	<p><a href="joey.html">Joey</a> dapat menjelaskan error atau menganalisis rencana eksekusi untuk Anda.</p>
+</div>
+
+<h2 id="transactions">Transactions</h2>
+
+<p>Setiap tab skrip dimulai dalam mode auto-commit. <span class="menu">Query › Auto-Commit</span> mengubah tab ke mode transaksi manual. Setelah itu, <span class="menu">Query › Commit</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) dan
+<span class="menu">Query › Rollback</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span>) mengakhiri transaksi. Dalam mode auto-commit,
+<code>BEGIN</code> di dalam skrip juga memulai transaksi yang berlangsung hingga <code>COMMIT</code> atau <code>ROLLBACK</code>.</p>
+
+<p>Bilah status menampilkan mode yang aktif dan, dengan titik merah, jumlah perubahan yang belum di-commit. Tab
+<span class="ui">Transaction Log</span> muncul saat perubahan pertama dibuat. Tab ini mencantumkan setiap perubahan beserta hasil dan waktunya, savepoint, serta satu baris untuk setiap commit atau rollback. Perubahan yang di-rollback ke savepoint ditampilkan dengan coretan.</p>
+
+<p>Jika Anda kembali ke mode auto-commit, memutuskan koneksi, beralih ke koneksi lain, atau menutup tab atau jendela saat masih ada perubahan yang belum di-commit, rqoon akan menanyakan apakah perubahan tersebut akan di-commit. Transaksi tanpa perubahan di-rollback tanpa konfirmasi.</p>
+			<div class="pager">
+				<a class="prev" href="editor.html"><small>Sebelumnya</small>Editor SQL</a>
+				<a class="next" href="explorer.html"><small>Berikutnya</small>Explorer</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.H2</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="functions\h2.functions" LogicalName="h2.functions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Core\Robbiblubber.Data.Databases.Core.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Remote\Robbiblubber.Data.Databases.Remote.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locale\databases.h2.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="locale\databases.h2.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="h2.provider">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

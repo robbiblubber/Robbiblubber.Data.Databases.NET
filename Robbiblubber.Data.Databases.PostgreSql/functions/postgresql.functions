@@ -1,0 +1,308 @@
+﻿# Signatures of the PostgreSQL built-in functions (https://www.postgresql.org/docs/current/functions.html).
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+
+# conditional
+
+coalesce(value, more...) -> ANY | Returns the first argument that is not NULL.
+nullif(value1, value2) -> ANY | Returns NULL if value1 equals value2, otherwise value1.
+greatest(value, more...) -> ANY | Returns the largest of the values, ignoring NULL.
+least(value, more...) -> ANY | Returns the smallest of the values, ignoring NULL.
+
+# math
+
+abs(x) -> NUMERIC | Returns the absolute value.
+cbrt(x) -> DOUBLE PRECISION | Returns the cube root.
+ceil(x) -> NUMERIC | Returns the nearest integer greater than or equal to x.
+ceiling(x) -> NUMERIC | Returns the nearest integer greater than or equal to x.
+degrees(radians) -> DOUBLE PRECISION | Converts radians to degrees.
+div(y, x) -> NUMERIC | Returns the integer quotient of y / x, truncated towards zero.
+exp(x) -> NUMERIC | Returns e raised to the power of x.
+factorial(n) -> NUMERIC | Returns the factorial of n.
+floor(x) -> NUMERIC | Returns the nearest integer less than or equal to x.
+gcd(a, b) -> INTEGER | Returns the greatest common divisor.
+lcm(a, b) -> INTEGER | Returns the least common multiple.
+ln(x) -> NUMERIC | Returns the natural logarithm.
+log(x) -> NUMERIC | Returns the base 10 logarithm.
+log(b, x) -> NUMERIC | Returns the logarithm of x to base b.
+log10(x) -> NUMERIC | Returns the base 10 logarithm.
+mod(y, x) -> NUMERIC | Returns the remainder of y / x.
+pi() -> DOUBLE PRECISION | Returns the value of pi.
+power(a, b) -> NUMERIC | Returns a raised to the power of b.
+radians(degrees) -> DOUBLE PRECISION | Converts degrees to radians.
+random() -> DOUBLE PRECISION | Returns a random value in the range 0.0 <= x < 1.0.
+random(min, max) -> NUMERIC | Returns a random value in the range min <= x <= max (PostgreSQL 17).
+round(x) -> NUMERIC | Rounds to the nearest integer.
+round(x, digits) -> NUMERIC | Rounds to the number of decimal places.
+scale(x) -> INTEGER | Returns the number of decimal digits in the fractional part.
+sign(x) -> NUMERIC | Returns -1, 0 or +1.
+sqrt(x) -> NUMERIC | Returns the square root.
+trunc(x) -> NUMERIC | Truncates towards zero.
+trunc(x, digits) -> NUMERIC | Truncates to the number of decimal places.
+width_bucket(operand, low, high, count) -> INTEGER | Returns the bucket of the operand in a histogram of count buckets between low and high.
+acos(x) -> DOUBLE PRECISION | Returns the inverse cosine, in radians.
+asin(x) -> DOUBLE PRECISION | Returns the inverse sine, in radians.
+atan(x) -> DOUBLE PRECISION | Returns the inverse tangent, in radians.
+atan2(y, x) -> DOUBLE PRECISION | Returns the inverse tangent of y / x, in radians.
+cos(x) -> DOUBLE PRECISION | Returns the cosine of x in radians.
+cot(x) -> DOUBLE PRECISION | Returns the cotangent of x in radians.
+sin(x) -> DOUBLE PRECISION | Returns the sine of x in radians.
+tan(x) -> DOUBLE PRECISION | Returns the tangent of x in radians.
+
+# strings
+
+ascii(text) -> INTEGER | Returns the code of the first character.
+btrim(text) -> TEXT | Removes spaces from the start and end.
+btrim(text, characters) -> TEXT | Removes the characters from the start and end.
+char_length(text) -> INTEGER | Returns the number of characters.
+character_length(text) -> INTEGER | Returns the number of characters.
+chr(code) -> TEXT | Returns the character with the code.
+concat(value, more...) -> TEXT | Concatenates the text of the values, ignoring NULL.
+concat_ws(separator, value, more...) -> TEXT | Concatenates the values with the separator, ignoring NULL.
+format(format, value...) -> TEXT | Formats the values like sprintf: %s text, %I identifier, %L literal.
+initcap(text) -> TEXT | Converts the first letter of each word to upper case, the rest to lower case.
+left(text, n) -> TEXT | Returns the first n characters; negative n all but the last |n|.
+length(text) -> INTEGER | Returns the number of characters.
+lower(text) -> TEXT | Converts to lower case.
+lpad(text, length) -> TEXT | Pads with spaces on the left to the length.
+lpad(text, length, fill) -> TEXT | Pads with the fill text on the left to the length.
+ltrim(text) -> TEXT | Removes spaces from the start.
+ltrim(text, characters) -> TEXT | Removes the characters from the start.
+md5(text) -> TEXT | Returns the MD5 hash as hexadecimal text.
+octet_length(text) -> INTEGER | Returns the number of bytes.
+overlay(text PLACING replacement FROM start FOR count) -> TEXT | Replaces count characters from start with the replacement.
+position(substring IN text) -> INTEGER | Returns the position of the substring, 0 if it is not found.
+quote_ident(text) -> TEXT | Quotes the text as identifier if needed.
+quote_literal(value) -> TEXT | Quotes the value as string literal; NULL returns NULL.
+quote_nullable(value) -> TEXT | Quotes the value as string literal; NULL returns the text NULL.
+regexp_count(text, pattern) -> INTEGER | Returns the number of matches of the regular expression.
+regexp_instr(text, pattern) -> INTEGER | Returns the position of the first match of the regular expression.
+regexp_like(text, pattern) -> BOOLEAN | Returns TRUE if the regular expression matches.
+regexp_match(text, pattern) -> TEXT[] | Returns the captured substrings of the first match.
+regexp_match(text, pattern, flags) -> TEXT[] | Returns the captured substrings of the first match.
+regexp_matches(text, pattern, flags) -> SETOF TEXT[] | Returns the captured substrings of each match (flag g for all matches).
+regexp_replace(text, pattern, replacement) -> TEXT | Replaces the first match of the regular expression.
+regexp_replace(text, pattern, replacement, flags) -> TEXT | Replaces the matches of the regular expression (flag g for all).
+regexp_split_to_array(text, pattern) -> TEXT[] | Splits the text at the matches of the regular expression.
+regexp_split_to_table(text, pattern) -> SETOF TEXT | Splits the text at the matches of the regular expression into rows.
+regexp_substr(text, pattern) -> TEXT | Returns the first match of the regular expression.
+repeat(text, n) -> TEXT | Repeats the text n times.
+replace(text, from, to) -> TEXT | Replaces all occurrences of from with to.
+reverse(text) -> TEXT | Reverses the characters.
+right(text, n) -> TEXT | Returns the last n characters; negative n all but the first |n|.
+rpad(text, length) -> TEXT | Pads with spaces on the right to the length.
+rpad(text, length, fill) -> TEXT | Pads with the fill text on the right to the length.
+rtrim(text) -> TEXT | Removes spaces from the end.
+rtrim(text, characters) -> TEXT | Removes the characters from the end.
+split_part(text, delimiter, n) -> TEXT | Returns the n-th field of the text split at the delimiter; negative n counts from the end.
+starts_with(text, prefix) -> BOOLEAN | Returns TRUE if the text starts with the prefix.
+string_to_array(text, delimiter) -> TEXT[] | Splits the text at the delimiter.
+string_to_array(text, delimiter, null) -> TEXT[] | Splits the text at the delimiter; fields equal to null become NULL.
+string_to_table(text, delimiter) -> SETOF TEXT | Splits the text at the delimiter into rows.
+strpos(text, substring) -> INTEGER | Returns the position of the substring, 0 if it is not found.
+substr(text, start) -> TEXT | Returns the characters from start.
+substr(text, start, count) -> TEXT | Returns count characters from start.
+substring(text FROM start FOR count) -> TEXT | Returns count characters from start, or the match of a pattern.
+to_hex(n) -> TEXT | Returns the number as hexadecimal text.
+translate(text, from, to) -> TEXT | Replaces each character of from with the character of to at the same position.
+trim(both characters FROM text) -> TEXT | Removes the characters (spaces if none are given) from the start (LEADING), end (TRAILING) or both.
+unistr(text) -> TEXT | Evaluates Unicode escapes like \0041.
+upper(text) -> TEXT | Converts to upper case.
+
+# binary
+
+decode(text, format) -> BYTEA | Decodes text in the format base64, escape or hex.
+encode(bytes, format) -> TEXT | Encodes bytes in the format base64, escape or hex.
+get_byte(bytes, n) -> INTEGER | Returns the n-th byte, counted from 0.
+sha256(bytes) -> BYTEA | Returns the SHA-256 hash.
+sha512(bytes) -> BYTEA | Returns the SHA-512 hash.
+
+# formatting
+
+to_char(value, format) -> TEXT | Formats a number, date or time with the format, for example 'YYYY-MM-DD' or '999D99'.
+to_date(text, format) -> DATE | Converts text in the format to a date.
+to_number(text, format) -> NUMERIC | Converts text in the format to a number.
+to_timestamp(text, format) -> TIMESTAMP WITH TIME ZONE | Converts text in the format to a time stamp.
+to_timestamp(seconds) -> TIMESTAMP WITH TIME ZONE | Converts Unix seconds to a time stamp.
+
+# date and time
+
+age(timestamp) -> INTERVAL | Returns the interval from the time stamp to midnight today.
+age(timestamp, timestamp) -> INTERVAL | Returns the interval between the time stamps, in years, months and days.
+clock_timestamp() -> TIMESTAMP WITH TIME ZONE | Returns the current time, changing during a statement.
+date_add(timestamp, interval) -> TIMESTAMP WITH TIME ZONE | Adds the interval (PostgreSQL 16).
+date_bin(stride, source, origin) -> TIMESTAMP | Truncates the time stamp to the start of its bin of the stride from the origin.
+date_part(field, source) -> DOUBLE PRECISION | Returns a field of a date, time or interval, for example 'year'.
+date_subtract(timestamp, interval) -> TIMESTAMP WITH TIME ZONE | Subtracts the interval (PostgreSQL 16).
+date_trunc(field, source) -> TIMESTAMP | Truncates to the precision of the field, for example 'month'.
+date_trunc(field, source, zone) -> TIMESTAMP WITH TIME ZONE | Truncates to the precision of the field in the time zone.
+extract(field FROM source) -> NUMERIC | Returns a field of a date, time or interval, for example YEAR or EPOCH.
+isfinite(value) -> BOOLEAN | Returns FALSE for +/-infinity.
+justify_days(interval) -> INTERVAL | Converts 30-day periods to months.
+justify_hours(interval) -> INTERVAL | Converts 24-hour periods to days.
+justify_interval(interval) -> INTERVAL | Converts days and hours like justify_days and justify_hours.
+make_date(year, month, day) -> DATE | Creates a date.
+make_interval(years, months, weeks, days, hours, mins, secs) -> INTERVAL | Creates an interval; all arguments are optional and named.
+make_time(hour, min, sec) -> TIME | Creates a time of day.
+make_timestamp(year, month, day, hour, min, sec) -> TIMESTAMP | Creates a time stamp.
+make_timestamptz(year, month, day, hour, min, sec) -> TIMESTAMP WITH TIME ZONE | Creates a time stamp in the current time zone.
+make_timestamptz(year, month, day, hour, min, sec, timezone) -> TIMESTAMP WITH TIME ZONE | Creates a time stamp in the time zone.
+now() -> TIMESTAMP WITH TIME ZONE | Returns the start time of the transaction.
+statement_timestamp() -> TIMESTAMP WITH TIME ZONE | Returns the start time of the statement.
+timeofday() -> TEXT | Returns the current time as text.
+transaction_timestamp() -> TIMESTAMP WITH TIME ZONE | Returns the start time of the transaction.
+pg_sleep(seconds) -> VOID | Waits for the number of seconds.
+
+# json
+
+array_to_json(array) -> JSON | Converts an array to a JSON array.
+json_agg(value) -> JSON | Collects the values in a JSON array.
+json_build_array(value...) -> JSON | Builds a JSON array of the values.
+json_build_object(key, value, more...) -> JSON | Builds a JSON object of alternating keys and values.
+json_each(json) -> SETOF RECORD | Returns the keys and values of the top-level object as rows.
+json_object_agg(key, value) -> JSON | Collects keys and values in a JSON object.
+json_typeof(json) -> TEXT | Returns the type of the value: object, array, string, number, boolean or null.
+jsonb_agg(value) -> JSONB | Collects the values in a JSONB array.
+jsonb_array_elements(json) -> SETOF JSONB | Returns the elements of the top-level array as rows.
+jsonb_array_elements_text(json) -> SETOF TEXT | Returns the elements of the top-level array as text rows.
+jsonb_array_length(json) -> INTEGER | Returns the number of elements of the top-level array.
+jsonb_build_array(value...) -> JSONB | Builds a JSONB array of the values.
+jsonb_build_object(key, value, more...) -> JSONB | Builds a JSONB object of alternating keys and values.
+jsonb_each(json) -> SETOF RECORD | Returns the keys and values of the top-level object as rows.
+jsonb_each_text(json) -> SETOF RECORD | Returns the keys and text values of the top-level object as rows.
+jsonb_extract_path(json, key...) -> JSONB | Returns the value at the path, like #>.
+jsonb_extract_path_text(json, key...) -> TEXT | Returns the value at the path as text, like #>>.
+jsonb_insert(target, path, value) -> JSONB | Inserts the value at the path.
+jsonb_object_agg(key, value) -> JSONB | Collects keys and values in a JSONB object.
+jsonb_object_keys(json) -> SETOF TEXT | Returns the keys of the top-level object as rows.
+jsonb_path_exists(target, path) -> BOOLEAN | Returns TRUE if the JSON path returns an item.
+jsonb_path_query(target, path) -> SETOF JSONB | Returns the items of the JSON path as rows.
+jsonb_path_query_first(target, path) -> JSONB | Returns the first item of the JSON path.
+jsonb_pretty(json) -> TEXT | Formats the value with indentation.
+jsonb_set(target, path, value) -> JSONB | Replaces the value at the path.
+jsonb_set(target, path, value, create) -> JSONB | Replaces the value at the path; create adds it if it is missing.
+jsonb_strip_nulls(json) -> JSONB | Removes object fields with null values.
+jsonb_typeof(json) -> TEXT | Returns the type of the value: object, array, string, number, boolean or null.
+row_to_json(record) -> JSON | Converts a row to a JSON object.
+to_json(value) -> JSON | Converts a value to JSON.
+to_jsonb(value) -> JSONB | Converts a value to JSONB.
+
+# arrays
+
+array_agg(value) -> ARRAY | Collects the values in an array.
+array_append(array, value) -> ARRAY | Appends the value.
+array_cat(array1, array2) -> ARRAY | Concatenates the arrays.
+array_dims(array) -> TEXT | Returns the dimensions as text, for example [1:3].
+array_length(array, dimension) -> INTEGER | Returns the length of the dimension.
+array_lower(array, dimension) -> INTEGER | Returns the lower bound of the dimension.
+array_position(array, value) -> INTEGER | Returns the position of the first occurrence of the value.
+array_positions(array, value) -> INTEGER[] | Returns the positions of all occurrences of the value.
+array_prepend(value, array) -> ARRAY | Prepends the value.
+array_remove(array, value) -> ARRAY | Removes all elements equal to the value.
+array_replace(array, from, to) -> ARRAY | Replaces all elements equal to from with to.
+array_to_string(array, delimiter) -> TEXT | Concatenates the elements with the delimiter, ignoring NULL.
+array_to_string(array, delimiter, null) -> TEXT | Concatenates the elements with the delimiter; NULL elements become null.
+array_upper(array, dimension) -> INTEGER | Returns the upper bound of the dimension.
+cardinality(array) -> INTEGER | Returns the number of elements.
+generate_series(start, stop) -> SETOF ANY | Returns the values from start to stop as rows.
+generate_series(start, stop, step) -> SETOF ANY | Returns the values from start to stop by step as rows.
+generate_subscripts(array, dimension) -> SETOF INTEGER | Returns the subscripts of the dimension as rows.
+unnest(array, more...) -> SETOF ANY | Returns the elements as rows.
+
+# aggregates
+
+avg(value) -> NUMERIC | Returns the average of the values that are not NULL.
+bit_and(value) -> ANY | Returns the bitwise AND of the values.
+bit_or(value) -> ANY | Returns the bitwise OR of the values.
+bool_and(value) -> BOOLEAN | Returns TRUE if all values are TRUE.
+bool_or(value) -> BOOLEAN | Returns TRUE if any value is TRUE.
+count(*) -> BIGINT | Returns the number of rows, or of the values that are not NULL.
+every(value) -> BOOLEAN | Returns TRUE if all values are TRUE.
+max(value) -> ANY | Returns the largest value.
+min(value) -> ANY | Returns the smallest value.
+mode(value) -> ANY | Used as mode() WITHIN GROUP (ORDER BY value). Returns the most frequent value.
+percentile_cont(fraction) -> DOUBLE PRECISION | Used as percentile_cont(fraction) WITHIN GROUP (ORDER BY value). Returns the continuous percentile, interpolated.
+percentile_disc(fraction) -> ANY | Used as percentile_disc(fraction) WITHIN GROUP (ORDER BY value). Returns the first value whose position is at or above the fraction.
+stddev(value) -> NUMERIC | Returns the sample standard deviation.
+string_agg(value, delimiter) -> TEXT | Concatenates the values with the delimiter.
+sum(value) -> NUMERIC | Returns the sum of the values that are not NULL.
+variance(value) -> NUMERIC | Returns the sample variance.
+
+# window functions
+
+cume_dist() -> DOUBLE PRECISION | Returns the cumulative distribution of the row.
+dense_rank() -> BIGINT | Returns the rank of the row without gaps.
+first_value(value) -> ANY | Returns the value of the first row of the window frame.
+lag(value) -> ANY | Returns the value of the row before.
+lag(value, offset, default) -> ANY | Returns the value of the row offset rows before, or the default.
+last_value(value) -> ANY | Returns the value of the last row of the window frame.
+lead(value) -> ANY | Returns the value of the row after.
+lead(value, offset, default) -> ANY | Returns the value of the row offset rows after, or the default.
+nth_value(value, n) -> ANY | Returns the value of the n-th row of the window frame.
+ntile(buckets) -> INTEGER | Returns the bucket of the row, from 1 to buckets.
+percent_rank() -> DOUBLE PRECISION | Returns the relative rank of the row.
+rank() -> BIGINT | Returns the rank of the row with gaps.
+row_number() -> BIGINT | Returns the number of the row in its partition.
+
+# full text search
+
+phraseto_tsquery(text) -> TSQUERY | Converts text to a phrase query.
+phraseto_tsquery(config, text) -> TSQUERY | Converts text to a phrase query with the configuration.
+plainto_tsquery(text) -> TSQUERY | Converts text to a query of all its words.
+plainto_tsquery(config, text) -> TSQUERY | Converts text to a query of all its words with the configuration.
+setweight(vector, weight) -> TSVECTOR | Sets the weight A, B, C or D of all lexemes.
+to_tsquery(text) -> TSQUERY | Converts text with operators to a query.
+to_tsquery(config, text) -> TSQUERY | Converts text with operators to a query with the configuration.
+to_tsvector(text) -> TSVECTOR | Converts text to a document vector.
+to_tsvector(config, text) -> TSVECTOR | Converts text to a document vector with the configuration.
+ts_headline(document, query) -> TEXT | Returns the document with the matches of the query highlighted.
+ts_headline(config, document, query, options) -> TEXT | Returns the document with the matches of the query highlighted.
+ts_rank(vector, query) -> REAL | Ranks the vector for the query by the frequency of matching lexemes.
+ts_rank_cd(vector, query) -> REAL | Ranks the vector for the query by cover density.
+websearch_to_tsquery(text) -> TSQUERY | Converts text in web search syntax to a query.
+websearch_to_tsquery(config, text) -> TSQUERY | Converts text in web search syntax to a query with the configuration.
+
+# uuid
+
+gen_random_uuid() -> UUID | Returns a random UUID (version 4).
+uuidv7() -> UUID | Returns a time-ordered UUID (version 7, PostgreSQL 18).
+
+# sequences
+
+currval(sequence) -> BIGINT | Returns the value nextval returned last in this session.
+lastval() -> BIGINT | Returns the value nextval returned last for any sequence in this session.
+nextval(sequence) -> BIGINT | Advances the sequence and returns the new value.
+setval(sequence, value) -> BIGINT | Sets the current value of the sequence.
+setval(sequence, value, called) -> BIGINT | Sets the current value; called FALSE makes nextval return the value itself.
+
+# system information
+
+current_database() -> NAME | Returns the name of the current database.
+current_schema() -> NAME | Returns the first schema of the search path.
+current_schemas(implicit) -> NAME[] | Returns the schemas of the search path.
+current_setting(name) -> TEXT | Returns the value of the setting.
+current_setting(name, missing_ok) -> TEXT | Returns the value of the setting, NULL if missing_ok and the setting does not exist.
+format_type(type, modifier) -> TEXT | Returns the SQL name of the type with the modifier.
+has_table_privilege(table, privilege) -> BOOLEAN | Returns TRUE if the current user has the privilege on the table.
+inet_client_addr() -> INET | Returns the address of the client.
+obj_description(object, catalog) -> TEXT | Returns the comment of the object.
+col_description(table, column) -> TEXT | Returns the comment of the column.
+pg_backend_pid() -> INTEGER | Returns the process ID of the server process of this session.
+pg_cancel_backend(pid) -> BOOLEAN | Cancels the current statement of the server process.
+pg_column_size(value) -> INTEGER | Returns the number of bytes used to store the value.
+pg_database_size(database) -> BIGINT | Returns the disk space of the database in bytes.
+pg_get_constraintdef(constraint) -> TEXT | Returns the definition of the constraint.
+pg_get_functiondef(function) -> TEXT | Returns the CREATE OR REPLACE FUNCTION statement of the function.
+pg_get_indexdef(index) -> TEXT | Returns the CREATE INDEX statement of the index.
+pg_get_triggerdef(trigger) -> TEXT | Returns the CREATE TRIGGER statement of the trigger.
+pg_get_viewdef(view) -> TEXT | Returns the query of the view.
+pg_indexes_size(table) -> BIGINT | Returns the disk space of the indexes of the table in bytes.
+pg_relation_size(relation) -> BIGINT | Returns the disk space of the main data of the relation in bytes.
+pg_size_pretty(bytes) -> TEXT | Formats a size in bytes with units, for example 12 MB.
+pg_table_size(table) -> BIGINT | Returns the disk space of the table without indexes in bytes.
+pg_terminate_backend(pid) -> BOOLEAN | Ends the server process.
+pg_total_relation_size(relation) -> BIGINT | Returns the disk space of the relation with indexes and TOAST in bytes.
+pg_typeof(value) -> REGTYPE | Returns the type of the value.
+set_config(name, value, is_local) -> TEXT | Sets the setting; is_local TRUE only for the transaction.
+txid_current() -> BIGINT | Returns the ID of the current transaction.
+version() -> TEXT | Returns the version of the server.

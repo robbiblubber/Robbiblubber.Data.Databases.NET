@@ -1,0 +1,242 @@
+﻿# Signatures of the built-in SQL functions of Oracle Database 19c and later.
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+# Functions that are called without parentheses (SYSDATE, USER) are written without them: name -> TYPE | Description.
+
+# conditional
+
+coalesce(value, more...) -> ANY | Returns the first argument that is not NULL.
+decode(expr, search, result, more...) -> ANY | Compares expr with each search value and returns the result of the first match, or the last argument as default.
+greatest(value, more...) -> ANY | Returns the largest of the values.
+least(value, more...) -> ANY | Returns the smallest of the values.
+lnnvl(condition) -> BOOLEAN | Returns TRUE if the condition is FALSE or unknown.
+nanvl(n, alternative) -> NUMBER | Returns the alternative if n is NaN (BINARY_FLOAT, BINARY_DOUBLE), otherwise n.
+nullif(value1, value2) -> ANY | Returns NULL if value1 equals value2, otherwise value1.
+nvl(value, alternative) -> ANY | Returns the value, or the alternative if the value is NULL.
+nvl2(value, not_null, is_null) -> ANY | Returns not_null if the value is not NULL, otherwise is_null.
+sys_context(namespace, parameter) -> VARCHAR2 | Returns a parameter of a context, for example SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA').
+sys_context(namespace, parameter, length) -> VARCHAR2 | Returns a parameter of a context with a maximum length.
+uid -> NUMBER | Returns the ID of the session user.
+user -> VARCHAR2 | Returns the name of the session user.
+userenv(parameter) -> VARCHAR2 | Returns information about the session (deprecated, use SYS_CONTEXT).
+ora_hash(expr) -> NUMBER | Returns a hash value of the expression.
+ora_hash(expr, max_bucket, seed) -> NUMBER | Returns a hash value between 0 and max_bucket.
+standard_hash(expr) -> RAW | Returns the SHA1 hash of the expression.
+standard_hash(expr, method) -> RAW | Returns the hash of the expression: 'SHA1', 'SHA256', 'SHA384', 'SHA512' or 'MD5'.
+sys_guid() -> RAW | Returns a globally unique identifier of 16 bytes.
+vsize(expr) -> NUMBER | Returns the number of bytes of the internal representation.
+dump(expr) -> VARCHAR2 | Returns the type code, length and internal representation.
+dump(expr, format, start, length) -> VARCHAR2 | Returns the internal representation in a format (8 octal, 10 decimal, 16 hexadecimal, 17 characters).
+
+# math
+
+abs(n) -> NUMBER | Returns the absolute value.
+acos(n) -> NUMBER | Returns the arc cosine.
+asin(n) -> NUMBER | Returns the arc sine.
+atan(n) -> NUMBER | Returns the arc tangent.
+atan2(n1, n2) -> NUMBER | Returns the arc tangent of n1 / n2.
+bitand(n1, n2) -> NUMBER | Returns the bitwise AND of two integers.
+ceil(n) -> NUMBER | Returns the smallest integer not less than n.
+cos(n) -> NUMBER | Returns the cosine.
+cosh(n) -> NUMBER | Returns the hyperbolic cosine.
+exp(n) -> NUMBER | Returns e raised to the power of n.
+floor(n) -> NUMBER | Returns the largest integer not greater than n.
+ln(n) -> NUMBER | Returns the natural logarithm.
+log(base, n) -> NUMBER | Returns the logarithm of n to a base.
+mod(n, m) -> NUMBER | Returns the remainder of n / m, with the sign of n.
+power(n, m) -> NUMBER | Returns n raised to the power of m.
+remainder(n, m) -> NUMBER | Returns the remainder of n / m, rounded to the nearest integer quotient.
+round(n) -> NUMBER | Rounds a number to an integer.
+round(n, places) -> NUMBER | Rounds a number to a number of decimal places.
+sign(n) -> NUMBER | Returns -1, 0 or 1 by the sign of n.
+sin(n) -> NUMBER | Returns the sine.
+sinh(n) -> NUMBER | Returns the hyperbolic sine.
+sqrt(n) -> NUMBER | Returns the square root.
+tan(n) -> NUMBER | Returns the tangent.
+tanh(n) -> NUMBER | Returns the hyperbolic tangent.
+trunc(n) -> NUMBER | Truncates a number to an integer.
+trunc(n, places) -> NUMBER | Truncates a number to a number of decimal places.
+width_bucket(expr, min, max, buckets) -> NUMBER | Returns the number of the bucket of equal width that the value falls into.
+
+# characters
+
+ascii(text) -> NUMBER | Returns the code of the first character.
+asciistr(text) -> VARCHAR2 | Returns the text with non-ASCII characters as \xxxx.
+chr(n) -> VARCHAR2 | Returns the character with a code.
+concat(text1, text2) -> VARCHAR2 | Concatenates two texts (same as ||).
+initcap(text) -> VARCHAR2 | Returns the text with the first letter of each word in upper case.
+instr(text, search) -> NUMBER | Returns the position of a text in a text, 0 if it is not found.
+instr(text, search, start, occurrence) -> NUMBER | Returns the position of an occurrence of a text, from a start position (negative: from the end).
+length(text) -> NUMBER | Returns the length in characters.
+lengthb(text) -> NUMBER | Returns the length in bytes.
+lower(text) -> VARCHAR2 | Returns the text in lower case.
+lpad(text, length) -> VARCHAR2 | Pads a text with spaces on the left to a length.
+lpad(text, length, pad) -> VARCHAR2 | Pads a text on the left to a length.
+ltrim(text) -> VARCHAR2 | Removes leading spaces.
+ltrim(text, set) -> VARCHAR2 | Removes leading characters of a set.
+nchr(n) -> NVARCHAR2 | Returns the national character with a code.
+nls_initcap(text, nls_param) -> VARCHAR2 | Returns the text with initial capitals, by a linguistic sort.
+nls_lower(text, nls_param) -> VARCHAR2 | Returns the text in lower case, by a linguistic sort.
+nls_upper(text, nls_param) -> VARCHAR2 | Returns the text in upper case, by a linguistic sort.
+nlssort(text, nls_param) -> RAW | Returns the sort key of a text.
+regexp_count(text, pattern) -> NUMBER | Returns the number of matches of a regular expression.
+regexp_count(text, pattern, start, flags) -> NUMBER | Returns the number of matches from a position, with flags ('i', 'c', 'n', 'm', 'x').
+regexp_instr(text, pattern) -> NUMBER | Returns the position of the first match of a regular expression.
+regexp_instr(text, pattern, start, occurrence, return_option, flags, group) -> NUMBER | Returns the position of a match.
+regexp_like(text, pattern) -> BOOLEAN | Returns TRUE if the text matches a regular expression (condition).
+regexp_like(text, pattern, flags) -> BOOLEAN | Returns TRUE if the text matches a regular expression with flags (condition).
+regexp_replace(text, pattern) -> VARCHAR2 | Removes the matches of a regular expression.
+regexp_replace(text, pattern, replacement, start, occurrence, flags) -> VARCHAR2 | Replaces matches of a regular expression; \1 to \9 refer to groups.
+regexp_substr(text, pattern) -> VARCHAR2 | Returns the first match of a regular expression.
+regexp_substr(text, pattern, start, occurrence, flags, group) -> VARCHAR2 | Returns a match or a group of a match.
+replace(text, search) -> VARCHAR2 | Removes all occurrences of a text.
+replace(text, search, replacement) -> VARCHAR2 | Replaces all occurrences of a text.
+rpad(text, length) -> VARCHAR2 | Pads a text with spaces on the right to a length.
+rpad(text, length, pad) -> VARCHAR2 | Pads a text on the right to a length.
+rtrim(text) -> VARCHAR2 | Removes trailing spaces.
+rtrim(text, set) -> VARCHAR2 | Removes trailing characters of a set.
+soundex(text) -> VARCHAR2 | Returns the phonetic representation of a text.
+substr(text, start) -> VARCHAR2 | Returns the rest of a text from a position (1 is the first character, negative from the end).
+substr(text, start, length) -> VARCHAR2 | Returns a part of a text.
+substrb(text, start, length) -> VARCHAR2 | Returns a part of a text, counted in bytes.
+translate(text, from, to) -> VARCHAR2 | Replaces each character of from by the character at the same position of to.
+unistr(text) -> NVARCHAR2 | Returns the text with \xxxx replaced by the Unicode characters.
+upper(text) -> VARCHAR2 | Returns the text in upper case.
+
+# date and time
+
+add_months(date, n) -> DATE | Adds a number of months.
+current_date -> DATE | Returns the current date and time in the time zone of the session.
+current_timestamp -> TIMESTAMP WITH TIME ZONE | Returns the current time in the time zone of the session.
+current_timestamp(precision) -> TIMESTAMP WITH TIME ZONE | Returns the current time in the time zone of the session with a precision of the fractional seconds.
+dbtimezone -> VARCHAR2 | Returns the time zone of the database.
+extract(field FROM value) -> NUMBER | Returns a field of a date, timestamp or interval: YEAR, MONTH, DAY, HOUR, MINUTE, SECOND, TIMEZONE_HOUR and so on.
+from_tz(timestamp, time_zone) -> TIMESTAMP WITH TIME ZONE | Adds a time zone to a timestamp.
+last_day(date) -> DATE | Returns the last day of the month.
+localtimestamp -> TIMESTAMP | Returns the current time in the time zone of the session, without time zone.
+localtimestamp(precision) -> TIMESTAMP | Returns the current time in the time zone of the session, without time zone, with a precision of the fractional seconds.
+months_between(date1, date2) -> NUMBER | Returns the number of months between two dates.
+new_time(date, zone1, zone2) -> DATE | Converts a date from one time zone to another.
+next_day(date, weekday) -> DATE | Returns the next date after a date that falls on a weekday.
+numtodsinterval(n, unit) -> INTERVAL DAY TO SECOND | Converts a number of days, hours, minutes or seconds into an interval.
+numtoyminterval(n, unit) -> INTERVAL YEAR TO MONTH | Converts a number of years or months into an interval.
+round(date, format) -> DATE | Rounds a date to a unit, for example 'MM' or 'YYYY'.
+sessiontimezone -> VARCHAR2 | Returns the time zone of the session.
+sys_extract_utc(timestamp) -> TIMESTAMP | Returns the UTC time of a timestamp with time zone.
+sysdate -> DATE | Returns the current date and time of the database server.
+systimestamp -> TIMESTAMP WITH TIME ZONE | Returns the current time of the database server.
+trunc(date, format) -> DATE | Truncates a date to a unit, for example 'DD', 'MM' or 'YYYY'.
+tz_offset(time_zone) -> VARCHAR2 | Returns the offset of a time zone, for example '+01:00'.
+
+# conversion
+
+bin_to_num(bit, more...) -> NUMBER | Converts bits to a number.
+cast(expr AS type) -> ANY | Converts a value to a data type.
+chartorowid(text) -> ROWID | Converts a text to a ROWID.
+convert(text, dest_charset) -> VARCHAR2 | Converts a text to a character set.
+hextoraw(text) -> RAW | Converts hexadecimal digits to a binary value.
+rawtohex(raw) -> VARCHAR2 | Converts a binary value to hexadecimal digits.
+rowidtochar(rowid) -> VARCHAR2 | Converts a ROWID to a text.
+to_binary_double(expr) -> BINARY_DOUBLE | Converts a value to a double-precision floating-point number.
+to_binary_float(expr) -> BINARY_FLOAT | Converts a value to a single-precision floating-point number.
+to_blob(raw) -> BLOB | Converts a binary value to a BLOB.
+to_char(value) -> VARCHAR2 | Converts a number, date or national text to a text.
+to_char(value, format) -> VARCHAR2 | Converts a number or date to a text with a format, for example 'YYYY-MM-DD' or '999G990D00'.
+to_char(value, format, nls_param) -> VARCHAR2 | Converts a number or date to a text with a format and NLS parameters.
+to_clob(text) -> CLOB | Converts a text to a CLOB.
+to_date(text) -> DATE | Converts a text to a date in the default format.
+to_date(text, format) -> DATE | Converts a text to a date with a format.
+to_date(text, format, nls_param) -> DATE | Converts a text to a date with a format and NLS parameters.
+to_dsinterval(text) -> INTERVAL DAY TO SECOND | Converts a text such as '1 02:03:04' or 'P1DT2H' to an interval.
+to_multi_byte(text) -> VARCHAR2 | Converts single-byte characters to their multibyte equivalents.
+to_nchar(value) -> NVARCHAR2 | Converts a value to a national text.
+to_nclob(text) -> NCLOB | Converts a text to an NCLOB.
+to_number(text) -> NUMBER | Converts a text to a number.
+to_number(text, format) -> NUMBER | Converts a text to a number with a format.
+to_number(text, format, nls_param) -> NUMBER | Converts a text to a number with a format and NLS parameters.
+to_single_byte(text) -> VARCHAR2 | Converts multibyte characters to their single-byte equivalents.
+to_timestamp(text) -> TIMESTAMP | Converts a text to a timestamp in the default format.
+to_timestamp(text, format) -> TIMESTAMP | Converts a text to a timestamp with a format, for example 'YYYY-MM-DD HH24:MI:SS.FF'.
+to_timestamp_tz(text) -> TIMESTAMP WITH TIME ZONE | Converts a text to a timestamp with time zone in the default format.
+to_timestamp_tz(text, format) -> TIMESTAMP WITH TIME ZONE | Converts a text to a timestamp with time zone with a format.
+to_yminterval(text) -> INTERVAL YEAR TO MONTH | Converts a text such as '1-2' or 'P1Y2M' to an interval.
+validate_conversion(expr AS type) -> NUMBER | Returns 1 if the value can be converted to the type, otherwise 0.
+
+# aggregate and analytic
+
+any_value(expr) -> ANY | Returns any value of the group.
+approx_count_distinct(expr) -> NUMBER | Returns the approximate number of distinct values.
+approx_median(expr) -> NUMBER | Returns the approximate median.
+avg(expr) -> NUMBER | Returns the average.
+corr(expr1, expr2) -> NUMBER | Returns the coefficient of correlation.
+count(expr) -> NUMBER | Returns the number of rows where the value is not NULL; COUNT(*) counts all rows.
+covar_pop(expr1, expr2) -> NUMBER | Returns the population covariance.
+covar_samp(expr1, expr2) -> NUMBER | Returns the sample covariance.
+cume_dist() -> NUMBER | Returns the cumulative distribution of a row in its partition (analytic).
+dense_rank() -> NUMBER | Returns the rank of a row without gaps (analytic).
+first_value(expr) -> ANY | Returns the first value of the window (analytic).
+lag(expr) -> ANY | Returns the value of the previous row (analytic).
+lag(expr, offset, default) -> ANY | Returns the value of a row before the current row (analytic).
+last_value(expr) -> ANY | Returns the last value of the window (analytic).
+lead(expr) -> ANY | Returns the value of the next row (analytic).
+lead(expr, offset, default) -> ANY | Returns the value of a row after the current row (analytic).
+listagg(expr) -> VARCHAR2 | Concatenates the values of the group, in the order of WITHIN GROUP (ORDER BY …).
+listagg(expr, delimiter) -> VARCHAR2 | Concatenates the values of the group with a delimiter.
+max(expr) -> ANY | Returns the largest value.
+median(expr) -> NUMBER | Returns the median.
+min(expr) -> ANY | Returns the smallest value.
+nth_value(expr, n) -> ANY | Returns the nth value of the window (analytic).
+ntile(buckets) -> NUMBER | Divides the rows of a partition into buckets and returns the number of the bucket (analytic).
+percent_rank() -> NUMBER | Returns the relative rank of a row (analytic).
+percentile_cont(fraction) -> NUMBER | Returns the interpolated value at a fraction of the ordered values (WITHIN GROUP).
+percentile_disc(fraction) -> ANY | Returns the first value at or above a fraction of the ordered values (WITHIN GROUP).
+rank() -> NUMBER | Returns the rank of a row with gaps (analytic).
+ratio_to_report(expr) -> NUMBER | Returns the ratio of a value to the sum of the values (analytic).
+row_number() -> NUMBER | Returns the number of a row in its partition (analytic).
+stddev(expr) -> NUMBER | Returns the sample standard deviation.
+stddev_pop(expr) -> NUMBER | Returns the population standard deviation.
+sum(expr) -> NUMBER | Returns the sum.
+var_pop(expr) -> NUMBER | Returns the population variance.
+var_samp(expr) -> NUMBER | Returns the sample variance.
+variance(expr) -> NUMBER | Returns the variance.
+
+# hierarchical
+
+sys_connect_by_path(column, separator) -> VARCHAR2 | Returns the path from the root to the row in a CONNECT BY query.
+
+# LOB
+
+empty_blob() -> BLOB | Returns an empty BLOB locator.
+empty_clob() -> CLOB | Returns an empty CLOB locator.
+bfilename(directory, file) -> BFILE | Returns a locator of a file in a directory object.
+
+# JSON
+
+json(text) -> JSON | Converts a text to the JSON type.
+json_array(value, more...) -> JSON | Creates a JSON array.
+json_arrayagg(value) -> JSON | Creates a JSON array of the values of the group.
+json_exists(json, path) -> BOOLEAN | Returns TRUE if a path selects a value (condition).
+json_object(key VALUE value, more...) -> JSON | Creates a JSON object.
+json_objectagg(key VALUE value) -> JSON | Creates a JSON object of the keys and values of the group.
+json_query(json, path) -> VARCHAR2 | Returns the JSON object or array a path selects.
+json_serialize(json) -> VARCHAR2 | Returns the text of a JSON value; PRETTY formats it.
+json_transform(json, operation, more...) -> JSON | Changes a JSON value, for example with SET, REMOVE or APPEND.
+json_value(json, path) -> VARCHAR2 | Returns the scalar value a path selects.
+
+# XML
+
+extractvalue(xml, xpath) -> VARCHAR2 | Returns the scalar value of an XPath (deprecated, use XMLQUERY or XMLTABLE).
+xmlagg(xml) -> XMLTYPE | Concatenates the XML values of the group.
+xmlcast(expr AS type) -> ANY | Converts an XML value to a SQL type.
+xmlelement(NAME name, content, more...) -> XMLTYPE | Creates an XML element.
+xmlforest(value AS name, more...) -> XMLTYPE | Creates an XML element for each value.
+xmlquery(xquery PASSING value RETURNING CONTENT) -> XMLTYPE | Evaluates an XQuery expression.
+xmlserialize(CONTENT xml AS type) -> VARCHAR2 | Returns the text of an XML value.
+xmltype(text) -> XMLTYPE | Converts a text to XMLTYPE.
+
+# vector (23ai)
+
+to_vector(text) -> VECTOR | Converts a text such as '[1, 2, 3]' to a vector.
+vector_distance(vector1, vector2) -> BINARY_DOUBLE | Returns the cosine distance of two vectors.
+vector_distance(vector1, vector2, metric) -> BINARY_DOUBLE | Returns the distance of two vectors by a metric: COSINE, EUCLIDEAN, DOT, MANHATTAN, HAMMING.
+vector_dims(vector) -> NUMBER | Returns the number of dimensions.

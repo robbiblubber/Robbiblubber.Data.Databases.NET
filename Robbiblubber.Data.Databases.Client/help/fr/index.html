@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>rqoon – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/index.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/index.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/index.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html" class="current">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules d&#39;extension</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>rqoon</h1>
+
+<p class="lead">rqoon est un studio de d&#233;veloppement pour bases de donn&#233;es. Il permet de se connecter &#224; une base, d&#39;explorer ses tables, ses vues et ses autres objets, de r&#233;diger et d&#39;ex&#233;cuter du code SQL, puis de consulter et de modifier les r&#233;sultats. Il prend en charge les sources de donn&#233;es SQLite, PostgreSQL, SQL Server, MySQL, MariaDB, Oracle, MongoDB et ODBC. Des modules d&#39;extension ajoutent d&#39;autres fonctions, comme l&#39;import et l&#39;export CSV ou Joey, l&#39;assistant IA.</p>
+
+<h2>Premiers pas</h2>
+
+<ol class="steps">
+	<li>Au premier d&#233;marrage, rqoon affiche une fen&#234;tre SQL et, au premier plan, la bo&#238;te de dialogue <span class="ui">Connexions</span> . Vous pouvez ouvrir cette bo&#238;te de dialogue &#224; tout moment avec <span class="menu">Fichier › Connexions...</span> (<kbd>F12</kbd>).</li>
+	<li>Cr&#233;ez un fichier de connexion avec <span class="menu">Fichier › Nouveau › Fichier...</span> dans la bo&#238;te de dialogue, par exemple
+		<code>work.rqoon</code>. Un fichier de connexion contient vos connexions et peut &#234;tre prot&#233;g&#233; par un mot de passe.</li>
+	<li>Cr&#233;ez une connexion avec <span class="menu">Fichier › Nouveau › Connexion...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span>) : choisissez le type de base de donn&#233;es, donnez un nom &#224; la connexion et renseignez ses param&#232;tres, par exemple le fichier d&#39;une base SQLite ou le serveur, la base de donn&#233;es et l&#39;utilisateur pour PostgreSQL. Voir <a href="connections.html">Connexions</a>.</li>
+	<li>Double-cliquez sur la connexion (ou s&#233;lectionnez-la et appuyez sur <kbd>Enter</kbd>). La fen&#234;tre se connecte et l&#39;
+		<a href="explorer.html">explorateur</a> situ&#233; &#224; gauche affiche les objets de la base de donn&#233;es.</li>
+	<li>Saisissez une instruction dans l&#39;&#233;diteur, par exemple <code>SELECT * FROM customers;</code>, puis appuyez sur <kbd>F5</kbd>. Le r&#233;sultat s&#39;affiche dans un onglet sous l&#39;&#233;diteur. <span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span> n&#39;ex&#233;cute que l&#39;instruction situ&#233;e &#224; la position du curseur. Voir
+		<a href="running.html">Ex&#233;cution et r&#233;sultats</a>.</li>
+</ol>
+
+<div class="tip">
+	<p>Appuyez sur <kbd>F1</kbd> dans une fen&#234;tre de rqoon pour ouvrir la page d&#39;aide correspondante.
+	<span class="menu">Aide › Aide sur</span> r&#233;pertorie les fournisseurs et les modules d&#39;extension qui disposent de leur propre aide.</p>
+</div>
+
+<h2>La fen&#234;tre SQL</h2>
+
+<p>Tout se passe dans les fen&#234;tres SQL. Chaque fen&#234;tre SQL travaille avec une seule connexion et comprend les parties suivantes :</p>
+
+<table>
+	<tr><th>Partie</th><th>R&#244;le</th></tr>
+	<tr><td>Explorateur</td><td>&#192; gauche : le catalogue de la base de donn&#233;es, avec ses sch&#233;mas, tables, vues, colonnes et autres objets. Les menus contextuels proposent des commandes telles que <span class="ui">Afficher les donn&#233;es</span>, <span class="ui">Nouveau › Table...</span> ou
+		<span class="ui">Exporter...</span>. Voir <a href="explorer.html">Explorateur</a>.</td></tr>
+	<tr><td>Onglets de script</td><td>&#192; droite : un ou plusieurs scripts, chacun dans son propre onglet avec son &#233;diteur SQL. Un script peut &#234;tre enregistr&#233; dans un fichier et rouvert ult&#233;rieurement. Voir <a href="editor.html">&#201;diteur SQL</a>.</td></tr>
+	<tr><td>R&#233;sultats</td><td>Sous l&#39;&#233;diteur : les tables de r&#233;sultats de l&#39;onglet de script s&#233;lectionn&#233;, <span class="ui">Sortie</span> qui pr&#233;sente les r&#233;sultats sous forme de texte, et <span class="ui">Journal d&#39;ex&#233;cution</span> qui r&#233;pertorie chaque instruction ex&#233;cut&#233;e.</td></tr>
+	<tr><td>Barre d&#39;&#233;tat</td><td>En bas : l&#39;&#233;tat de la connexion et de la transaction, les messages, ainsi que le fournisseur et le fichier de la connexion.</td></tr>
+</table>
+
+<p>D&#39;autres onglets, tels que <span class="ui">Variables de liaison</span>, <span class="ui">Historique</span> et
+<span class="ui">Favoris</span> peuvent &#234;tre affich&#233;s &#224; c&#244;t&#233; des onglets de script via le menu <span class="menu">Affichage</span> . Vous pouvez ouvrir autant de fen&#234;tres SQL que vous le souhaitez, y compris pour une m&#234;me connexion ; voir <a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a>.</p>
+
+<h2>Rubriques</h2>
+
+<div class="cards">
+	<a href="concepts.html"><strong>Notions de base</strong><span>Connexions, fournisseurs, fen&#234;tres SQL, scripts, instructions et transactions.</span></a>
+	<a href="connections.html"><strong>Connexions</strong><span>Fichiers de connexion, bo&#238;te de dialogue de connexion, mots de passe et authentification.</span></a>
+	<a href="editor.html"><strong>&#201;diteur SQL</strong><span>Onglets de script, compl&#233;tion automatique, aide sur les param&#232;tres, rechercher et remplacer.</span></a>
+	<a href="running.html"><strong>Ex&#233;cution et r&#233;sultats</strong><span>Ex&#233;cution de scripts, r&#233;sultats, modification des donn&#233;es, variables de liaison et transactions.</span></a>
+	<a href="explorer.html"><strong>Explorateur</strong><span>Le catalogue de la base de donn&#233;es, ainsi que les commandes et les &#233;diteurs disponibles pour ses objets.</span></a>
+	<a href="history.html"><strong>Historique et favoris</strong><span>Retrouver les instructions d&#233;j&#224; ex&#233;cut&#233;es et conserver celles dont vous avez souvent besoin.</span></a>
+	<a href="windows.html"><strong>Fen&#234;tres, onglets et barre lat&#233;rale</strong><span>Plusieurs fen&#234;tres, panneaux, la barre lat&#233;rale et la ligne de commande.</span></a>
+	<a href="joey.html"><strong>Joey</strong><span>L&#39;assistant IA : conversation, explication et am&#233;lioration du SQL, discussions, m&#233;moire et sources.</span></a>
+	<a href="plugins.html"><strong>Plug-ins</strong><span>Gestion des plug-ins ; import et export CSV, GUID.</span></a>
+	<a href="settings.html"><strong>Param&#232;tres</strong><span>Langue, th&#232;me, &#233;diteur, couleurs, ex&#233;cution, sortie et options des fournisseurs et des plug-ins.</span></a>
+	<a href="shell.html"><strong>rqoon Shell</strong><span>Ex&#233;cuter du SQL en ligne de commande avec rqsh.</span></a>
+	<a href="shortcuts.html"><strong>Raccourcis clavier</strong><span>Tous les raccourcis en un coup d&#39;œil.</span></a>
+	<a href="providers.html"><strong>Fournisseurs</strong><span>Les bases de donn&#233;es prises en charge par rqoon et les particularit&#233;s de chacune.</span></a>
+</div>
+
+<h2>Types de fichiers</h2>
+
+<table>
+	<tr><th>Extension</th><th>Contenu</th></tr>
+	<tr><td><code>.rqoon</code></td><td>Fichier de connexions : connexions organis&#233;es en dossiers, avec chiffrement facultatif par mot de passe.</td></tr>
+	<tr><td><code>.sql</code></td><td>Script : texte SQL tel que vous le saisissez dans un onglet de script.</td></tr>
+</table>
+			<div class="pager">
+				<a class="next" href="concepts.html"><small>Suivant</small>Notions de base</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+﻿# Signatures of the ANSI SQL functions.
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+
+abs(x) -> NUMERIC | Returns the absolute value of x.
+avg(x) -> NUMERIC | Returns the average of the values of x in the group; NULL values are ignored.
+cast(expression, type) -> ANY | Converts the expression to the data type.
+ceil(x) -> NUMERIC | Returns the smallest integer that is greater than or equal to x.
+ceiling(x) -> NUMERIC | Returns the smallest integer that is greater than or equal to x.
+char_length(string) -> INTEGER | Returns the number of characters of the string.
+coalesce(x, y, more...) -> ANY | Returns the first argument that is not NULL.
+count(*) -> INTEGER | Returns the number of rows in the group.
+count(x) -> INTEGER | Returns the number of values of x in the group that are not NULL.
+cume_dist() -> REAL | Returns the cumulative distribution of the row within its partition.
+dense_rank() -> INTEGER | Returns the rank of the row within its partition, without gaps.
+exp(x) -> REAL | Returns e raised to the power of x.
+extract(field FROM source) -> NUMERIC | Returns a field (YEAR, MONTH, DAY, …) of a date, time or interval.
+first_value(expression) -> ANY | Returns the value of the expression for the first row of the window frame.
+floor(x) -> NUMERIC | Returns the largest integer that is less than or equal to x.
+lag(expression) -> ANY | Returns the value of the expression for the previous row of the partition.
+lag(expression, offset) -> ANY | Returns the value of the expression for the row offset rows before the current row.
+lag(expression, offset, default) -> ANY | Returns the value of the expression for the row offset rows before the current row, or default if there is none.
+last_value(expression) -> ANY | Returns the value of the expression for the last row of the window frame.
+lead(expression) -> ANY | Returns the value of the expression for the next row of the partition.
+lead(expression, offset) -> ANY | Returns the value of the expression for the row offset rows after the current row.
+lead(expression, offset, default) -> ANY | Returns the value of the expression for the row offset rows after the current row, or default if there is none.
+ln(x) -> REAL | Returns the natural logarithm of x.
+lower(string) -> TEXT | Returns the string in lower case.
+max(x) -> ANY | Returns the largest value of x in the group.
+min(x) -> ANY | Returns the smallest value of x in the group.
+mod(x, y) -> NUMERIC | Returns the remainder of x divided by y.
+nth_value(expression, n) -> ANY | Returns the value of the expression for row n of the window frame.
+ntile(n) -> INTEGER | Divides the partition into n groups and returns the number of the group of the row.
+nullif(x, y) -> ANY | Returns NULL if x equals y, otherwise x.
+octet_length(string) -> INTEGER | Returns the number of bytes of the string.
+percent_rank() -> REAL | Returns the relative rank of the row within its partition, from 0 to 1.
+position(substring IN string) -> INTEGER | Returns the position of the first occurrence of the substring, 0 if there is none.
+power(x, y) -> NUMERIC | Returns x raised to the power of y.
+rank() -> INTEGER | Returns the rank of the row within its partition, with gaps after ties.
+row_number() -> INTEGER | Returns the number of the row within its partition, starting with 1.
+sqrt(x) -> REAL | Returns the square root of x.
+substring(string FROM start) -> TEXT | Returns the characters of the string from start on; the first character is 1.
+substring(string FROM start FOR length) -> TEXT | Returns length characters of the string from start on; the first character is 1.
+sum(x) -> NUMERIC | Returns the sum of the values of x in the group; NULL values are ignored.
+trim(string) -> TEXT | Removes spaces from both ends of the string.
+upper(string) -> TEXT | Returns the string in upper case.

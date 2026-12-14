@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Pengaturan – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/settings.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/settings.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/settings.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html" class="current">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Pengaturan</h1>
+
+<p class="lead"><span class="menu">Tools › Settings... membuka pengaturan rqoon. Pengaturan ini berlaku untuk semua jendela dan tetap tersimpan setelah aplikasi dimulai ulang. Sebagian besar perubahan diterapkan saat Anda mengklik OK; Cancel membatalkan perubahan tersebut.</span> membuka pengaturan rqoon. Pengaturan ini berlaku untuk semua jendela dan tetap tersimpan setelah aplikasi dimulai ulang. Sebagian besar perubahan diterapkan saat Anda mengklik <span class="ui">OK</span>; <span class="ui">Cancel</span> membatalkan perubahan tersebut.</p>
+
+<p>Dialog ini memiliki enam tab rqoon, diikuti opsi dari provider koneksi saat ini dan opsi dari plug-in (lihat
+<a href="#options">bawah</a>).</p>
+
+<h2 id="environment">Lingkungan</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Bahasa Antarmuka Pengguna</span></td><td>Bahasa untuk menu, dialog, dan pesan. Jendela langsung beralih ke bahasa yang dipilih sehingga Anda dapat melihat hasilnya; <span class="ui">Batal</span> mengembalikan bahasa semula. Opsi baris perintah
+		<code>--lang</code> menggunakan bahasa lain untuk satu sesi; lihat <a href="windows.html">Jendela, tab, dan bilah samping</a>.</td></tr>
+	<tr><td><span class="ui">Tema</span></td><td>Tema terang atau gelap. Semua jendela langsung beralih ke tema yang dipilih; <span class="ui">Batal</span>
+		mengembalikan tema sebelumnya.</td></tr>
+	<tr><td><span class="ui">Segarkan otomatis setelah struktur berubah</span></td><td>Penjelajah dimuat ulang setelah pernyataan seperti <code>CREATE TABLE</code> (aktif secara default). Pada MongoDB, penjelajah juga dimuat ulang setelah operasi tulis yang membuat database atau koleksi, misalnya <code>insertOne</code> pertama ke koleksi baru. Jika opsi ini dinonaktifkan, gunakan <span class="menu">Tampilan › Segarkan Penjelajah</span>
+		(<span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span>).</td></tr>
+	<tr><td><span class="ui">Instal pembaruan secara otomatis</span></td><td>Nonaktif secara default: saat versi baru tersedia, bilah status menampilkan tautan, dan <span class="menu">Bantuan › Instal Pembaruan...</span> akan menginstalnya. Jika opsi ini diaktifkan, rqoon menginstal versi baru pada saat dijalankan berikutnya tanpa meminta konfirmasi. <span class="ui">Periksa Sekarang</span> langsung mencari pembaruan dan menampilkan hasilnya, sama seperti <span class="menu">Bantuan › Periksa Pembaruan...</span> .</td></tr>
+</table>
+
+<h2 id="editor">Editor SQL</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Gunakan penyorotan sintaks</span></td><td>Menampilkan kata kunci, string, komentar, dan elemen lainnya dengan warna (aktif secara default). Warna diatur pada tab <a href="#colors">Syntax Colors</a>.</td></tr>
+	<tr><td><span class="ui">Tampilkan kata kunci dengan huruf tebal</span></td><td>Nonaktif secara default.</td></tr>
+	<tr><td><span class="ui">Sorot tanda kurung yang berpasangan</span></td><td>Menyorot pasangan dari tanda kurung di posisi kursor, dan menampilkan tanda kurung yang tidak memiliki pasangan dengan warna lain (aktif secara default).</td></tr>
+	<tr><td><span class="ui">Sorot pernyataan di posisi kursor</span></td><td>Menampilkan pernyataan yang akan dijalankan oleh
+		<span class="menu">Query › Execute Statement</span> dengan warna latar belakang (aktif secara default).</td></tr>
+	<tr><td><span class="ui">Tanyakan apakah perubahan akan disimpan sebelum menutup</span></td><td><span class="ui">Always</span>,
+		<span class="ui">Only for scripts with a file</span> (default), atau <span class="ui">Never</span>. Dengan pengaturan default, skrip baru yang belum pernah disimpan akan ditutup tanpa konfirmasi.</td></tr>
+	<tr><td><span class="ui">Jumlah baris maksimum per hasil</span></td><td>rqoon membaca baris dari sebuah hasil hingga batas jumlah ini (default 1.000; nilai 0 berarti semua baris dibaca). Jika baris yang tersedia lebih banyak, log eksekusi menampilkan <code>(more available)</code>.</td></tr>
+	<tr><td><span class="ui">&quot;Show Data&quot; di explorer membuka data untuk diedit</span></td><td><span class="ui">Show Data</span> membuka editor tabel, bukan hasil yang hanya dapat dibaca (nonaktif secara default).</td></tr>
+	<tr><td><span class="ui">Tampilkan baris dengan warna selang-seling</span></td><td>Pada tabel hasil, setiap baris genap ditampilkan dengan warna latar belakang yang sedikit berbeda (nonaktif secara default).</td></tr>
+</table>
+
+<h2 id="colors">Syntax Colors</h2>
+
+<p>Setiap elemen penyorotan sintaks, misalnya <span class="ui">Keywords</span>, <span class="ui">Strings</span>,
+<span class="ui">Comments</span> atau <span class="ui">Background of the current statement</span>, memiliki satu warna untuk tema terang dan satu warna untuk tema gelap.</p>
+
+<ol class="steps">
+	<li>Pilih elemen di <span class="ui">Elemen</span>.</li>
+	<li>Klik <span class="ui">Ubah...</span> pada baris <span class="ui">Tema terang</span> atau <span class="ui">Tema gelap</span>
+		lalu pilih warna. <span class="ui">Default</span> mengembalikan warna ke warna bawaan tema.</li>
+	<li>Panel <span class="ui">Pratinjau</span> menampilkan warna pada tema yang sedang digunakan. Untuk melihat set warna lainnya, ganti tema di tab <span class="ui">Lingkungan</span>.</li>
+</ol>
+
+<p><span class="ui">Setel ulang semua</span> mengembalikan semua elemen ke warna default-nya.</p>
+
+<h2 id="completion">Pelengkapan Otomatis</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Tampilkan saran saat mengetik</span></td><td>Daftar saran terbuka dengan sendirinya saat Anda mengetik (aktif secara default). Jika opsi ini dinonaktifkan, daftar saran hanya dapat dibuka dengan <span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>.</td></tr>
+	<tr><td><span class="ui">Spasi menerima saran yang dipilih</span></td><td>Selain <kbd>Enter</kbd> dan <kbd>Tab</kbd>,
+		<kbd>Space</kbd> juga dapat digunakan untuk menyisipkan saran yang dipilih (aktif secara default).</td></tr>
+	<tr><td><span class="ui">Sisipkan kata kunci dan fungsi dalam</span></td><td><span class="ui">Huruf besar</span> (default),
+		<span class="ui">Huruf kecil</span> atau <span class="ui">Sesuai pengetikan</span>.</td></tr>
+	<tr><td><span class="ui">Tampilkan bantuan parameter pada pemanggilan fungsi</span></td><td>Menampilkan parameter fungsi saat Anda mengetik argumennya (aktif secara default); <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span> menampilkannya kapan saja.</td></tr>
+</table>
+
+<p>Lihat <a href="editor.html">Editor SQL</a> untuk mengetahui cara kerja pelengkapan otomatis.</p>
+
+<h2 id="execution">Eksekusi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Berhenti saat terjadi error pertama</span></td><td>Skrip berhenti pada pernyataan pertama yang gagal (aktif secara default). Jika opsi ini dinonaktifkan, pernyataan selanjutnya tetap dijalankan. <span class="menu">Query › Stop on Error</span> mengubah pengaturan yang sama.</td></tr>
+	<tr><td><span class="ui">Sambungkan ulang otomatis saat eksekusi</span></td><td>Jika koneksi terputus, rqoon menyambung kembali sebelum menjalankan eksekusi (nonaktif secara default); lihat <a href="connections.html">Koneksi</a>.</td></tr>
+	<tr><td><span class="ui">Tampilkan setelah eksekusi</span></td><td>Menentukan tab hasil yang ditampilkan di depan setelah eksekusi:
+		<span class="ui">Dynamic</span> (default: <span class="ui">Output</span> atau <span class="ui">Run Log</span> jika salah satunya sudah ditampilkan sebelumnya; jika tidak, data yang ditampilkan), <span class="ui">Data</span>, <span class="ui">Output</span> atau
+		<span class="ui">Run Log</span>. Lihat <a href="running.html">Menjalankan dan hasil</a>.</td></tr>
+	<tr><td><span class="ui">Jumlah entri maksimum per koneksi</span></td><td>Membatasi <a href="history.html">riwayat</a> dari setiap koneksi (secara default 10.000; 0 berarti tanpa batas).</td></tr>
+</table>
+
+<h2 id="output">Output</h2>
+
+<p>Pengaturan ini berlaku untuk tab <span class="ui">Output</span>, yang menampilkan hasil sebagai teks:</p>
+
+<table>
+	<tr><th>Pengaturan</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Tulis pernyataan sebelum hasilnya</span></td><td>Aktif secara default.</td></tr>
+	<tr><td><span class="ui">Pisahkan kolom dengan garis vertikal</span></td><td>Aktif secara default.</td></tr>
+	<tr><td><span class="ui">Tulis nama kolom</span></td><td>Menulis baris header di atas baris data (aktif secara default).</td></tr>
+</table>
+
+<h2 id="options">Opsi provider dan plug-in</h2>
+
+<p>Setelah tab-tab rqoon, dialog menampilkan satu tab untuk opsi provider koneksi aktif (jika provider tersebut memiliki opsi), dan satu tab untuk setiap plug-in yang memiliki opsi, misalnya <span class="ui">Joey (AI)</span> (lihat <a href="joey.html">Joey</a>). Opsi provider berlaku untuk semua koneksinya dan dijelaskan di <a href="providers.html">halaman provider</a>. Opsi diperiksa saat Anda mengklik <span class="ui">OK</span>; jika ada nilai yang tidak valid, program menampilkan pesan kesalahan dan dialog tetap terbuka.
+<a href="shell.html">rqoon Shell</a> menggunakan opsi yang sama.</p>
+
+<div class="tip">
+	<p>Zoom editor, output teks, dan tabel hasil bukan pengaturan di dalam dialog ini: tahan <kbd>Ctrl</kbd> dan putar roda mouse di atas area tersebut. Zoom berlaku untuk semua jendela dan tetap tersimpan setelah program dimulai ulang; <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span>
+	mengatur ulang zoom di editor dan di output.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="plugins.html"><small>Sebelumnya</small>Plug-in</a>
+				<a class="next" href="shell.html"><small>Berikutnya</small>rqoon Shell</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

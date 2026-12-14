@@ -1,0 +1,67 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <ApplicationIcon>..\Robbiblubber.Data.Databases.Client\rqoon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Client\Robbiblubber.Data.Databases.Client.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.H2.Controls\Robbiblubber.Data.Databases.H2.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.H2\Robbiblubber.Data.Databases.H2.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MariaDb.Controls\Robbiblubber.Data.Databases.MariaDb.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MariaDb\Robbiblubber.Data.Databases.MariaDb.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MongoDb.Controls\Robbiblubber.Data.Databases.MongoDb.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MongoDb\Robbiblubber.Data.Databases.MongoDb.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MySql.Controls\Robbiblubber.Data.Databases.MySql.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MySql\Robbiblubber.Data.Databases.MySql.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Odbc.Controls\Robbiblubber.Data.Databases.Odbc.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Odbc\Robbiblubber.Data.Databases.Odbc.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Oracle.Controls\Robbiblubber.Data.Databases.Oracle.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Oracle\Robbiblubber.Data.Databases.Oracle.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.AiAssistant\Robbiblubber.Data.Databases.PlugIns.AiAssistant.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.CsvSupport\Robbiblubber.Data.Databases.PlugIns.CsvSupport.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.GuidSupport\Robbiblubber.Data.Databases.PlugIns.GuidSupport.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.Samples.ErrorTest\Robbiblubber.Data.Databases.PlugIns.Samples.ErrorTest.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql.Aws\Robbiblubber.Data.Databases.PostgreSql.Aws.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql.Azure\Robbiblubber.Data.Databases.PostgreSql.Azure.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql.Controls\Robbiblubber.Data.Databases.PostgreSql.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql\Robbiblubber.Data.Databases.PostgreSql.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Remote.Controls\Robbiblubber.Data.Databases.Remote.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Remote\Robbiblubber.Data.Databases.Remote.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SharepointTables.Controls\Robbiblubber.Data.Databases.SharepointTables.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SharepointTables\Robbiblubber.Data.Databases.SharepointTables.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Shell\Robbiblubber.Data.Databases.Shell.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Sqlite.Controls\Robbiblubber.Data.Databases.Sqlite.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Sqlite\Robbiblubber.Data.Databases.Sqlite.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SqlServer.Azure\Robbiblubber.Data.Databases.SqlServer.Azure.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SqlServer.Controls\Robbiblubber.Data.Databases.SqlServer.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SqlServer\Robbiblubber.Data.Databases.SqlServer.csproj" />
+  </ItemGroup>
+
+  <!-- rqoon starts the shell (rqsh.exe) from its own directory. The reference builds the shell and copies its assembly; the
+       target also copies the application host and the runtime configuration, which a reference does not always bring. -->
+  <Target Name="CopyShell" AfterTargets="Build">
+    <PropertyGroup>
+      <_ShellDir>$(MSBuildThisFileDirectory)..\Robbiblubber.Data.Databases.Shell\bin\$(Configuration)\$(TargetFramework.Replace('-windows', ''))\</_ShellDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_ShellFiles Include="$(_ShellDir)rqsh*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ShellFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

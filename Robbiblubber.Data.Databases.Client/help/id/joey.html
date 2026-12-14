@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Joey – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/joey.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/joey.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/joey.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-Dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan Hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan Favorit</a></li>
+				<li><a href="windows.html">Jendela, Tab, dan Sidebar</a></li>
+				<li><a href="joey.html" class="current">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan Keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Joey</h1>
+
+<p class="lead">Joey adalah asisten AI di rqoon. Joey menjawab pertanyaan tentang SQL, database Anda, dan rqoon, serta menjelaskan dan menyempurnakan pernyataan SQL. Joey juga menjelaskan pesan kesalahan dan rencana eksekusi. Selain itu, Joey dapat melihat struktur database, menjalankan kueri baca-saja (read-only), dan membaca kode sumber yang Anda izinkan untuk diakses. Joey tidak pernah mengubah database Anda sendiri.</p>
+
+<h2>Penyiapan</h2>
+
+<p>Joey membutuhkan model bahasa. Joey tetap nonaktif sampai Anda menyiapkannya di <span class="menu">Alat › Pengaturan...</span>, tab
+<span class="ui">Joey (AI)</span>:</p>
+
+<ol class="steps">
+	<li>Centang <span class="ui">Aktifkan dukungan AI</span>.</li>
+	<li>Klik <span class="ui">Konfigurasi model...</span> lalu pilih model: <strong>Ollama</strong> di komputer Anda (misalnya
+		<code>llama3.2</code>; rqoon menjalankan atau memasang Ollama jika diperlukan), layanan <strong>yang kompatibel dengan OpenAI</strong> lengkap dengan alamat dan kuncinya, atau <strong>GitHub Copilot</strong>. Baris di bawahnya menampilkan model yang dipakai dan apakah model tersebut berjalan secara lokal atau di cloud.</li>
+	<li>Klik <span class="ui">OK</span>. Buka Joey melalui <span class="menu">Tampilan › Joey</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span>).</li>
+</ol>
+
+<p><span class="ui">Gunakan pengaturan model bersama</span> memakai model yang sama dengan aplikasi robbiblubber.org lainnya, misalnya Localization Editor. <span class="ui">Lindungi pengaturan model dengan kata sandi</span> mengenkripsi pengaturan, misalnya kunci API. rqoon kemudian meminta kata sandi satu kali per sesi.</p>
+
+<div class="note">
+	<p>Jika Anda memakai model cloud, pertanyaan Anda beserta data yang dikirim Joey bersamanya akan keluar dari komputer Anda. Joey hanya mengirim struktur database jika Anda mengizinkannya, hanya mengirim data dari kueri yang Anda konfirmasi, dan hanya mengirim berkas dari sumber yang Anda tambahkan (lihat di bawah).</p>
+</div>
+
+<h2>Obrolan</h2>
+
+<p>Panel Joey adalah sebuah tab di jendela SQL. Seperti panel lainnya, panel ini dapat dilepas menjadi jendela tersendiri atau dipindahkan ke bilah samping di sebelah explorer; lihat <a href="windows.html">Jendela, tab, dan bilah samping</a>.</p>
+
+<p>Ketik pertanyaan, lalu tekan <kbd>Enter</kbd> (<span class="keys"><kbd>Shift</kbd>+<kbd>Enter</kbd></span> membuat baris baru). Jawaban muncul secara bertahap; <span class="ui">Berhenti</span> menghentikannya. Joey menjawab dalam bahasa yang sama dengan pertanyaan Anda. <kbd>Ctrl</kbd>+roda mouse,
+<span class="keys"><kbd>Ctrl</kbd>+<kbd>+</kbd></span> dan <span class="keys"><kbd>Ctrl</kbd>+<kbd>-</kbd></span> memperbesar atau memperkecil tampilan obrolan, dan Ctrl+0 <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> mengembalikannya ke ukuran semula.</p>
+
+<p>SQL dalam jawaban ditampilkan dengan pewarnaan sintaks dan disertai tautan berikut di bawahnya:</p>
+
+<table>
+	<tr><th>Tautan</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Copy</span></td><td>Menyalin SQL.</td></tr>
+	<tr><td><span class="ui">Insert</span></td><td>Menyisipkan SQL pada posisi kursor di tab skrip yang aktif.</td></tr>
+	<tr><td><span class="ui">Replace Statement</span></td><td>Mengganti pernyataan yang ditanyakan kepada Joey, atau pernyataan pada posisi kursor;
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> membatalkan penggantian tersebut.</td></tr>
+	<tr><td><span class="ui">New Tab</span></td><td>Membuka tab skrip baru yang berisi SQL tersebut.</td></tr>
+	<tr><td><span class="ui">Execute...</span></td><td>Menjalankan SQL di tab skrip yang aktif setelah meminta konfirmasi. Jika SQL dapat mengubah data atau struktur, akan muncul peringatan.</td></tr>
+</table>
+
+<p>Menu konteks pada pesan dapat menyalin pesan sebagai teks atau Markdown, atau menyimpannya sebagai file <code>.md</code> ; tabel dalam jawaban dapat disalin untuk ditempelkan ke Excel. <span class="ui">Sent...</span> menampilkan persis apa yang dikirim ke model bersama pertanyaan terakhir.</p>
+
+<h2>Menanyakan tentang pernyataan</h2>
+
+<p>Perintah berikut bekerja pada teks yang dipilih atau pernyataan pada posisi kursor. Perintah ini tersedia di toolbar Joey, di
+<span class="menu">Query › Joey</span> dan di menu konteks editor:</p>
+
+<table>
+	<tr><th>Perintah</th><th>Pintasan</th><th>Joey...</th></tr>
+	<tr><td><span class="ui">Explain</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span></td><td>menjelaskan fungsi pernyataan tersebut.</td></tr>
+	<tr><td><span class="ui">Perbaiki</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></td><td>mengusulkan versi yang lebih baik dan menjelaskan perubahan yang dilakukan.</td></tr>
+	<tr><td><span class="ui">Lengkapi</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></span></td><td>melengkapi pernyataan yang belum selesai.</td></tr>
+	<tr><td><span class="ui">Rencana</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td><td>menentukan rencana eksekusi (tanpa menjalankan pernyataan) lalu menganalisisnya, misalnya dengan menyarankan indeks.</td></tr>
+	<tr><td><span class="ui">Jelaskan Kesalahan Terakhir</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span></td><td>menjelaskan penyebab kegagalan eksekusi terakhir dan cara memperbaikinya.</td></tr>
+</table>
+
+<p>Jika suatu pernyataan gagal atau Anda menjelaskan rencana eksekusi dengan <span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> saat panel ditampilkan, chat menawarkan tautan untuk menanyakannya kepada Joey. Menu konteks <span class="ui">Run Log</span> memiliki perintah yang sama untuk satu entri.</p>
+
+<p>Perintah lainnya:</p>
+
+<ul>
+	<li>Di explorer, menu konteks tabel atau view berisi <span class="ui">Joey › Describe Table</span>,
+		<span class="ui">Example Queries</span> dan <span class="ui">Documentation</span> (deskripsi dalam format Markdown yang dapat Anda simpan). Pada skema atau database, perintah <span class="ui">Joey › Document Tables...</span> menulis deskripsi semacam itu untuk setiap tabel dan view yang dipilih ke dalam sebuah folder.</li>
+	<li>Menu konteks tabel hasil berisi <span class="ui">Joey › Explain Result</span>.</li>
+	<li>Perintah klien <code>/ai question</code> di dalam skrip akan mengajukan pertanyaan kepada Joey; jawabannya muncul di panel sementara skrip terus berjalan.</li>
+</ul>
+
+<h2>Data yang dilihat Joey</h2>
+
+<p>Joey hanya mengetahui data yang dikirimkan kepadanya. Pengaturan pada tab <span class="ui">Joey (AI)</span> menentukan data apa saja yang boleh dikirim:</p>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Kirim struktur database</span></td><td>Nama tabel, kolom, dan kunci membantu Joey menulis SQL yang benar. <span class="ui">Ask first</span> (default) meminta konfirmasi satu kali untuk setiap pertanyaan, dengan pilihan <span class="ui">Send Once</span>,
+		<span class="ui">Always for This Connection</span> dan <span class="ui">Don&#39;t Send</span>.</td></tr>
+	<tr><td><span class="ui">Izinkan Joey mencari tabel, kolom, dan definisi</span></td><td>Joey mencari sendiri informasi yang diperlukan saat menjawab, sejauh struktur database boleh dikirim. Nonaktifkan opsi ini jika model tidak mendukung penggunaan tool.</td></tr>
+	<tr><td><span class="ui">Izinkan Joey menjalankan kueri yang hanya membaca data</span></td><td>Untuk menjawab pertanyaan tentang data Anda, Joey dapat mengusulkan sebuah kueri. Anda perlu mengonfirmasinya (<span class="ui">Run</span>, <span class="ui">Allow for This Chat</span> atau
+		<span class="ui">Don&#39;t Run</span>). Kueri dijalankan pada koneksi terpisah, dan hingga 50 baris hasilnya dikirim. Pernyataan yang mengubah data selalu ditolak.</td></tr>
+	<tr><td><span class="ui">Kirim baris hasil dengan &quot;Explain Result&quot;</span></td><td>Menentukan apakah <span class="ui">Explain Result</span>
+		boleh mengirim baris hasil (setelah meminta konfirmasi) atau hanya pernyataan dan kolomnya.</td></tr>
+</table>
+
+<p><span class="ui">Notes...</span> di bilah alat menyimpan catatan tentang koneksi yang digunakan Joey di setiap obrolan, misalnya &quot;Jumlah dinyatakan dalam sen.&quot; Joey juga mencari di bantuan ini untuk menjawab pertanyaan tentang rqoon.</p>
+
+<h2>Obrolan dan memori</h2>
+
+<p>Setiap koneksi memiliki obrolannya sendiri, dan obrolan tetap tersimpan setelah aplikasi dimulai ulang. New Chat memulai obrolan baru tanpa menghapus obrolan yang sedang dibuka. Menu Chats di bilah alat digunakan untuk beralih ke obrolan lain, dan berisi Remember This Chat... serta Manage Chats and Memory.... <span class="ui">New Chat</span> memulai obrolan baru tanpa menghapus obrolan yang sedang dibuka. Menu <span class="ui">Chats</span> di bilah alat digunakan untuk beralih ke obrolan lain, dan berisi
+<span class="ui">Remember This Chat...</span> serta <span class="ui">Manage Chats and Memory...</span>.</p>
+
+<p><strong>Mengingat: Joey memilih poin-poin penting dari sebuah obrolan, misalnya tabel mana yang saling berhubungan atau arti sebuah kolom, lalu menggunakannya di setiap obrolan berikutnya pada koneksi tersebut. Jika Show what Joey is going to remember dicentang di pengaturan, Anda dapat mengubah poin-poin itu terlebih dahulu. Jika sebuah obrolan diingat lagi, poin-poinnya yang lama diganti.</strong>: Joey memilih poin-poin dari sebuah chat yang layak disimpan, misalnya tabel mana saja yang saling berhubungan atau arti sebuah kolom, lalu menggunakannya di setiap chat berikutnya pada koneksi yang sama. Jika <span class="ui">Tampilkan apa yang akan diingat Joey</span> dicentang di pengaturan, Anda dapat mengubah poin-poin tersebut terlebih dahulu. Jika sebuah chat diingat ulang, poin-poinnya yang lama akan diganti.</p>
+
+<p><span class="ui">Kelola Chat dan Memori...</span> membuka jendela dengan tiga tab:</p>
+
+<ul>
+	<li><span class="ui">Chat</span>: membuka, mengganti nama, menyimpan, atau menghapus chat. Kotak centang pada sebuah chat menunjukkan apakah Joey mengingatnya; jika centang dihapus, Joey melupakan poin-poin chat tersebut.</li>
+	<li><span class="ui">Memori</span>: semua poin yang diingat Joey untuk koneksi ini. Anda dapat menambah, mengedit, atau menghapusnya.</li>
+	<li><span class="ui">Sumber</span>: lihat penjelasan di bawah.</li>
+</ul>
+
+<p>Dalam chat yang panjang, Joey sesekali meringkas percakapan sebelumnya agar tetap muat dalam batas model. Isi chat itu sendiri tetap utuh.</p>
+
+<h2>Sumber</h2>
+
+<p>Sumber adalah folder dan file, misalnya kode sumber aplikasi yang menggunakan database. Joey dapat menampilkan daftar, mencari, dan membaca sumber tersebut bila membantu menjawab pertanyaan. Tambahkan sumber di tab <span class="ui">Sumber</span> (atau <span class="ui">Sumber...</span>
+di menu <span class="ui">Chats</span> , dengan <span class="ui">Add Folder...</span>, <span class="ui">Add Files...</span> atau dengan cara seret dan lepas (drag and drop). Untuk folder, <span class="ui">Files</span> dapat membatasi file yang dibaca, misalnya
+<code>*.cs; *.sql</code>; folder seperti <code>.git</code>, <code>bin</code> dan <code>obj</code> tidak disertakan. Deskripsi memberi tahu Joey isi dari sumber tersebut.</p>
+
+<p>Sebelum membaca, Joey meminta konfirmasi (<span class="ui">Read for This Question</span> atau <span class="ui">Don&#39;t Read</span>), kecuali jika opsi
+<span class="ui">Joey may read the sources without asking</span> dicentang. Nama dan isi file yang dibaca Joey akan dikirim ke model.</p>
+
+<div class="tip">
+	<p>Joey dapat membuat kesalahan. Periksa saran yang diberikan Joey sebelum Anda menjalankannya, terutama pernyataan yang mengubah data.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="windows.html"><small>Sebelumnya</small>Jendela, tab, dan bilah sisi</a>
+				<a class="next" href="plugins.html"><small>Berikutnya</small>Plug-in</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

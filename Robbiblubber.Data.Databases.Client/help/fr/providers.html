@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Pr&#233;sentation – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/providers.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/providers.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/providers.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html" class="current">Pr&#233;sentation</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Fournisseurs</h1>
+
+<p class="lead">Un fournisseur relie rqoon &#224; un type de base de donn&#233;es. Il apporte les param&#232;tres de connexion, le dialecte SQL avec sa coloration syntaxique et sa saisie semi-automatique, les objets de l&#39;explorateur et leurs &#233;diteurs, ainsi que d&#39;autres outils tels que l&#39;export, l&#39;import et l&#39;administration.</p>
+
+<h2>Fournisseurs inclus avec rqoon</h2>
+
+<table>
+	<tr><th>Fournisseur</th><th>Cl&#233;</th><th>Se connecte &#224;</th></tr>
+	<tr><td><a href="provider-sqlite.html">SQLite</a></td><td><code>sqlite</code></td><td>Fichiers de base de donn&#233;es SQLite.</td></tr>
+	<tr><td><a href="provider-postgresql.html">PostgreSQL</a></td><td><code>postgresql</code></td><td>PostgreSQL 13 et versions ult&#233;rieures, ainsi qu&#39;Azure Database for PostgreSQL, Amazon RDS et Aurora.</td></tr>
+	<tr><td><a href="provider-sqlserver.html">SQL Server</a></td><td><code>sqlserver</code></td><td>Microsoft SQL Server 2017 et versions ult&#233;rieures, Azure SQL Database et Managed Instance.</td></tr>
+	<tr><td><a href="provider-mysql.html">MySQL</a></td><td><code>mysql</code></td><td>MySQL 8.0 et versions ult&#233;rieures.</td></tr>
+	<tr><td><a href="provider-mariadb.html">MariaDB</a></td><td><code>mariadb</code></td><td>MariaDB 10.6 et versions ult&#233;rieures.</td></tr>
+	<tr><td><a href="provider-oracle.html">Oracle</a></td><td><code>oracle</code></td><td>Oracle Database 19c et versions ult&#233;rieures.</td></tr>
+	<tr><td><a href="provider-mongodb.html">MongoDB</a></td><td><code>mongodb</code></td><td>MongoDB 8.0 et versions ult&#233;rieures, ainsi que MongoDB Atlas, avec la syntaxe de shell de <code>mongosh</code>.</td></tr>
+	<tr><td><a href="provider-h2.html">H2</a></td><td><code>h2</code></td><td>Fichiers de base de donn&#233;es, serveurs et bases de donn&#233;es en m&#233;moire H2 2.x, via l&#39;h&#244;te Java <code>rqhost</code> (facultatif).</td></tr>
+	<tr><td><a href="provider-odbc.html">ODBC</a></td><td><code>odbc</code></td><td>Toute base de donn&#233;es disposant d&#39;un pilote ODBC.</td></tr>
+	<tr><td><a href="provider-jdbc.html">JDBC</a></td><td><code>jdbc</code></td><td>Toute base de donn&#233;es disposant d&#39;un pilote JDBC, via l&#39;h&#244;te Java <code>rqhost</code>.</td></tr>
+	<tr><td><a href="provider-pdo.html">PDO</a></td><td><code>pdo</code></td><td>Toute base de donn&#233;es disposant d&#39;un pilote PDO dans une installation PHP locale, via l&#39;h&#244;te PHP <code>rqhost.php</code>.</td></tr>
+	<tr><td><a href="provider-remote.html">robbiblubber.org Remote</a></td><td><code>remote</code></td><td>Bases de donn&#233;es accessibles derri&#232;re un h&#244;te HTTP Robbiblubber.Data.Remote (.NET, Java ou PHP) install&#233; sur un serveur.</td></tr>
+</table>
+
+<p>La cl&#233; s&#39;utilise en ligne de commande, par exemple <code>rqoon --provider sqlite --set File=shop.db</code> ou
+<code>rqsh --provider sqlite ...</code>; voir <a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a> et
+<a href="shell.html">rqoon Shell</a>.</p>
+
+<p><span class="menu">Outils › Plug-ins...</span>, onglet <span class="ui">Fournisseurs</span>, r&#233;pertorie les fournisseurs install&#233;s avec leur cl&#233;, leur &#233;diteur, leur version et leur &#233;tat. Un fournisseur dont l&#39;assembly est inutilisable est signal&#233; par l&#39;&#233;tat <span class="ui">Non disponible</span>; ses connexions ne peuvent pas &#234;tre ouvertes. rqoon et <a href="shell.html">rqoon Shell</a> chargent au d&#233;marrage les fournisseurs situ&#233;s dans le dossier du programme rqoon.</p>
+
+<h2>Ce qu&#39;apporte un fournisseur</h2>
+
+<p>Tous les fournisseurs fonctionnent dans la m&#234;me fen&#234;tre SQL, avec le m&#234;me &#233;diteur, les m&#234;mes r&#233;sultats et les m&#234;mes transactions. Les diff&#233;rences sont d&#233;crites sur la page de chaque fournisseur :</p>
+
+<table>
+	<tr><th>&#201;l&#233;ment</th><th>O&#249; il appara&#238;t</th></tr>
+	<tr><td>Param&#232;tres de connexion</td><td>L&#39;&#233;diteur de connexions (voir <a href="connections.html">Connexions</a>), par exemple le fichier, le serveur, l&#39;utilisateur ou le mode d&#39;authentification.</td></tr>
+	<tr><td>Dialecte SQL</td><td>Coloration syntaxique, d&#233;coupage des instructions, variables de liaison, compl&#233;tion automatique avec les fonctions de la base de donn&#233;es et aide sur les param&#232;tres.</td></tr>
+	<tr><td>Commandes client</td><td>Commandes suppl&#233;mentaires propres &#224; la base de donn&#233;es, par exemple <code>/savepoints</code> dans PostgreSQL,
+		<code>GO</code> dans SQL Server ou les commandes SQL*Plus dans Oracle.</td></tr>
+	<tr><td>Explorateur</td><td>Les objets de la base de donn&#233;es, leurs d&#233;finitions et leurs d&#233;tails, les actions (par exemple
+		<span class="ui">Supprimer...</span>) et les &#233;diteurs d&#39;objets ; voir <a href="explorer.html">Explorateur</a>.</td></tr>
+	<tr><td>Plans d&#39;ex&#233;cution</td><td><span class="menu">Requ&#234;te › Expliquer (Ctrl+L), sous la forme propre &#224; la base de donn&#233;es.</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) sous la forme propre &#224; la base de donn&#233;es.</td></tr>
+	<tr><td>Export et import</td><td>Scripts SQL et, selon la base de donn&#233;es, fichiers de base de donn&#233;es ou sauvegardes.</td></tr>
+	<tr><td>Administration</td><td>Selon la base de donn&#233;es : sessions, statistiques, utilisateurs, r&#244;les et privil&#232;ges.</td></tr>
+	<tr><td>Options</td><td>Un onglet dans les <a href="settings.html#options">param&#232;tres</a>, si le fournisseur propose des options.</td></tr>
+</table>
+
+<h2>Bases de donn&#233;es via ODBC</h2>
+
+<p>Le <a href="provider-odbc.html">fournisseur ODBC</a> se connecte &#224; toute base de donn&#233;es disposant d&#39;un pilote ODBC. Pour PostgreSQL, MySQL, MariaDB, Oracle et SQL Server, il peut utiliser le fournisseur de cette base de donn&#233;es en tant qu&#39;invit&#233; : le dialecte SQL, l&#39;explorateur et la plupart des outils sont alors identiques &#224; ceux d&#39;une connexion directe.</p>
+
+<p>Le <a href="provider-jdbc.html">fournisseur JDBC</a> fait de m&#234;me pour les bases de donn&#233;es disposant d&#39;un pilote JDBC ; il utilise l&#39;h&#244;te Java fourni avec rqoon.</p>
+
+<p>Le <a href="provider-pdo.html">fournisseur PDO</a> fait de m&#234;me pour les bases de donn&#233;es disposant d&#39;un pilote PDO ; il utilise l&#39;h&#244;te PHP fourni avec rqoon, ainsi qu&#39;une installation PHP locale.</p>
+
+<p>Le <a href="provider-remote.html">fournisseur Remote</a> acc&#232;de &#224; ces h&#244;tes sur un serveur via HTTP ou HTTPS. rqoon lui-m&#234;me n&#39;a donc besoin ni de pilotes, ni de Java, ni de PHP.</p>
+
+<div class="tip">
+	<p>Chaque page de fournisseur se termine par un lien vers la documentation de la base de donn&#233;es elle-m&#234;me, pour consulter le SQL propre &#224; celle-ci.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="shortcuts.html"><small>Pr&#233;c&#233;dent</small>Raccourcis clavier</a>
+				<a class="next" href="provider-sqlite.html"><small>Suivant</small>SQLite</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

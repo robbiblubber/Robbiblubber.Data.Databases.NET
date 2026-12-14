@@ -1,0 +1,83 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.shell;
+    lang = de;
+    name = databases.shell.de;
+    prefixes = dbshell;
+    version = 1.0;
+}
+
+data
+{
+    answer.no = n;
+    answer.once = e;
+    answer.yes = j;
+    error.cancelled = Abgebrochen.;
+    error.choose = Die Verbindungsdatei enthält mehrere Verbindungen\; bitte einen Verbindungspfad angeben.;
+    error.commit = Commit fehlgeschlagen: $message;
+    error.connect = Verbindung fehlgeschlagen: $message;
+    error.connectusage = Aufruf: $usage;
+    error.empty = Die Verbindungsdatei enthält keine Verbindungen.;
+    error.file = Die Datei $file konnte nicht gelesen werden: $message;
+    error.history = Die History ist nicht verfügbar: $message;
+    error.locked = Die Verbindungsdatei konnte nicht entsperrt werden.;
+    error.noconnection = Eine Verbindungsdatei oder --provider ist erforderlich.;
+    error.notconnected = Keine Verbindung. Eine Verbindung mit $command öffnen.;
+    error.notexecuted = Nicht ausgeführt.;
+    error.notfound = Verbindung "$path" nicht gefunden.;
+    error.plugin = Plug-in $name nicht geladen: $message;
+    error.pluginlist = Die Plug-in-Liste konnte nicht gelesen werden: $message;
+    error.provider = Unbekannter Provider "$key".;
+    error.rollback = Rollback fehlgeschlagen: $message;
+    error.runusage = Aufruf: $usage;
+    error.secret = Falsches Kennwort.;
+    error.signin = Anmeldung fehlgeschlagen: $message;
+    error.unexpected = Unerwarteter Fehler: $message\nDetails stehen im Fehlerprotokoll: $file;
+    help.clear = Entfernt die abgeschlossenen Transaktionen aus dem Transaction Log.;
+    help.connect = Öffnet eine Verbindungsdatei oder eine Ad-hoc-Verbindung anstelle der aktuellen Verbindung.;
+    help.exit = Beendet die Shell.;
+    help.log = Zeigt das Transaction Log.;
+    help.run = Führt eine Skriptdatei aus.;
+    help.shell = Shell-Befehle:;
+    prompt.bind = Wert für $name:;
+    prompt.choose = Verbindung:;
+    prompt.commit = $count Änderungen committen? [j\/n];
+    prompt.commit1 = 1 Änderung committen? [j\/n];
+    prompt.password = Kennwort für $user:;
+    prompt.passwordonly = Kennwort:;
+    prompt.secret = Kennwort für $file:;
+    prompt.setting = $setting für $name:;
+    prompt.user = Benutzer:;
+    prompt.userdefault = Benutzer [$user]:;
+    ssh.hostkey.changed = WARNUNG: Der Host-Key von $server hat sich geändert. Jemand könnte die Verbindung abhören.;
+    ssh.hostkey.known = Bekannter Key:;
+    ssh.hostkey.new = Neuer Key:;
+    ssh.hostkey.replace = Bekannten Key ersetzen? [j \= immer\, e \= einmal\, n \= nein];
+    ssh.hostkey.trust = Dem Key vertrauen? [j \= immer\, e \= einmal\, n \= nein];
+    ssh.hostkey.unknown = Der Host-Key von $server ist unbekannt.;
+    ssh.passphrase = Passphrase für $file:;
+    ssh.passphrase.wrong = Die Passphrase ist falsch.;
+    ssh.password = SSH-Kennwort für $user@$server:;
+    ssh.password.wrong = Die SSH-Anmeldung ist fehlgeschlagen.;
+    text.committed = Committet.;
+    text.connected = Verbunden mit $name ($provider). \/help zeigt die Hilfe.;
+    text.elapsed = $time s;
+    text.log.affected = $count Zeilen betroffen;
+    text.log.affected1 = 1 Zeile betroffen;
+    text.log.cleared = Abgeschlossene Transaktionen entfernt.;
+    text.log.committed = Committet;
+    text.log.connectionclosed = Verbindung geschlossen\, zurückgerollt;
+    text.log.ddlcommitted = Committet (DDL);
+    text.log.done = Ausgeführt;
+    text.log.empty = Das Transaction Log ist leer.;
+    text.log.rolledback = Zurückgerollt;
+    text.log.savepoint = Savepoint $name;
+    text.log.savepointreleased = Savepoint $name (freigegeben);
+    text.log.undone = (rückgängig);
+    text.notconnected = Keine Verbindung. Eine Verbindung mit $command öffnen\; $help zeigt die Hilfe.;
+    text.rolledback = Zurückgerollt.;
+}

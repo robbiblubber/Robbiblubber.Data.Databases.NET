@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Koneksi – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/connections.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/connections.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/connections.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html" class="current">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Koneksi</h1>
+
+<p class="lead">Koneksi disimpan dalam file koneksi dan dikelola di <span class="ui">Koneksi</span> dialog. Halaman ini menjelaskan dialog tersebut, editor koneksi, kata sandi, dan proses masuk.</p>
+
+<h2>Dialog Connections</h2>
+
+<p><span class="menu">File › Connections...</span> (<kbd>F12</kbd>) membuka dialog untuk jendela SQL yang sedang aktif. Dialog ini menampilkan file koneksi beserta folder dan koneksi di dalamnya dalam bentuk pohon. File yang hanya berisi satu koneksi dan tanpa folder ditampilkan langsung sebagai koneksi tersebut.</p>
+
+<table>
+	<tr><th>Untuk</th><th>Caranya</th></tr>
+	<tr><td>Menghubungkan jendela</td><td>Klik dua kali koneksi tersebut, tekan <kbd>Enter</kbd> atau klik
+		<span class="ui">Connect</span>. Jendela akan memutus koneksinya yang sekarang terlebih dahulu.</td></tr>
+	<tr><td>Membuka jendela baru</td><td><kbd>Ctrl</kbd>+klik dua kali, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span> atau
+		<span class="ui">In New Window</span>. Jendela yang sedang aktif tetap terhubung dengan koneksinya.</td></tr>
+	<tr><td>Membuka shell</td><td><span class="menu">Connect › Open in Shell</span> menjalankan
+		<a href="shell.html">rqoon Shell</a> dengan koneksi yang dipilih; dialog tetap terbuka.</td></tr>
+	<tr><td>Mengedit koneksi</td><td><span class="menu">Edit › Properties...</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span>) atau tombol <span class="ui">Properties...</span>.</td></tr>
+</table>
+
+<p>Dialog mengingat ukuran dan posisinya, dan pohon mengingat file serta folder mana yang sedang diperluas.</p>
+
+<h2>File koneksi</h2>
+
+<p>File koneksi (<code>.rqoon</code>) berisi sejumlah koneksi, yang dapat disusun dalam folder. Dialog mencantumkan semua file yang pernah Anda buat atau buka; daftar ini disimpan dalam pengaturan rqoon.</p>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><span class="menu">File › New › File...</span></td><td>Membuat file koneksi baru.</td></tr>
+	<tr><td><span class="menu">File › Open...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>)</td><td>Menambahkan file koneksi yang sudah ada ke dalam daftar, misalnya file yang diberikan oleh rekan kerja.</td></tr>
+	<tr><td><span class="menu">File › Close</span></td><td>Menghapus file dari daftar. File itu sendiri tidak dihapus.</td></tr>
+	<tr><td><span class="menu">File › New › Folder</span></td><td>Membuat folder di dalam file atau folder yang dipilih.</td></tr>
+	<tr><td><span class="menu">Edit › Rename</span> (<kbd>F2</kbd>)</td><td>Mengganti nama koneksi, folder, atau file. Jika Anda mengganti nama file, nama file di disk ikut berubah.</td></tr>
+	<tr><td><span class="menu">Edit › Delete</span> (<kbd>Del</kbd>)</td><td>Menghapus koneksi, atau folder beserta semua koneksi di dalamnya, setelah meminta konfirmasi.</td></tr>
+</table>
+
+<p>Koneksi dan folder dapat dipindahkan dengan drag and drop, baik di dalam satu file maupun antarfile. Urutan file juga dapat diubah dengan cara yang sama.
+Setiap perubahan langsung disimpan ke file yang bersangkutan.</p>
+
+<h2>Membuat dan mengedit koneksi</h2>
+
+<p><span class="menu">File › New › Connection...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span>) membuat koneksi di dalam file atau folder yang dipilih; <span class="menu">Edit › Properties...</span> mengedit koneksi yang dipilih. Editor koneksi menampilkan hal berikut:</p>
+
+<ul>
+	<li><span class="ui">Type</span>: jenis database. Jenis hanya dapat dipilih untuk koneksi baru. Jika Anda mengganti jenis, nama serta pengaturan yang dimiliki kedua jenis, misalnya port, tetap dipertahankan.</li>
+	<li><span class="ui">Name</span>: nama yang ditampilkan di pohon dan di judul jendela SQL.</li>
+	<li>Pengaturan provider, dikelompokkan dan disertai deskripsi di bawah masing-masing pengaturan. Pengaturan yang tersedia bergantung pada jenis database; lihat halaman provider di bagian <a href="providers.html">Providers</a>. Pengaturan wajib tidak boleh kosong; baris status editor menunjukkan apa yang masih kurang.</li>
+	<li>Di bagian <span class="ui">Advanced</span>:
+		<ul>
+			<li><span class="ui">Connection string</span>: connection string lengkap dari driver yang menggantikan pengaturan di atas. Gunakan opsi ini untuk pengaturan yang tidak tersedia di editor.</li>
+			<li><span class="ui">Save passwords</span>: menentukan apakah kata sandi koneksi disimpan di dalam file (lihat di bawah).</li>
+			<li><span class="ui">History</span>: <span class="ui">Aktif</span>, <span class="ui">Nonaktif</span> atau
+				<span class="ui">Terenkripsi</span>; lihat <a href="history.html">Riwayat dan favorit</a>.</li>
+		</ul></li>
+</ul>
+
+<p><span class="ui">Uji</span> mencoba terhubung dengan isian saat ini tanpa mengubah koneksi. <span class="ui">OK</span>
+menyimpan koneksi ke file-nya. Path relatif, misalnya path file SQLite, diselesaikan terhadap folder file koneksi.</p>
+
+<div class="tip">
+	<p>Jika Anda hanya memerlukan koneksi sekali pakai, <span class="menu">File › Connect...</span> di jendela SQL akan membuka editor yang sama dan menghubungkan jendela tersebut tanpa menyimpan koneksinya di mana pun.</p>
+</div>
+
+<h2>Kata sandi dan file terenkripsi</h2>
+
+<p>File koneksi dapat dilindungi dengan kata sandi: <span class="menu">File › Set Password...</span> mengenkripsinya, dan
+<span class="menu">File › Remove Password</span> mendekripsinya kembali. File terenkripsi terkunci saat rqoon dijalankan; file ini ditampilkan dengan ikon gembok dan meminta kata sandinya saat Anda membukanya atau terhubung ke salah satu koneksinya. <span class="menu">File › Lock</span>
+mengunci file kembali sebelum Anda meninggalkan komputer.</p>
+
+<p>Koneksi baru di dalam file terenkripsi menyimpan kata sandinya dan menyimpan riwayat terenkripsi. Koneksi baru di dalam file yang tidak terenkripsi tidak melakukan keduanya, dan rqoon meminta kata sandi saat terhubung. Anda dapat mengubahnya untuk tiap koneksi melalui
+<span class="ui">Simpan kata sandi</span> dan <span class="ui">Riwayat</span>.</p>
+
+<div class="note">
+	<p>Di dalam file yang tidak terenkripsi, kata sandi yang tersimpan dienkripsi untuk akun pengguna Windows Anda. Di komputer lain atau dengan pengguna lain, kata sandi tersebut tidak dapat dibaca: rqoon akan meminta kata sandi saat terhubung dan mempertahankan nilai yang tersimpan selama kolom kata sandi dibiarkan kosong. Jika Anda lupa kata sandi file terenkripsi, isinya tidak dapat dipulihkan.</p>
+</div>
+
+<p>Memindahkan koneksi ke file yang tidak terenkripsi akan menonaktifkan penyimpanan kata sandi dan riwayat terenkripsinya. Riwayat terenkripsi terikat pada filenya: setelah koneksi dipindahkan ke file terenkripsi lain, entri riwayat lamanya tidak dapat dibaca lagi.</p>
+
+<h2>Masuk</h2>
+
+<p>Jika koneksi gagal karena nama pengguna atau kata sandi tidak ada atau salah, rqoon menampilkan dialog <span class="ui">Sign In</span>
+berisi pesan kesalahan, pengguna koneksi tersebut, dan kolom kata sandi yang kosong. Isian yang salah dapat diperbaiki di dalam dialog; setelah isian yang benar dimasukkan, koneksi berhasil dibuat. Anda juga dapat masuk sebagai pengguna lain.</p>
+
+<p>Kredensial yang Anda masukkan dipakai oleh seluruh sesi koneksi ini: explorer, tab skrip, dan jendela lain dari koneksi yang sama tidak akan memintanya lagi. Kredensial tersebut tidak pernah disimpan, dan file koneksi tidak berubah. Koneksi yang masuk tanpa kata sandi, misalnya dengan Microsoft Entra ID, AWS IAM, atau Kerberos, hanya menampilkan pesan kesalahan.</p>
+
+<h2>Status koneksi</h2>
+
+<p>Bilah status jendela SQL menunjukkan apakah jendela terhubung ke database. Di sisi kanan, bilah status menampilkan provider dan file koneksi
+(<span class="ui">tidak disimpan</span> untuk koneksi yang dibuat dengan <span class="menu">File › Connect...</span>).
+<span class="menu">File › Disconnect</span> menutup koneksi jendela, <span class="menu">File › Reconnect</span> membukanya
+kembali; explorer kemudian memulihkan node yang sebelumnya diperluas beserta pilihannya. Jika Anda menjalankan skrip saat jendela
+tidak terhubung, rqoon akan menanyakan apakah Anda ingin menyambung, atau langsung menyambung tanpa bertanya jika opsi
+<span class="ui">Reconnect automatically on execute</span> diaktifkan di <a href="settings.html">pengaturan</a>.</p>
+			<div class="pager">
+				<a class="prev" href="concepts.html"><small>Sebelumnya</small>Basics</a>
+				<a class="next" href="editor.html"><small>Berikutnya</small>SQL editor</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

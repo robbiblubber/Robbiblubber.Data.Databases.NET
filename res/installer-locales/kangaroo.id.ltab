@@ -1,0 +1,23 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    button.cancel = &Batal;
+    button.close = &Tutup;
+    button.install = &Instal;
+    intro.install = $NAME akan diinstal di komputer Anda.\nTekan [Instal] untuk memulai.;
+    language = Bahasa;
+    progress.done = Selesai.;
+    title = Penginstal Kangaroo;
+}
+
+header
+{
+    author = ;
+    key = lt.kangaroo;
+    lang = id;
+    name = kangaroo.es;
+    prefixes = kangaroo;
+    version = 1.0;
+}

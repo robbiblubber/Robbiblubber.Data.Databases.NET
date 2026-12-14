@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ODBC – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-odbc.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-odbc.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-odbc.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html" class="current">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>ODBC</h1>
+
+<p class="lead">The ODBC provider connects to any database with an ODBC driver. For databases that rqoon knows, it hands the
+connection to the matching provider as a guest: the explorer, the editor and the tools are then those of
+<a href="provider-sqlite.html">SQLite</a>, <a href="provider-postgresql.html">PostgreSQL</a>,
+<a href="provider-sqlserver.html">SQL Server</a>, <a href="provider-mysql.html">MySQL</a>, <a href="provider-mariadb.html">MariaDB</a>
+or <a href="provider-oracle.html">Oracle</a>. Other databases are shown with a generic catalog.</p>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Data source (DSN)</span></td><td>A user or system data source of the ODBC Data Source Administrator (64
+		bit). The list is read again each time it opens; a name can also be typed.</td></tr>
+	<tr><td><span class="ui">Driver</span></td><td>An installed driver, for example <code>PostgreSQL Unicode</code>; used only
+		without a data source.</td></tr>
+	<tr><td><span class="ui">Attributes</span></td><td>Further attributes of the driver, one <code>Name=Value</code> per line, for
+		example <code>Server=localhost</code> and <code>Database=shop</code>.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>Empty if the data source holds them. The password
+		is not saved in clear text.</td></tr>
+	<tr><td><span class="ui">Connection timeout</span><br><span class="ui">Command timeout</span></td><td>In seconds; a command
+		timeout of 0 lets statements run without a limit.</td></tr>
+	<tr><td><span class="ui">Treat as</span></td><td><code>auto</code> (default) recognizes the database when connecting;
+		<code>odbc</code> uses generic ODBC functions only; a provider key such as <code>mariadb</code> uses that provider without
+		recognition.</td></tr>
+</table>
+
+<h2>Guests</h2>
+
+<p>With <code>auto</code>, rqoon recognizes SQLite, PostgreSQL, SQL Server, MySQL, MariaDB and Oracle. The status bar then shows,
+for example, <span class="ui">ODBC → MariaDB 10.11</span>, and the connection has the icon of the database with a small ODBC
+badge. The recognized database is remembered, so the next time the editor highlights its SQL even before connecting.</p>
+
+<p>A guest works as described on the page of its provider, with a few limits of ODBC and the drivers:</p>
+
+<ul>
+	<li>With PostgreSQL and SQL Server, errors of the server have no position in the editor.</li>
+	<li>With PostgreSQL and SQL Server, bulk inserts such as the CSV import use <code>INSERT</code> statements instead of the fast
+		protocol of the provider; with PostgreSQL, <code>COPY ... FROM stdin</code> in scripts and imports works the same way.</li>
+	<li>Some types come back differently, for example <code>bool</code> as 1 and 0, or <code>INTERVAL</code> of Oracle not at all.
+		Notifications of PostgreSQL (<code>LISTEN</code>) do not arrive.</li>
+	<li>A few commands are not offered, for example <span class="ui">Switch to Container...</span> of Oracle.</li>
+</ul>
+
+<h2>Generic ODBC</h2>
+
+<p>Without a guest, the provider works with the information that the driver reports:</p>
+
+<ul>
+	<li>The explorer is named after the data source, or after the database and its version. Below it are the databases or schemas,
+		or the folders directly if there are none. Each has <span class="ui">Tables</span>, <span class="ui">Views</span> and
+		<span class="ui">Procedures</span>; tables have columns and indexes, views columns.</li>
+	<li>The definition of a table is <code>CREATE TABLE</code> with columns and primary key, followed by <code>CREATE
+		INDEX</code>; views and procedures show what the driver reports.</li>
+	<li>Actions: <span class="ui">Drop</span> for tables, views and procedures, <span class="ui">Truncate</span> for tables.</li>
+	<li>The editor highlights ANSI SQL with the identifier quotes of the database. Bind variables are written <code>:name</code> or
+		<code>$name</code>; a <code>?</code> in a string or comment is not a parameter.</li>
+	<li>Tables with a primary key, or with a unique index on columns that are not null, can be edited, as can results of simple
+		queries on one table.</li>
+</ul>
+
+<div class="tip">
+	<p>ODBC itself is described in the
+	<a href="https://learn.microsoft.com/sql/odbc/reference/odbc-programmer-s-reference">ODBC Programmer's Reference</a>; the
+	attributes of a driver in its documentation.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-h2.html"><small>Previous</small>H2</a>
+				<a class="next" href="provider-jdbc.html"><small>Next</small>JDBC</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

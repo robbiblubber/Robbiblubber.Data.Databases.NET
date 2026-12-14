@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Overview – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/providers.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/providers.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/providers.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html" class="current">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Providers</h1>
+
+<p class="lead">A provider connects rqoon to a type of database. It brings the settings of a connection, the SQL dialect with its
+highlighting and auto completion, the objects of the explorer and their editors, and further tools such as export, import and
+administration.</p>
+
+<h2>Providers that come with rqoon</h2>
+
+<table>
+	<tr><th>Provider</th><th>Key</th><th>Connects to</th></tr>
+	<tr><td><a href="provider-sqlite.html">SQLite</a></td><td><code>sqlite</code></td><td>SQLite database files.</td></tr>
+	<tr><td><a href="provider-postgresql.html">PostgreSQL</a></td><td><code>postgresql</code></td><td>PostgreSQL 13 and later,
+		also Azure Database for PostgreSQL and Amazon RDS and Aurora.</td></tr>
+	<tr><td><a href="provider-sqlserver.html">SQL Server</a></td><td><code>sqlserver</code></td><td>Microsoft SQL Server 2017 and
+		later, Azure SQL Database and Managed Instance.</td></tr>
+	<tr><td><a href="provider-mysql.html">MySQL</a></td><td><code>mysql</code></td><td>MySQL 8.0 and later.</td></tr>
+	<tr><td><a href="provider-mariadb.html">MariaDB</a></td><td><code>mariadb</code></td><td>MariaDB 10.6 and later.</td></tr>
+	<tr><td><a href="provider-oracle.html">Oracle</a></td><td><code>oracle</code></td><td>Oracle Database 19c and later.</td></tr>
+	<tr><td><a href="provider-mongodb.html">MongoDB</a></td><td><code>mongodb</code></td><td>MongoDB 8.0 and later and MongoDB
+		Atlas, with the shell syntax of <code>mongosh</code>.</td></tr>
+	<tr><td><a href="provider-h2.html">H2</a></td><td><code>h2</code></td><td>H2 2.x database files, servers and in-memory databases, through the Java host <code>rqhost</code> (optional).</td></tr>
+	<tr><td><a href="provider-odbc.html">ODBC</a></td><td><code>odbc</code></td><td>Any database with an ODBC driver.</td></tr>
+	<tr><td><a href="provider-jdbc.html">JDBC</a></td><td><code>jdbc</code></td><td>Any database with a JDBC driver, through the Java host <code>rqhost</code>.</td></tr>
+	<tr><td><a href="provider-pdo.html">PDO</a></td><td><code>pdo</code></td><td>Any database with a PDO driver of a local PHP installation, through the PHP host <code>rqhost.php</code>.</td></tr>
+	<tr><td><a href="provider-remote.html">robbiblubber.org Remote</a></td><td><code>remote</code></td><td>Databases behind an HTTP host of Robbiblubber.Data.Remote (.NET, Java or PHP) on a server.</td></tr>
+</table>
+
+<p>The key is used on the command line, for example <code>rqoon --provider sqlite --set File=shop.db</code> or
+<code>rqsh --provider sqlite ...</code>; see <a href="windows.html">Windows, tabs and sidebar</a> and
+<a href="shell.html">rqoon Shell</a>.</p>
+
+<p><span class="menu">Tools › Plug-Ins...</span>, tab <span class="ui">Providers</span>, lists the installed providers with key,
+vendor, version and state. A provider whose assembly cannot be used is shown as <span class="ui">Not available</span>; its
+connections cannot be opened. rqoon and the <a href="shell.html">rqoon Shell</a> load the providers in the program folder of rqoon when they start.</p>
+
+<h2>What a provider brings</h2>
+
+<p>All providers work in the same SQL window, with the same editor, results and transactions. What differs is described on the
+page of each provider:</p>
+
+<table>
+	<tr><th>Part</th><th>Where it appears</th></tr>
+	<tr><td>Connection settings</td><td>The connection editor (see <a href="connections.html">Connections</a>), for example the
+		file, the server, the user or the way of signing in.</td></tr>
+	<tr><td>SQL dialect</td><td>Syntax highlighting, how statements are split, bind variables, the auto completion with the
+		functions of the database and its parameter help.</td></tr>
+	<tr><td>Client commands</td><td>Further commands of the database, for example <code>/savepoints</code> in PostgreSQL,
+		<code>GO</code> in SQL Server or the SQL*Plus commands in Oracle.</td></tr>
+	<tr><td>Explorer</td><td>The objects of the database, their definitions and details, the actions (for example
+		<span class="ui">Drop...</span>) and the object editors; see <a href="explorer.html">Explorer</a>.</td></tr>
+	<tr><td>Execution plans</td><td><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) in the form of the
+		database.</td></tr>
+	<tr><td>Export and import</td><td>SQL scripts and, depending on the database, database files or backups.</td></tr>
+	<tr><td>Administration</td><td>Depending on the database: sessions, statistics, users, roles and privileges.</td></tr>
+	<tr><td>Options</td><td>A tab in the <a href="settings.html#options">settings</a>, if the provider has options.</td></tr>
+</table>
+
+<h2>Databases over ODBC</h2>
+
+<p>The <a href="provider-odbc.html">ODBC provider</a> connects to any database with an ODBC driver. For PostgreSQL, MySQL,
+MariaDB, Oracle and SQL Server it can use the provider of that database as a guest: the SQL dialect, the explorer and most tools
+are then the same as with a direct connection.</p>
+
+<p>The <a href="provider-jdbc.html">JDBC provider</a> does the same for databases with a JDBC driver; it uses the Java host that comes with rqoon.</p>
+
+<p>The <a href="provider-pdo.html">PDO provider</a> does the same for databases with a PDO driver; it uses the PHP host that comes with rqoon and a local PHP installation.</p>
+
+<p>The <a href="provider-remote.html">Remote provider</a> reaches such hosts on a server over HTTP or HTTPS, so rqoon itself needs neither drivers nor Java or PHP.</p>
+
+<div class="tip">
+	<p>Each provider page ends with a link to the documentation of the database itself, for the SQL of the database.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="shortcuts.html"><small>Previous</small>Keyboard shortcuts</a>
+				<a class="next" href="provider-sqlite.html"><small>Next</small>SQLite</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

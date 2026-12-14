@@ -1,0 +1,284 @@
+﻿# Signatures of the built-in functions that MySQL and MariaDB share.
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+
+# conditional
+
+coalesce(value, more...) -> ANY | Returns the first argument that is not NULL.
+nullif(value1, value2) -> ANY | Returns NULL if value1 equals value2, otherwise value1.
+ifnull(value, alternative) -> ANY | Returns the value, or the alternative if the value is NULL.
+greatest(value, more...) -> ANY | Returns the largest of the values.
+least(value, more...) -> ANY | Returns the smallest of the values.
+interval(n, n1, more...) -> INT | Returns the index of the last argument that is less than or equal to n.
+isnull(value) -> INT | Returns 1 if the value is NULL, otherwise 0.
+
+# math
+
+abs(x) -> NUMERIC | Returns the absolute value.
+acos(x) -> DOUBLE | Returns the arc cosine.
+asin(x) -> DOUBLE | Returns the arc sine.
+atan(x) -> DOUBLE | Returns the arc tangent.
+atan(y, x) -> DOUBLE | Returns the arc tangent of y / x.
+atan2(y, x) -> DOUBLE | Returns the arc tangent of y / x.
+ceil(x) -> NUMERIC | Returns the smallest integer not less than x.
+ceiling(x) -> NUMERIC | Returns the smallest integer not less than x.
+conv(n, from_base, to_base) -> VARCHAR | Converts a number between bases.
+cos(x) -> DOUBLE | Returns the cosine.
+cot(x) -> DOUBLE | Returns the cotangent.
+crc32(text) -> BIGINT | Returns the cyclic redundancy check value.
+degrees(x) -> DOUBLE | Converts radians to degrees.
+exp(x) -> DOUBLE | Returns e raised to the power of x.
+floor(x) -> NUMERIC | Returns the largest integer not greater than x.
+format(x, decimals) -> VARCHAR | Formats a number with thousands separators.
+format(x, decimals, locale) -> VARCHAR | Formats a number for a locale.
+hex(value) -> VARCHAR | Returns the hexadecimal representation.
+ln(x) -> DOUBLE | Returns the natural logarithm.
+log(x) -> DOUBLE | Returns the natural logarithm.
+log(b, x) -> DOUBLE | Returns the logarithm of x to base b.
+log10(x) -> DOUBLE | Returns the base 10 logarithm.
+log2(x) -> DOUBLE | Returns the base 2 logarithm.
+mod(n, m) -> NUMERIC | Returns the remainder of n / m.
+pi() -> DOUBLE | Returns the value of pi.
+pow(x, y) -> DOUBLE | Returns x raised to the power of y.
+power(x, y) -> DOUBLE | Returns x raised to the power of y.
+radians(x) -> DOUBLE | Converts degrees to radians.
+rand() -> DOUBLE | Returns a random value between 0 and 1.
+rand(seed) -> DOUBLE | Returns a random value between 0 and 1 for a seed.
+round(x) -> NUMERIC | Rounds to an integer.
+round(x, decimals) -> NUMERIC | Rounds to a number of decimals.
+sign(x) -> INT | Returns -1, 0 or 1.
+sin(x) -> DOUBLE | Returns the sine.
+sqrt(x) -> DOUBLE | Returns the square root.
+tan(x) -> DOUBLE | Returns the tangent.
+truncate(x, decimals) -> NUMERIC | Truncates to a number of decimals.
+unhex(text) -> VARBINARY | Converts hexadecimal digits to bytes.
+
+# strings
+
+ascii(text) -> INT | Returns the code of the first character.
+bin(n) -> VARCHAR | Returns the binary representation.
+bit_length(text) -> INT | Returns the length in bits.
+char_length(text) -> INT | Returns the number of characters.
+character_length(text) -> INT | Returns the number of characters.
+concat(text, more...) -> VARCHAR | Concatenates the arguments; NULL if one is NULL.
+concat_ws(separator, text, more...) -> VARCHAR | Concatenates the arguments with a separator, skipping NULL.
+elt(n, text, more...) -> VARCHAR | Returns the n-th text.
+field(text, text1, more...) -> INT | Returns the index of the text in the list.
+find_in_set(text, list) -> INT | Returns the position of the text in a comma-separated list.
+from_base64(text) -> VARBINARY | Decodes base64.
+insert(text, position, length, replacement) -> VARCHAR | Replaces a part of the text.
+instr(text, substring) -> INT | Returns the position of the first occurrence of the substring.
+lcase(text) -> VARCHAR | Converts to lower case.
+left(text, length) -> VARCHAR | Returns the leftmost characters.
+length(text) -> INT | Returns the length in bytes.
+locate(substring, text) -> INT | Returns the position of the first occurrence of the substring.
+locate(substring, text, start) -> INT | Returns the position of the substring from a start position.
+lower(text) -> VARCHAR | Converts to lower case.
+lpad(text, length, pad) -> VARCHAR | Pads the text on the left.
+ltrim(text) -> VARCHAR | Removes leading spaces.
+make_set(bits, text, more...) -> VARCHAR | Returns the texts whose bits are set, separated by commas.
+mid(text, position, length) -> VARCHAR | Returns a substring.
+octet_length(text) -> INT | Returns the length in bytes.
+oct(n) -> VARCHAR | Returns the octal representation.
+ord(text) -> INT | Returns the code of the first character, for multibyte characters too.
+quote(text) -> VARCHAR | Quotes a text for use in a statement.
+regexp_instr(text, pattern) -> INT | Returns the position of the first match.
+regexp_replace(text, pattern, replacement) -> VARCHAR | Replaces matches of the pattern.
+regexp_substr(text, pattern) -> VARCHAR | Returns the first match of the pattern.
+repeat(text, count) -> VARCHAR | Repeats the text.
+replace(text, from, to) -> VARCHAR | Replaces all occurrences of a text.
+reverse(text) -> VARCHAR | Reverses the characters.
+right(text, length) -> VARCHAR | Returns the rightmost characters.
+rpad(text, length, pad) -> VARCHAR | Pads the text on the right.
+rtrim(text) -> VARCHAR | Removes trailing spaces.
+soundex(text) -> VARCHAR | Returns the soundex code.
+space(n) -> VARCHAR | Returns n spaces.
+strcmp(text1, text2) -> INT | Compares two texts; returns -1, 0 or 1.
+substr(text, position) -> VARCHAR | Returns the text from a position.
+substr(text, position, length) -> VARCHAR | Returns a substring.
+substring_index(text, delimiter, count) -> VARCHAR | Returns the text before count occurrences of the delimiter.
+to_base64(text) -> VARCHAR | Encodes base64.
+ucase(text) -> VARCHAR | Converts to upper case.
+upper(text) -> VARCHAR | Converts to upper case.
+weight_string(text) -> VARBINARY | Returns the weight string for comparisons.
+
+# date and time
+
+adddate(date, days) -> DATE | Adds days to a date.
+addtime(time, time2) -> TIME | Adds a time.
+convert_tz(datetime, from_tz, to_tz) -> DATETIME | Converts between time zones.
+curdate() -> DATE | Returns the current date.
+current_date() -> DATE | Returns the current date.
+current_time() -> TIME | Returns the current time.
+current_timestamp() -> DATETIME | Returns the current date and time.
+curtime() -> TIME | Returns the current time.
+date(datetime) -> DATE | Returns the date part.
+date_add(date, interval) -> DATETIME | Adds an interval, for example INTERVAL 1 DAY.
+date_format(date, format) -> VARCHAR | Formats a date, for example '%Y-%m-%d'.
+date_sub(date, interval) -> DATETIME | Subtracts an interval.
+datediff(date1, date2) -> INT | Returns the days between two dates.
+day(date) -> INT | Returns the day of the month.
+dayname(date) -> VARCHAR | Returns the name of the weekday.
+dayofmonth(date) -> INT | Returns the day of the month.
+dayofweek(date) -> INT | Returns the weekday, 1 = Sunday.
+dayofyear(date) -> INT | Returns the day of the year.
+from_days(n) -> DATE | Converts a day number to a date.
+from_unixtime(seconds) -> DATETIME | Converts a Unix timestamp.
+from_unixtime(seconds, format) -> VARCHAR | Converts and formats a Unix timestamp.
+get_format(type, standard) -> VARCHAR | Returns a date format string.
+hour(time) -> INT | Returns the hour.
+last_day(date) -> DATE | Returns the last day of the month.
+localtime() -> DATETIME | Returns the current date and time.
+localtimestamp() -> DATETIME | Returns the current date and time.
+makedate(year, day_of_year) -> DATE | Creates a date.
+maketime(hour, minute, second) -> TIME | Creates a time.
+microsecond(time) -> INT | Returns the microseconds.
+minute(time) -> INT | Returns the minute.
+month(date) -> INT | Returns the month.
+monthname(date) -> VARCHAR | Returns the name of the month.
+now() -> DATETIME | Returns the date and time the statement started.
+now(precision) -> DATETIME | Returns the date and time with fractional seconds.
+period_add(period, months) -> INT | Adds months to a period YYYYMM.
+period_diff(period1, period2) -> INT | Returns the months between two periods.
+quarter(date) -> INT | Returns the quarter.
+sec_to_time(seconds) -> TIME | Converts seconds to a time.
+second(time) -> INT | Returns the second.
+str_to_date(text, format) -> DATETIME | Parses a date.
+subdate(date, days) -> DATE | Subtracts days from a date.
+subtime(time, time2) -> TIME | Subtracts a time.
+sysdate() -> DATETIME | Returns the date and time the function is executed.
+time(datetime) -> TIME | Returns the time part.
+time_format(time, format) -> VARCHAR | Formats a time.
+time_to_sec(time) -> INT | Converts a time to seconds.
+timediff(time1, time2) -> TIME | Returns the difference of two times.
+timestamp(date) -> DATETIME | Converts to a date and time.
+timestamp(date, time) -> DATETIME | Adds a time to a date.
+timestampadd(unit, n, datetime) -> DATETIME | Adds n units.
+timestampdiff(unit, datetime1, datetime2) -> BIGINT | Returns the difference in units.
+to_days(date) -> INT | Returns the day number.
+to_seconds(datetime) -> BIGINT | Returns the seconds since year 0.
+unix_timestamp() -> BIGINT | Returns the current Unix timestamp.
+unix_timestamp(datetime) -> BIGINT | Converts to a Unix timestamp.
+utc_date() -> DATE | Returns the current UTC date.
+utc_time() -> TIME | Returns the current UTC time.
+utc_timestamp() -> DATETIME | Returns the current UTC date and time.
+week(date) -> INT | Returns the week number.
+week(date, mode) -> INT | Returns the week number for a mode.
+weekday(date) -> INT | Returns the weekday, 0 = Monday.
+weekofyear(date) -> INT | Returns the calendar week.
+year(date) -> INT | Returns the year.
+yearweek(date) -> INT | Returns year and week.
+
+# aggregate
+
+avg(value) -> DOUBLE | Returns the average.
+bit_and(value) -> BIGINT | Returns the bitwise AND of all values.
+bit_or(value) -> BIGINT | Returns the bitwise OR of all values.
+bit_xor(value) -> BIGINT | Returns the bitwise XOR of all values.
+count(value) -> BIGINT | Returns the number of values that are not NULL.
+group_concat(value) -> VARCHAR | Concatenates the values with commas (ORDER BY and SEPARATOR inside the parentheses).
+json_arrayagg(value) -> JSON | Returns the values as a JSON array.
+json_objectagg(key, value) -> JSON | Returns the pairs as a JSON object.
+max(value) -> ANY | Returns the largest value.
+min(value) -> ANY | Returns the smallest value.
+std(value) -> DOUBLE | Returns the population standard deviation.
+stddev(value) -> DOUBLE | Returns the population standard deviation.
+stddev_pop(value) -> DOUBLE | Returns the population standard deviation.
+stddev_samp(value) -> DOUBLE | Returns the sample standard deviation.
+sum(value) -> NUMERIC | Returns the sum.
+var_pop(value) -> DOUBLE | Returns the population variance.
+var_samp(value) -> DOUBLE | Returns the sample variance.
+variance(value) -> DOUBLE | Returns the population variance.
+
+# window
+
+cume_dist() -> DOUBLE | Returns the cumulative distribution.
+dense_rank() -> BIGINT | Returns the rank without gaps.
+first_value(value) -> ANY | Returns the value of the first row of the frame.
+lag(value) -> ANY | Returns the value of the previous row.
+lag(value, offset, default) -> ANY | Returns the value of a previous row.
+last_value(value) -> ANY | Returns the value of the last row of the frame.
+lead(value) -> ANY | Returns the value of the next row.
+lead(value, offset, default) -> ANY | Returns the value of a following row.
+nth_value(value, n) -> ANY | Returns the value of the n-th row of the frame.
+ntile(buckets) -> BIGINT | Returns the bucket number.
+percent_rank() -> DOUBLE | Returns the relative rank.
+rank() -> BIGINT | Returns the rank with gaps.
+row_number() -> BIGINT | Returns the number of the row.
+
+# json
+
+json_array(value...) -> JSON | Creates a JSON array.
+json_array_append(json, path, value, more...) -> JSON | Appends values to arrays.
+json_array_insert(json, path, value, more...) -> JSON | Inserts values into arrays.
+json_contains(json, candidate) -> INT | Returns 1 if the document contains the candidate.
+json_contains(json, candidate, path) -> INT | Returns 1 if the document contains the candidate at the path.
+json_contains_path(json, one_or_all, path, more...) -> INT | Returns 1 if the paths exist.
+json_depth(json) -> INT | Returns the depth.
+json_extract(json, path, more...) -> JSON | Returns the values at the paths.
+json_insert(json, path, value, more...) -> JSON | Inserts values where the paths do not exist.
+json_keys(json) -> JSON | Returns the keys of the top object.
+json_keys(json, path) -> JSON | Returns the keys of the object at the path.
+json_length(json) -> INT | Returns the length.
+json_length(json, path) -> INT | Returns the length of the value at the path.
+json_merge_patch(json, json2, more...) -> JSON | Merges documents, RFC 7396.
+json_merge_preserve(json, json2, more...) -> JSON | Merges documents, keeping duplicate keys as arrays.
+json_object(key, value, more...) -> JSON | Creates a JSON object.
+json_overlaps(json1, json2) -> INT | Returns 1 if the documents have a key-value pair or an array element in common.
+json_quote(text) -> JSON | Quotes a text as a JSON string.
+json_remove(json, path, more...) -> JSON | Removes the values at the paths.
+json_replace(json, path, value, more...) -> JSON | Replaces existing values.
+json_search(json, one_or_all, text) -> JSON | Returns the paths of a text.
+json_set(json, path, value, more...) -> JSON | Inserts or replaces values.
+json_type(json) -> VARCHAR | Returns the type of the value.
+json_unquote(json) -> VARCHAR | Removes the quotes of a JSON string.
+json_valid(value) -> INT | Returns 1 if the value is valid JSON.
+json_value(json, path) -> VARCHAR | Returns the scalar at the path.
+
+# information
+
+benchmark(count, expression) -> INT | Executes the expression repeatedly.
+charset(text) -> VARCHAR | Returns the character set.
+coercibility(text) -> INT | Returns the collation coercibility.
+collation(text) -> VARCHAR | Returns the collation.
+connection_id() -> BIGINT | Returns the ID of the connection.
+current_role() -> VARCHAR | Returns the active roles.
+current_user() -> VARCHAR | Returns the account of the session.
+database() -> VARCHAR | Returns the default database.
+found_rows() -> BIGINT | Returns the number of rows of the last SQL_CALC_FOUND_ROWS query.
+last_insert_id() -> BIGINT | Returns the last automatically generated value.
+last_insert_id(value) -> BIGINT | Sets the value that LAST_INSERT_ID() returns.
+row_count() -> BIGINT | Returns the number of rows changed by the last statement.
+schema() -> VARCHAR | Returns the default database.
+session_user() -> VARCHAR | Returns the user and host of the client.
+system_user() -> VARCHAR | Returns the user and host of the client.
+user() -> VARCHAR | Returns the user and host of the client.
+version() -> VARCHAR | Returns the version of the server.
+
+# encryption and hashing
+
+aes_decrypt(data, key) -> VARBINARY | Decrypts with AES.
+aes_encrypt(text, key) -> VARBINARY | Encrypts with AES.
+compress(text) -> VARBINARY | Compresses the text.
+md5(text) -> VARCHAR | Returns the MD5 hash.
+random_bytes(length) -> VARBINARY | Returns random bytes.
+sha(text) -> VARCHAR | Returns the SHA-1 hash.
+sha1(text) -> VARCHAR | Returns the SHA-1 hash.
+sha2(text, bits) -> VARCHAR | Returns a SHA-2 hash with 224, 256, 384 or 512 bits.
+uncompress(data) -> VARCHAR | Decompresses data.
+
+# miscellaneous
+
+default(column) -> ANY | Returns the default value of a column.
+get_lock(name, timeout) -> INT | Acquires a named lock.
+inet_aton(text) -> BIGINT | Converts an IPv4 address to a number.
+inet_ntoa(n) -> VARCHAR | Converts a number to an IPv4 address.
+inet6_aton(text) -> VARBINARY | Converts an IP address to bytes.
+inet6_ntoa(bytes) -> VARCHAR | Converts bytes to an IP address.
+is_free_lock(name) -> INT | Returns 1 if the named lock is free.
+is_used_lock(name) -> BIGINT | Returns the connection that holds the named lock.
+release_all_locks() -> INT | Releases all named locks of the session.
+release_lock(name) -> INT | Releases a named lock.
+sleep(seconds) -> INT | Waits for a number of seconds.
+uuid() -> VARCHAR | Returns a new UUID.
+uuid_short() -> BIGINT | Returns a short unique value.

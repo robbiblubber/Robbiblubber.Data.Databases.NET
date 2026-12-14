@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.PlugIns.GuidSupport</RootNamespace>
+  </PropertyGroup>
+
+  <!-- The plug-in has the commands and runs in rqoon and in the shell; the window of Tools > Unique String > Create... is in
+       Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls, which only rqoon loads. -->
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locale\databases.guidsupport.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="locale\databases.guidsupport.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- The interfaces are provided by the application, so they are referenced but not copied next to the plug-in. rqoon copies
+       the plug-in to its output directory. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns\Robbiblubber.Data.Databases.PlugIns.csproj" Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+</Project>

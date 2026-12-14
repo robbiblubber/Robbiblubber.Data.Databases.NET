@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Explorer – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/explorer.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/explorer.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/explorer.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html" class="current">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Explorer</h1>
+
+<p class="lead">Explorer di sisi kiri jendela SQL menampilkan katalog database, yaitu database atau skema, tabel, view, kolom, constraint, indeks, trigger, dan objek lain yang dikenali oleh provider. Melalui menu konteksnya, Anda dapat melihat definisi dan data, serta membuat, mengubah, mengekspor, dan mengimpor objek.</p>
+
+<h2>Struktur pohon</h2>
+
+<p>Explorer memiliki koneksi sendiri, sehingga tetap dapat digunakan saat skrip berjalan. Folder dibaca saat Anda memperluasnya.
+Objek yang ditampilkan bergantung pada provider. Sebagian besar provider menampilkan:</p>
+
+<ul>
+	<li>database atau skema-skemanya, dengan folder seperti <span class="ui">Tables</span>, <span class="ui">Views</span> dan
+		jenis objek lainnya;</li>
+	<li>di dalam tabel terdapat folder <span class="ui">Columns</span>, <span class="ui">Constraints</span>, <span class="ui">Indexes</span>
+		dan <span class="ui">Triggers</span>;</li>
+	<li><span class="ui">Referenced by</span> (view, trigger, dan foreign key yang menggunakan objek tersebut) dan, khusus untuk view,
+		<span class="ui">Uses</span> (objek yang dibaca oleh view). Klik dua kali sebuah entri untuk membuka objeknya.</li>
+</ul>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><span class="menu">View › Explorer</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span>)</td><td>Menampilkan, memfokuskan, atau menyembunyikan
+		explorer.</td></tr>
+	<tr><td><span class="menu">View › Refresh Explorer</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span>)</td><td>Membaca ulang item yang dipilih,
+		atau seluruh katalog.</td></tr>
+	<tr><td><span class="menu">View › System Objects</span></td><td>Menampilkan atau menyembunyikan objek sistem database.</td></tr>
+	<tr><td><span class="menu">View › Data Types</span></td><td>Menampilkan atau menyembunyikan tipe data di samping nama kolom.</td></tr>
+</table>
+
+<p>Setelah pernyataan <code>CREATE</code>, <code>ALTER</code> atau <code>DROP</code> dijalankan, explorer menyegarkan dirinya sendiri di semua jendela
+yang memakai koneksi yang sama, dengan mempertahankan node yang diperluas dan pilihan Anda. Dalam mode transaksi manual, penyegaran terjadi setelah commit. Anda
+dapat menonaktifkan penyegaran otomatis di <a href="settings.html">pengaturan</a>.</p>
+
+<h2>Definisi dan detail</h2>
+
+<p>Saat Anda memilih tabel, view, kolom, indeks, trigger, atau constraint, definisinya (misalnya pernyataan
+CREATE TABLE) muncul pada tab Definition di panel hasil, dengan pewarnaan
+yang sama seperti di editor. Klik dua kali atau tekan Enter untuk membawa tab tersebut ke depan. Sematkan tab agar tetap terbuka saat Anda memilih item lain.
+<code>CREATE TABLE</code> (misalnya pernyataan CREATE TABLE) muncul di tab <span class="ui"><i>nama</i> - Definition</span> pada hasil, dengan warna yang sama
+dengan editor. Klik ganda atau tekan <kbd>Enter</kbd> akan menampilkan tab tersebut di depan. Sematkan (pin) tab agar tetap terbuka saat Anda memilih item lain.</p>
+
+<p><span class="ui">Show Details</span> menampilkan properti objek dalam bentuk daftar, misalnya ukuran tabel atau pengaturan indeks, di tab <span class="ui"><i>nama</i> - Details</span>.</p>
+
+<h2>Menu konteks dan menu Object</h2>
+
+<p>Menu konteks suatu item, serta menu <span class="menu">Object</span> pada jendela SQL untuk item yang dipilih, menyediakan perintah berikut:</p>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Show Definition</span></td><td>Menampilkan definisi (dicetak tebal: tindakan default untuk klik ganda).</td></tr>
+	<tr><td><span class="ui">Show Data</span></td><td>Menjalankan kueri pada tabel atau tampilan (view) dan menampilkan barisnya di tab hasil. Teks di editor tidak berubah.</td></tr>
+	<tr><td><span class="ui">Edit Data...</span></td><td>Membuka tabel di <a href="running.html">editor tabel</a>.</td></tr>
+	<tr><td><span class="ui">Copy Name</span><br><span class="ui">Copy Qualified Name</span><br>
+		<span class="ui">Copy Definition</span></td><td>Menyalin ke clipboard (<span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>,
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span>). Pada folder <span class="ui">Columns</span> perintah ini menyalin daftar semua kolom.</td></tr>
+	<tr><td><span class="ui">Copy ... to Editor</span></td><td>Menyisipkan nama, nama lengkap (qualified name), atau definisi pada posisi kursor di editor.</td></tr>
+	<tr><td><span class="ui">Query › SELECT</span></td><td>Menulis pernyataan <code>SELECT</code> yang memilih semua kolom ke tab skrip baru tanpa menjalankannya. <span class="ui">SELECT with Joins</span> juga menggabungkan tabel-tabel yang dirujuk oleh foreign key.</td></tr>
+	<tr><td><span class="ui">New › ...</span></td><td>Membuat objek di lokasi yang dipilih, misalnya tabel, view, indeks, atau trigger (lihat di bawah).</td></tr>
+	<tr><td><span class="ui">Rename</span> (<kbd>F2</kbd>)</td><td>Mengganti nama objek di pohon objek; <kbd>Enter</kbd> untuk menyimpan nama baru,
+		<kbd>Esc</kbd> untuk membatalkan.</td></tr>
+	<tr><td><span class="ui">Properties...</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span>)</td><td>Membuka editor objek.</td></tr>
+	<tr><td>Actions</td><td>Perintah seperti <span class="ui">Drop...</span>, <span class="ui">Truncate...</span> atau
+		<span class="ui">Analyze</span>. Sebelum sebuah aksi mengubah data atau struktur, rqoon menampilkan pernyataan yang akan dijalankan dan meminta konfirmasi. Progres dan hasil aksi ditampilkan di bilah status.</td></tr>
+</table>
+
+<p>Perintah yang tidak berlaku untuk item yang dipilih dinonaktifkan di menu <span class="menu">Object</span> dan tidak ditampilkan di menu konteks. Plugin dapat menambahkan perintahnya sendiri, misalnya <span class="ui">Export › CSV...</span>.</p>
+
+<p>Anda juga dapat menyeret tabel atau kolom ke editor untuk menyisipkan namanya.</p>
+
+<h2>Editor objek</h2>
+
+<p><span class="ui">New › ...</span> dan <span class="ui">Properties...</span> membuka jendela editor untuk objek tersebut. Detail editor berbeda-beda di setiap provider, tetapi cara kerjanya sama:</p>
+
+<ul>
+	<li>Pengaturan dibagi ke dalam beberapa tab, misalnya <span class="ui">General</span>, <span class="ui">Columns</span>,
+		<span class="ui">Constraints</span> dan <span class="ui">Foreign Keys</span> pada tabel. Kolom isian untuk SQL, misalnya query sebuah view atau suatu kondisi, dilengkapi pewarnaan sintaks dan pelengkapan otomatis.</li>
+	<li>Tab <span class="ui">SQL</span> menampilkan pernyataan yang akan dijalankan, atau <span class="ui">No changes</span>. Perubahan yang tidak dapat dilakukan langsung oleh database, misalnya sebagian perubahan pada kolom, dijalankan dengan membangun ulang objek tersebut; editor akan memberi tahu hal ini.</li>
+	<li>Kesalahan pada isian ditampilkan dengan warna merah di bawah tab, dan tombol <span class="ui">OK</span> dinonaktifkan sampai kesalahan tersebut diperbaiki.</li>
+	<li><span class="ui">OK</span> menjalankan pernyataan lalu menutup jendela, <span class="ui">Apply</span> menjalankan pernyataan dan membiarkan jendela tetap terbuka. Jika database mendukungnya, beberapa pernyataan dijalankan dalam satu transaksi: bila salah satu gagal, tidak ada perubahan yang diterapkan.</li>
+	<li><span class="ui">Copy to Editor</span> menyisipkan pernyataan ke editor SQL tanpa menjalankannya.</li>
+</ul>
+
+<p>Setelah itu, explorer dimuat ulang dan objek yang baru atau yang diubah dipilih. Setiap jenis editor mengingat ukuran dan posisi jendelanya.</p>
+
+<h2>Ekspor, impor, dan pencadangan</h2>
+
+<p>Banyak provider menyediakan <span class="ui">Export...</span> dan <span class="ui">Import...</span> pada database, folder, dan tabelnya, dan sebagian juga menyediakan <span class="ui">Back Up...</span> dan <span class="ui">Restore...</span>. Jendela-jendela ini bekerja dengan cara yang sama:</p>
+
+<ul>
+	<li>Pada <span class="ui">Objects</span>, centang tabel dan view yang akan diekspor atau diimpor.</li>
+	<li>Pada <span class="ui">Options</span>, Anda memilih apa yang akan diekspor (struktur, data, indeks, trigger) dan cara menangani objek yang sudah ada.</li>
+	<li>Pada <span class="ui">Target</span> atau <span class="ui">Source</span>, Anda memilih file yang digunakan: skrip SQL, tab skrip baru, atau, tergantung pada provider, file database.</li>
+	<li>Selama ekspor atau impor berjalan, jendela menampilkan progresnya, dan tombol <span class="ui">Stop</span> membatalkannya. Impor yang dijalankan dalam satu transaksi akan di-rollback sepenuhnya jika gagal.</li>
+</ul>
+
+<p>Kemampuan yang tersedia secara rinci dijelaskan pada halaman setiap provider di bagian <a href="providers.html">Providers</a>. Untuk file CSV, lihat <a href="plugins.html">Plug-ins</a>.</p>
+
+<h2>Mencari di explorer</h2>
+
+<p>Jendela Find (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span>) juga dapat digunakan untuk mencari di explorer, hingga ke tingkat kolom, termasuk di folder yang belum pernah Anda buka. Lihat <a href="editor.html#find">SQL editor</a>.</p>
+			<div class="pager">
+				<a class="prev" href="running.html"><small>Sebelumnya</small>Executing and results</a>
+				<a class="next" href="history.html"><small>Berikutnya</small>History and favorites</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

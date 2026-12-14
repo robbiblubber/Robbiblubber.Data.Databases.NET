@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.PlugIns.Samples.ErrorTest</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Test plug-in for the error handling of rqoon (TESTING-F2.2); it is not shipped. Add the built assembly in rqoon with
+       Tools > Plug-Ins > Add. -->
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns\Robbiblubber.Data.Databases.PlugIns.csproj" Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+</Project>

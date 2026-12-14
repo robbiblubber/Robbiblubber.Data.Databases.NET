@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PostgreSQL – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-postgresql.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-postgresql.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-postgresql.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html" class="current">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>PostgreSQL</h1>
+
+<p class="lead">Provider PostgreSQL dapat terhubung ke PostgreSQL 13 dan yang lebih baru, termasuk yang berjalan di Azure dan Amazon RDS. Selain jendela SQL, provider ini menyediakan editor untuk hampir semua objek PostgreSQL, serta untuk database, role, dan tablespace pada server. Fitur lainnya mencakup hak akses beserta wizard pemberian hak akses (grant), aktivitas server, statistik, ekspor dan impor skrip SQL, serta notifikasi.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Server, misalnya <code>localhost</code>, dan port server tersebut (5432).</td></tr>
+	<tr><td><span class="ui">Database</span></td><td>Jika dikosongkan, koneksi dibuat ke database dengan nama yang sama dengan nama pengguna.</td></tr>
+	<tr><td><span class="ui">Masuk</span></td><td><span class="ui">Pengguna dan kata sandi</span>, <span class="ui">Kerberos (akun Windows)</span>, <span class="ui">Microsoft Entra ID (Azure)</span> atau <span class="ui">AWS IAM (Amazon RDS)</span>; lihat
+		<a href="#cloud">Masuk cloud</a>.</td></tr>
+	<tr><td><span class="ui">Pengguna</span>, <span class="ui">Kata sandi</span></td><td>Nama pengguna dan, untuk
+		<span class="ui">Pengguna dan kata sandi</span>, kata sandinya.</td></tr>
+	<tr><td><span class="ui">SSL</span></td><td>Dari <span class="ui">Nonaktif</span> hingga <span class="ui">Wajib, dengan pemeriksaan sertifikat dan nama host</span>; pengaturan default adalah <span class="ui">Jika didukung server</span>. <span class="ui">Sertifikat root</span>
+		(jika dikosongkan, penyimpanan sertifikat Windows digunakan), <span class="ui">Sertifikat klien</span>, <span class="ui">Kunci klien</span>
+		dan <span class="ui">Kata sandi kunci klien</span> untuk server yang memerlukannya.</td></tr>
+</table>
+
+<p>Di bagian <span class="ui">Lanjutan</span>:</p>
+
+<table>
+	<tr><th>Pengaturan</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Batalkan hanya pernyataan yang gagal<br>setelah terjadi kesalahan dalam transaksi</span></td><td>Aktif secara default. rqoon membuat savepoint sebelum setiap pernyataan dalam transaksi yang terbuka, sehingga kesalahan tidak membatalkan seluruh transaksi. Tanpa opsi ini, PostgreSQL menolak semua pernyataan berikutnya hingga transaksi di-rollback.</td></tr>
+	<tr><td><span class="ui">Search path</span></td><td>Daftar skema yang dipisahkan koma, misalnya <code>sales, public</code>. Jika dikosongkan, rqoon menggunakan search path server.</td></tr>
+	<tr><td><span class="ui">Nama aplikasi</span></td><td>Nama yang ditampilkan di <code>pg_stat_activity</code> (<code>rqoon</code>).</td></tr>
+	<tr><td><span class="ui">Batas waktu koneksi</span><br><span class="ui">Batas waktu pernyataan</span></td><td>Dalam detik. Jika batas waktu pernyataan diatur ke 0, pernyataan berjalan tanpa batas waktu.</td></tr>
+	<tr><td><span class="ui">Periksa notifikasi</span></td><td>Seberapa sering koneksi yang menganggur memeriksa notifikasi dari
+		<code>LISTEN</code>; jika diatur ke 0, notifikasi baru ditampilkan bersama pernyataan berikutnya.</td></tr>
+	<tr><td><span class="ui">Nama layanan Kerberos</span></td><td>Jika dikosongkan, nilai yang digunakan adalah <code>postgres</code>.</td></tr>
+</table>
+
+<h3 id="cloud">Login cloud</h3>
+
+<p>Untuk Azure Database for PostgreSQL, pilih <span class="ui">Microsoft Entra ID (Azure)</span>. <span class="ui">Login Entra ID</span> menentukan cara login: <span class="ui">Otomatis</span> menggunakan login yang sudah ada di Azure CLI, Visual Studio, atau managed identity; <span class="ui">Interaktif</span> membuka browser; <span class="ui">Dengan kode di perangkat lain</span> menampilkan kode yang harus dimasukkan di perangkat lain; <span class="ui">Aplikasi dengan client secret</span> menggunakan kata sandi sebagai rahasia klien.
+<span class="ui">Entra tenant</span> dan <span class="ui">Entra client ID</span> wajib diisi untuk autentikasi dengan rahasia klien. Untuk metode lainnya, kedua kolom ini bersifat opsional.</p>
+
+<p>Untuk Amazon RDS dan Aurora, pilih <span class="ui">AWS IAM (Amazon RDS)</span> bersama nama pengguna. rqoon membuat token dengan
+kredensial AWS di komputer ini; <span class="ui">AWS region</span> (jika dikosongkan, diambil dari nama host) dan <span class="ui">AWS
+profile</span> (jika dikosongkan, kredensial default digunakan) dapat diatur.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Editor memahami sintaks PostgreSQL, termasuk string dengan tanda dolar (<code>$$ ... $$</code>) serta blok
+		<code>DO</code> dan fungsi, yang dijalankan sebagai satu pernyataan. Pemberitahuan dan peringatan, misalnya dari <code>RAISE NOTICE</code>,
+		ditampilkan di output beserta petunjuknya.</li>
+	<li>Pelengkapan otomatis mengenali skema, tabel, kolom, dan fungsi di database, serta fungsi bawaan beserta
+		parameternya.</li>
+	<li><code>/savepoints [on|off]</code> mengaktifkan atau menonaktifkan savepoint sebelum setiap pernyataan pada tab saat ini (lihat di atas).</li>
+	<li>Setelah <code>LISTEN channel</code>, notifikasi ditampilkan di output, misalnya <code>NOTIFY orders: "4711" (PID
+		...)</code>, juga saat jendela sedang tidak aktif.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) menampilkan rencana eksekusi dalam bentuk pohon. Pada tab
+		<span class="ui">PostgreSQL</span> di <a href="settings.html#options">pengaturan</a>, <span class="ui">Execute statements
+		when explaining (ANALYZE)</span> menampilkan waktu dan jumlah baris yang sebenarnya (setelah itu pernyataan di-rollback),
+		<span class="ui">BUFFERS</span> menampilkan penggunaan buffer, dan <span class="ui">SETTINGS</span> pengaturan planner yang diubah.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>Root explorer berisi database koneksi serta folder <span class="ui">Databases</span>,
+<span class="ui">Users</span>, <span class="ui">Roles</span> dan <span class="ui">Tablespaces</span> milik server. Di PostgreSQL, user adalah role yang dapat login: <span class="ui">Users</span> menampilkan role tersebut, <span class="ui">Roles</span> menampilkan role lainnya. Folder-folder ini masing-masing menyediakan <span class="ui">New › User...</span> dan <span class="ui">New › Role...</span> . Sebuah role berpindah ke folder lainnya ketika opsi
+<span class="ui">Can log in</span> diubah. Database berisi folder
+<span class="ui">Schemas</span>, <span class="ui">Extensions</span>, <span class="ui">Event Triggers</span>,
+<span class="ui">Publications</span>, <span class="ui">Subscriptions</span> dan <span class="ui">Foreign Data</span>. Setiap schema memiliki folder untuk tabel, view, materialized view, foreign table, sequence, fungsi, trigger function, procedure, aggregate, tipe, domain, collation, operator, dan text search. Partisi ditampilkan di bawah tabel induknya. <code>pg_catalog</code> dan
+<code>information_schema</code> adalah schema sistem.</p>
+
+<p>Definisi tampil seperti keluaran <code>pg_dump</code>. <span class="ui">New › ...</span> dan
+<span class="ui">Properti...</span> membuka editor untuk objek-objek ini, misalnya tabel beserta kolom, constraint, partisi, row level security dan policy, indeks, view, sequence, trigger, fungsi dan prosedur, tipe dan domain, role, database, serta tablespace.</p>
+
+<h3>Aksi</h3>
+
+<p>Tergantung pada objeknya: <span class="ui">Drop</span>, <span class="ui">Drop Cascade</span>, <span class="ui">Vacuum</span>,
+<span class="ui">Analyze</span>, <span class="ui">Reindex</span>, <span class="ui">Refresh</span> dan <span class="ui">Refresh
+Concurrently</span> untuk materialized view, <span class="ui">Enable</span> dan <span class="ui">Disable</span> untuk trigger,
+<span class="ui">Detach Partition</span>, dan <span class="ui">Drop (Force)</span> untuk database yang memiliki sesi aktif.</p>
+
+<h3>Perintah untuk database dan skema</h3>
+
+<table>
+	<tr><th>Perintah</th><th>Efek</th></tr>
+	<tr><td><span class="ui">Switch to Database...</span></td><td>Pada database di dalam <span class="ui">Databases</span>: mengalihkan jendela ke database tersebut, dan database ini dapat disimpan pada koneksi. Tab yang memiliki transaksi terbuka akan beralih setelah transaksi selesai.</td></tr>
+	<tr><td><span class="ui">Server Activity...</span></td><td>Menampilkan sesi server beserta pengguna, aplikasi, status, query, wait, dan lock, yang diperbarui setiap beberapa detik. <span class="ui">Cancel Query</span>, <span class="ui">Terminate
+		Session...</span> dan <span class="ui">Copy Query to Editor</span>. Jendela ini tidak memblokir jendela SQL.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>Tabel beserta ukuran, jumlah baris, baris mati, jumlah pemindaian, serta waktu vacuum dan analyze terakhir; indeks beserta penggunaannya. Tabel yang memerlukan vacuum dan indeks yang tidak digunakan ditampilkan dengan warna merah; <span class="ui">Only problems</span>
+		hanya menampilkan item tersebut.</td></tr>
+	<tr><td><span class="ui">Send Notification...</span></td><td>Mengirim <code>NOTIFY</code> dengan channel dan payload.</td></tr>
+	<tr><td><span class="ui">Privileges...</span></td><td>Memberikan dan mencabut hak akses pada objek, termasuk pada masing-masing kolom.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>Pada skema atau folder di dalamnya: memberikan atau mencabut hak akses pada banyak objek sekaligus untuk satu atau beberapa role.</td></tr>
+	<tr><td><span class="ui">Default Privileges...</span></td><td>Hak akses yang otomatis diberikan kepada objek baru milik suatu role, pada tingkat database atau skema.</td></tr>
+	<tr><td><span class="ui">Export...</span>, <span class="ui">Import...</span></td><td>Lihat di bawah.</td></tr>
+</table>
+
+<h2>Ekspor dan impor</h2>
+
+<p><span class="ui">Export...</span> menulis struktur (beserta komentar), data (termasuk nilai sequence) dan, jika diinginkan, hak akses dari objek yang dipilih ke dalam file skrip SQL atau tab skrip baru, dengan urutan yang memperhatikan dependensi antarobjek. Baris ditulis sebagai <code>COPY ... FROM stdin</code>, yang cepat dan kompatibel dengan <code>psql</code>, atau sebagai
+<code>INSERT</code> statement. Objek dapat dihapus terlebih dahulu (drop), dan skrip dapat dibungkus dengan
+<code>BEGIN</code>/<code>COMMIT</code>.</p>
+
+<p><span class="ui">Import...</span> menjalankan skrip SQL, termasuk skrip yang berisi <code>COPY ... FROM stdin</code>, jika diinginkan dalam satu transaksi; tab <span class="ui">Result</span> menampilkan daftar error beserta nomor barisnya. Impor CSV pada
+<a href="plugins.html#csv">CSV Support</a> menggunakan <code>COPY</code> untuk PostgreSQL.</p>
+
+<div class="tip">
+	<p>SQL pada PostgreSQL dijelaskan di <a href="https://www.postgresql.org/docs/current/sql-commands.html">postgresql.org/docs</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-sqlite.html"><small>Sebelumnya</small>SQLite</a>
+				<a class="next" href="provider-sqlserver.html"><small>Berikutnya</small>SQL Server</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

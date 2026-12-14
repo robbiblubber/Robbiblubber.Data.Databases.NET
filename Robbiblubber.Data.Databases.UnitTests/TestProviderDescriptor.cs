@@ -1,0 +1,29 @@
+﻿namespace Robbiblubber.Data.Databases.UnitTests;
+
+using Robbiblubber.Data.Databases.Sqlite;
+
+
+
+/// <summary>This class implements the descriptor for <see cref="TestProvider"/>.</summary>
+[DbProvider(KEY, "Unit test")]
+public sealed class TestProviderDescriptor: DbProviderDescriptor<TestProvider>
+{
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	// public constants                                                                                                 //
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	/// <summary>Provider key.</summary>
+	public const string KEY = "unittest";
+
+
+
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	// [override] DbProviderDescriptor                                                                                  //
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	/// <inheritdoc/>
+	public override ISqlLanguage Language
+	{
+		get { return SqliteLanguage.Instance; }
+	}
+}

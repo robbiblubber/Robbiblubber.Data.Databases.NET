@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MariaDB – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-mariadb.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-mariadb.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-mariadb.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html" class="current">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Jarak jauh</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>MariaDB</h1>
+
+<p class="lead">Provider MariaDB terhubung ke MariaDB 10.6 dan versi yang lebih baru. Cara kerjanya sama dengan provider <a href="provider-mysql.html">penyedia MySQL</a>: pengaturan, SQL, penjelajah, editor, daftar proses, statistik, hak akses, ekspor, dan impor sama persis. Halaman ini hanya mencantumkan perbedaannya.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<ul>
+	<li>Akun dengan <code>ed25519</code> masuk dengan cara yang sama seperti akun yang menggunakan kata sandi.</li>
+	<li>Di bawah <span class="ui">Lanjutan</span>, <span class="ui">Kerberos service principal (gssapi)</span> digunakan untuk akun dengan
+		<code>gssapi</code>; jika dikosongkan, nama yang dikirim server akan digunakan.</li>
+	<li>Tidak ada opsi <span class="ui">Allow public key retrieval</span>; opsi ini hanya diperlukan oleh MySQL.</li>
+</ul>
+
+<h2>Objek dan tindakan</h2>
+
+<table>
+	<tr><th>Fitur</th><th>Di MariaDB</th></tr>
+	<tr><td>Sequence</td><td>Database juga memiliki folder <span class="ui">Sequences</span>, dengan editor untuk start, increment, minimum, maximum, cache, dan cycle. Saat diekspor, nilai terkini sequence ikut ditulis.</td></tr>
+	<tr><td>Tabel dengan system versioning</td><td>Editor tabel menyediakan opsi <span class="ui">System versioning</span>. Tabel semacam ini memiliki tindakan <span class="ui">Delete History</span> sebagai pengganti <span class="ui">Truncate</span>: tindakan ini menghapus baris historis dan mempertahankan baris yang sedang berlaku.</td></tr>
+	<tr><td>Indeks</td><td>MariaDB tidak memiliki indeks tak terlihat (invisible index), tetapi menyediakan indeks yang diabaikan (ignored index): <span class="ui">Ignored</span> di editor indeks serta tindakan <span class="ui">Abaikan</span> dan <span class="ui">Jangan Abaikan</span>. Indeks pada ekspresi tidak tersedia.</td></tr>
+	<tr><td>Batasan check</td><td>Batasan ini tidak memiliki kolom <span class="ui">Enforced</span> ; batasan dihapus dengan <code>DROP
+		CONSTRAINT</code>.</td></tr>
+	<tr><td>Trigger dan rutin</td><td>Setiap perubahan akan mengganti objek dengan <code>CREATE OR REPLACE</code>, sehingga fungsi atau prosedur tetap mempertahankan hak aksesnya. Pada MySQL, objek dihapus lalu dibuat ulang.</td></tr>
+	<tr><td>Role</td><td>Setiap pengguna memiliki satu role default. Role baru juga diberikan kepada pengguna yang membuatnya, dengan opsi admin.</td></tr>
+</table>
+
+<div class="tip">
+	<p>Pernyataan SQL MariaDB dijelaskan di
+	<a href="https://mariadb.com/docs/server/reference/sql-statements">mariadb.com/docs</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mysql.html"><small>Sebelumnya</small>MySQL</a>
+				<a class="next" href="provider-oracle.html"><small>Berikutnya</small>Oracle</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

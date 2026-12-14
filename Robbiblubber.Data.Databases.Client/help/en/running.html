@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Executing and results – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/running.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/running.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/running.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html" class="current">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Executing and results</h1>
+
+<p class="lead">This page describes how scripts are executed, how rqoon shows results, how you edit data in result tables and in
+the table editor, and how bind variables, execution plans and transactions work.</p>
+
+<h2>Executing</h2>
+
+<table>
+	<tr><th>Command</th><th>Keys</th><th>Executes</th></tr>
+	<tr><td><span class="menu">Query › Execute</span></td><td><kbd>F5</kbd></td><td>The selected text, or the whole script if
+		nothing is selected.</td></tr>
+	<tr><td><span class="menu">Query › Execute Statement</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td><td>The statement at
+		the cursor.</td></tr>
+	<tr><td><span class="menu">Query › Explain</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span></td><td>Nothing: shows the execution
+		plan of the statement at the cursor or of the selected statements (see below).</td></tr>
+	<tr><td><span class="menu">Query › Cancel</span></td><td><span class="keys"><kbd>Shift</kbd>+<kbd>F5</kbd></span></td><td>Cancels the running
+		script.</td></tr>
+</table>
+
+<p>While a script runs, the status bar counts the seconds; afterwards it shows how many statements were executed, how many failed
+and how long it took. The editor keeps the focus, so you can go on typing. Every script tab executes on its own connection: you
+can start a script in another tab while one is running.</p>
+
+<ul>
+	<li><span class="menu">Query › Stop on Error</span> (on by default) stops a script at its first error and puts the cursor at
+		the beginning of the failed statement. Without it, the script continues with the next statement.</li>
+	<li>If the window is disconnected, rqoon asks whether to connect first, or connects without asking if
+		<span class="ui">Reconnect automatically on execute</span> is switched on.</li>
+	<li>After statements that change the structure of the database (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>),
+		the explorer is refreshed, also in other windows of the same connection.</li>
+	<li>Executed statements are added to the <a href="history.html">history</a>.</li>
+</ul>
+
+<h2>Results</h2>
+
+<p>The results of the selected script tab are shown in tabs below the editor:</p>
+
+<table>
+	<tr><th>Tab</th><th>Content</th></tr>
+	<tr><td>Result tables</td><td>One tab per statement that returns data, named after its table (<code>customers</code>) or
+		<span class="ui">Result n</span>. The tooltip of a column header shows its data type.</td></tr>
+	<tr><td><span class="ui">Output</span></td><td>Every statement with its result as text, as in the
+		<a href="shell.html">rqoon Shell</a>.</td></tr>
+	<tr><td><span class="ui">Run Log</span></td><td>One row per statement with its result (<code>2 rows</code>,
+		<code>1 row affected</code>, the error), the time and the bind variables it was executed with. Double-click a row to
+		select the statement in the editor.</td></tr>
+	<tr><td><span class="ui">Transaction Log</span></td><td>The changes of the open transaction; see
+		<a href="#transactions">Transactions</a>.</td></tr>
+	<tr><td>Definition</td><td>The definition (DDL) of the item selected in the explorer; see
+		<a href="explorer.html">Explorer</a>.</td></tr>
+	<tr><td>Plans</td><td><span class="ui">Plan n</span>: the execution plans of <span class="menu">Query › Explain</span>.</td></tr>
+</table>
+
+<p>A result table shows at most 1,000 rows by default; the run log then says <code>(more available)</code>. You can change the
+limit in the <a href="settings.html">settings</a> (0 shows all rows). Select cells and press <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> to copy
+them tab-separated, for example into Excel.</p>
+
+<h3>Pinning and closing</h3>
+
+<p>Every result tab has a pin and a cross in its header. The next execution replaces the result tables and plans of the tab;
+<strong>pinned</strong> tabs stay, with the time of their execution in the title. Pin a tab with its pin, its context menu or
+<span class="menu">View › Pin Result</span>. Close tabs with the cross, a middle click or
+<span class="menu">View › Close Result</span>. <span class="menu">View › Output</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>5</kbd></span>),
+<span class="menu">View › Run Log</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>6</kbd></span>) and <span class="menu">View › Transaction Log</span>
+(<span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span>) bring closed tabs back.</p>
+
+<p>Which tab comes to the front after an execution is set by <span class="ui">Show after execution</span> in the settings. By
+default, rqoon keeps <span class="ui">Output</span> or <span class="ui">Run Log</span> in front if one of them was shown before,
+and otherwise shows the first table, or the run log if there is no data or an error.</p>
+
+<h2>Editing data</h2>
+
+<p>Results of a single table that contain its key can be edited directly. A pencil in the tab header shows whether this is
+possible; if not, its tooltip says why (for example a view, an expression or a missing key column).</p>
+
+<ol class="steps">
+	<li>Start editing with <kbd>F2</kbd>, a double-click, the pencil or <span class="menu">Data › Edit Data</span>.</li>
+	<li>Change cells by typing; <kbd>Esc</kbd> cancels the cell. Changed cells turn yellow. <kbd>Ins</kbd>
+		(<span class="menu">Data › Add Row</span>) adds a row (green), <kbd>Del</kbd> (<span class="menu">Data › Delete Rows</span>)
+		marks the rows of the selected cells as deleted, <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> sets the selected cells to NULL,
+		<span class="menu">Data › Revert</span> undoes the changes of the selected cells or rows.</li>
+	<li>Apply the changes with <span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> (<span class="menu">Data › Apply Changes</span>), or discard them with
+		<span class="menu">Data › Discard Changes</span>.</li>
+</ol>
+
+<p>A value that does not fit the column shows a message below the cell. <span class="menu">Data › Show SQL...</span> shows the
+statements that will be executed and can copy them into the editor. Applying executes them in the session of the script tab: in
+manual transaction mode they stay uncommitted until you commit. You can also paste several cells copied from Excel or another
+table.</p>
+
+<p>Before a row is changed or deleted, rqoon checks that nobody else has changed it since it was read. If somebody has, you
+choose: <span class="ui">Overwrite</span> applies your change anyway, <span class="ui">Reload</span> discards it and shows the
+current values.</p>
+
+<h3>Long values and files</h3>
+
+<p><span class="menu">Data › Edit Value...</span> (<span class="keys"><kbd>Shift</kbd>+<kbd>F2</kbd></span>) opens a cell in a window of its own, with line
+breaks, word wrap and the number of characters; binary values are shown as hexadecimal digits. Without editing, it is
+<span class="menu">View Value...</span> and read-only. <span class="menu">Data › Load from File...</span> and
+<span class="menu">Save to File...</span> read a value from a file or write it to one, for example an image in a blob column.</p>
+
+<h3>Table editor</h3>
+
+<p><span class="ui">Edit Data...</span> in the context menu of a table in the explorer, or <span class="menu">Data › Edit
+Table...</span>, opens the table in a window of its own that is editable at once. <span class="ui">Filter</span> takes the
+condition of a <code>WHERE</code> clause, <span class="ui">Order by</span> a sort order (a click on a column header sorts too),
+<span class="ui">Limit</span> the maximum number of rows; <kbd>Enter</kbd> or <kbd>F5</kbd> reads the rows. The table editor has
+its own connection and its own transaction mode with <span class="ui">Commit</span> and <span class="ui">Rollback</span>. Find and
+replace also work in its cells.</p>
+
+<h2 id="bind">Bind variables</h2>
+
+<p>The <span class="ui">Bind Variables</span> tab (<span class="menu">View › Bind Variables</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span>)
+shows the bind variables of the window with name, type and value. You can edit them there, or set them with <code>/set</code> in
+a script (see <a href="concepts.html">Basics</a>).</p>
+
+<ul>
+	<li><span class="ui">Prefixes</span>: which prefixes of the provider mark a bind variable, for example <code>:</code>,
+		<code>@</code> and <code>$</code>.</li>
+	<li><span class="ui">Ask Before Executing</span>: <span class="ui">Always</span>, <span class="ui">When Variables Are
+		Missing</span> (the default) or <span class="ui">Never</span>. When rqoon asks, a dialog shows the variables of the
+		script and their values.</li>
+	<li><span class="ui">Add from Script</span> adds the variables the selected script uses.</li>
+	<li><span class="ui">Export...</span> and <span class="ui">Import...</span> save the variables as a script of
+		<code>/set</code> lines and read them back. <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> copies the selected rows in the same form.</li>
+</ul>
+
+<p>The run log shows the values every statement was executed with; the history keeps the statement as written.</p>
+
+<h2>Execution plans</h2>
+
+<p><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) asks the database how it would execute the statement
+at the cursor, or each selected statement, and shows the plan as a tree in a tab <span class="ui">Plan n</span>. The statement is
+not executed: nothing is changed, no transaction begins and nothing is added to the history. <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> in the
+tree copies the plan as indented text. Some providers can also show the actual plan of an executed statement; see their pages
+under <a href="providers.html">Providers</a>.</p>
+
+<div class="tip">
+	<p><a href="joey.html">Joey</a> can explain an error or analyze an execution plan for you.</p>
+</div>
+
+<h2 id="transactions">Transactions</h2>
+
+<p>Every script tab starts in auto-commit mode. <span class="menu">Query › Auto-Commit</span> switches the tab to manual
+transactions; then <span class="menu">Query › Commit</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) and
+<span class="menu">Query › Rollback</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span>) end the transaction. In auto-commit mode,
+<code>BEGIN</code> in a script also starts a transaction that lasts until <code>COMMIT</code> or <code>ROLLBACK</code>.</p>
+
+<p>The status bar shows the mode and, with a red dot, the number of uncommitted changes. The
+<span class="ui">Transaction Log</span> tab appears with the first change and lists every change with its result and time,
+savepoints, and a line for each commit or rollback; changes rolled back to a savepoint are struck out.</p>
+
+<p>If you switch back to auto-commit, disconnect, connect to another connection or close a tab or window while there are
+uncommitted changes, rqoon asks whether to commit them. A transaction without changes is rolled back without asking.</p>
+			<div class="pager">
+				<a class="prev" href="editor.html"><small>Previous</small>SQL editor</a>
+				<a class="next" href="explorer.html"><small>Next</small>Explorer</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Explorateur – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/explorer.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/explorer.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/explorer.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html" class="current">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Explorateur</h1>
+
+<p class="lead">L&#39;explorateur, situ&#233; &#224; gauche d&#39;une fen&#234;tre SQL, affiche le catalogue de la base de donn&#233;es : bases de donn&#233;es ou sch&#233;mas, tables, vues, colonnes, contraintes, index, d&#233;clencheurs et tous les autres objets reconnus par le fournisseur. Ses menus contextuels permettent d&#39;afficher les d&#233;finitions et les donn&#233;es, ainsi que de cr&#233;er, modifier, exporter et importer des objets.</p>
+
+<h2>L&#39;arborescence</h2>
+
+<p>L&#39;explorateur dispose de sa propre connexion : il reste donc utilisable pendant l&#39;ex&#233;cution d&#39;un script. Les dossiers sont lus au moment o&#249; vous les d&#233;veloppez.
+Les objets affich&#233;s d&#233;pendent du fournisseur ; la plupart des fournisseurs pr&#233;sentent :</p>
+
+<ul>
+	<li>la base de donn&#233;es ou ses sch&#233;mas, avec des dossiers tels que <span class="ui">Tables</span>, <span class="ui">Vues</span> et
+		d&#39;autres types d&#39;objets ;</li>
+	<li>dans une table, les dossiers <span class="ui">Colonnes</span>, <span class="ui">Contraintes</span>, <span class="ui">Index</span>
+		et <span class="ui">D&#233;clencheurs</span>;</li>
+	<li><span class="ui">R&#233;f&#233;renc&#233; par</span> (les vues, d&#233;clencheurs et cl&#233;s &#233;trang&#232;res qui utilisent l&#39;objet) et, pour les vues,
+		<span class="ui">Utilise</span> (les objets que la vue lit). Double-cliquez sur une entr&#233;e pour acc&#233;der &#224; l&#39;objet lui-m&#234;me.</li>
+</ul>
+
+<table>
+	<tr><th>Commande</th><th>Effet</th></tr>
+	<tr><td><span class="menu">Affichage › Explorateur</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span>)</td><td>Affiche, active ou masque l&#39;explorateur.</td></tr>
+	<tr><td><span class="menu">Affichage › Actualiser l&#39;explorateur</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span>)</td><td>Relit l&#39;&#233;l&#233;ment s&#233;lectionn&#233; ou, &#224; d&#233;faut, l&#39;ensemble du catalogue.</td></tr>
+	<tr><td><span class="menu">Affichage › Objets syst&#232;me</span></td><td>Affiche ou masque les objets du syst&#232;me de base de donn&#233;es.</td></tr>
+	<tr><td><span class="menu">Affichage › Types de donn&#233;es</span></td><td>Affiche ou masque les types de donn&#233;es apr&#232;s les noms de colonnes.</td></tr>
+</table>
+
+<p>Apr&#232;s les instructions <code>CREATE</code>, <code>ALTER</code> ou <code>DROP</code> l&#39;explorateur s&#39;actualise automatiquement dans toutes les fen&#234;tres utilisant la m&#234;me connexion, tout en conservant les nœuds d&#233;velopp&#233;s et la s&#233;lection. En mode de transaction manuelle, l&#39;actualisation a lieu apr&#232;s la validation (commit). Vous pouvez d&#233;sactiver l&#39;actualisation automatique dans les <a href="settings.html">param&#232;tres</a>.</p>
+
+<h2>D&#233;finitions et d&#233;tails</h2>
+
+<p>Lorsque vous s&#233;lectionnez une table, une vue, une colonne, un index, un d&#233;clencheur ou une contrainte, sa d&#233;finition (par exemple l&#39;instruction
+<code>CREATE TABLE</code> (par exemple l&#39;instruction CREATE TABLE) s&#39;affiche dans l&#39;onglet <span class="ui"><i>nom</i> - D&#233;finition</span> des r&#233;sultats, avec la m&#234;me coloration que l&#39;&#233;diteur. Un double-clic ou la touche <kbd>Enter</kbd> place l&#39;onglet au premier plan. &#201;pinglez-le pour le conserver lorsque vous s&#233;lectionnez d&#39;autres &#233;l&#233;ments.</p>
+
+<p><span class="ui">Afficher les d&#233;tails</span> affiche sous forme de liste les propri&#233;t&#233;s d&#39;un objet, par exemple la taille d&#39;une table ou les param&#232;tres d&#39;un index, dans l&#39;onglet <span class="ui"><i>nom</i> - D&#233;tails</span>.</p>
+
+<h2>Menu contextuel et menu Objet</h2>
+
+<p>Le menu contextuel d&#39;un &#233;l&#233;ment, ainsi que le menu <span class="menu">Objet</span> de la fen&#234;tre SQL pour l&#39;&#233;l&#233;ment s&#233;lectionn&#233;, proposent les commandes suivantes :</p>
+
+<table>
+	<tr><th>Commande</th><th>Effet</th></tr>
+	<tr><td><span class="ui">Afficher la d&#233;finition</span></td><td>Affiche la d&#233;finition (en gras : action par d&#233;faut du double-clic).</td></tr>
+	<tr><td><span class="ui">Afficher les donn&#233;es</span></td><td>Ex&#233;cute une requ&#234;te sur la table ou la vue et affiche les lignes dans un onglet de r&#233;sultats ; le texte de l&#39;&#233;diteur reste inchang&#233;.</td></tr>
+	<tr><td><span class="ui">Modifier les donn&#233;es...</span></td><td>Ouvre la table dans l&#39; <a href="running.html">&#233;diteur de tables</a>.</td></tr>
+	<tr><td><span class="ui">Copier le nom</span><br><span class="ui">Copier le nom qualifi&#233;</span><br>
+		<span class="ui">Copier la d&#233;finition</span></td><td>Copient dans le presse-papiers (<span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>,
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span>). Sur un dossier <span class="ui">Columns</span> , ces commandes copient la liste de toutes les colonnes.</td></tr>
+	<tr><td><span class="ui">Copier ... dans l&#39;&#233;diteur</span></td><td>Ins&#232;rent le nom, le nom qualifi&#233; ou la d&#233;finition &#224; l&#39;emplacement du curseur dans l&#39;&#233;diteur.</td></tr>
+	<tr><td><span class="ui">Requ&#234;te › SELECT</span></td><td>G&#233;n&#232;re une instruction <code>SELECT</code> s&#233;lectionnant toutes les colonnes dans un nouvel onglet de script, sans l&#39;ex&#233;cuter. <span class="ui">SELECT avec jointures</span> ajoute en plus les jointures vers les tables r&#233;f&#233;renc&#233;es par les cl&#233;s &#233;trang&#232;res.</td></tr>
+	<tr><td><span class="ui">Nouveau › ...</span></td><td>Cr&#233;e un objet &#224; l&#39;emplacement s&#233;lectionn&#233;, par exemple une table, une vue, un index ou un d&#233;clencheur (voir ci-dessous).</td></tr>
+	<tr><td><span class="ui">Renommer</span> (<kbd>F2</kbd>)</td><td>Renomme l&#39;objet dans l&#39;arborescence ; <kbd>Enter</kbd> valide le nouveau nom,
+		<kbd>Esc</kbd> annule l&#39;op&#233;ration.</td></tr>
+	<tr><td><span class="ui">Propri&#233;t&#233;s...</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span>)</td><td>Ouvre l&#39;&#233;diteur de l&#39;objet.</td></tr>
+	<tr><td>Actions</td><td>Commandes telles que <span class="ui">Supprimer...</span>, <span class="ui">Tronquer...</span> ou
+		<span class="ui">Analyser</span>. Avant qu&#39;une action ne modifie quoi que ce soit, rqoon affiche l&#39;instruction qu&#39;il va ex&#233;cuter et demande confirmation. La barre d&#39;&#233;tat indique la progression et le r&#233;sultat de l&#39;action.</td></tr>
+</table>
+
+<p>Les commandes qui ne s&#39;appliquent pas &#224; l&#39;&#233;l&#233;ment s&#233;lectionn&#233; sont d&#233;sactiv&#233;es dans le menu <span class="menu">Objet</span> et absentes du menu contextuel. Les modules d&#39;extension peuvent ajouter leurs propres commandes, par exemple <span class="ui">Exporter › CSV...</span>.</p>
+
+<p>Vous pouvez &#233;galement faire glisser une table ou une colonne dans l&#39;&#233;diteur pour ins&#233;rer son nom.</p>
+
+<h2>&#201;diteurs d&#39;objets</h2>
+
+<p><span class="ui">Nouveau › ...</span> et <span class="ui">Propri&#233;t&#233;s...</span> ouvrent une fen&#234;tre d&#39;&#233;dition pour l&#39;objet. Les &#233;diteurs varient dans le d&#233;tail selon le fournisseur, mais fonctionnent tous de la m&#234;me mani&#232;re :</p>
+
+<ul>
+	<li>Les param&#232;tres sont r&#233;partis sur plusieurs onglets, par exemple <span class="ui">G&#233;n&#233;ral</span>, <span class="ui">Colonnes</span>,
+		<span class="ui">Contraintes</span> et <span class="ui">Cl&#233;s &#233;trang&#232;res</span> d&#39;une table. Les champs SQL, comme la requ&#234;te d&#39;une vue ou une condition, offrent la coloration syntaxique et la saisie semi-automatique.</li>
+	<li>L&#39;onglet <span class="ui">SQL</span> affiche les instructions qui seront ex&#233;cut&#233;es, ou <span class="ui">Aucune modification</span>.
+		Lorsqu&#39;une base de donn&#233;es ne peut pas appliquer directement une modification, par exemple certaines modifications de colonnes, l&#39;objet est reconstruit ; l&#39;&#233;diteur le signale.</li>
+	<li>Les erreurs de saisie s&#39;affichent en rouge sous les onglets, et <span class="ui">OK</span> reste d&#233;sactiv&#233; tant qu&#39;elles ne sont pas corrig&#233;es.</li>
+	<li><span class="ui">OK</span> ex&#233;cute les instructions et ferme la fen&#234;tre ; <span class="ui">Appliquer</span> les ex&#233;cute et laisse la fen&#234;tre ouverte. Lorsque la base de donn&#233;es le permet, plusieurs instructions sont ex&#233;cut&#233;es dans une m&#234;me transaction : si l&#39;une d&#39;elles &#233;choue, rien n&#39;est modifi&#233;.</li>
+	<li><span class="ui">Copier dans l&#39;&#233;diteur</span> ins&#232;re les instructions dans l&#39;&#233;diteur SQL au lieu de les ex&#233;cuter.</li>
+</ul>
+
+<p>Ensuite, l&#39;explorateur est actualis&#233; et l&#39;objet cr&#233;&#233; ou modifi&#233; est s&#233;lectionn&#233;. Chaque type d&#39;&#233;diteur m&#233;morise sa taille et sa position.</p>
+
+<h2>Exporter, importer, sauvegarder</h2>
+
+<p>De nombreux fournisseurs proposent <span class="ui">Exporter...</span> et <span class="ui">Importer...</span> sur la base de donn&#233;es, ses dossiers et ses tables, et certains proposent aussi <span class="ui">Sauvegarder...</span> et <span class="ui">Restaurer...</span>. Ces fen&#234;tres fonctionnent toutes de la m&#234;me mani&#232;re :</p>
+
+<ul>
+	<li>Dans <span class="ui">Objets</span>, cochez les tables et les vues &#224; exporter ou &#224; importer.</li>
+	<li>Dans l&#39;onglet <span class="ui">Options</span>, vous choisissez ce que vous exportez (structure, donn&#233;es, index, d&#233;clencheurs) et la fa&#231;on de traiter les objets d&#233;j&#224; existants.</li>
+	<li>Dans l&#39;onglet <span class="ui">Cible</span> ou <span class="ui">Source</span>, vous choisissez le fichier : un script SQL, un nouvel onglet de script ou, selon le fournisseur, un fichier de base de donn&#233;es.</li>
+	<li>Pendant l&#39;ex&#233;cution de l&#39;export ou de l&#39;import, la fen&#234;tre affiche la progression, et le bouton <span class="ui">Arr&#234;ter</span> l&#39;interrompt. Un import effectu&#233; dans une seule transaction est enti&#232;rement annul&#233; en cas d&#39;&#233;chec.</li>
+</ul>
+
+<p>Les possibilit&#233;s exactes sont d&#233;crites dans la page de chaque fournisseur, sous <a href="providers.html">Fournisseurs</a>. Pour les fichiers CSV, consultez <a href="plugins.html">Plug-ins</a>.</p>
+
+<h2>Rechercher dans l&#39;explorateur</h2>
+
+<p>La fen&#234;tre Rechercher (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span>) permet aussi de rechercher dans l&#39;explorateur, jusqu&#39;au niveau des colonnes, y compris dans les dossiers que vous n&#39;avez jamais d&#233;velopp&#233;s ; voir <a href="editor.html#find">&#201;diteur SQL</a>.</p>
+			<div class="pager">
+				<a class="prev" href="running.html"><small>Pr&#233;c&#233;dent</small>Ex&#233;cution et r&#233;sultats</a>
+				<a class="next" href="history.html"><small>Suivant</small>Historique et favoris</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

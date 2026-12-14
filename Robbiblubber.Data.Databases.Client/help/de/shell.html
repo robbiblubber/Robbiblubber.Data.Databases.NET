@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>rqoon Shell – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/shell.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/shell.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/shell.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html" class="current">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>rqoon Shell</h1>
+
+<p class="lead">Die rqoon Shell <code>rqsh</code> führt SQL in einem Konsolenfenster oder aus Skripten und Batch-Dateien aus. Sie
+verwendet dieselben Verbindungsdateien, Provider, Plug-ins, Optionen und dieselbe History wie rqoon, und dieselben
+Client-Befehle.</p>
+
+<h2>Die Shell starten</h2>
+
+<table>
+	<tr><th>Von</th><th>Vorgehen</th></tr>
+	<tr><td>Einem SQL-Fenster</td><td><span class="menu">Extras › In Shell öffnen</span>
+		(<span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>L</kbd></span>) öffnet die Shell mit der Verbindung des Fensters, seinen Bind-Variablen
+		und seinem Transaktionsmodus. <span class="menu">Extras › Neue Shell</span> öffnet sie ohne Verbindung.</td></tr>
+	<tr><td>Dem Verbindungsdialog</td><td><span class="menu">Verbinden › In Shell öffnen</span> oder das Kontextmenü einer
+		Verbindung. Der Dialog bleibt offen.</td></tr>
+	<tr><td>Einer Eingabeaufforderung</td><td><code>rqsh</code> im Programmordner von rqoon, mit den
+		<a href="#commandline">unten</a> beschriebenen Argumenten.</td></tr>
+</table>
+
+<p>Wird die Shell aus rqoon geöffnet, fragt sie das Kennwort einer gesperrten Verbindungsdatei selbst ab; auf der Befehlszeile
+erscheint nichts Geheimes. Ihr Arbeitsverzeichnis ist der Ordner der Verbindungsdatei.</p>
+
+<h2>In der Shell arbeiten</h2>
+
+<p>Nach <code>Verbunden mit Shop (SQLite). /help zeigt die Hilfe.</code> zeigt der Prompt den Namen der Verbindung, zum Beispiel
+<code>Shop&gt; </code>. Geben Sie Anweisungen ein und beenden Sie jede mit <code>;</code>. Eine Anweisung kann mehrere Zeilen
+umfassen; Folgezeilen beginnen mit <code>-&gt; </code>. Die Ergebnisse werden als Text ausgegeben, wie im Tab
+<span class="ui">Ausgabe</span> von rqoon.</p>
+
+<table>
+	<tr><th>Taste</th><th>Wirkung</th></tr>
+	<tr><td><kbd>Nach oben</kbd>, <kbd>Nach unten</kbd></td><td>Holen frühere Zeilen zurück, auch die letzten Anweisungen aus der
+		History der Verbindung.</td></tr>
+	<tr><td><kbd>Esc</kbd></td><td>Leert die Zeile.</td></tr>
+	<tr><td><span class="keys"><kbd>Strg</kbd>+<kbd>C</kbd></span></td><td>Bricht die laufende Anweisung ab.</td></tr>
+	<tr><td><span class="keys"><kbd>Strg</kbd>+<kbd>Z</kbd></span> (<span class="keys"><kbd>Strg</kbd>+<kbd>D</kbd></span>)</td><td>In einer leeren Zeile: beendet die Shell wie
+		<code>/exit</code>.</td></tr>
+</table>
+
+<p>Eine Anweisung, die länger als etwa eine halbe Sekunde dauert, zeigt ein Drehsymbol mit der verstrichenen Zeit. Verwendet eine
+Anweisung eine Bind-Variable, die nicht gesetzt ist, fragt die Shell danach (<code>Wert für :id:</code>); geben Sie einen Wert wie
+bei <code>/set</code> ein, zum Beispiel <code>42</code>, <code>'Text'</code> oder <code>NULL</code>. Eine leere Eingabe bricht die
+Ausführung ab (<code>Nicht ausgeführt.</code>).</p>
+
+<h3>Befehle der Shell</h3>
+
+<p>Alle <a href="concepts.html#clientcommands">Client-Befehle</a> von rqoon funktionieren in der Shell, zum Beispiel
+<code>/set</code> und <code>/transactions</code>, zusammen mit denen der Provider und Plug-ins. Dazu kommen:</p>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><code>/connect Datei [Pfad]</code></td><td>Öffnet eine Verbindung einer Verbindungsdatei statt der aktuellen. Hat die
+		Datei mehrere Verbindungen und ist kein Pfad angegeben, lässt die Shell Sie wählen.</td></tr>
+	<tr><td><code>/connect --provider ...</code></td><td><code>/connect --provider Schlüssel --set Name=Wert ...</code> öffnet eine Ad-hoc-Verbindung, zum Beispiel
+		<code>/connect --provider sqlite --set "File=C:\Daten\shop.db"</code>. Anführungszeichen umschließen Argumente mit
+		Leerzeichen.</td></tr>
+	<tr><td><code>/run Datei</code></td><td>Führt eine Skriptdatei aus.</td></tr>
+	<tr><td><code>/transactions log</code></td><td>Zeigt die Änderungen der Transaktionen mit Zeit, Anweisung, Ergebnis und
+		Bind-Werten, und wie jede Transaktion geendet hat.</td></tr>
+	<tr><td><code>/transactions clear</code></td><td>Entfernt die abgeschlossenen Transaktionen aus dem Protokoll.</td></tr>
+	<tr><td><code>/exit</code>, <code>/quit</code></td><td>Beendet die Shell.</td></tr>
+</table>
+
+<p>Bei <code>/connect</code> bleiben die Bind-Variablen und der Transaktionsmodus erhalten. Schlägt die neue Verbindung fehl,
+bleibt die aktuelle bestehen.</p>
+
+<h3>Transaktionen</h3>
+
+<p>Mit manuellen Transaktionen (<code>/transactions on</code>) zeigt der Prompt die Zahl der nicht committeten Änderungen, zum
+Beispiel <code>Shop*3&gt; </code>. Beenden Sie die Shell mit offenen Änderungen, fragt sie
+<code>3 Änderungen committen? [j/n]</code>.</p>
+
+<h3>Anmelden</h3>
+
+<p>Schlägt die Anmeldung wegen des Benutzernamens oder des Kennworts fehl, fragt die Shell danach: <code>Benutzer [anna]:</code>
+(<kbd>Enter</kbd> behält den Namen) und <code>Kennwort für anna:</code>, wobei die Eingabe nicht angezeigt wird. Nach drei falschen
+Kennwörtern gibt sie auf. Das Kennwort wird nicht gespeichert. Verbindungen, die sich über einen Browser oder mit einem Code auf
+einem anderen Gerät anmelden, zeigen ihre Meldungen in der Konsole.</p>
+
+<h2 id="commandline">Befehlszeile</h2>
+
+<pre><code>rqsh &lt;connection file&gt; [&lt;connection path&gt;] [options]
+rqsh --provider &lt;key&gt; --set &lt;name&gt;=&lt;value&gt; [--set ...] [options]
+rqsh [options]</code></pre>
+
+<p>Ohne Verbindung startet die Shell mit <code>rqsh&gt; </code>; öffnen Sie eine mit <code>/connect</code>.</p>
+
+<table>
+	<tr><th>Option</th><th>Wirkung</th></tr>
+	<tr><td><code>-c</code>, <code>--command</code> <code>Skript</code></td><td>Führt das Skript aus und endet.</td></tr>
+	<tr><td><code>-f</code>, <code>--file</code> <code>Datei</code></td><td>Führt die Skriptdatei aus und endet.</td></tr>
+	<tr><td><code>--init</code> <code>Datei</code></td><td>Führt zuerst die Skriptdatei aus und macht dann weiter, interaktiv oder
+		mit <code>-c</code> oder <code>-f</code>.</td></tr>
+	<tr><td><code>--delete-init</code></td><td>Löscht die <code>--init</code>-Datei, nachdem sie gelesen wurde.</td></tr>
+	<tr><td><code>-p</code>, <code>--provider</code> <code>Schlüssel</code></td><td>Der Provider einer Ad-hoc-Verbindung, zum
+		Beispiel <code>sqlite</code>; siehe <a href="providers.html">Provider</a>.</td></tr>
+	<tr><td><code>-s</code>, <code>--set</code> <code>Name=Wert</code></td><td>Eine Einstellung der Ad-hoc-Verbindung, zum Beispiel
+		<code>File=daten.db</code>.</td></tr>
+	<tr><td><code>--lang</code> <code>Sprache</code></td><td>Verwendet eine andere Sprache, zum Beispiel <code>en</code>.</td></tr>
+	<tr><td><code>--no-history</code></td><td>Liest und schreibt keine History.</td></tr>
+	<tr><td><code>--no-plugins</code></td><td>Lädt keine Plug-ins.</td></tr>
+	<tr><td><code>-h</code>, <code>--help</code></td><td>Zeigt die Verwendung (auf Englisch).</td></tr>
+</table>
+
+<p>Beispiele:</p>
+
+<pre><code>rqsh shop.rqoon Archiv/Alt
+rqsh shop.rqoon Shop -c "SELECT count(*) FROM customers;"
+rqsh --provider sqlite --set "File=C:\Daten\shop.db" -f update.sql</code></pre>
+
+<p>Mit <code>-c</code>, <code>-f</code> oder umgeleiteter Eingabe (<code>rqsh shop.rqoon Shop &lt; update.sql</code>) fragt die
+Shell nichts: Nicht gesetzte Bind-Variablen und fehlgeschlagene Anmeldungen sind Fehler, und offene Änderungen werden am Ende nicht
+committet. Der Exit-Code ist <code>0</code> bei Erfolg, <code>1</code>, wenn eine Anweisung fehlgeschlagen ist, und <code>2</code>
+bei falschen Argumenten oder einer fehlgeschlagenen Verbindung, sodass Batch-Dateien ihn mit <code>%ERRORLEVEL%</code> prüfen
+können.</p>
+			<div class="pager">
+				<a class="prev" href="settings.html"><small>Zurück</small>Einstellungen</a>
+				<a class="next" href="shortcuts.html"><small>Weiter</small>Tastenkürzel</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

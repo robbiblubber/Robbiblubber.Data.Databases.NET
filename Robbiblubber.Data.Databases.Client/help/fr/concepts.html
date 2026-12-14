@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Notions de base – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/concepts.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/concepts.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/concepts.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">D&#233;marrage</a></li>
+				<li><a href="concepts.html" class="current">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Notions de base</h1>
+
+<p class="lead">Cette page pr&#233;sente les termes employ&#233;s dans le reste de l&#39;aide : connexions et fichiers de connexion, fournisseurs, fen&#234;tres SQL, scripts et instructions, variables de liaison et transactions.</p>
+
+<h2>Connexions et fichiers de connexion</h2>
+
+<p>Une <strong>connexion</strong> d&#233;crit comment acc&#233;der &#224; une base de donn&#233;es : le type de base et ses param&#232;tres, par exemple le fichier d&#39;une base SQLite, ou le serveur, le port, la base et l&#39;utilisateur d&#39;une base PostgreSQL. Chaque connexion porte un nom et est enregistr&#233;e dans des
+<strong>fichiers de connexion</strong> (<code>.rqoon</code>(.rqoon), o&#249; vous pouvez les organiser en dossiers. Un fichier de connexion peut &#234;tre chiffr&#233; &#224; l&#39;aide d&#39;un mot de passe ; il reste alors verrouill&#233; tant que vous n&#39;avez pas saisi ce mot de passe.</p>
+
+<p>La bo&#238;te de dialogue <span class="ui">Connexions</span> (<span class="menu">Fichier › Connexions...</span>, <kbd>F12</kbd>, F12) affiche tous les fichiers de connexion que vous avez cr&#233;&#233;s ou ouverts. Vous pouvez aussi vous connecter sans enregistrer de connexion, avec
+<span class="menu">Fichier › Connexion...</span>. Voir <a href="connections.html">Connexions</a>.</p>
+
+<h2>Fournisseurs</h2>
+
+<p>Un <strong>fournisseur</strong> permet &#224; rqoon de travailler avec un type de base de donn&#233;es. Il sait comment &#233;tablir la connexion, de quels param&#232;tres une connexion a besoin, quel dialecte SQL la base utilise (pour la coloration syntaxique, la saisie semi-automatique et le d&#233;coupage d&#39;un script en instructions) et quelle est la structure du catalogue de la base. De nombreux fournisseurs ajoutent &#233;galement &#224; l&#39;explorateur leurs propres commandes et &#233;diteurs, par exemple pour les tables, les index ou les sauvegardes.</p>
+
+<p>rqoon est fourni avec des fournisseurs pour SQLite, PostgreSQL, SQL Server, MySQL, MariaDB, Oracle, MongoDB et ODBC ; chacun dispose de sa propre page sous <a href="providers.html">Fournisseurs</a>. Vous pouvez installer d&#39;autres fournisseurs sous forme de plug-ins.</p>
+
+<h2>Fen&#234;tres SQL</h2>
+
+<p>Une <strong>fen&#234;tre SQL</strong> fonctionne avec une seule connexion, ou sans aucune. Elle affiche &#224; gauche l&#39; <a href="explorer.html">explorateur</a> de la base de donn&#233;es et, &#224; droite, un ou plusieurs onglets de script. Chaque partie de la fen&#234;tre dispose de sa propre connexion : l&#39;explorateur et chaque onglet de script se connectent s&#233;par&#233;ment. Une requ&#234;te longue ex&#233;cut&#233;e dans un onglet ne bloque donc ni l&#39;explorateur ni les autres onglets, et chaque onglet a sa propre transaction.</p>
+
+<p>Vous pouvez ouvrir plusieurs fen&#234;tres SQL, y compris pour la m&#234;me connexion. Chacune est ind&#233;pendante : elle poss&#232;de son propre explorateur, ses propres onglets et ses propres transactions. La commande Fichier › Connexions... connecte la fen&#234;tre active &#224; une autre connexion ou ouvre une nouvelle fen&#234;tre pour celle-ci. rqoon se ferme lorsque la derni&#232;re fen&#234;tre SQL est ferm&#233;e. <span class="menu">Fichier › Connexions...</span> connecte la fen&#234;tre active &#224; une autre connexion ou ouvre une nouvelle fen&#234;tre pour celle-ci. rqoon se ferme lorsque la derni&#232;re fen&#234;tre SQL est ferm&#233;e.</p>
+
+<h2>Scripts et instructions</h2>
+
+<p>Le texte d&#39;un onglet de script constitue un <strong>script</strong>. Il peut contenir un nombre quelconque d&#39; <strong>instructions</strong>, s&#233;par&#233;es par des
+<code>;</code>. Un <code>;</code> plac&#233; dans une cha&#238;ne, dans un commentaire (<code>-- ...</code> ou <code>/* ... */</code>) ou dans un bloc indissociable, par exemple le corps d&#39;une proc&#233;dure, ne termine pas une instruction. L&#39;aspect des blocs d&#233;pend du fournisseur.</p>
+
+<table>
+	<tr><th>Commande</th><th>Ex&#233;cute</th></tr>
+	<tr><td><span class="menu">Requ&#234;te › Ex&#233;cuter</span> (<kbd>F5</kbd>)</td><td>Le texte s&#233;lectionn&#233; ou, en l&#39;absence de s&#233;lection, le script entier.</td></tr>
+	<tr><td><span class="menu">Requ&#234;te › Ex&#233;cuter l&#39;instruction</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>)</td><td>L&#39;instruction situ&#233;e &#224; la position du curseur. L&#39;&#233;diteur la met en &#233;vidence par un fond clair.</td></tr>
+</table>
+
+<p>Les instructions sont ex&#233;cut&#233;es l&#39;une apr&#232;s l&#39;autre. Si l&#39;option <span class="menu">Requ&#234;te › Arr&#234;ter en cas d&#39;erreur</span> est activ&#233;e (valeur par d&#233;faut), le script s&#39;arr&#234;te &#224; la premi&#232;re erreur ; sinon, il passe &#224; l&#39;instruction suivante. Voir
+<a href="running.html">Ex&#233;cution et r&#233;sultats</a>.</p>
+
+<h2 id="clientcommands">Commandes client</h2>
+
+<p>Une ligne qui commence par <code>/</code> suivi d&#39;un mot est une <strong>commande client</strong>: rqoon l&#39;ex&#233;cute lui-m&#234;me et ne l&#39;envoie pas &#224; la base de donn&#233;es. Elle se termine &#224; la fin de la ligne. <code>/help</code> affiche la liste des commandes client propos&#233;es par la connexion.</p>
+
+<table>
+	<tr><th>Commande</th><th>Effet</th></tr>
+	<tr><td><code>/set name = value</code></td><td>D&#233;finit une variable de liaison (voir ci-dessous). La valeur peut &#234;tre un litt&#233;ral, une expression ou une requ&#234;te, par exemple <code>/set id = 1</code> ou <code>/set (n, e) = SELECT name, email FROM customers WHERE id = 1</code>.
+		<code>/set</code> seule affiche la liste des variables.</td></tr>
+	<tr><td><code>/unset name, ...</code></td><td>Supprime des variables de liaison ; <code>/unset *</code> les supprime toutes.</td></tr>
+	<tr><td><code>/transactions [on|off]</code></td><td>Passe en transactions manuelles (<code>on</code>) ou au mode auto-commit
+		(<code>off</code>) ; sans argument, affiche le mode actuel.</td></tr>
+	<tr><td><code>/help</code></td><td>Affiche la liste des commandes du client avec leur syntaxe.</td></tr>
+</table>
+
+<p>Les fournisseurs et les plug-ins peuvent ajouter d&#39;autres commandes, par exemple <code>/savepoints</code> pour PostgreSQL, <code>/guid</code> pour
+g&#233;n&#233;rer de nouveaux GUID ou <code>/ai</code> pour poser une question &#224; <a href="joey.html">Joey</a>.</p>
+
+<h2>Variables de liaison</h2>
+
+<p>Une <strong>variable de liaison</strong> est une valeur nomm&#233;e qu&#39;une instruction utilise &#224; la place d&#39;un litt&#233;ral, par exemple <code>:id</code> dans
+<code>SELECT * FROM customers WHERE id = :id;</code>. rqoon transmet la valeur &#224; la base de donn&#233;es sous forme de param&#232;tre ; vous n&#39;avez donc pas &#224;
+vous soucier des guillemets ni des formats. Les pr&#233;fixes qui d&#233;signent une variable de liaison d&#233;pendent du fournisseur (par exemple <code>:</code>,
+<code>@</code> et <code>$</code> pour SQLite). Un <code>:id</code> dans une cha&#238;ne de caract&#232;res ou un commentaire n&#39;est pas une variable de liaison.</p>
+
+<p>Les variables de liaison appartiennent &#224; la fen&#234;tre SQL : tous ses onglets de script utilisent les m&#234;mes valeurs. Vous les d&#233;finissez avec <code>/set</code> dans un
+script ou dans l&#39;onglet <span class="ui">Variables de liaison</span> (<span class="menu">Affichage › Variables de liaison</span>,
+<span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span>). Si un script utilise une variable sans valeur, rqoon vous la demande avant l&#39;ex&#233;cution. Voir
+<a href="running.html#bind">Ex&#233;cution et r&#233;sultats</a>.</p>
+
+<h2>Transactions</h2>
+
+<p>Un nouvel onglet de script fonctionne en mode <strong>auto-commit</strong> : chaque instruction est valid&#233;e imm&#233;diatement. Avec
+<span class="menu">Requ&#234;te › Auto-commit</span> vous faites passer l&#39;onglet en mode <strong>transactions manuelles</strong>: les modifications restent
+non valid&#233;es jusqu&#39;&#224; ce que vous choisissiez <span class="menu">Requ&#234;te › Valider</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) ou
+<span class="menu">Requ&#234;te › Annuler</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span>). La barre d&#39;&#233;tat indique le mode en cours et signale les modifications non valid&#233;es par un point rouge.</p>
+
+<p>Comme chaque onglet de script poss&#232;de sa propre connexion, il poss&#232;de aussi sa propre transaction : les modifications effectu&#233;es dans un onglet ne sont visibles dans les autres onglets ou fen&#234;tres qu&#39;apr&#232;s avoir &#233;t&#233; valid&#233;es. Avant la fermeture d&#39;un onglet ou d&#39;une fen&#234;tre, la d&#233;connexion ou le passage &#224; une autre connexion, rqoon demande si les modifications non valid&#233;es doivent &#234;tre valid&#233;es ou annul&#233;es.</p>
+
+<div class="note">
+	<p>Le <span class="ui">Journal des transactions</span> (<span class="menu">Affichage › Journal des transactions</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span>) r&#233;pertorie les modifications de la transaction d&#39;un onglet, ainsi que les validations, les annulations et les points de sauvegarde. Vous voyez ainsi ce que portera une validation ou une annulation.</p>
+</div>
+
+<h2>Emplacement des donn&#233;es de rqoon</h2>
+
+<p>Les param&#232;tres, les th&#232;mes, les dispositions de fen&#234;tres et la liste des fichiers de connexion sont stock&#233;s dans le dossier de configuration de rqoon, au sein de votre profil utilisateur. L&#39; <a href="history.html">historique et les favoris</a> y sont &#233;galement stock&#233;s, dans une petite base de donn&#233;es que rqoon et le
+<a href="shell.html">Shell rqoon</a> partagent ; pour les connexions d&#39;un fichier de connexion chiffr&#233;, ils sont eux aussi chiffr&#233;s. Les fichiers de connexion eux-m&#234;mes se trouvent &#224; l&#39;emplacement o&#249; vous les avez enregistr&#233;s ; les scripts sont de simples fichiers <code>.sql</code> .</p>
+			<div class="pager">
+				<a class="prev" href="index.html"><small>Pr&#233;c&#233;dent</small>D&#233;marrage</a>
+				<a class="next" href="connections.html"><small>Suivant</small>Connexions</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

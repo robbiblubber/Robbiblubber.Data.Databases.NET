@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQL Server – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-sqlserver.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-sqlserver.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-sqlserver.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html" class="current">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQL Server</h1>
+
+<p class="lead">Der SQL Server-Provider verbindet mit Microsoft SQL Server 2017 und neuer, Azure SQL Database und Azure SQL Managed
+Instance. Er versteht T-SQL-Batches und die Befehle von <code>sqlcmd</code> und bietet Editoren für Tabellen und andere
+Schemaobjekte, Anmeldungen, Benutzer, Rollen und Berechtigungen, Ausführungspläne, Sitzungsaktivität, Statistik sowie Export und Import von
+SQL-Skripten.</p>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Server</span></td><td>Hostname oder IP-Adresse, bei Bedarf mit benannter Instanz
+		(<code>host\instanz</code>) oder Port (<code>host,1433</code>).</td></tr>
+	<tr><td><span class="ui">Datenbank</span></td><td>Leer verbindet zur Standarddatenbank der Anmeldung.</td></tr>
+	<tr><td><span class="ui">Anmeldung</span></td><td><span class="ui">SQL Server-Anmeldung</span> mit
+		<span class="ui">Anmeldename</span> und <span class="ui">Kennwort</span>, <span class="ui">Windows (integriert)</span> mit
+		Ihrem Windows-Konto oder <span class="ui">Microsoft Entra ID (Azure)</span>; siehe
+		<a href="#cloud">Cloud-Anmeldung</a>.</td></tr>
+	<tr><td><span class="ui">Verschlüsselung</span></td><td><span class="ui">Optional</span>, <span class="ui">Verpflichtend</span>
+		oder <span class="ui">Strikt (TDS 8.0)</span>. Verpflichtend und Strikt verschlüsseln die Verbindung und prüfen das Zertifikat
+		des Servers.</td></tr>
+	<tr><td><span class="ui">Dem Serverzertifikat vertrauen</span></td><td>Akzeptiert ein selbstsigniertes Zertifikat, etwa eines
+		lokalen Servers oder Containers. Die Verbindung bleibt verschlüsselt.</td></tr>
+</table>
+
+<p>Unter <span class="ui">Erweitert</span>: <span class="ui">Anwendungsname</span>, <span class="ui">Nur-Lese-Absicht</span> (um
+mit einem lesbaren sekundären Replikat einer Verfügbarkeitsgruppe zu verbinden), <span class="ui">Multi-Subnet-Failover</span> und
+<span class="ui">Zeitlimit für die Verbindung</span>.</p>
+
+<h3 id="cloud">Cloud-Anmeldung</h3>
+
+<p>Mit <span class="ui">Microsoft Entra ID (Azure)</span> legt <span class="ui">Anmeldung bei Entra ID</span> fest, wie Sie sich
+anmelden: <span class="ui">Automatisch</span> verwendet eine vorhandene Anmeldung der Azure CLI, von Visual Studio oder einer
+verwalteten Identität; <span class="ui">Interaktiv</span> öffnet den Browser; <span class="ui">Mit einem Code auf einem anderen
+Gerät</span> zeigt einen Code, den Sie auf einem anderen Gerät eingeben; <span class="ui">Anwendung mit geheimem
+Clientschlüssel</span> verwendet das Kennwort als Schlüssel. <span class="ui">Entra-Mandant</span> (leer: der Mandant des Servers)
+und <span class="ui">Entra-Client-ID</span> sind für einen geheimen Clientschlüssel nötig, sonst optional.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Eine Zeile, die nur <code>GO</code> enthält, beendet einen Batch; <code>GO 3</code> führt den Batch dreimal aus. Innerhalb
+		eines Batches funktionieren Variablen (<code>DECLARE @x</code>), <code>IF</code>, <code>WHILE</code> und <code>TRY ...
+		CATCH</code> wie im SQL Server Management Studio.</li>
+	<li>Die <code>sqlcmd</code>-Befehle <code>:setvar</code> (verwendet als <code>$(name)</code>) und <code>:on error
+		exit|ignore</code> werden unterstützt. <code>:r</code>, <code>:connect</code>, <code>:out</code> und <code>!!</code> werden
+		mit einer Warnung übersprungen.</li>
+	<li>Meldungen von <code>PRINT</code> und <code>RAISERROR</code> erscheinen in der Ausgabe; ein Fehler markiert seine Zeile im
+		Editor.</li>
+	<li>Bind-Variablen schreibt man <code>:name</code>; <code>@name</code> bleibt eine T-SQL-Variable.</li>
+	<li>Transaktionen mit <code>BEGIN TRAN</code>, <code>SAVE TRAN</code> und <code>ROLLBACK TRAN</code> funktionieren; rqoon warnt,
+		wenn ein Batch eine Transaktion offen lässt, von der der Client nichts weiß.</li>
+	<li><span class="menu">Abfrage › Ausführungsplan</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span>) zeigt den geschätzten Plan als Baum, mit
+		Kosten, Zeilen und fehlenden Indizes. Im Tab <span class="ui">SQL Server</span> der
+		<a href="settings.html#options">Einstellungen</a> zeigt <span class="ui">Anweisungen für den Ausführungsplan ausführen
+		(tatsächlicher Plan)</span> tatsächliche Zeilen, Zeiten und Lesevorgänge; die Anweisung wird danach zurückgerollt. <span class="ui">Plan speichern unter...</span>
+		im Kontextmenü des Plans schreibt eine <code>.sqlplan</code>-Datei für das SQL Server Management Studio.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>Der Server hat die Ordner <span class="ui">Datenbanken</span>, <span class="ui">Anmeldungen</span>,
+<span class="ui">Serverrollen</span>, <span class="ui">Anmeldeinformationen</span>, <span class="ui">Verbindungsserver</span>,
+<span class="ui">Servertrigger</span> und <span class="ui">SQL Server-Agent-Aufträge</span>. Eine Datenbank hat ihre Schemas,
+<span class="ui">Sicherheit</span> (Benutzer, Rollen, Anwendungsrollen), <span class="ui">Speicher</span> (Dateien, Dateigruppen,
+Partitionsfunktionen und -schemas, Volltextkataloge) und <span class="ui">Datenbanktrigger</span>. Ein Schema hat Tabellen, Sichten,
+Synonyme, Sequenzen, Prozeduren, Funktionen, Typen und weitere Objekte. Auch die Objekte anderer Datenbanken des Servers lassen sich
+durchsuchen und abfragen.</p>
+
+<p><span class="ui">Neu › ...</span> und <span class="ui">Eigenschaften...</span> öffnen Editoren für Tabellen (mit Spalten, Identität,
+berechneten Spalten, Constraints und Fremdschlüsseln), Sichten, Indizes, Trigger, Sequenzen, Synonyme, Funktionen, Prozeduren,
+Schemas, Anmeldungen, Serverrollen, Benutzer und Rollen.</p>
+
+<h3>Aktionen</h3>
+
+<p>Je nach Objekt: <span class="ui">Löschen</span>, <span class="ui">Leeren</span>, <span class="ui">Deaktivieren</span> und
+<span class="ui">Aktivieren</span> für Trigger, Indizes und Constraints, <span class="ui">Neu aufbauen</span> für Indizes sowie
+<span class="ui">Starten</span> und <span class="ui">Anhalten</span> für Agent-Aufträge.</p>
+
+<h3>Befehle</h3>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><span class="ui">Zur Datenbank wechseln...</span></td><td>Auf einer anderen Datenbank: wechselt das Fenster zu ihr, auf
+		Wunsch in der Verbindung gespeichert. Tabs mit offener Transaktion wechseln danach.</td></tr>
+	<tr><td><span class="ui">Sitzungsaktivität...</span></td><td>Auf dem Server: die Sitzungen mit Anmeldung, Datenbank, Programm,
+		Status, Wartezuständen, Blockierungen, CPU und Sperren. <span class="ui">Sitzung beenden...</span> und
+		<span class="ui">Abfrage in den Editor kopieren</span>. Zum Lesen braucht man das Recht <code>VIEW SERVER
+		STATE</code>.</td></tr>
+	<tr><td><span class="ui">Statistik...</span></td><td>Auf einer Datenbank oder einem Schema: Tabellen mit Größen, Zeilen und
+		veralteten Statistiken; Indizes mit Fragmentierung und Nutzung. <span class="ui">Statistiken aktualisieren</span>,
+		<span class="ui">Reorganisieren</span>, <span class="ui">Neu aufbauen...</span> und <span class="ui">DROP in den Editor
+		kopieren</span>; <span class="ui">Nur Probleme</span> zeigt nur, was Aufmerksamkeit braucht.</td></tr>
+	<tr><td><span class="ui">Berechtigungen...</span></td><td>Erteilt, verweigert und entzieht die Berechtigungen des Objekts, des Schemas, der
+		Datenbank oder des Servers.</td></tr>
+	<tr><td><span class="ui">Berechtigungs-Assistent...</span></td><td>Erteilt oder entzieht Berechtigungen auf vielen Objekten auf
+		einmal.</td></tr>
+</table>
+
+<h2>Export und Import</h2>
+
+<p><span class="ui">Exportieren...</span> auf einer Datenbank, einem Schema, einem Ordner oder einem Objekt schreibt die Struktur, die
+Daten (mit <code>IDENTITY_INSERT</code> und den aktuellen Werten von Sequenzen und Identitäten), Indizes, Trigger, Berechtigungen und
+erweiterte Eigenschaften in eine SQL-Skriptdatei oder einen neuen Skript-Tab, auf Wunsch in <code>BEGIN
+TRANSACTION</code>/<code>COMMIT</code> eingepackt. <span class="ui">Importieren...</span> auf einer Datenbank oder einem Schema führt
+ein solches Skript aus, auch mit <code>GO</code>, auf Wunsch in einer Transaktion; der Tab <span class="ui">Ergebnis</span> listet
+die Fehler. Der CSV-Import von <a href="plugins.html#csv">CSV Support</a> verwendet den Massenkopiervorgang (Bulk Copy) von SQL
+Server.</p>
+
+<div class="tip">
+	<p>T-SQL ist unter <a href="https://learn.microsoft.com/sql/t-sql/language-reference">learn.microsoft.com/sql/t-sql</a>
+	beschrieben.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-postgresql.html"><small>Zurück</small>PostgreSQL</a>
+				<a class="next" href="provider-mysql.html"><small>Weiter</small>MySQL</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

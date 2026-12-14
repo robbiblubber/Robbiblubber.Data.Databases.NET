@@ -1,0 +1,89 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.UnitTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.15.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Client\Robbiblubber.Data.Databases.Client.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Controls\Robbiblubber.Data.Databases.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Core\Robbiblubber.Data.Databases.Core.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.H2.Controls\Robbiblubber.Data.Databases.H2.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.H2\Robbiblubber.Data.Databases.H2.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.History\Robbiblubber.Data.Databases.History.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns\Robbiblubber.Data.Databases.PlugIns.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.AiAssistant\Robbiblubber.Data.Databases.PlugIns.AiAssistant.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.CsvSupport\Robbiblubber.Data.Databases.PlugIns.CsvSupport.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.GuidSupport\Robbiblubber.Data.Databases.PlugIns.GuidSupport.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MariaDb\Robbiblubber.Data.Databases.MariaDb.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MariaDb.Controls\Robbiblubber.Data.Databases.MariaDb.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MySql\Robbiblubber.Data.Databases.MySql.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MySql.Controls\Robbiblubber.Data.Databases.MySql.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Odbc\Robbiblubber.Data.Databases.Odbc.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Odbc.Controls\Robbiblubber.Data.Databases.Odbc.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Oracle\Robbiblubber.Data.Databases.Oracle.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Oracle.Controls\Robbiblubber.Data.Databases.Oracle.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Remote.Controls\Robbiblubber.Data.Databases.Remote.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Remote\Robbiblubber.Data.Databases.Remote.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SharepointTables.Controls\Robbiblubber.Data.Databases.SharepointTables.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SharepointTables\Robbiblubber.Data.Databases.SharepointTables.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SqlServer\Robbiblubber.Data.Databases.SqlServer.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SqlServer.Azure\Robbiblubber.Data.Databases.SqlServer.Azure.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.SqlServer.Controls\Robbiblubber.Data.Databases.SqlServer.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MongoDb\Robbiblubber.Data.Databases.MongoDb.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MongoDb.Controls\Robbiblubber.Data.Databases.MongoDb.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql\Robbiblubber.Data.Databases.PostgreSql.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql.Aws\Robbiblubber.Data.Databases.PostgreSql.Aws.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql.Azure\Robbiblubber.Data.Databases.PostgreSql.Azure.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PostgreSql.Controls\Robbiblubber.Data.Databases.PostgreSql.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Shell\Robbiblubber.Data.Databases.Shell.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Sqlite\Robbiblubber.Data.Databases.Sqlite.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Sqlite.Controls\Robbiblubber.Data.Databases.Sqlite.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Ssh\Robbiblubber.Data.Databases.Ssh.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="drivers\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\res\jdbc_drivers\h2\h2-2.5.252.jar" Link="drivers\h2-2.5.252.jar">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

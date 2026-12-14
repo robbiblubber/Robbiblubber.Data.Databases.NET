@@ -1,0 +1,177 @@
+﻿# Signatures of the SQLite built-in functions (https://sqlite.org/lang_corefunc.html and the following pages).
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+
+# core functions
+
+abs(x) -> NUMERIC | Returns the absolute value of x; NULL if x is NULL, 0.0 if x is a string or blob that is not a number.
+cast(expression, type) -> ANY | Converts the expression to the type: INTEGER, REAL, TEXT, BLOB or NUMERIC.
+changes() -> INTEGER | Returns the number of rows changed, inserted or deleted by the last INSERT, UPDATE or DELETE.
+char(code...) -> TEXT | Returns a string of the characters with the Unicode code points.
+coalesce(x, y, more...) -> ANY | Returns the first argument that is not NULL, NULL if all are NULL.
+concat(x, more...) -> TEXT | Returns the concatenation of the arguments as text; NULL arguments are ignored.
+concat_ws(separator, x, more...) -> TEXT | Returns the arguments that are not NULL, joined with the separator.
+format(format, argument...) -> TEXT | Formats the arguments like the C function printf (%d, %s, %f, %q, %Q, %w, …).
+glob(pattern, string) -> INTEGER | Returns 1 if the string matches the pattern (* and ?, case-sensitive), like string GLOB pattern.
+hex(x) -> TEXT | Returns the bytes of x as upper-case hexadecimal text.
+ifnull(x, y) -> ANY | Returns x if it is not NULL, otherwise y.
+iif(condition, then, else) -> ANY | Returns then if the condition is true, otherwise else.
+instr(string, substring) -> INTEGER | Returns the position of the first occurrence of the substring (from 1), 0 if there is none.
+last_insert_rowid() -> INTEGER | Returns the rowid of the last row inserted by the connection.
+length(x) -> INTEGER | Returns the number of characters of a string, the number of bytes of a blob, NULL for NULL.
+like(pattern, string) -> INTEGER | Returns 1 if the string matches the pattern (% and _), like string LIKE pattern.
+like(pattern, string, escape) -> INTEGER | Returns 1 if the string matches the pattern (% and _), like string LIKE pattern ESCAPE escape.
+likelihood(x, probability) -> ANY | Returns x and tells the query planner that x is true with the probability (0.0 to 1.0).
+likely(x) -> ANY | Returns x and tells the query planner that x is usually true.
+load_extension(file) -> NULL | Loads an SQLite extension from a shared library.
+load_extension(file, entry) -> NULL | Loads an SQLite extension from a shared library with an entry point.
+lower(string) -> TEXT | Returns the string with ASCII letters in lower case.
+ltrim(string) -> TEXT | Removes spaces from the start of the string.
+ltrim(string, characters) -> TEXT | Removes the characters from the start of the string.
+max(x) -> ANY | Aggregate: returns the largest value of x in the group.
+max(x, y, more...) -> ANY | Returns the largest argument; NULL if any argument is NULL.
+min(x) -> ANY | Aggregate: returns the smallest value of x in the group.
+min(x, y, more...) -> ANY | Returns the smallest argument; NULL if any argument is NULL.
+nullif(x, y) -> ANY | Returns NULL if x equals y, otherwise x.
+octet_length(x) -> INTEGER | Returns the number of bytes of x in the encoding of the database.
+printf(format, argument...) -> TEXT | Formats the arguments like the C function printf; the same as format.
+quote(x) -> TEXT | Returns x as an SQL literal: strings in quotes, blobs as X'…', NULL as NULL.
+random() -> INTEGER | Returns a random 64-bit integer.
+randomblob(n) -> BLOB | Returns a blob of n random bytes.
+replace(string, search, replacement) -> TEXT | Replaces every occurrence of search in the string with the replacement.
+round(x) -> REAL | Rounds x to an integral value.
+round(x, digits) -> REAL | Rounds x to the number of digits after the decimal point.
+rtrim(string) -> TEXT | Removes spaces from the end of the string.
+rtrim(string, characters) -> TEXT | Removes the characters from the end of the string.
+sign(x) -> INTEGER | Returns -1, 0 or 1 for a negative, zero or positive number, NULL otherwise.
+soundex(string) -> TEXT | Returns the Soundex code of the string (only if SQLite was compiled with SQLITE_SOUNDEX).
+sqlite_compileoption_get(n) -> TEXT | Returns the compile option with the index n, NULL after the last one.
+sqlite_compileoption_used(option) -> INTEGER | Returns 1 if SQLite was compiled with the option.
+sqlite_offset(column) -> INTEGER | Returns the byte offset in the database file of the record that holds the column value.
+sqlite_source_id() -> TEXT | Returns the check-in and date of the SQLite source code.
+sqlite_version() -> TEXT | Returns the version of SQLite, for example 3.46.0.
+substr(string, start) -> TEXT | Returns the characters of the string from start on; the first character is 1, negative values count from the end.
+substr(string, start, length) -> TEXT | Returns length characters of the string from start on; the first character is 1, negative values count from the end.
+substring(string, start) -> TEXT | Returns the characters of the string from start on; the same as substr.
+substring(string, start, length) -> TEXT | Returns length characters of the string from start on; the same as substr.
+total_changes() -> INTEGER | Returns the number of rows changed, inserted or deleted since the connection was opened.
+trim(string) -> TEXT | Removes spaces from both ends of the string.
+trim(string, characters) -> TEXT | Removes the characters from both ends of the string.
+typeof(x) -> TEXT | Returns the storage class of x: null, integer, real, text or blob.
+unhex(hex) -> BLOB | Returns the blob of the hexadecimal text, NULL if it is not hexadecimal.
+unhex(hex, ignore) -> BLOB | Returns the blob of the hexadecimal text; the characters in ignore are skipped between the digit pairs.
+unicode(string) -> INTEGER | Returns the Unicode code point of the first character of the string.
+unlikely(x) -> ANY | Returns x and tells the query planner that x is usually false.
+upper(string) -> TEXT | Returns the string with ASCII letters in upper case.
+zeroblob(n) -> BLOB | Returns a blob of n zero bytes.
+
+# date and time functions
+
+date(time, modifier...) -> TEXT | Returns the date as YYYY-MM-DD; time is 'now', a date and time text or a Julian day, modifiers like '+1 day' or 'start of month'.
+time(time, modifier...) -> TEXT | Returns the time as HH:MM:SS; time is 'now', a date and time text or a Julian day.
+datetime(time, modifier...) -> TEXT | Returns date and time as YYYY-MM-DD HH:MM:SS; time is 'now', a date and time text or a Julian day.
+julianday(time, modifier...) -> REAL | Returns the Julian day: the days since noon in Greenwich on November 24, 4714 B.C.
+unixepoch(time, modifier...) -> INTEGER | Returns the Unix timestamp: the seconds since 1970-01-01 00:00:00 UTC.
+strftime(format, time, modifier...) -> TEXT | Formats date and time: %Y year, %m month, %d day, %H hour, %M minute, %S second, %j day of year, %w weekday, ….
+timediff(time1, time2) -> TEXT | Returns the time from time2 to time1 as +YYYY-MM-DD HH:MM:SS.SSS.
+
+# math functions
+
+acos(x) -> REAL | Returns the arccosine of x in radians.
+acosh(x) -> REAL | Returns the hyperbolic arccosine of x.
+asin(x) -> REAL | Returns the arcsine of x in radians.
+asinh(x) -> REAL | Returns the hyperbolic arcsine of x.
+atan(x) -> REAL | Returns the arctangent of x in radians.
+atan2(y, x) -> REAL | Returns the arctangent of y/x in radians, in the quadrant of the point (x, y).
+atanh(x) -> REAL | Returns the hyperbolic arctangent of x.
+ceil(x) -> NUMERIC | Returns the smallest integer that is greater than or equal to x.
+ceiling(x) -> NUMERIC | Returns the smallest integer that is greater than or equal to x.
+cos(x) -> REAL | Returns the cosine of x (radians).
+cosh(x) -> REAL | Returns the hyperbolic cosine of x.
+degrees(x) -> REAL | Converts x from radians to degrees.
+exp(x) -> REAL | Returns e raised to the power of x.
+floor(x) -> NUMERIC | Returns the largest integer that is less than or equal to x.
+ln(x) -> REAL | Returns the natural logarithm of x.
+log(x) -> REAL | Returns the base-10 logarithm of x.
+log(base, x) -> REAL | Returns the logarithm of x to the base.
+log10(x) -> REAL | Returns the base-10 logarithm of x.
+log2(x) -> REAL | Returns the base-2 logarithm of x.
+mod(x, y) -> REAL | Returns the remainder of x divided by y.
+pi() -> REAL | Returns π.
+pow(x, y) -> REAL | Returns x raised to the power of y.
+power(x, y) -> REAL | Returns x raised to the power of y.
+radians(x) -> REAL | Converts x from degrees to radians.
+sin(x) -> REAL | Returns the sine of x (radians).
+sinh(x) -> REAL | Returns the hyperbolic sine of x.
+sqrt(x) -> REAL | Returns the square root of x.
+tan(x) -> REAL | Returns the tangent of x (radians).
+tanh(x) -> REAL | Returns the hyperbolic tangent of x.
+trunc(x) -> NUMERIC | Returns the integral part of x, rounded towards zero.
+
+# JSON functions
+
+json(json) -> TEXT | Checks the JSON text and returns it minified.
+jsonb(json) -> BLOB | Returns the JSON as binary JSONB.
+json_array(value...) -> TEXT | Returns a JSON array of the values.
+jsonb_array(value...) -> BLOB | Returns a JSONB array of the values.
+json_array_length(json) -> INTEGER | Returns the number of elements of the JSON array.
+json_array_length(json, path) -> INTEGER | Returns the number of elements of the JSON array at the path, for example '$.items'.
+json_error_position(json) -> INTEGER | Returns the position of the first syntax error in the JSON, 0 if it is valid.
+json_extract(json, path...) -> ANY | Returns the value at the path ('$.a.b', '$[0]'); several paths return a JSON array.
+jsonb_extract(json, path...) -> ANY | Returns the value at the path as JSONB.
+json_insert(json, path, value, more...) -> TEXT | Inserts values at paths that do not exist yet; arguments come in path, value pairs.
+jsonb_insert(json, path, value, more...) -> BLOB | Inserts values at paths that do not exist yet and returns JSONB.
+json_object(label, value, more...) -> TEXT | Returns a JSON object of the label, value pairs.
+jsonb_object(label, value, more...) -> BLOB | Returns a JSONB object of the label, value pairs.
+json_patch(target, patch) -> TEXT | Applies the patch to the target (RFC 7396 MergePatch).
+jsonb_patch(target, patch) -> BLOB | Applies the patch to the target and returns JSONB.
+json_pretty(json) -> TEXT | Returns the JSON formatted with an indentation of four spaces.
+json_pretty(json, indent) -> TEXT | Returns the JSON formatted with the indentation text.
+json_remove(json, path...) -> TEXT | Removes the elements at the paths.
+jsonb_remove(json, path...) -> BLOB | Removes the elements at the paths and returns JSONB.
+json_replace(json, path, value, more...) -> TEXT | Replaces values at paths that exist; arguments come in path, value pairs.
+jsonb_replace(json, path, value, more...) -> BLOB | Replaces values at paths that exist and returns JSONB.
+json_set(json, path, value, more...) -> TEXT | Sets values at paths, inserting or replacing them; arguments come in path, value pairs.
+jsonb_set(json, path, value, more...) -> BLOB | Sets values at paths, inserting or replacing them, and returns JSONB.
+json_type(json) -> TEXT | Returns the type of the JSON value: null, true, false, integer, real, text, array or object.
+json_type(json, path) -> TEXT | Returns the type of the JSON value at the path.
+json_valid(json) -> INTEGER | Returns 1 if the argument is well-formed JSON.
+json_valid(json, flags) -> INTEGER | Returns 1 if the argument is well-formed JSON as defined by the flags (1 RFC 8259, 2 JSON5, 4 JSONB, 8 strict JSONB).
+json_quote(value) -> TEXT | Returns the value as JSON: a string in quotes, a number as it is.
+json_group_array(value) -> TEXT | Aggregate: returns a JSON array of the values in the group.
+jsonb_group_array(value) -> BLOB | Aggregate: returns a JSONB array of the values in the group.
+json_group_object(label, value) -> TEXT | Aggregate: returns a JSON object of the label, value pairs in the group.
+jsonb_group_object(label, value) -> BLOB | Aggregate: returns a JSONB object of the label, value pairs in the group.
+json_each(json) -> TABLE | Table-valued: returns a row for each element of the top-level array or object (key, value, type, atom, id, parent, fullkey, path).
+json_each(json, path) -> TABLE | Table-valued: returns a row for each element of the array or object at the path.
+json_tree(json) -> TABLE | Table-valued: returns a row for each element of the JSON, recursively.
+json_tree(json, path) -> TABLE | Table-valued: returns a row for each element below the path, recursively.
+
+# aggregate functions
+
+avg(x) -> REAL | Returns the average of the values of x in the group; NULL values are ignored.
+count(*) -> INTEGER | Returns the number of rows in the group.
+count(x) -> INTEGER | Returns the number of values of x in the group that are not NULL.
+group_concat(x) -> TEXT | Returns the values of x in the group, joined with commas.
+group_concat(x, separator) -> TEXT | Returns the values of x in the group, joined with the separator.
+string_agg(x, separator) -> TEXT | Returns the values of x in the group, joined with the separator; the same as group_concat.
+sum(x) -> NUMERIC | Returns the sum of the values of x in the group; NULL if all are NULL, an error on integer overflow.
+total(x) -> REAL | Returns the sum of the values of x in the group as a floating-point number; 0.0 if all are NULL.
+
+# window functions
+
+row_number() -> INTEGER | Returns the number of the row within its partition, starting with 1.
+rank() -> INTEGER | Returns the rank of the row within its partition, with gaps after ties.
+dense_rank() -> INTEGER | Returns the rank of the row within its partition, without gaps.
+percent_rank() -> REAL | Returns the relative rank of the row within its partition, from 0 to 1.
+cume_dist() -> REAL | Returns the cumulative distribution of the row within its partition.
+ntile(n) -> INTEGER | Divides the partition into n groups and returns the number of the group of the row.
+lag(expression) -> ANY | Returns the value of the expression for the previous row of the partition.
+lag(expression, offset) -> ANY | Returns the value of the expression for the row offset rows before the current row.
+lag(expression, offset, default) -> ANY | Returns the value of the expression for the row offset rows before the current row, or default if there is none.
+lead(expression) -> ANY | Returns the value of the expression for the next row of the partition.
+lead(expression, offset) -> ANY | Returns the value of the expression for the row offset rows after the current row.
+lead(expression, offset, default) -> ANY | Returns the value of the expression for the row offset rows after the current row, or default if there is none.
+first_value(expression) -> ANY | Returns the value of the expression for the first row of the window frame.
+last_value(expression) -> ANY | Returns the value of the expression for the last row of the window frame.
+nth_value(expression, n) -> ANY | Returns the value of the expression for row n of the window frame.

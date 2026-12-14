@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MariaDB – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-mariadb.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-mariadb.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-mariadb.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html" class="current">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>MariaDB</h1>
+
+<p class="lead">The MariaDB provider connects to MariaDB 10.6 and later. It works like the <a href="provider-mysql.html">MySQL
+provider</a>: the settings, the SQL, the explorer, the editors, the process list, statistics, privileges, export and import are the
+same. This page lists what is different.</p>
+
+<h2>Connection settings</h2>
+
+<ul>
+	<li>Accounts with <code>ed25519</code> sign in like accounts with a password.</li>
+	<li>Under <span class="ui">Advanced</span>, <span class="ui">Kerberos service principal (gssapi)</span> is used for accounts with
+		<code>gssapi</code>; empty uses the name the server sends.</li>
+	<li>There is no <span class="ui">Allow public key retrieval</span>; it is only needed by MySQL.</li>
+</ul>
+
+<h2>Objects and actions</h2>
+
+<table>
+	<tr><th>Feature</th><th>In MariaDB</th></tr>
+	<tr><td>Sequences</td><td>A database also has the folder <span class="ui">Sequences</span>, with an editor for start, increment,
+		minimum, maximum, cache and cycle. Exports write their current values.</td></tr>
+	<tr><td>System-versioned tables</td><td>The table editor has <span class="ui">System versioning</span>. Such a table has the
+		action <span class="ui">Delete History</span> instead of <span class="ui">Truncate</span>: it deletes the historical rows and
+		keeps the current ones.</td></tr>
+	<tr><td>Indexes</td><td>Instead of invisible indexes, MariaDB has ignored indexes: <span class="ui">Ignored</span> in the index
+		editor and the actions <span class="ui">Ignore</span> and <span class="ui">Do Not Ignore</span>. Indexes on expressions are
+		not available.</td></tr>
+	<tr><td>Check constraints</td><td>They have no <span class="ui">Enforced</span> column; they are dropped with <code>DROP
+		CONSTRAINT</code>.</td></tr>
+	<tr><td>Triggers and routines</td><td>A change replaces the object with <code>CREATE OR REPLACE</code>, so a function or
+		procedure keeps its privileges. MySQL drops and creates it again.</td></tr>
+	<tr><td>Roles</td><td>A user has one default role. A new role is also granted to the user who created it, with the admin
+		option.</td></tr>
+</table>
+
+<div class="tip">
+	<p>The SQL statements of MariaDB are described at
+	<a href="https://mariadb.com/docs/server/reference/sql-statements">mariadb.com/docs</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mysql.html"><small>Previous</small>MySQL</a>
+				<a class="next" href="provider-oracle.html"><small>Next</small>Oracle</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

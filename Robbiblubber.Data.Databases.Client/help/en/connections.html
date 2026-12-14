@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Connections – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/connections.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/connections.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/connections.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html" class="current">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Connections</h1>
+
+<p class="lead">Connections are kept in connection files and managed in the <span class="ui">Connections</span> dialog. This
+page describes the dialog, the connection editor, passwords and signing in.</p>
+
+<h2>The Connections dialog</h2>
+
+<p><span class="menu">File › Connections...</span> (<kbd>F12</kbd>) opens the dialog of the current SQL window. It shows the
+connection files with their folders and connections as a tree. A file that contains a single connection and no folders is shown
+as that connection.</p>
+
+<table>
+	<tr><th>To</th><th>Do this</th></tr>
+	<tr><td>Connect the window</td><td>Double-click the connection, press <kbd>Enter</kbd> or click
+		<span class="ui">Connect</span>. The window disconnects from its current connection first.</td></tr>
+	<tr><td>Open a new window</td><td><kbd>Ctrl</kbd>+double-click, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span> or
+		<span class="ui">In New Window</span>. The current window keeps its connection.</td></tr>
+	<tr><td>Open the shell</td><td><span class="menu">Connect › Open in Shell</span> starts the
+		<a href="shell.html">rqoon Shell</a> with the selected connection; the dialog stays open.</td></tr>
+	<tr><td>Edit a connection</td><td><span class="menu">Edit › Properties...</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span>) or the
+		button <span class="ui">Properties...</span>.</td></tr>
+</table>
+
+<p>The dialog keeps its size and position, and the tree remembers which files and folders were expanded.</p>
+
+<h2>Connection files</h2>
+
+<p>A connection file (<code>.rqoon</code>) holds any number of connections, optionally arranged in folders. The dialog lists all
+files you have created or opened; the list is kept in the settings of rqoon.</p>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="menu">File › New › File...</span></td><td>Creates a new connection file.</td></tr>
+	<tr><td><span class="menu">File › Open...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>)</td><td>Adds an existing connection file to
+		the list, for example one a colleague has given you.</td></tr>
+	<tr><td><span class="menu">File › Close</span></td><td>Removes the file from the list. The file itself is not deleted.</td></tr>
+	<tr><td><span class="menu">File › New › Folder</span></td><td>Creates a folder in the selected file or folder.</td></tr>
+	<tr><td><span class="menu">Edit › Rename</span> (<kbd>F2</kbd>)</td><td>Renames a connection, folder or file. Renaming a
+		file renames it on disk.</td></tr>
+	<tr><td><span class="menu">Edit › Delete</span> (<kbd>Del</kbd>)</td><td>Deletes a connection or a folder with all its
+		connections, after asking.</td></tr>
+</table>
+
+<p>Connections and folders can be moved with drag and drop, within a file and between files; files can be reordered the same way.
+Every change is saved to its file at once.</p>
+
+<h2>Creating and editing a connection</h2>
+
+<p><span class="menu">File › New › Connection...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span>) creates a connection in the selected file
+or folder; <span class="menu">Edit › Properties...</span> edits the selected one. The connection editor shows:</p>
+
+<ul>
+	<li><span class="ui">Type</span>: the type of database. It can only be chosen for a new connection. If you switch the type,
+		the name and the settings both types have, for example the port, are kept.</li>
+	<li><span class="ui">Name</span>: the name in the tree and in the title of the SQL window.</li>
+	<li>The settings of the provider, grouped and with a description below each of them. Which settings there are depends on the
+		type; see the page of the provider under <a href="providers.html">Providers</a>. Required settings must not be empty;
+		the status line of the editor says what is missing.</li>
+	<li>Under <span class="ui">Advanced</span>:
+		<ul>
+			<li><span class="ui">Connection string</span>: a complete connection string of the driver that replaces the settings
+				above. Use it for options the editor does not offer.</li>
+			<li><span class="ui">Save passwords</span>: whether the passwords of the connection are saved in the file (see
+				below).</li>
+			<li><span class="ui">History</span>: <span class="ui">On</span>, <span class="ui">Off</span> or
+				<span class="ui">Encrypted</span>; see <a href="history.html">History and favorites</a>.</li>
+		</ul></li>
+</ul>
+
+<p><span class="ui">Test</span> tries to connect with the current input, without changing the connection. <span class="ui">OK</span>
+saves the connection to its file. Relative paths, for example of a SQLite file, are resolved against the folder of the connection
+file.</p>
+
+<div class="tip">
+	<p>If you only need a connection once, <span class="menu">File › Connect...</span> in the SQL window opens the same editor
+	and connects the window without saving the connection anywhere.</p>
+</div>
+
+<h2>Passwords and encrypted files</h2>
+
+<p>A connection file can be protected with a password: <span class="menu">File › Set Password...</span> encrypts it, and
+<span class="menu">File › Remove Password</span> decrypts it again. An encrypted file is locked when rqoon starts; it is shown with
+a lock and asks for its password when you expand it or connect to one of its connections. <span class="menu">File › Lock</span>
+locks it again before you leave your computer.</p>
+
+<p>New connections in an encrypted file save their passwords and keep an encrypted history; new connections in an unencrypted file
+do neither, and rqoon asks for the password when it connects. You can change this per connection with
+<span class="ui">Save passwords</span> and <span class="ui">History</span>.</p>
+
+<div class="note">
+	<p>In an unencrypted file, saved passwords are encrypted for your Windows user account. On another computer or under another
+	user they cannot be read: rqoon then asks for the password when it connects, and keeps the saved value as long as you leave the
+	password empty. If you forget the password of an encrypted file, its contents cannot be recovered.</p>
+</div>
+
+<p>Moving a connection into an unencrypted file switches off its saved passwords and its encrypted history. An encrypted history
+belongs to its file: after moving a connection to another encrypted file, its old history entries can no longer be read.</p>
+
+<h2>Signing in</h2>
+
+<p>If connecting fails because the user name or password is missing or wrong, rqoon shows the <span class="ui">Sign In</span>
+dialog with the error, the user of the connection and an empty password. A wrong input can be corrected in the dialog; the
+right one connects. You can also sign in as another user.</p>
+
+<p>The credentials you enter are used by the whole session of this connection: the explorer, the script tabs and other windows of
+the same connection do not ask again. They are never saved, and the connection file is not changed. Connections that sign in
+without a password, for example with Microsoft Entra ID, AWS IAM or Kerberos, show only the error.</p>
+
+<h2>Connection state</h2>
+
+<p>The status bar of the SQL window shows whether the window is connected, and on the right the provider and the connection file
+(<span class="ui">not saved</span> for a connection made with <span class="menu">File › Connect...</span>).
+<span class="menu">File › Disconnect</span> closes the connections of the window, <span class="menu">File › Reconnect</span> opens
+them again; the explorer then restores its expanded nodes and the selection. If you execute a script while the window is
+disconnected, rqoon asks whether to connect, or connects without asking if
+<span class="ui">Reconnect automatically on execute</span> is switched on in the <a href="settings.html">settings</a>.</p>
+			<div class="pager">
+				<a class="prev" href="concepts.html"><small>Previous</small>Basics</a>
+				<a class="next" href="editor.html"><small>Next</small>SQL editor</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

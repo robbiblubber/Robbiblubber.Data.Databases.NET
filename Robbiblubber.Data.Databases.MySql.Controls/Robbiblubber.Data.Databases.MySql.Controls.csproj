@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.MySql.Controls</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\res\Providers\16\mysql.png" Link="Resources\Catalog\16\provider.png" LogicalName="Robbiblubber.Data.Databases.MySql.Controls.Catalog.16.provider.png" WithCulture="false" />
+    <EmbeddedResource Include="..\res\Providers\16\mysql_dark.png" Link="Resources\Catalog\16\provider_dark.png" LogicalName="Robbiblubber.Data.Databases.MySql.Controls.Catalog.16.provider_dark.png" WithCulture="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MySqlBase.Controls\Robbiblubber.Data.Databases.MySqlBase.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.MySql\Robbiblubber.Data.Databases.MySql.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQL editor – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/editor.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/editor.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/editor.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html" class="current">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQL editor</h1>
+
+<p class="lead">Every script tab of a SQL window has its own SQL editor. It colors the SQL, highlights the statement at the cursor,
+suggests names and keywords while you type and shows the parameters of functions.</p>
+
+<h2>Script tabs</h2>
+
+<p>A SQL window has one or more script tabs. Each tab has its own editor, its own results, its own connection and its own
+transaction, so a long query in one tab does not block the others.</p>
+
+<table>
+	<tr><th>Command</th><th>Keys</th><th>Effect</th></tr>
+	<tr><td><span class="menu">File › New Tab</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td><td>Opens a new empty tab
+		<span class="ui">Script n</span>.</td></tr>
+	<tr><td><span class="menu">File › Close Tab</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span></td><td>Closes the selected tab; so do the cross on the tab and a middle
+		click. Closing the last tab opens a new empty one.</td></tr>
+	<tr><td>Next or previous tab</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>,
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span></td><td>Switch to the next or the previous tab and put the cursor into its
+		editor.</td></tr>
+</table>
+
+<p>Before a tab is closed, rqoon asks to cancel a running script, to commit or roll back uncommitted changes and to save unsaved
+changes, in this order.</p>
+
+<h2>Scripts and files</h2>
+
+<p>A script can be saved to a file and opened again:</p>
+
+<ul>
+	<li><span class="menu">File › Open...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>) opens a script in a new tab, or in the selected tab
+		if it is empty and has no file. You can also drag <code>.sql</code> files from Windows Explorer onto the editor or the tab
+		headers.</li>
+	<li><span class="menu">File › Save</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>) and <span class="menu">File › Save As...</span>
+		(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>) save the script.</li>
+	<li><span class="menu">File › Recent Files</span> lists the scripts opened last, for all windows. Right-click an entry to pin
+		it to the list or to remove it.</li>
+</ul>
+
+<p>The tab and the window title show the file name, or <span class="ui">Script n</span> for a script without a file, with a
+<code>*</code> while there are unsaved changes. A script that is already open is not opened twice: its tab is selected, also in
+another window, and reloaded from the file if it has no unsaved changes.</p>
+
+<p>rqoon keeps the encoding and the line breaks of a file. New scripts are saved as UTF-8 with Windows line breaks (CRLF).</p>
+
+<h3>Info bar</h3>
+
+<p>Below the editor, the info bar shows the line and column of the cursor, which statement the cursor is in (for example
+<span class="ui">Statement 2 of 5</span>), the size of the script and of the selection, and the encoding and line breaks of the
+file.</p>
+
+<h2>Writing SQL</h2>
+
+<p>The editor uses a fixed-width font and inserts plain text only: pasted text from Word or a web page loses its formatting. Undo
+(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>) and redo (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Y</kbd></span>) work word by word.</p>
+
+<ul>
+	<li><strong>Syntax colors</strong>: keywords, functions, data types, strings, numbers, comments, parameters, quoted names and
+		client commands each have their own color. An unterminated string or comment is shown in the color for invalid text up to
+		the end of the script.</li>
+	<li><strong>Current statement</strong>: the statement at the cursor has a light background; it is the one
+		<span class="menu">Query › Execute Statement</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>) executes.</li>
+	<li><strong>Parentheses</strong>: the parenthesis at the cursor and its partner are highlighted; a parenthesis without partner
+		is reddish.</li>
+	<li><strong>Names from the explorer</strong>: drag a table or column from the explorer into the editor to insert its name, or
+		use <span class="ui">Copy Name to Editor</span> and <span class="ui">Copy Qualified Name to Editor</span> in the context
+		menu of the explorer.</li>
+</ul>
+
+<h2>Auto completion</h2>
+
+<p>While you type, a list of suggestions opens: after <code>FROM</code> the tables and views, after a table alias and a dot its
+columns, after <code>WHERE</code> the columns and later the operators, at the start of a statement the statement keywords. You can
+open it at any time with <span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>. The list uses the catalog of the connection and knows aliases,
+subqueries and common table expressions (<code>WITH</code>).</p>
+
+<table>
+	<tr><th>Key</th><th>Effect</th></tr>
+	<tr><td>Typing</td><td>Filters the list; the letters do not have to be consecutive, so <code>cord</code> finds
+		<code>customer_orders</code>.</td></tr>
+	<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Inserts the selected suggestion.</td></tr>
+	<tr><td><kbd>.</kbd> <kbd>,</kbd> <kbd>(</kbd> <kbd>)</kbd></td><td>Insert the selected suggestion followed by the character.
+		After a table or schema, <kbd>.</kbd> opens the list of its columns or objects at once.</td></tr>
+	<tr><td><kbd>Space</kbd></td><td>Inserts the selected suggestion followed by a space, unless the word looks like an alias
+		(<code>FROM customers c</code>). You can switch this off in the settings.</td></tr>
+	<tr><td><kbd>Esc</kbd></td><td>Closes the list.</td></tr>
+</table>
+
+<p>Some details:</p>
+
+<ul>
+	<li>Functions are inserted with parentheses and the cursor between them, keywords and functions in upper case (adjustable).</li>
+	<li>After <code>JOIN</code>, tables related by a foreign key come first; after <code>ON</code>, the join condition is offered
+		as a whole, for example <code>o.customer_id = c.id</code>.</li>
+	<li>A column that occurs in several tables of the statement is inserted with its alias.</li>
+	<li>Names that need quotes are inserted with quotes.</li>
+	<li>A <code>/</code> at the start of a line lists the client commands.</li>
+	<li>Suggestions you choose often move up in the list.</li>
+	<li>In strings and comments, no list opens.</li>
+</ul>
+
+<h2>Parameter help</h2>
+
+<p>When you type the opening parenthesis of a function call, a small window shows the parameters of the function, with the
+current parameter highlighted, and its description. Functions with several variants show a counter; <kbd>Up</kbd> and
+<kbd>Down</kbd> switch between them. In <code>INSERT ... VALUES (</code> the window shows the columns of the table with their data
+types. <kbd>Esc</kbd> closes the window, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span> shows it again.</p>
+
+<h2 id="find">Find and replace</h2>
+
+<p><span class="menu">Edit › Find...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span>) opens the Find window. It stays in front of the SQL
+windows and always works on the window that was active last.</p>
+
+<ul>
+	<li><span class="ui">Look in</span> decides what is searched: the editor of the selected tab, <span class="ui">Output</span>,
+		the result tables, the <span class="ui">Run Log</span>, definitions and the explorer. The explorer is searched down to the
+		columns, also nodes that have never been expanded; on a large database, the first search takes a moment and can be
+		stopped.</li>
+	<li>Options: <span class="ui">Match case</span>, <span class="ui">Match whole word</span> and
+		<span class="ui">Regular expressions</span> (.NET syntax).</li>
+	<li><span class="menu">Edit › Find Next</span> (<kbd>F3</kbd>) and <span class="keys"><kbd>Shift</kbd>+<kbd>F3</kbd></span> search forwards and
+		backwards with the last search text, also when the window is closed.</li>
+</ul>
+
+<p><span class="menu">Edit › Replace...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>H</kbd></span>) opens the window with
+<span class="ui">Replace with</span>; it only works in the editor. <span class="ui">Replace</span> replaces the current match and
+selects the next one, <span class="ui">Replace All</span> replaces all of them, or with <span class="ui">In selection</span> only
+those in the selected text. With regular expressions, <code>$1</code>, <code>$2</code> and so on insert the groups of the match.
+Every replacement can be undone with <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>; <span class="ui">Replace All</span> as a single step.</p>
+
+<p>The window keeps the last 10 search and replace texts and its options, also after a restart.</p>
+
+<div class="tip">
+	<p>To insert a statement from the history or the favorites, press <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span> in the
+	editor. See <a href="history.html">History and favorites</a>.</p>
+</div>
+
+<h2>Settings</h2>
+
+<p>In <span class="menu">Tools › Settings...</span>, the pages <span class="ui">SQL Editor</span>,
+<span class="ui">Syntax Colors</span> and <span class="ui">Auto Completion</span> switch syntax highlighting, bold keywords and
+the highlights on and off, set the colors for light and dark themes, and control when suggestions appear, whether
+<kbd>Space</kbd> accepts them, the case of inserted keywords and the parameter help. See <a href="settings.html">Settings</a>.</p>
+			<div class="pager">
+				<a class="prev" href="connections.html"><small>Previous</small>Connections</a>
+				<a class="next" href="running.html"><small>Next</small>Executing and results</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

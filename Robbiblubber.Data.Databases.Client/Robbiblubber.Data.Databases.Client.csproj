@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.Client</RootNamespace>
+    <AssemblyName>rqoon</AssemblyName>
+    <ApplicationIcon>rqoon.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="rqoon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locale\databases.rqoon.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="locale\databases.rqoon.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="help\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Robbiblubber.Install.Kanagroo.NET\Robbiblubber.Install.Kangaroo\Robbiblubber.Install.Kangaroo.csproj" />
+    <ProjectReference Include="..\..\Robbiblubber.Localization.NET\Robbiblubber.Localization.Controls\Robbiblubber.Localization.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Controls\Robbiblubber.Data.Databases.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.History\Robbiblubber.Data.Databases.History.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns\Robbiblubber.Data.Databases.PlugIns.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Ssh\Robbiblubber.Data.Databases.Ssh.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

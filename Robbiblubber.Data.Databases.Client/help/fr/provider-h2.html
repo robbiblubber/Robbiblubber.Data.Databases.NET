@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>H2 – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/provider-h2.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-h2.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/provider-h2.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html" class="current">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>H2</h1>
+
+<p class="lead">Le fournisseur H2 permet de se connecter aux bases de donn&#233;es de la base Java H2, version 2.x : fichiers de base de donn&#233;es, serveurs H2 et bases en m&#233;moire. Comme le <a href="provider-jdbc.html">Fournisseur JDBC</a>, il d&#233;marre l&#39;h&#244;te Java <code>rqhost</code> en arri&#232;re-plan. Celui-ci ouvre la base de donn&#233;es avec le pilote H2. Le fournisseur est facultatif : il n&#39;est disponible que s&#39;il a &#233;t&#233; s&#233;lectionn&#233; lors de l&#39;installation de rqoon.</p>
+
+<h2>Pr&#233;requis</h2>
+
+<ul>
+	<li>Java 21 ou version ult&#233;rieure. <code>java</code> du chemin d&#39;acc&#232;s (PATH) est utilis&#233;, sauf si le param&#232;tre <span class="ui">Java runtime</span> indique un autre ex&#233;cutable.</li>
+	<li>Le pilote H2 <code>h2.jar</code> (H2 2.x) dans le dossier <code>drivers</code> &#224; c&#244;t&#233; de <code>rqhost.jar</code>. Le programme d&#39;installation l&#39;y place ; aucune configuration de l&#39;h&#244;te n&#39;est n&#233;cessaire. H2 1.x n&#39;est pas pris en charge.</li>
+</ul>
+
+<h2>Param&#232;tres de connexion</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Connexion</span></td><td><span class="ui">File</span> ouvre un fichier de base de donn&#233;es, <span class="ui">Server</span>
+		acc&#232;de &#224; une base de donn&#233;es sur un serveur H2, <span class="ui">In-memory</span> cr&#233;e une base de donn&#233;es en m&#233;moire, conserv&#233;e jusqu&#39;&#224; l&#39;arr&#234;t de l&#39;h&#244;te, <span class="ui">URL</span>
+		accepte n&#39;importe quelle URL JDBC de H2.</td></tr>
+	<tr><td><span class="ui">Fichier de base de donn&#233;es</span></td><td>Pour <span class="ui">File</span>: le fichier de base de donn&#233;es, par exemple
+		<code>C:\Data\shop.mv.db</code>. H2 le cr&#233;e s&#39;il n&#39;existe pas ; pour l&#39;&#233;viter, ajoutez <code>IFEXISTS=TRUE</code> aux param&#232;tres.</td></tr>
+	<tr><td><span class="ui">Serveur</span>, <span class="ui">Port</span></td><td>Pour <span class="ui">Serveur</span>: ordinateur sur lequel s&#39;ex&#233;cute le serveur H2, ainsi que son port TCP (9092 par d&#233;faut).</td></tr>
+	<tr><td><span class="ui">Base de donn&#233;es</span></td><td>Pour <span class="ui">Serveur</span>: base de donn&#233;es h&#233;berg&#233;e sur le serveur, par exemple
+		<code>~/shop</code>. Pour <span class="ui">En m&#233;moire</span>: nom de la base de donn&#233;es.</td></tr>
+	<tr><td><span class="ui">URL JDBC</span></td><td>Pour <span class="ui">URL</span>: URL commen&#231;ant par <code>jdbc:h2:</code>, par
+		exemple <code>jdbc:h2:ssl://server/~/shop</code>.</td></tr>
+	<tr><td><span class="ui">Param&#232;tres</span></td><td>Ajout&#233;s &#224; l&#39;URL et s&#233;par&#233;s par des points-virgules, par exemple
+		<code>AUTO_SERVER=TRUE;MODE=PostgreSQL</code>.</td></tr>
+	<tr><td><span class="ui">Utilisateur</span>, <span class="ui">Mot de passe</span></td><td><code>sa</code> par d&#233;faut. Le mot de passe n&#39;est pas
+		enregistr&#233; en clair.</td></tr>
+	<tr><td><span class="ui">D&#233;lai de connexion</span><br><span class="ui">D&#233;lai d&#39;instruction</span>, <span class="ui">Environnement d&#39;ex&#233;cution Java</span>,
+		<span class="ui">Options Java</span>, <span class="ui">H&#244;te (rqhost.jar)</span>, <span class="ui">Configuration de l&#39;h&#244;te</span></td><td>Comme
+		pour le <a href="provider-jdbc.html">fournisseur JDBC</a>.</td></tr>
+</table>
+
+<p>Un fichier de base de donn&#233;es ne peut &#234;tre ouvert que par un seul processus &#224; la fois. Pour y acc&#233;der depuis rqoon pendant qu&#39;une application l&#39;utilise, ajoutez
+<code>AUTO_SERVER=TRUE</code> des deux c&#244;t&#233;s, ou connectez-vous &#224; un serveur H2.</p>
+
+<h2>H2 via JDBC</h2>
+
+<p>Une base de donn&#233;es H2 2.x ouverte avec le fournisseur JDBC et l&#39;option <span class="ui">Traiter comme</span> <code>auto</code> est reconnue ; le fournisseur H2 fonctionne alors comme son h&#244;te, avec le m&#234;me dialecte SQL et le m&#234;me explorateur.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>L&#39;&#233;diteur colore la syntaxe SQL de H2 : mots-cl&#233;s, types de donn&#233;es et fonctions. La saisie semi-automatique affiche les param&#232;tres des fonctions.</li>
+	<li>Les cha&#238;nes entre <code>$$...$$</code>, par exemple le source de <code>CREATE ALIAS</code>, forment une seule cha&#238;ne. Les variables de liaison s&#39;&#233;crivent
+		<code>?</code> ou <code>:name</code>; <code>@name</code> est une variable de session, comme dans H2.</li>
+	<li>Comme la plupart des bases de donn&#233;es, H2 valide la transaction ouverte &#224; chaque instruction DDL, par exemple <code>CREATE TABLE</code>.</li>
+	<li><span class="menu">Requ&#234;te › Expliquer</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) affiche sous forme d&#39;arbre le plan renvoy&#233; par
+		<code>EXPLAIN</code> .</li>
+</ul>
+
+<h2>Explorateur</h2>
+
+<ul>
+	<li>L&#39;&#233;l&#233;ment racine est la base de donn&#233;es, accompagn&#233;e de sa version. En dessous figurent les sch&#233;mas : <code>PUBLIC</code> en premier,
+		<code>INFORMATION_SCHEMA</code> en dernier.</li>
+	<li>Chaque sch&#233;ma contient les &#233;l&#233;ments <span class="ui">Tables</span>, <span class="ui">Vues</span>, <span class="ui">S&#233;quences</span>,
+		<span class="ui">Fonctions</span>, <span class="ui">Proc&#233;dures</span> et <span class="ui">Domaines</span>.</li>
+	<li>Les tables contiennent des colonnes, des contraintes, des index, des d&#233;clencheurs et les tables qui les r&#233;f&#233;rencent ; les vues contiennent des colonnes et des d&#233;clencheurs.</li>
+	<li>Les d&#233;finitions proviennent de H2 lui-m&#234;me (<code>SCRIPT</code> et <code>DB_OBJECT_SQL</code>), de sorte qu&#39;elles peuvent &#234;tre r&#233;ex&#233;cut&#233;es telles quelles.</li>
+	<li>Actions : <span class="ui">Supprimer</span> pour les sch&#233;mas, tables, vues, colonnes, contraintes nomm&#233;es, index, s&#233;quences, routines, domaines et d&#233;clencheurs ; <span class="ui">Tronquer</span> pour les tables. Tronquer supprime toutes les lignes avec <code>DELETE</code>, car H2 ne tronque pas les tables r&#233;f&#233;renc&#233;es par d&#39;autres tables.</li>
+	<li><span class="ui">Nouveau › ...</span> et <span class="ui">Propri&#233;t&#233;s...</span> ouvrent les &#233;diteurs pour les sch&#233;mas, tables, vues, colonnes, contraintes, index, s&#233;quences, domaines, fonctions et d&#233;clencheurs.</li>
+</ul>
+
+<h2>Exportation, importation et sauvegarde</h2>
+
+<p><span class="ui">Exporter...</span> (base de donn&#233;es, sch&#233;ma, dossier, table ou vue) &#233;crit un fichier de script SQL ou ouvre un nouvel onglet de script avec
+<code>SCRIPT</code> de H2. Le script est donc g&#233;n&#233;r&#233; c&#244;t&#233; client, y compris pour une base de donn&#233;es sur serveur. Si tous les sch&#233;mas sont coch&#233;s, la base de donn&#233;es enti&#232;re est export&#233;e, avec les utilisateurs, les r&#244;les et les droits si vous le souhaitez (les mots de passe ne sont export&#233;s sous forme de hachages que sur demande). Les sch&#233;mas coch&#233;s sont export&#233;s avec tous leurs objets ; les tables et vues isol&#233;es sont export&#233;es avec les s&#233;quences, domaines et fonctions de leur sch&#233;ma. Options : structure, donn&#233;es, <code>DROP ... IF EXISTS</code> au pr&#233;alable, un <code>INSERT</code> par ligne, noms de colonnes, param&#232;tres.</p>
+
+<p><span class="ui">Importer...</span> ex&#233;cute un script SQL sur la base de donn&#233;es ou sur un sch&#233;ma ; dans le cas d&#39;un sch&#233;ma, les noms sans pr&#233;fixe de sch&#233;ma s&#39;y rapportent. H2 valide chaque instruction DDL au fur et &#224; mesure : les instructions ex&#233;cut&#233;es avant une erreur restent donc appliqu&#233;es. L&#39;onglet <span class="ui">R&#233;sultat</span> liste les erreurs avec leur num&#233;ro de ligne.</p>
+
+<p><span class="ui">Sauvegarder...</span> (fichier de base de donn&#233;es ou serveur, pas en m&#233;moire) &#233;crit un fichier ZIP contenant les fichiers de la base de donn&#233;es avec
+<code>BACKUP TO</code>, ce qui produit une copie coh&#233;rente m&#234;me lorsque la base de donn&#233;es est en cours d&#39;utilisation. Le fichier est cr&#233;&#233; sur l&#39;ordinateur qui ex&#233;cute la base de donn&#233;es : pour un serveur, le chemin est celui du serveur, et H2 y remplace sans confirmation tout fichier existant. Pour restaurer, fermez la base de donn&#233;es et d&#233;compressez le fichier (ou utilisez <code>org.h2.tools.Restore</code>).</p>
+
+<div class="tip">
+	<p>H2 lui-m&#234;me est d&#233;crit dans sa <a href="https://h2database.com/html/main.html">documentation</a>, et le langage SQL dans la
+	<a href="https://h2database.com/html/commands.html">r&#233;f&#233;rence des commandes</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mongodb.html"><small>Pr&#233;c&#233;dent</small>MongoDB</a>
+				<a class="next" href="provider-odbc.html"><small>Suivant</small>ODBC</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

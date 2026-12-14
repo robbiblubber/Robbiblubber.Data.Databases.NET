@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>rqoon Shell – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/shell.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/shell.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/shell.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">D&#233;marrage</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html" class="current">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>rqoon Shell</h1>
+
+<p class="lead">rqoon Shell <code>rqsh</code> ex&#233;cute du SQL dans une fen&#234;tre de console, ou &#224; partir de scripts et de fichiers de commandes. Il utilise les m&#234;mes fichiers de connexion, fournisseurs, modules d&#39;extension, options et historique que rqoon, ainsi que les m&#234;mes commandes client.</p>
+
+<h2>D&#233;marrer le shell</h2>
+
+<table>
+	<tr><th>Depuis</th><th>Proc&#233;dure</th></tr>
+	<tr><td>Une fen&#234;tre SQL</td><td><span class="menu">Outils › Ouvrir dans le shell</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></span>)
+		ouvre le shell avec la connexion de la fen&#234;tre, ses variables de liaison et son mode de transaction.
+		<span class="menu">Outils › Nouveau shell</span> l&#39;ouvre sans connexion.</td></tr>
+	<tr><td>La bo&#238;te de dialogue de connexion</td><td><span class="menu">Connexion › Ouvrir dans le shell</span> ou le menu contextuel d&#39;une connexion.
+		La bo&#238;te de dialogue reste ouverte.</td></tr>
+	<tr><td>Une invite de commandes</td><td><code>rqsh</code> dans le dossier du programme rqoon, avec les arguments d&#233;crits
+		<a href="#commandline">ci-dessous</a>.</td></tr>
+</table>
+
+<p>Lorsque le shell est ouvert depuis rqoon, il demande lui-m&#234;me le mot de passe d&#39;un fichier de connexion verrouill&#233; ; aucune information secr&#232;te n&#39;appara&#238;t sur la ligne de commande. Son r&#233;pertoire de travail est le dossier du fichier de connexion.</p>
+
+<h2>Travailler dans le shell</h2>
+
+<p>Apr&#232;s <code>Connected to Shop (SQLite). Type /help for help.</code>, l&#39;invite affiche le nom de la connexion, par exemple
+<code>Shop&gt; </code>. Saisissez les instructions et terminez chacune par <code>;</code>. Une instruction peut s&#39;&#233;tendre sur plusieurs lignes ; les lignes de continuation commencent par <code>-&gt; </code>. Les r&#233;sultats sont &#233;crits sous forme de texte, comme dans l&#39;onglet <span class="ui">Sortie</span> de rqoon.</p>
+
+<table>
+	<tr><th>Touche</th><th>Effet</th></tr>
+	<tr><td><kbd>Up</kbd>, <kbd>Down</kbd></td><td>Rappelle les lignes pr&#233;c&#233;dentes, y compris les derni&#232;res instructions de l&#39;historique de la connexion.</td></tr>
+	<tr><td><kbd>Esc</kbd></td><td>Efface la ligne.</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Annule l&#39;instruction en cours d&#39;ex&#233;cution.</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span>)</td><td>Sur une ligne vide : quitte le shell, comme
+		<code>/exit</code>.</td></tr>
+</table>
+
+<p>Une instruction qui dure plus d&#39;une demi-seconde environ affiche un indicateur d&#39;activit&#233; avec le temps &#233;coul&#233;. Si une instruction utilise une variable de liaison non d&#233;finie, le shell en demande la valeur (Value for :id:) ; saisissez-la comme avec /set, par exemple 42, &#39;text&#39; ou NULL. Une saisie vide annule l&#39;ex&#233;cution (Not executed.).<code>Value for :id:</code>) ; saisissez la valeur comme avec <code>/set</code>, par exemple
+<code>42</code>, <code>'text'</code> ou <code>NULL</code>. Une saisie vide annule l&#39;ex&#233;cution (<code>Not executed.</code>).</p>
+
+<h3>Commandes du shell</h3>
+
+<p>Toutes les <a href="concepts.html#clientcommands">commandes client</a> de rqoon fonctionnent dans le shell, par exemple <code>/set</code> et
+<code>/transactions</code>, ainsi que celles des fournisseurs et des modules d&#39;extension. En compl&#233;ment :</p>
+
+<table>
+	<tr><th>Commande</th><th>Effet</th></tr>
+	<tr><td><code>/connect file [path]</code></td><td>Ouvre une connexion d&#233;finie dans un fichier de connexion, &#224; la place de la connexion actuelle. Si le fichier contient plusieurs connexions et qu&#39;aucun chemin n&#39;est indiqu&#233;, le shell vous invite &#224; en choisir une.</td></tr>
+	<tr><td><code>/connect --provider ...</code></td><td><code>/connect --provider key --set name=value ...</code> ouvre une connexion ad hoc, par exemple
+		<code>/connect --provider sqlite --set "File=C:\data\shop.db"</code>. Les guillemets permettent d&#39;entourer les arguments contenant des espaces.</td></tr>
+	<tr><td><code>/run file</code></td><td>Ex&#233;cute un fichier de script.</td></tr>
+	<tr><td><code>/transactions log</code></td><td>Affiche les modifications des transactions avec l&#39;heure, l&#39;instruction, le r&#233;sultat et les valeurs des variables de liaison, ainsi que la mani&#232;re dont chaque transaction s&#39;est termin&#233;e.</td></tr>
+	<tr><td><code>/transactions clear</code></td><td>Supprime les transactions termin&#233;es du journal.</td></tr>
+	<tr><td><code>/exit</code>, <code>/quit</code></td><td>Quitte le shell.</td></tr>
+</table>
+
+<p>Les variables de liaison et le mode de transaction &#233;tant conserv&#233;s, <code>/connect</code> conserve leurs valeurs actuelles. Si la connexion &#233;choue, la connexion actuelle reste active.</p>
+
+<h3>Transactions</h3>
+
+<p>Avec les transactions manuelles (<code>/transactions on</code>), l&#39;invite indique le nombre de modifications non valid&#233;es, par exemple
+<code>Shop*3&gt; </code>. Lorsque vous quittez le shell alors que des modifications sont en attente, il demande : <code>Commit 3 changes? [y/n]</code>.</p>
+
+<h3>Authentification</h3>
+
+<p>Si l&#39;authentification &#233;choue &#224; cause du nom d&#39;utilisateur ou du mot de passe, le shell vous les demande : <code>User [anna]:</code> (<kbd>Enter</kbd>
+conserve le nom) et <code>Password for anna:</code>, dont la saisie n&#39;est pas affich&#233;e. Apr&#232;s trois mots de passe incorrects, le shell abandonne. Le mot de passe n&#39;est pas enregistr&#233;. Pour les connexions qui s&#39;authentifient via un navigateur ou avec un code saisi sur un autre appareil, les messages s&#39;affichent dans la console.</p>
+
+<h2 id="commandline">Ligne de commande</h2>
+
+<pre><code>rqsh &lt;connection file&gt; [&lt;connection path&gt;] [options]
+rqsh --provider &lt;key&gt; --set &lt;name&gt;=&lt;value&gt; [--set ...] [options]
+rqsh [options]</code></pre>
+
+<p>Sans connexion, le shell d&#233;marre avec l&#39;invite <code>rqsh&gt; </code>; ouvrez-en une avec <code>/connect</code>.</p>
+
+<table>
+	<tr><th>Option</th><th>Effet</th></tr>
+	<tr><td><code>-c</code>, <code>--command</code> <code>script</code></td><td>Ex&#233;cute le script, puis quitte.</td></tr>
+	<tr><td><code>-f</code>, <code>--file</code> <code>file</code></td><td>Ex&#233;cute le fichier de script, puis quitte.</td></tr>
+	<tr><td><code>--init</code> <code>file</code></td><td>Ex&#233;cute d&#39;abord le fichier de script, puis poursuit en mode interactif ou avec
+		<code>-c</code> ou <code>-f</code>.</td></tr>
+	<tr><td><code>--delete-init</code></td><td>Supprime le fichier <code>--init</code> apr&#232;s sa lecture.</td></tr>
+	<tr><td><code>-p</code>, <code>--provider</code> <code>key</code></td><td>Le fournisseur d&#39;une connexion ad hoc, par exemple
+		<code>sqlite</code>; voir <a href="providers.html">Fournisseurs</a>.</td></tr>
+	<tr><td><code>-s</code>, <code>--set</code> <code>name=value</code></td><td>Un param&#232;tre de la connexion ad hoc, par exemple
+		<code>File=data.db</code>.</td></tr>
+	<tr><td><code>--lang</code> <code>locale</code></td><td>Utilise une autre langue, par exemple <code>de</code>.</td></tr>
+	<tr><td><code>--no-history</code></td><td>Ne lit ni n&#39;&#233;crit l&#39;historique.</td></tr>
+	<tr><td><code>--no-plugins</code></td><td>Ne charge pas les modules d&#39;extension.</td></tr>
+	<tr><td><code>-h</code>, <code>--help</code></td><td>Affiche l&#39;aide sur l&#39;utilisation.</td></tr>
+</table>
+
+<p>Exemples :</p>
+
+<pre><code>rqsh shop.rqoon Archive/Old
+rqsh shop.rqoon Shop -c "SELECT count(*) FROM customers;"
+rqsh --provider sqlite --set "File=C:\data\shop.db" -f update.sql</code></pre>
+
+<p>Avec <code>-c</code>, <code>-f</code> ou une entr&#233;e redirig&#233;e (<code>rqsh shop.rqoon Shop &lt; update.sql</code>), l&#39;interpr&#233;teur ne pose aucune question : les variables de liaison non d&#233;finies et les &#233;checs de connexion sont trait&#233;s comme des erreurs, et les modifications en cours ne sont pas valid&#233;es &#224; la fin.
+Le code de sortie est <code>0</code> en cas de r&#233;ussite, <code>1</code> si une instruction a &#233;chou&#233; et <code>2</code> en cas d&#39;arguments incorrects ou d&#39;&#233;chec de la connexion. Les fichiers batch peuvent ainsi le v&#233;rifier avec <code>%ERRORLEVEL%</code>.</p>
+			<div class="pager">
+				<a class="prev" href="settings.html"><small>Pr&#233;c&#233;dent</small>Param&#232;tres</a>
+				<a class="next" href="shortcuts.html"><small>Suivant</small>Raccourcis clavier</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

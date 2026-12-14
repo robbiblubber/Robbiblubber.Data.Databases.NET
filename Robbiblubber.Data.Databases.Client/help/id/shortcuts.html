@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Pintasan keyboard – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/shortcuts.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/shortcuts.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/shortcuts.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah samping</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html" class="current">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Pintasan keyboard</h1>
+
+<p class="lead">Berikut ringkasan pintasan keyboard di jendela SQL. Plugin dapat menambahkan pintasan lain; jika salah satunya sudah digunakan, dialog plugin akan menampilkan peringatan.</p>
+
+<h2>Datei</h2>
+
+<table>
+	<tr><th>Tastenkombination</th><th>Befehl</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span></td><td>Neues Fenster</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td><td>Neuer Skript-Tab</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></td><td>Skript &#246;ffnen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span></td><td>Skript speichern (in einer Ergebnistabelle, die gerade bearbeitet wird: &#196;nderungen &#252;bernehmen)</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span></td><td>Skript speichern unter</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span></td><td>Tab schlie&#223;en</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>F4</kbd></span></td><td>Fenster schlie&#223;en</td></tr>
+	<tr><td><kbd>F12</kbd></td><td>Dialog „Verbindungen“</td></tr>
+	<tr><td><span class="keys"><kbd>Shift</kbd>+<kbd>F12</kbd></span></td><td>Ohne Verbindungsdatei verbinden (ad hoc)</td></tr>
+</table>
+
+<h2>Editor</h2>
+
+<table>
+	<tr><th>Tastenkombination</th><th>Befehl</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Y</kbd></span></td><td>R&#252;ckg&#228;ngig, Wiederholen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>X</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></td><td>Ausschneiden, Kopieren, Einf&#252;gen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>A</kbd></span></td><td>Alles ausw&#228;hlen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span></td><td>Suchen</td></tr>
+	<tr><td><kbd>F3</kbd>, <span class="keys"><kbd>Shift</kbd>+<kbd>F3</kbd></span></td><td>Weitersuchen, r&#252;ckw&#228;rts suchen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>H</kbd></span></td><td>Ersetzen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span></td><td>Vorschl&#228;ge der automatischen Vervollst&#228;ndigung anzeigen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span></td><td>Parameterhilfe anzeigen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span></td><td>Anweisung aus dem Verlauf oder den Favoriten einf&#252;gen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span></td><td>Anweisung an der Cursorposition zu den Favoriten hinzuf&#252;gen</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span></td><td>N&#228;chster Tab, vorheriger Tab</td></tr>
+	<tr><td><kbd>Ctrl</kbd>+Mausrad, <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span></td><td>Zoomen, Zoom zur&#252;cksetzen (Editor und Textausgabe)</td></tr>
+</table>
+
+<h2>Ausf&#252;hren</h2>
+
+<table>
+	<tr><th>Tastenkombination</th><th>Befehl</th></tr>
+	<tr><td><kbd>F5</kbd></td><td>Skript oder Auswahl ausf&#252;hren</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td><td>Menjalankan pernyataan pada posisi kursor</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span></td><td>Menampilkan rencana eksekusi</td></tr>
+	<tr><td><span class="keys"><kbd>Shift</kbd>+<kbd>F5</kbd></span></td><td>Membatalkan eksekusi</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span></td><td>Commit</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span></td><td>Rollback</td></tr>
+</table>
+
+<h2>Tabel hasil</h2>
+
+<table>
+	<tr><th>Pintasan</th><th>Perintah</th></tr>
+	<tr><td><kbd>F2</kbd></td><td>Mulai mengedit</td></tr>
+	<tr><td><span class="keys"><kbd>Shift</kbd>+<kbd>F2</kbd></span></td><td>Mengedit nilai di jendela tersendiri</td></tr>
+	<tr><td><kbd>Ins</kbd></td><td>Menambahkan baris</td></tr>
+	<tr><td><kbd>Del</kbd></td><td>Menghapus baris dari sel yang dipilih</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span></td><td>Mengatur sel yang dipilih ke NULL</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span></td><td>Menerapkan perubahan</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Menyalin sel yang dipilih</td></tr>
+	<tr><td><kbd>Ctrl</kbd>+roda mouse</td><td>Zoom</td></tr>
+</table>
+
+<h2>Tampilan</h2>
+
+<table>
+	<tr><th>Pintasan</th><th>Perintah</th></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span></td><td>Explorer</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span></td><td>Variabel bind</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span></td><td>Riwayat</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span></td><td>Favorit</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>5</kbd></span></td><td>Output</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>6</kbd></span></td><td>Log eksekusi</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span></td><td>Log transaksi</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span></td><td>Menyegarkan explorer</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span></td><td>Joey</td></tr>
+</table>
+
+<p><span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span> hingga <span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span> menampilkan panel yang tersembunyi dan memindahkan fokus ke panel tersebut. Jika ditekan lagi saat panel memiliki fokus, panel akan disembunyikan.</p>
+
+<h2>Explorer</h2>
+
+<table>
+	<tr><th>Pintasan</th><th>Perintah</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Salin nama</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span></td><td>Salin nama lengkap</td></tr>
+	<tr><td><kbd>F2</kbd></td><td>Ubah nama</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span></td><td>Properti</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span></td><td>Segarkan</td></tr>
+</table>
+
+<h2>Riwayat dan favorit</h2>
+
+<table>
+	<tr><th>Pintasan</th><th>Perintah</th></tr>
+	<tr><td><kbd>Enter</kbd></td><td>Salin entri ke editor</td></tr>
+	<tr><td><kbd>Space</kbd></td><td>Pratinjau</td></tr>
+	<tr><td><kbd>F2</kbd></td><td>Edit favorit</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Salin</td></tr>
+	<tr><td><kbd>Del</kbd></td><td>Hapus</td></tr>
+	<tr><td><kbd>F5</kbd></td><td>Segarkan</td></tr>
+</table>
+
+<h2>Alat, Joey, dan bantuan</h2>
+
+<table>
+	<tr><th>Pintasan</th><th>Perintah</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></span></td><td>Buka di <a href="shell.html">shell</a></td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></span></td><td>Sisipkan GUID baru, salin GUID baru</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd></span></td><td>Sisipkan string unik, salin string unik</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span></td><td>Joey: jelaskan pernyataan</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></td><td>Joey: tingkatkan pernyataan</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></span></td><td>Joey: lengkapi pernyataan</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td><td>Joey: analisis rencana eksekusi</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span></td><td>Joey: jelaskan kesalahan terakhir</td></tr>
+	<tr><td><kbd>F1</kbd></td><td>Tampilkan bantuan</td></tr>
+</table>
+
+<h2>Dialog Koneksi</h2>
+
+<table>
+	<tr><th>Pintasan</th><th>Perintah</th></tr>
+	<tr><td><kbd>Enter</kbd></td><td>Hubungkan jendela</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td><td>Hubungkan di jendela baru</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></td><td>Buka file koneksi</td></tr>
+	<tr><td><kbd>F2</kbd></td><td>Ganti nama</td></tr>
+	<tr><td><kbd>Del</kbd></td><td>Hapus</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span></td><td>Properti</td></tr>
+</table>
+			<div class="pager">
+				<a class="prev" href="shell.html"><small>Sebelumnya</small>rqoon Shell</a>
+				<a class="next" href="providers.html"><small>Berikutnya</small>Ikhtisar</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

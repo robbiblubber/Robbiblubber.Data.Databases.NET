@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ODBC – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-odbc.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-odbc.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-odbc.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html" class="current">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>ODBC</h1>
+
+<p class="lead">Provider ODBC dapat terhubung ke database apa pun yang memiliki driver ODBC. Untuk database yang dikenali rqoon, koneksi diserahkan sebagai tamu (guest) kepada provider yang sesuai, sehingga explorer, editor, dan alat yang tersedia sama dengan milik
+<a href="provider-sqlite.html">SQLite</a>, <a href="provider-postgresql.html">PostgreSQL</a>,
+<a href="provider-sqlserver.html">SQL Server</a>, <a href="provider-mysql.html">MySQL</a>, <a href="provider-mariadb.html">MariaDB</a>
+atau <a href="provider-oracle.html">Oracle</a>. Database lain ditampilkan dengan katalog generik.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Data source (DSN)</span></td><td>Data source pengguna atau sistem dari ODBC Data Source Administrator (64 bit). Daftar ini dimuat ulang setiap kali dibuka, dan Anda juga dapat mengetikkan nama secara manual.</td></tr>
+	<tr><td><span class="ui">Driver</span></td><td>Driver yang terinstal, misalnya <code>PostgreSQL Unicode</code>; hanya digunakan jika tidak memakai data source.</td></tr>
+	<tr><td><span class="ui">Atribut</span></td><td>Atribut tambahan untuk driver, satu <code>Name=Value</code> per baris, misalnya <code>Server=localhost</code> dan <code>Database=shop</code>.</td></tr>
+	<tr><td><span class="ui">Pengguna</span>, <span class="ui">Kata sandi</span></td><td>Kosongkan jika data source sudah menyimpannya. Kata sandi tidak disimpan sebagai teks biasa.</td></tr>
+	<tr><td><span class="ui">Batas waktu koneksi</span><br><span class="ui">Batas waktu perintah</span></td><td>Dalam detik. Batas waktu perintah 0 berarti pernyataan dijalankan tanpa batas waktu.</td></tr>
+	<tr><td><span class="ui">Perlakukan sebagai</span></td><td><code>auto</code> (default) mengenali database saat koneksi dibuat;
+		<code>odbc</code> hanya menggunakan fungsi ODBC generik; kunci provider seperti <code>mariadb</code> menggunakan provider tersebut tanpa pengenalan otomatis.</td></tr>
+</table>
+
+<h2>Guest</h2>
+
+<p>Dengan <code>auto</code>, rqoon mengenali SQLite, PostgreSQL, SQL Server, MySQL, MariaDB, dan Oracle. Bilah status kemudian menampilkan, misalnya, <span class="ui">ODBC → MariaDB 10.11</span>, dan koneksi memakai ikon database tersebut dengan lencana ODBC kecil. Database yang dikenali akan diingat, sehingga pada pembukaan berikutnya editor sudah menyorot sintaks SQL-nya bahkan sebelum koneksi terhubung.</p>
+
+<p>Sebuah guest bekerja seperti yang dijelaskan di halaman providernya, dengan beberapa batasan dari ODBC dan driver:</p>
+
+<ul>
+	<li>Pada PostgreSQL dan SQL Server, kesalahan dari server tidak ditandai pada posisi tertentu di editor.</li>
+	<li>Pada PostgreSQL dan SQL Server, penyisipan massal seperti impor CSV menggunakan <code>INSERT</code> alih-alih protokol cepat bawaan provider; pada PostgreSQL, <code>COPY ... FROM stdin</code> di dalam skrip dan impor diperlakukan dengan cara yang sama.</li>
+	<li>Beberapa tipe data dikembalikan dalam bentuk yang berbeda, misalnya <code>bool</code> sebagai 1 dan 0, atau <code>INTERVAL</code> milik Oracle yang tidak dikembalikan sama sekali. Notifikasi PostgreSQL (<code>LISTEN</code>) tidak diterima.</li>
+	<li>Beberapa perintah tidak tersedia, misalnya <span class="ui">Switch to Container...</span> pada Oracle.</li>
+</ul>
+
+<h2>ODBC Generik</h2>
+
+<p>Tanpa guest, provider bekerja berdasarkan informasi yang dilaporkan oleh driver:</p>
+
+<ul>
+	<li>Penjelajah diberi nama sesuai sumber data, atau sesuai database beserta versinya. Di bawahnya terdapat database atau skema, atau langsung folder jika keduanya tidak ada. Masing-masing berisi <span class="ui">Tables</span>, <span class="ui">Views</span> dan
+		<span class="ui">Procedures</span>; tabel memiliki kolom dan indeks, sedangkan view memiliki kolom.</li>
+	<li>Definisi sebuah tabel berupa <code>CREATE TABLE</code> dengan kolom dan primary key, diikuti oleh <code>CREATE
+		INDEX</code>; untuk view dan prosedur, yang ditampilkan adalah informasi yang dilaporkan oleh driver.</li>
+	<li>Aksi: <span class="ui">Drop</span> untuk tabel, view, dan prosedur; <span class="ui">Truncate</span> untuk tabel.</li>
+	<li>Editor menyorot ANSI SQL dengan tanda kutip pengenal milik database. Variabel bind ditulis <code>:name</code> atau
+		<code>$name</code>; tanda <code>?</code> di dalam string atau komentar bukan merupakan parameter.</li>
+	<li>Tabel yang memiliki primary key, atau unique index pada kolom yang tidak bernilai null, dapat diedit. Hasil kueri sederhana pada satu tabel juga dapat diedit.</li>
+</ul>
+
+<div class="tip">
+	<p>ODBC sendiri dijelaskan dalam
+	<a href="https://learn.microsoft.com/sql/odbc/reference/odbc-programmer-s-reference">ODBC Programmer&#39;s Reference</a>; atribut driver dijelaskan dalam dokumentasi driver tersebut.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-h2.html"><small>Sebelumnya</small>H2</a>
+				<a class="next" href="provider-jdbc.html"><small>Berikutnya</small>JDBC</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Fenster, Tabs und Seitenleiste – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/windows.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/windows.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/windows.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html" class="current">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Fenster, Tabs und Seitenleiste</h1>
+
+<p class="lead">rqoon kann beliebig viele SQL-Fenster zeigen. Diese Seite beschreibt, wie Fenster und ihre Tabs angeordnet sind, wie
+sich Panels wie <a href="joey.html">Joey</a> platzieren lassen und wie rqoon von der Befehlszeile gestartet wird.</p>
+
+<h2>SQL-Fenster</h2>
+
+<p>rqoon läuft als ein einziges Programm pro Benutzer und zeigt immer mindestens ein SQL-Fenster; es endet, wenn das letzte Fenster
+geschlossen wird. Jedes Fenster arbeitet mit einer Verbindung oder mit keiner und ist von den anderen unabhängig.</p>
+
+<table>
+	<tr><th>Befehl</th><th>Tasten</th><th>Wirkung</th></tr>
+	<tr><td><span class="menu">Datei › Neues Fenster</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>N</kbd></span></td><td>Öffnet ein weiteres
+		Fenster für dieselbe Verbindung.</td></tr>
+	<tr><td><span class="ui">In neuem Fenster</span> im Dialog <span class="ui">Verbindungen</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Enter</kbd></span></td>
+		<td>Öffnet ein Fenster für die ausgewählte Verbindung.</td></tr>
+	<tr><td><span class="menu">Datei › Fenster schließen</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>F4</kbd></span></td><td>Schließt das
+		Fenster.</td></tr>
+	<tr><td><span class="menu">Datei › Beenden</span></td><td></td><td>Schließt alle Fenster und beendet rqoon.</td></tr>
+</table>
+
+<p>Der Titel eines Fensters zeigt die Verbindung und das Skript des ausgewählten Tabs, zum Beispiel
+<code>Shop (orders.sql*) - rqoon</code>. Ein zweites Fenster derselben Verbindung wird nummeriert: <code>Shop (2)</code>. Das Menü
+<span class="menu">Fenster</span> listet alle SQL-Fenster und holt das gewählte nach vorne.</p>
+
+<p>Bevor Fenster geschlossen werden, fragt rqoon einmal für alle betroffenen Tabs: zuerst, ob laufende Skripte abgebrochen, dann, ob
+offene Änderungen festgeschrieben, und dann, ob ungespeicherte Skripte gespeichert werden sollen. <span class="ui">Abbrechen</span>
+in einer dieser Fragen lässt alles offen.</p>
+
+<p>Position und Größe der Fenster sowie die Breite des Explorers werden beim nächsten Start wiederhergestellt.</p>
+
+<h2>Tabs</h2>
+
+<p>Rechts im SQL-Fenster stehen die Skript-Tabs (siehe <a href="editor.html">SQL-Editor</a>), gefolgt von Tabs, die Sie im Menü
+<span class="menu">Ansicht</span> ein- und ausblenden:</p>
+
+<table>
+	<tr><th>Tab</th><th>Tasten</th><th>Inhalt</th></tr>
+	<tr><td><span class="ui">Bind-Variablen</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span></td><td>Die Bind-Variablen des Fensters;
+		siehe <a href="running.html#bind">Ausführen und Ergebnisse</a>.</td></tr>
+	<tr><td><span class="ui">History</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span></td><td>Die ausgeführten Anweisungen; siehe
+		<a href="history.html">History und Favoriten</a>.</td></tr>
+	<tr><td><span class="ui">Favoriten</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span></td><td>Die Favoriten der Verbindung.</td></tr>
+	<tr><td>Panels von Plug-ins</td><td>zum Beispiel <span class="keys"><kbd>Strg</kbd>+<kbd>J</kbd></span></td><td>Zum Beispiel
+		<a href="joey.html">Joey</a>, der KI-Assistent.</td></tr>
+</table>
+
+<p>Die Tasten blenden einen verborgenen Tab ein, setzen den Fokus in einen angezeigten und blenden einen Tab aus, der den Fokus hat.
+<span class="keys"><kbd>Strg</kbd>+<kbd>Tab</kbd></span> und <span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Tab</kbd></span> gehen durch alle Tabs. Das Kreuz eines Tabs
+oder <span class="keys"><kbd>Strg</kbd>+<kbd>F4</kbd></span> blendet ihn aus. Welche Tabs angezeigt werden, gilt für neue Fenster und bleibt nach einem
+Neustart erhalten.</p>
+
+<h2>Panels</h2>
+
+<p>Plug-ins können Panels hinzufügen, etwa Joey. Ein Panel erscheint als Tab und lässt sich verschieben:</p>
+
+<ul>
+	<li><span class="ui">Abdocken</span> im Kontextmenü seines Tabs zeigt das Panel in einem eigenen Fenster neben dem SQL-Fenster.
+		<span class="ui">Andocken</span> im Systemmenü dieses Fensters (<span class="keys"><kbd>Alt</kbd>+<kbd>Leertaste</kbd></span>) macht es wieder zum
+		Tab.</li>
+	<li><span class="ui">In die Seitenleiste</span> stellt das Panel neben den Explorer (siehe unten); <span class="ui">Zu den
+		Skript-Tabs</span> holt es zurück.</li>
+	<li>Wo der Tab eines Panels zwischen den anderen Tabs steht, lässt sich in den Einstellungen seines Plug-ins festlegen.</li>
+</ul>
+
+<p>Diese Einstellungen gelten für alle SQL-Fenster und bleiben nach einem Neustart erhalten.</p>
+
+<h2>Die Seitenleiste</h2>
+
+<p>Der Explorer ist Teil der <strong>Seitenleiste</strong>. Solange kein Panel in der Seitenleiste ist, sieht sie aus wie ein
+einfacher Explorer; wird ein Panel dorthin verschoben, zeigt sie Tabs: <span class="ui">Explorer</span> und das Panel.</p>
+
+<ul>
+	<li><span class="menu">Ansicht › Explorer</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span>) zeigt oder verbirgt die Seitenleiste.</li>
+	<li><span class="menu">Ansicht › Seitenleiste rechts</span> verschiebt die Seitenleiste von der linken auf die rechte Seite des
+		Fensters und zurück.</li>
+	<li>Ziehen Sie den Trennbalken, um ihre Breite zu ändern; die Breite gilt für alle Fenster und bleibt nach einem Neustart
+		erhalten.</li>
+</ul>
+
+<h2>Befehlszeile</h2>
+
+<p>rqoon lässt sich mit einer Verbindung und Skripten starten. Läuft rqoon schon, übergibt der neue Start seine Argumente an das
+laufende Programm und endet; ein zweites Programm läuft nicht.</p>
+
+<pre><code>rqoon [Optionen] [datei [pfad]] [skript ...]
+rqoon [Optionen] --provider typ --set name=wert ... [skript ...]</code></pre>
+
+<table>
+	<tr><th>Argument</th><th>Bedeutung</th></tr>
+	<tr><td><code>datei</code></td><td>Eine Verbindungsdatei (<code>.rqoon</code>). Sie wird in die Liste der Verbindungsdateien
+		aufgenommen. Hat sie nur eine Verbindung, verbindet sich ein Fenster damit; sonst öffnet sich der Dialog
+		<span class="ui">Verbindungen</span> mit der Datei ausgewählt.</td></tr>
+	<tr><td><code>pfad</code></td><td>Die Verbindung in der Datei, mit ihren Ordnern, getrennt durch <code>/</code>, zum Beispiel
+		<code>Archiv/Alt</code>.</td></tr>
+	<tr><td><code>skript</code></td><td>SQL-Skripte, die geöffnet werden. Mit einer Verbindung öffnen sie sich in einem neuen
+		Fenster dieser Verbindung, ohne eine im zuletzt aktiven SQL-Fenster.</td></tr>
+	<tr><td><code>-p</code>, <code>--provider typ</code></td><td>Der Provider einer nicht gespeicherten Verbindung, zum Beispiel
+		<code>sqlite</code>.</td></tr>
+	<tr><td><code>-s</code>, <code>--set name=wert</code></td><td>Eine Einstellung dieser Verbindung, zum Beispiel
+		<code>--set File=C:\daten\shop.db</code>. Kann mehrfach angegeben werden.</td></tr>
+	<tr><td><code>--lang key</code></td><td>Die Sprache der Oberfläche für diese Sitzung, zum Beispiel <code>de</code> oder
+		<code>en</code>.</td></tr>
+	<tr><td><code>-h</code>, <code>--help</code></td><td>Zeigt den Aufruf.</td></tr>
+</table>
+
+<p>Beispiele:</p>
+
+<pre><code>rqoon arbeit.rqoon Archiv/Alt
+rqoon --provider sqlite --set File=C:\daten\shop.db bericht.sql
+rqoon bericht.sql anderes.sql</code></pre>
+
+<p>Ist die Verbindungsdatei gesperrt, fragt rqoon zuerst nach ihrem Kennwort. Um SQL ohne Fenster auszuführen, verwenden Sie die
+<a href="shell.html">rqoon Shell</a>.</p>
+			<div class="pager">
+				<a class="prev" href="history.html"><small>Zurück</small>History und Favoriten</a>
+				<a class="next" href="joey.html"><small>Weiter</small>Joey</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

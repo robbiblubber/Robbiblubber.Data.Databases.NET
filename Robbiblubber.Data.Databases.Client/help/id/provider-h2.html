@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>H2 – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-h2.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-h2.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-h2.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html" class="current">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>H2</h1>
+
+<p class="lead">Provider H2 menghubungkan rqoon ke database Java H2 versi 2.x: file database, server H2, dan database in-memory. Seperti provider JDBC, provider ini menjalankan host Java rqhost di latar belakang, dan rqhost membuka database dengan driver H2. Provider ini bersifat opsional dan tersedia jika dipilih saat rqoon diinstal. Seperti <a href="provider-jdbc.html">Penyedia JDBC</a>, penyedia ini memulai host Java <code>rqhost</code> di latar belakang. Host tersebut membuka database dengan driver H2. Penyedia ini bersifat opsional dan tersedia jika dipilih saat rqoon diinstal.</p>
+
+<h2>Persyaratan</h2>
+
+<ul>
+	<li>Java 21 atau yang lebih baru. <code>java</code> di path akan digunakan, kecuali jika opsi <span class="ui">Java runtime</span> menentukan runtime lain.</li>
+	<li>Driver H2 <code>h2.jar</code> (H2 2.x) di folder <code>drivers</code> di samping <code>rqhost.jar</code>. Penginstal menempatkannya di lokasi tersebut, sehingga konfigurasi host tidak diperlukan. H2 1.x tidak didukung.</li>
+</ul>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Koneksi</span></td><td><span class="ui">File</span> membuka file database, <span class="ui">Server</span>
+		membuka database pada server H2, <span class="ui">In-memory</span> membuka database yang dipertahankan sampai host berhenti, <span class="ui">URL</span>
+		menggunakan URL JDBC H2 apa pun.</td></tr>
+	<tr><td><span class="ui">File database</span></td><td>Untuk <span class="ui">File</span>: file database, misalnya
+		<code>C:\Data\shop.mv.db</code>. H2 membuatnya jika file belum ada. Untuk mencegahnya, tambahkan <code>IFEXISTS=TRUE</code> pada pengaturan.</td></tr>
+	<tr><td><span class="ui">Server</span>, <span class="ui">Port</span></td><td>Untuk <span class="ui">Server</span>: komputer tempat server H2 berjalan beserta port TCP-nya, secara default 9092.</td></tr>
+	<tr><td><span class="ui">Database</span></td><td>Untuk <span class="ui">Server</span>: database di server, misalnya
+		<code>~/shop</code>. Untuk <span class="ui">In-memory</span>: nama database.</td></tr>
+	<tr><td><span class="ui">URL JDBC</span></td><td>Untuk <span class="ui">URL</span>: URL yang diawali dengan <code>jdbc:h2:</code>, misalnya <code>jdbc:h2:ssl://server/~/shop</code>.</td></tr>
+	<tr><td><span class="ui">Pengaturan</span></td><td>Ditambahkan di akhir URL dan dipisahkan dengan titik koma, misalnya
+		<code>AUTO_SERVER=TRUE;MODE=PostgreSQL</code>.</td></tr>
+	<tr><td><span class="ui">Pengguna</span>, <span class="ui">Kata sandi</span></td><td><code>sa</code> secara default. Kata sandi tidak disimpan sebagai teks biasa.</td></tr>
+	<tr><td><span class="ui">Batas waktu koneksi</span><br><span class="ui">Batas waktu pernyataan</span>, <span class="ui">Runtime Java</span>,
+		<span class="ui">Opsi Java</span>, <span class="ui">Host (rqhost.jar)</span>, <span class="ui">Konfigurasi host</span></td><td>Sama seperti pada <a href="provider-jdbc.html">penyedia JDBC</a>.</td></tr>
+</table>
+
+<p>Satu file database hanya dapat dibuka oleh satu proses pada satu waktu. Agar database tetap dapat diakses dari rqoon saat sedang digunakan oleh aplikasi, tambahkan
+<code>AUTO_SERVER=TRUE</code> di kedua sisi, atau hubungkan ke server H2.</p>
+
+<h2>H2 melalui JDBC</h2>
+
+<p>Database H2 2.x yang dibuka dengan penyedia JDBC dan opsi Treat as auto akan dikenali. Penyedia H2 kemudian bekerja sebagai guest-nya, dengan dialek SQL dan explorer yang sama. <span class="ui">Perlakukan sebagai</span> <code>auto</code> dikenali; provider H2 kemudian berfungsi sebagai guest-nya, dengan dialek SQL dan explorer yang sama.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Editor menyorot sintaks SQL H2 lengkap dengan kata kunci, tipe data, dan fungsinya; pelengkapan otomatis menampilkan parameter fungsi.</li>
+	<li>String dalam <code>$$...$$</code>, misalnya isi dari <code>CREATE ALIAS</code>, dibaca sebagai satu string. Bind variable ditulis
+		<code>?</code> atau <code>:name</code>; <code>@name</code> adalah variabel sesi, seperti pada H2.</li>
+	<li>Seperti kebanyakan database, H2 meng-commit transaksi yang sedang terbuka pada setiap pernyataan DDL, misalnya <code>CREATE TABLE</code>.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) menampilkan rencana eksekusi yang dihasilkan oleh
+		<code>EXPLAIN</code> dalam bentuk pohon.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<ul>
+	<li>Item teratas adalah database beserta versinya. Di bawahnya terdapat skema: <code>PUBLIC</code> di urutan pertama,
+		<code>INFORMATION_SCHEMA</code> di urutan terakhir.</li>
+	<li>Setiap skema memiliki <span class="ui">Tabel</span>, <span class="ui">View</span>, <span class="ui">Sequence</span>,
+		<span class="ui">Fungsi</span>, <span class="ui">Prosedur</span> dan <span class="ui">Domain</span>.</li>
+	<li>Tabel memiliki kolom, constraint, indeks, trigger, dan tabel yang mereferensikannya; view memiliki kolom dan trigger.</li>
+	<li>Definisi diambil langsung dari H2 (<code>SCRIPT</code> dan <code>DB_OBJECT_SQL</code>), sehingga dapat dijalankan kembali apa adanya.</li>
+	<li>Aksi: <span class="ui">Drop</span> untuk skema, tabel, view, kolom, constraint bernama, indeks, sequence, rutin, domain, dan trigger; <span class="ui">Truncate</span> untuk tabel. Truncate menghapus semua baris dengan <code>DELETE</code>, karena H2 tidak melakukan truncate pada tabel yang dirujuk oleh tabel lain.</li>
+	<li><span class="ui">New › ...</span> dan <span class="ui">Properties...</span> membuka designer untuk skema, tabel, view, kolom, constraint, indeks, sequence, domain, fungsi, dan trigger.</li>
+</ul>
+
+<h2>Ekspor, impor, dan pencadangan</h2>
+
+<p><span class="ui">Export...</span> (database, skema, folder, tabel, atau view) menulis skrip SQL ke file atau ke tab skrip baru dengan
+<code>SCRIPT</code> dari H2, sehingga skrip ditulis di sisi klien, termasuk untuk database server. Jika semua skema dicentang, seluruh database diekspor, dan jika diinginkan, beserta pengguna, role, dan hak akses (kata sandi hanya sebagai hash dan hanya atas permintaan). Skema yang dicentang diekspor beserta semua objeknya. Tabel atau view tunggal diekspor bersama sequence, domain, dan fungsi dari skemanya. Opsi yang tersedia: struktur, data, <code>DROP ... IF EXISTS</code> terlebih dahulu, satu <code>INSERT</code> per baris, nama kolom, dan pengaturan.</p>
+
+<p><span class="ui">Import...</span> menjalankan skrip SQL pada database atau skema. Jika dijalankan pada skema, nama tanpa awalan skema merujuk ke skema tersebut. H2 melakukan commit pada setiap pernyataan DDL, sehingga pernyataan sebelum terjadinya error tetap dieksekusi. Tab <span class="ui">Result</span> menampilkan daftar error beserta nomor barisnya.</p>
+
+<p><span class="ui">Back Up...</span> (file database atau server, bukan in-memory) menulis file ZIP berisi file database dengan
+<code>BACKUP TO</code>, yaitu salinan yang konsisten meskipun database sedang digunakan. File ini disimpan di komputer yang menjalankan database: untuk server, path berada di server, dan H2 menimpa file yang sudah ada di sana tanpa konfirmasi. Untuk memulihkan, tutup database lalu ekstrak file tersebut (atau gunakan <code>org.h2.tools.Restore</code>).</p>
+
+<div class="tip">
+	<p>H2 sendiri dijelaskan dalam <a href="https://h2database.com/html/main.html">dokumentasinya</a>, sedangkan SQL dijelaskan dalam
+	<a href="https://h2database.com/html/commands.html">referensi perintah</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mongodb.html"><small>Sebelumnya</small>MongoDB</a>
+				<a class="next" href="provider-odbc.html"><small>Berikutnya</small>ODBC</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

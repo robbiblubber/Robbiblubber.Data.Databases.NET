@@ -1,0 +1,83 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    answer.no = n;
+    answer.once = o;
+    answer.yes = y;
+    error.cancelled = Annulé.;
+    error.choose = Le fichier de connexion contient plusieurs connexions \; indiquez un chemin de connexion.;
+    error.commit = Échec de la validation : $message;
+    error.connect = Échec de la connexion : $message;
+    error.connectusage = Utilisation : $usage;
+    error.empty = Le fichier de connexion ne contient aucune connexion.;
+    error.file = Le fichier $file n'a pas pu être lu : $message;
+    error.history = L'historique n'est pas disponible : $message;
+    error.locked = Le fichier de connexion n'a pas pu être déverrouillé.;
+    error.noconnection = Un fichier de connexion ou --provider est requis.;
+    error.notconnected = Non connecté. Ouvrez une connexion avec $command.;
+    error.notexecuted = Non exécuté.;
+    error.notfound = Connexion « $path » introuvable.;
+    error.plugin = Le plug-in $name n'a pas été chargé : $message;
+    error.pluginlist = La liste des plug-ins n'a pas pu être lue : $message;
+    error.provider = Fournisseur « $key » inconnu.;
+    error.rollback = Échec de l'annulation : $message;
+    error.runusage = Utilisation : $usage;
+    error.secret = Secret incorrect.;
+    error.signin = Échec de la connexion : $message;
+    error.unexpected = Erreur inattendue : $message\nLes détails figurent dans le journal des erreurs : $file;
+    help.clear = Supprime les transactions clôturées du journal des transactions.;
+    help.connect = Ouvre un fichier de connexion ou une connexion ad hoc à la place de la connexion actuelle.;
+    help.exit = Quitte le shell.;
+    help.log = Affiche le journal des transactions.;
+    help.run = Exécute un fichier de script.;
+    help.shell = Commandes du shell :;
+    prompt.bind = Valeur pour $name :;
+    prompt.choose = Connexion :;
+    prompt.commit = Valider $count modifications ? [y\/n];
+    prompt.commit1 = Valider 1 modification ? [y\/n];
+    prompt.password = Mot de passe pour $user :;
+    prompt.passwordonly = Mot de passe :;
+    prompt.secret = Secret pour $file :;
+    prompt.setting = $setting pour $name :;
+    prompt.user = Utilisateur :;
+    prompt.userdefault = Utilisateur [$user] :;
+    ssh.hostkey.changed = AVERTISSEMENT : la clé d'hôte de $server a changé. Quelqu'un pourrait intercepter la connexion.;
+    ssh.hostkey.known = Clé connue :;
+    ssh.hostkey.new = Nouvelle clé :;
+    ssh.hostkey.replace = Remplacer la clé connue ? [y \= toujours\, o \= une fois\, n \= non];
+    ssh.hostkey.trust = Faire confiance à la clé ? [y \= toujours\, o \= une fois\, n \= non];
+    ssh.hostkey.unknown = La clé d'hôte de $server est inconnue.;
+    ssh.passphrase = Phrase secrète pour $file :;
+    ssh.passphrase.wrong = La phrase secrète est incorrecte.;
+    ssh.password = Mot de passe SSH pour $user@$server :;
+    ssh.password.wrong = La connexion SSH a échoué.;
+    text.committed = Validé.;
+    text.connected = Connecté à $name ($provider). Tapez \/help pour obtenir de l'aide.;
+    text.elapsed = $time s;
+    text.log.affected = $count lignes affectées;
+    text.log.affected1 = 1 ligne affectée;
+    text.log.cleared = Transactions clôturées supprimées.;
+    text.log.committed = Validé;
+    text.log.connectionclosed = Connexion fermée\, annulé;
+    text.log.ddlcommitted = Validé (DDL);
+    text.log.done = Terminé;
+    text.log.empty = Le journal des transactions est vide.;
+    text.log.rolledback = Annulé;
+    text.log.savepoint = Point de sauvegarde $name;
+    text.log.savepointreleased = Point de sauvegarde $name (libéré);
+    text.log.undone = (annulé);
+    text.notconnected = Non connecté. Ouvrez une connexion avec $command \; tapez $help pour obtenir de l'aide.;
+    text.rolledback = Annulé.;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.shell;
+    lang = fr;
+    name = databases.shell.en;
+    prefixes = dbshell;
+    version = 1.0;
+}

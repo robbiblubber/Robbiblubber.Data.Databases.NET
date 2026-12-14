@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ikhtisar – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/providers.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/providers.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/providers.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html" class="current">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Provider</h1>
+
+<p class="lead">Provider menghubungkan rqoon dengan satu jenis database. Provider menyediakan pengaturan koneksi, dialek SQL beserta penyorotan sintaks dan pelengkapan otomatis, objek di Explorer beserta editornya, serta alat lain seperti ekspor, impor, dan administrasi.</p>
+
+<h2>Provider yang disertakan dengan rqoon</h2>
+
+<table>
+	<tr><th>Provider</th><th>Kunci</th><th>Terhubung ke</th></tr>
+	<tr><td><a href="provider-sqlite.html">SQLite</a></td><td><code>sqlite</code></td><td>File database SQLite.</td></tr>
+	<tr><td><a href="provider-postgresql.html">PostgreSQL</a></td><td><code>postgresql</code></td><td>PostgreSQL 13 dan yang lebih baru, serta Azure Database for PostgreSQL dan Amazon RDS dan Aurora.</td></tr>
+	<tr><td><a href="provider-sqlserver.html">SQL Server</a></td><td><code>sqlserver</code></td><td>Microsoft SQL Server 2017 dan yang lebih baru, serta Azure SQL Database dan Managed Instance.</td></tr>
+	<tr><td><a href="provider-mysql.html">MySQL</a></td><td><code>mysql</code></td><td>MySQL 8.0 dan yang lebih baru.</td></tr>
+	<tr><td><a href="provider-mariadb.html">MariaDB</a></td><td><code>mariadb</code></td><td>MariaDB 10.6 dan yang lebih baru.</td></tr>
+	<tr><td><a href="provider-oracle.html">Oracle</a></td><td><code>oracle</code></td><td>Oracle Database 19c dan yang lebih baru.</td></tr>
+	<tr><td><a href="provider-mongodb.html">MongoDB</a></td><td><code>mongodb</code></td><td>MongoDB 8.0 dan yang lebih baru serta MongoDB Atlas, dengan sintaks shell <code>mongosh</code>.</td></tr>
+	<tr><td><a href="provider-h2.html">H2</a></td><td><code>h2</code></td><td>File database, server, dan database in-memory H2 2.x, melalui host Java <code>rqhost</code> (opsional).</td></tr>
+	<tr><td><a href="provider-odbc.html">ODBC</a></td><td><code>odbc</code></td><td>Database apa pun yang memiliki driver ODBC.</td></tr>
+	<tr><td><a href="provider-jdbc.html">JDBC</a></td><td><code>jdbc</code></td><td>Database apa pun yang memiliki driver JDBC, melalui host Java <code>rqhost</code>.</td></tr>
+	<tr><td><a href="provider-pdo.html">PDO</a></td><td><code>pdo</code></td><td>Database apa pun yang memiliki driver PDO pada instalasi PHP lokal, melalui host PHP <code>rqhost.php</code>.</td></tr>
+	<tr><td><a href="provider-remote.html">robbiblubber.org Remote</a></td><td><code>remote</code></td><td>Database yang berada di balik host HTTP Robbiblubber.Data.Remote (.NET, Java, atau PHP) pada sebuah server.</td></tr>
+</table>
+
+<p>Kunci digunakan pada baris perintah, misalnya <code>rqoon --provider sqlite --set File=shop.db</code> atau
+<code>rqsh --provider sqlite ...</code>; lihat <a href="windows.html">Jendela, tab, dan sidebar</a> dan
+<a href="shell.html">rqoon Shell</a>.</p>
+
+<p><span class="menu">Tools › Plug-Ins...</span>, tab <span class="ui">Providers</span>, menampilkan daftar provider yang terpasang beserta key, vendor, versi, dan statusnya. Provider yang assembly-nya tidak dapat digunakan ditampilkan sebagai <span class="ui">Not available</span>; koneksi provider tersebut tidak dapat dibuka. rqoon dan <a href="shell.html">rqoon Shell</a> memuat provider yang ada di folder program rqoon saat dijalankan.</p>
+
+<h2>Fitur yang disediakan provider</h2>
+
+<p>Semua provider bekerja di jendela SQL yang sama, dengan editor, hasil query, dan transaksi yang sama. Perbedaannya dijelaskan di halaman masing-masing provider:</p>
+
+<table>
+	<tr><th>Bagian</th><th>Lokasi</th></tr>
+	<tr><td>Pengaturan koneksi</td><td>Editor koneksi (lihat <a href="connections.html">Koneksi</a>), misalnya file, server, pengguna, atau cara masuk.</td></tr>
+	<tr><td>Dialek SQL</td><td>Penyorotan sintaks, cara pemisahan pernyataan, variabel bind, pelengkapan otomatis dengan fungsi database, serta bantuan parameternya.</td></tr>
+	<tr><td>Perintah klien</td><td>Perintah tambahan dari database, misalnya <code>/savepoints</code> di PostgreSQL,
+		<code>GO</code> di SQL Server, atau perintah SQL*Plus di Oracle.</td></tr>
+	<tr><td>Explorer</td><td>Objek database, definisi dan detailnya, aksi (misalnya
+		<span class="ui">Drop...</span>), serta editor objek; lihat <a href="explorer.html">Explorer</a>.</td></tr>
+	<tr><td>Rencana eksekusi</td><td><span class="menu">Query › Explain (Ctrl+L) dalam format yang digunakan database.</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) dalam bentuk yang sesuai dengan database.</td></tr>
+	<tr><td>Ekspor dan impor</td><td>Skrip SQL serta, bergantung pada database yang digunakan, file database atau cadangan (backup).</td></tr>
+	<tr><td>Administrasi</td><td>Bergantung pada database yang digunakan: sesi, statistik, pengguna, peran, dan hak akses.</td></tr>
+	<tr><td>Opsi</td><td>Tab di <a href="settings.html#options">pengaturan</a>, jika penyedia memiliki opsi.</td></tr>
+</table>
+
+<h2>Database melalui ODBC</h2>
+
+<p>Provider ODBC <a href="provider-odbc.html">Provider ODBC</a> dapat terhubung ke database apa pun yang memiliki driver ODBC. Untuk PostgreSQL, MySQL, MariaDB, Oracle, dan SQL Server, provider ini dapat menggunakan provider milik database tersebut sebagai tamu (guest). Dalam mode ini, dialek SQL, explorer, dan sebagian besar alat berfungsi sama seperti pada koneksi langsung.</p>
+
+<p>Provider <a href="provider-jdbc.html">JDBC provider</a> melakukan hal yang sama untuk database dengan driver JDBC dan memakai host Java yang disertakan bersama rqoon.</p>
+
+<p>Provider <a href="provider-pdo.html">PDO provider</a> melakukan hal yang sama untuk database dengan driver PDO dan memakai host PHP yang disertakan bersama rqoon serta instalasi PHP lokal.</p>
+
+<p>Provider <a href="provider-remote.html">Remote provider</a> menghubungi host semacam itu di server melalui HTTP atau HTTPS, sehingga rqoon sendiri tidak memerlukan driver, Java, maupun PHP.</p>
+
+<div class="tip">
+	<p>Setiap halaman provider diakhiri dengan tautan ke dokumentasi database yang bersangkutan, tempat Anda dapat mempelajari SQL untuk database tersebut.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="shortcuts.html"><small>Sebelumnya</small>Pintasan keyboard</a>
+				<a class="next" href="provider-sqlite.html"><small>Berikutnya</small>SQLite</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

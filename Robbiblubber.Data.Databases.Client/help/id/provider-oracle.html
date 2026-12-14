@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Oracle – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-oracle.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-oracle.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-oracle.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html" class="current">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Oracle</h1>
+
+<p class="lead">Provider Oracle terhubung ke Oracle Database 19c dan versi yang lebih baru, termasuk pluggable database dan Autonomous Database.
+Provider ini menjalankan SQL dan PL/SQL beserta perintah SQL*Plus yang umum digunakan. Provider ini juga menyediakan editor untuk objek skema, pengguna, role, profil, dan tablespace, serta fitur rencana eksekusi, aktivitas sesi, statistik, recycle bin, dan ekspor serta impor skrip SQL.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Hubungkan dengan</span></td><td><span class="ui">Easy Connect</span> dengan <span class="ui">Host</span>,
+		<span class="ui">Port</span> (1521) dan <span class="ui">Nama layanan</span>, misalnya <code>FREEPDB1</code>; atau
+		<span class="ui">Nama layanan jaringan</span> dari <code>tnsnames.ora</code>; atau <span class="ui">Connect descriptor</span>, misalnya untuk SID.</td></tr>
+	<tr><td><span class="ui">Pengguna</span>, <span class="ui">Kata sandi</span></td><td>Akun yang digunakan.</td></tr>
+	<tr><td><span class="ui">Masuk sebagai</span></td><td><span class="ui">Pengguna biasa</span>, atau dengan hak istimewa administratif seperti <span class="ui">SYSDBA</span> atau <span class="ui">SYSOPER</span>.</td></tr>
+	<tr><td><span class="ui">Folder konfigurasi<br>(TNS_ADMIN)</span></td><td>Folder tempat file <code>tnsnames.ora</code> dan
+		<code>sqlnet.ora</code>. Jika dikosongkan, program memakai variabel lingkungan <code>TNS_ADMIN</code>.</td></tr>
+	<tr><td><span class="ui">Folder wallet</span></td><td>Folder dari <code>cwallet.sso</code>, untuk TCPS dan Autonomous Database.</td></tr>
+</table>
+
+<p>Di bawah <span class="ui">Advanced</span>: <span class="ui">Show output of DBMS_OUTPUT</span> (seperti <code>SET SERVEROUTPUT
+ON</code>), <span class="ui">Container</span> (pluggable database atau <code>CDB$ROOT</code> yang menjadi tujuan peralihan koneksi), dan
+<span class="ui">Connection timeout</span>.</p>
+
+<h2>SQL dan PL/SQL</h2>
+
+<ul>
+	<li>Pernyataan diakhiri dengan <code>;</code> atau dengan baris yang hanya berisi <code>/</code>. Blok PL/SQL dan
+		<code>CREATE OR REPLACE</code> untuk prosedur, fungsi, paket, trigger, dan tipe dijalankan sebagai satu pernyataan hingga baris
+		<code>/</code> .</li>
+	<li>Kesalahan kompilasi ditampilkan beserta baris dan kolomnya, misalnya <code>PROCEDURE P has been created with compilation
+		errors</code>; posisi kesalahan ditandai di editor.</li>
+	<li>Output dari <code>DBMS_OUTPUT</code> muncul setelah pernyataan. <code>DBMS_SQL.RETURN_RESULT</code> menampilkan hasil implisit sebagai tabel hasil.</li>
+	<li>Bind variable ditulis <code>:name</code>; <code>:NEW</code> dan <code>:OLD</code> di dalam trigger bukan bind variable.</li>
+	<li><code>START TRANSACTION</code> memulai transaksi dalam mode auto-commit; savepoint berfungsi seperti biasa.</li>
+</ul>
+
+<h3>Perintah SQL*Plus</h3>
+
+<table>
+	<tr><th>Perintah</th><th>Efek</th></tr>
+	<tr><td><code>EXEC</code>, <code>EXECUTE</code></td><td>Menjalankan pemanggilan, misalnya <code>EXEC p(1)</code>.</td></tr>
+	<tr><td><code>DESC</code>, <code>DESCRIBE</code></td><td>Menampilkan kolom tabel, view, atau synonym beserta nama, Null? dan tipenya, atau parameter prosedur, fungsi, atau paket.</td></tr>
+	<tr><td><code>SHOW ERRORS</code></td><td>Menampilkan daftar kesalahan dari kompilasi terakhir, atau dari objek yang disebutkan namanya.</td></tr>
+	<tr><td><code>SET SERVEROUTPUT ON|OFF</code></td><td>Mengaktifkan atau menonaktifkan output dari <code>DBMS_OUTPUT</code>.</td></tr>
+	<tr><td><code>PROMPT</code>, <code>REM</code></td><td>Menulis teks; sebuah komentar.</td></tr>
+</table>
+
+<p>Perintah SQL*Plus lainnya, misalnya <code>SPOOL</code>, <code>SET LINESIZE</code>, <code>@script.sql</code> atau
+<code>VARIABLE</code>, dilewati dengan disertai pemberitahuan.</p>
+
+<h3>Rencana eksekusi</h3>
+
+<p><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) menampilkan rencana eksekusi seperti <code>DBMS_XPLAN</code> lakukan, termasuk
+untuk rencana adaptif, dan tidak meninggalkan data apa pun di <code>PLAN_TABLE</code>. Pada tab <span class="ui">Oracle</span> di
+<a href="settings.html#options">pengaturan</a>, <span class="ui">Execute statements when explaining (actual plan)</span> menampilkan jumlah baris, waktu, dan buffer yang sebenarnya; opsi ini memerlukan akses ke <code>V$SQL_PLAN_STATISTICS_ALL</code>, dan pernyataan tersebut di-rollback
+setelahnya.</p>
+
+<h2>Explorer</h2>
+
+<p>Di bawah item server terdapat skema saat ini lebih dulu, kemudian skema lain beserta objeknya, dan folder
+Users, Roles, Profiles, Tablespaces,
+Directories, dan Contexts. Sebuah skema berisi tabel, view, materialized view, sequence,
+synonym, function, procedure, package (beserta function dan procedure di dalamnya), type, database link, dan objek lainnya, serta
+pada skema Anda sendiri juga Recycle Bin. Objek yang tidak valid, misalnya view yang memiliki error atau trigger yang dinonaktifkan,
+diberi tanda. Beberapa detail memerlukan SELECT_CATALOG_ROLE.
+<span class="ui">Users</span>, <span class="ui">Roles</span>, <span class="ui">Profiles</span>, <span class="ui">Tablespaces</span>,
+<span class="ui">Directories</span> dan <span class="ui">Contexts</span>. Sebuah skema berisi tabel, view, materialized view, sequence,
+synonym, function, procedure, package (beserta function dan procedure di dalamnya), type, database link, dan objek lainnya, serta
+pada skema Anda sendiri juga <span class="ui">Recycle Bin</span>. Objek yang tidak valid, misalnya view yang memiliki error atau trigger yang dinonaktifkan,
+diberi tanda. Beberapa detail memerlukan <code>SELECT_CATALOG_ROLE</code>.</p>
+
+<p><span class="ui">New › ...</span> dan <span class="ui">Properties...</span> membuka editor untuk tabel (beserta kolom, constraint, dan
+partisi), view, materialized view, indeks, trigger, sequence, synonym, function, procedure, package, type, user (beserta
+kuota, role, dan hak istimewa sistem), role, profile, dan tablespace.</p>
+
+<h3>Tindakan</h3>
+
+<p>Tergantung pada objeknya: <span class="ui">Drop</span>, <span class="ui">Drop (Cascade)</span>, <span class="ui">Compile</span>
+(menampilkan daftar error), <span class="ui">Enable</span> dan <span class="ui">Disable</span> untuk trigger dan constraint,
+<span class="ui">Rebuild,</span>, <span class="ui">Make Invisible</span> dan <span class="ui">Make Visible</span> untuk indeks,
+<span class="ui">Refresh</span> untuk materialized view, <span class="ui">Lock Account</span> dan <span class="ui">Unlock Account</span> untuk pengguna, serta <span class="ui">Restore</span> dan <span class="ui">Purge</span> di recycle bin.</p>
+
+<h3>Perintah</h3>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Session Activity...</span></td><td>Menampilkan sesi beserta pengguna, aplikasi, status, wait, blocking, dan lock. <span class="ui">Cancel Query</span>, <span class="ui">Disconnect...</span> (dijalankan setelah transaksi yang terbuka selesai),
+		<span class="ui">Matikan Sesi...</span> dan <span class="ui">Salin Kueri ke Editor</span>. Untuk membaca data ini, Anda memerlukan akses ke
+		<code>V$SESSION</code>.</td></tr>
+	<tr><td><span class="ui">Statistik...</span></td><td>Tabel beserta ukuran, jumlah baris, dan usia statistiknya; indeks beserta strukturnya. <span class="ui">Kumpulkan Statistik</span> dan <span class="ui">Hanya yang bermasalah</span>.</td></tr>
+	<tr><td><span class="ui">Beralih ke Container...</span></td><td>Mengalihkan koneksi ke pluggable database lain. Untuk itu, Anda memerlukan common user dengan hak <code>SET CONTAINER</code>.</td></tr>
+	<tr><td><span class="ui">Hak Akses...</span></td><td>Memberikan dan mencabut hak akses pada suatu objek.</td></tr>
+	<tr><td><span class="ui">Wizard Pemberian Hak...</span></td><td>Memberikan atau mencabut hak akses pada banyak objek sekaligus.</td></tr>
+</table>
+
+<h2>Ekspor dan impor</h2>
+
+<p><span class="ui">Ekspor...</span> pada server, skema, folder, atau objek akan menulis struktur, data (sebagai pernyataan INSERT <code>INSERT
+ALL</code> ALL, dengan LOB berukuran besar dalam blok PL/SQL), indeks, trigger, dan hak akses ke file skrip SQL atau tab skrip baru. Secara opsional, hasil ekspor juga dapat menyertakan klausa penyimpanan, blok drop di bagian awal, dan skema. <span class="ui">Impor...</span> pada server atau skema Anda akan menjalankan skrip tersebut, termasuk skrip dengan PL/SQL; error kompilasi ditampilkan beserta nomor barisnya. Impor CSV dari
+<a href="plugins.html#csv">Dukungan CSV</a> dapat mengimpor file berukuran besar hanya dalam hitungan detik.</p>
+
+<div class="tip">
+	<p>SQL pada Oracle dijelaskan dalam
+	<a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/">SQL Language Reference</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mariadb.html"><small>Sebelumnya</small>MariaDB</a>
+				<a class="next" href="provider-mongodb.html"><small>Berikutnya</small>MongoDB</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

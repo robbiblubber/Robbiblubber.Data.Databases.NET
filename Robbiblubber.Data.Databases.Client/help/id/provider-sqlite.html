@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQLite – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-sqlite.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-sqlite.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-sqlite.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html" class="current">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQLite</h1>
+
+<p class="lead">Provider SQLite digunakan untuk membuka file database SQLite. Provider ini tidak memerlukan server: database berupa satu file yang berada di komputer Anda atau di folder jaringan. Selain jendela SQL, provider ini menyediakan editor untuk tabel, view, indeks, trigger, dan tabel virtual, serta fitur ekspor dan impor, pencadangan, pemeriksaan database, dan pengelolaan database terlampir (attached database).</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">File database</span></td><td>File database, misalnya <code>shop.db</code>. Path relatif dihitung dari folder file koneksi. <code>:memory:</code> membuka database di memori yang akan hilang saat koneksi ditutup.</td></tr>
+	<tr><td><span class="ui">Buat file jika belum ada</span></td><td>Nonaktif secara default, sehingga kesalahan pengetikan path tidak membuat database kosong.</td></tr>
+	<tr><td><span class="ui">Hanya baca</span></td><td>Membuka database hanya untuk dibaca.</td></tr>
+	<tr><td><span class="ui">Terapkan foreign key</span></td><td>Aktif secara default. SQLite hanya memeriksa foreign key jika opsi ini diaktifkan untuk koneksi.</td></tr>
+	<tr><td><span class="ui">Database terlampir</span></td><td>File database tambahan yang dilampirkan oleh setiap koneksi, satu per baris dalam format <code>alias=file</code> atau hanya berupa nama file, misalnya <code>archive=archive.db</code>.</td></tr>
+</table>
+
+<p>Pada baris perintah: <code>rqoon --provider sqlite --set File=C:\data\shop.db</code>.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Pelengkapan otomatis mengenali tabel, view, dan kolom di database utama maupun database terlampir, serta fungsi bawaan SQLite beserta parameternya.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) menampilkan hasil <code>EXPLAIN QUERY
+		PLAN</code> dalam bentuk pohon, misalnya <code>SEARCH orders USING INDEX ...</code> atau <code>SCAN orders</code>. Pernyataan tersebut tidak dijalankan.</li>
+	<li><span class="menu">Query › Cancel</span> menghentikan pernyataan yang sedang berjalan.</li>
+	<li>SQLite juga dapat membatalkan (rollback) <code>CREATE</code>, <code>ALTER</code> dan <code>DROP</code> ; dalam mode transaksi manual, pernyataan tersebut menjadi bagian dari transaksi.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>Explorer menampilkan database utama dan database terlampir, masing-masing dengan <span class="ui">Tables</span>,
+<span class="ui">View</span>, dan pada tabel terdapat <span class="ui">Kolom</span>, <span class="ui">Constraint</span>,
+<span class="ui">Indeks</span> dan <span class="ui">Trigger</span>. Indeks yang dibuat SQLite untuk primary key atau constraint
+<code>UNIQUE</code> ditampilkan, tetapi tidak dapat diubah.</p>
+
+<h3>Perintah database</h3>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Baru › Tabel...</span>, <span class="ui">View...</span>,
+		<span class="ui">Tabel Virtual...</span></td><td>Membuka editor yang dijelaskan di bawah.</td></tr>
+	<tr><td><span class="ui">Ekspor...</span>, <span class="ui">Impor...</span></td><td>Lihat <a href="#export">Ekspor dan impor</a>.</td></tr>
+	<tr><td><span class="ui">Cadangkan...</span>, <span class="ui">Pulihkan...</span></td><td>Lihat <a href="#backup">Pencadangan</a>.</td></tr>
+	<tr><td><span class="ui">Periksa...</span></td><td>Memeriksa file, indeks, dan constraint (<code>integrity_check</code>, atau <code>quick_check</code> yang lebih cepat karena tanpa memeriksa indeks) serta foreign key (<code>foreign_key_check</code>). Masalah yang ditemukan ditampilkan dalam daftar berisi pemeriksaan, tabel, baris, dan pesan. Jika perintah dijalankan pada sebuah tabel, hanya tabel itu yang diperiksa.</td></tr>
+	<tr><td><span class="ui">Lampirkan Database...</span></td><td>Melampirkan file database lain dengan sebuah alias, sehingga tersedia di explorer dan di semua tab pada jendela. <span class="ui">Simpan di koneksi</span> menambahkannya ke pengaturan
+		<span class="ui">Database terlampir</span>. Tab yang memiliki transaksi terbuka melampirkan database tersebut setelah transaksi selesai.</td></tr>
+	<tr><td><span class="ui">Lepas Database...</span></td><td>Pada database yang terlampir: melepaskan database tersebut dan, jika diinginkan, menghapusnya dari koneksi yang tersimpan.</td></tr>
+	<tr><td><span class="ui">Padatkan Database</span>, <span class="ui">Analisis</span>, <span class="ui">Bangun Ulang</span></td><td>Aksi <code>VACUUM</code>, <code>ANALYZE</code> dan <code>REINDEX</code>.</td></tr>
+	<tr><td><span class="ui">Properti...</span></td><td>Menampilkan nama, file, ukuran, dan encoding, serta mengatur mode jurnal (misalnya WAL), auto vacuum, ukuran halaman, user version, dan application ID. Mengubah auto vacuum atau ukuran halaman akan memadatkan database.</td></tr>
+</table>
+
+<h3>Editor</h3>
+
+<table>
+	<tr><th>Editor</th><th>Konten</th></tr>
+	<tr><td>Tabel</td><td>Kolom beserta tipe, <span class="ui">Not Null</span>, nilai default, collation, dan kolom yang dihasilkan (generated column); primary key; <code>UNIQUE</code> dan <code>CHECK</code> ; foreign key beserta <span class="ui">On Delete</span> dan
+		<span class="ui">On Update</span>; opsi <span class="ui">STRICT</span>, <span class="ui">WITHOUT ROWID</span> dan
+		<span class="ui">AUTOINCREMENT</span>. Perubahan yang tidak dapat dilakukan oleh <code>ALTER TABLE</code> dilakukan dengan membuat ulang tabel lalu menyalin semua baris, beserta indeks dan trigger milik tabel tersebut.</td></tr>
+	<tr><td>Tampilan</td><td>Nama, nama kolom opsional, dan kueri, dengan <span class="ui">Pratinjau</span> hingga 100 baris.</td></tr>
+	<tr><td>Indeks</td><td>Kolom dan ekspresi beserta urutan dan collation, <span class="ui">Unik</span>, serta
+		<span class="ui">Filter</span> untuk indeks parsial.</td></tr>
+	<tr><td>Pemicu</td><td>Waktu eksekusi (<code>BEFORE</code>, <code>AFTER</code>, atau <code>INSTEAD OF</code> pada view), peristiwa, kolom untuk <code>UPDATE OF</code>, kondisi <code>WHEN</code> , dan pernyataan yang dijalankan.</td></tr>
+	<tr><td>Tabel virtual</td><td>Tabel pencarian teks lengkap (FTS5) dengan tokenizer, indeks prefiks, dan tabel konten opsional yang selalu diperbarui oleh pemicu, atau indeks R*Tree.</td></tr>
+	<tr><td>Batasan</td><td><span class="ui">Baru › Kolom...</span>, <span class="ui">Batasan Unik...</span>,
+		<span class="ui">Batasan Check...</span> dan <span class="ui">Kunci Asing...</span> pada tabel akan membuka editor tabel pada tab yang sesuai.</td></tr>
+</table>
+
+<h2 id="export">Ekspor dan impor</h2>
+
+<p><span class="ui">Ekspor...</span> pada database, folder, tabel, atau view akan menulis struktur (<code>CREATE ...</code>), data (<code>INSERT</code>, dengan jumlah baris tertentu per pernyataan), indeks, dan pemicu. Objek yang sudah ada dapat dihapus terlebih dahulu atau dibuat dengan <code>IF NOT EXISTS</code>; skrip dapat dibungkus dalam <code>BEGIN</code>/<code>COMMIT</code> dan kunci asing dapat dinonaktifkan selama skrip berjalan. Tujuannya dapat berupa file skrip SQL, tab skrip baru, atau file database SQLite baru.</p>
+
+<p><span class="ui">Impor...</span> pada database menjalankan skrip SQL, jika diinginkan dalam satu transaksi, atau menyalin tabel dan view dari file database SQLite lain. Tabel yang sudah ada dapat dilewati, diganti, atau ditambah dengan baris baru. Tab
+<span class="ui">Result</span> menampilkan daftar error beserta nomor barisnya.</p>
+
+<h2 id="backup">Cadangan</h2>
+
+<p><span class="ui">Back Up...</span> membuat salinan database yang konsisten, bahkan saat database sedang digunakan, dan dapat memeriksanya setelahnya (<code>quick_check</code>). <span class="ui">Restore...</span> mengganti seluruh objek dan baris database dengan data dari cadangan, setelah file diperiksa dan Anda memberikan konfirmasi. Tindakan ini tidak dapat dibatalkan.</p>
+
+<div class="tip">
+	<p>SQL pada SQLite dijelaskan di <a href="https://sqlite.org/lang.html">sqlite.org/lang.html</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="providers.html"><small>Sebelumnya</small>Ringkasan</a>
+				<a class="next" href="provider-postgresql.html"><small>Berikutnya</small>PostgreSQL</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

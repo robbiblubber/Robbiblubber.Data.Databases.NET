@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQL Server – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-sqlserver.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-sqlserver.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-sqlserver.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html" class="current">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQL Server</h1>
+
+<p class="lead">The SQL Server provider connects to Microsoft SQL Server 2017 and later, Azure SQL Database and Azure SQL Managed
+Instance. It understands T-SQL batches and the commands of <code>sqlcmd</code>, and offers editors for tables and other schema
+objects, logins, users, roles and permissions, execution plans, session activity, statistics, and export and import of SQL
+scripts.</p>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Server</span></td><td>Host name or IP address, with a named instance (<code>host\instance</code>) or a
+		port (<code>host,1433</code>) if needed.</td></tr>
+	<tr><td><span class="ui">Database</span></td><td>Empty connects to the default database of the login.</td></tr>
+	<tr><td><span class="ui">Sign-in</span></td><td><span class="ui">SQL Server login</span> with <span class="ui">Login</span> and
+		<span class="ui">Password</span>, <span class="ui">Windows (integrated)</span> with your Windows account, or
+		<span class="ui">Microsoft Entra ID (Azure)</span>; see <a href="#cloud">Cloud sign-in</a>.</td></tr>
+	<tr><td><span class="ui">Encryption</span></td><td><span class="ui">Optional</span>, <span class="ui">Mandatory</span> or
+		<span class="ui">Strict (TDS 8.0)</span>. Mandatory and Strict encrypt the connection and check the certificate of the
+		server.</td></tr>
+	<tr><td><span class="ui">Trust the server certificate</span></td><td>Accepts a self-signed certificate, for example of a local
+		server or a container. The connection is still encrypted.</td></tr>
+</table>
+
+<p>Under <span class="ui">Advanced</span>: <span class="ui">Application name</span>, <span class="ui">Read-only intent</span> (to
+connect to a readable secondary replica of an availability group), <span class="ui">Multi-subnet failover</span> and
+<span class="ui">Connection timeout</span>.</p>
+
+<h3 id="cloud">Cloud sign-in</h3>
+
+<p>With <span class="ui">Microsoft Entra ID (Azure)</span>, <span class="ui">Entra ID sign-in</span> decides how you sign in:
+<span class="ui">Automatic</span> uses an existing sign-in of the Azure CLI, Visual Studio or a managed identity;
+<span class="ui">Interactive</span> opens the browser; <span class="ui">With a code on another device</span> shows a code to enter
+on another device; <span class="ui">Application with client secret</span> uses the password as the secret.
+<span class="ui">Entra tenant</span> (empty: the tenant of the server) and <span class="ui">Entra client ID</span> are needed for a
+client secret, otherwise they are optional.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>A line with only <code>GO</code> ends a batch; <code>GO 3</code> executes the batch three times. Within a batch, variables
+		(<code>DECLARE @x</code>), <code>IF</code>, <code>WHILE</code> and <code>TRY ... CATCH</code> work as in SQL Server
+		Management Studio.</li>
+	<li>The <code>sqlcmd</code> commands <code>:setvar</code> (used as <code>$(name)</code>) and <code>:on error exit|ignore</code>
+		are supported. <code>:r</code>, <code>:connect</code>, <code>:out</code> and <code>!!</code> are skipped with a
+		warning.</li>
+	<li><code>PRINT</code> and <code>RAISERROR</code> messages appear in the output; an error marks its line in the editor.</li>
+	<li>Bind variables are written <code>:name</code>; <code>@name</code> stays a T-SQL variable.</li>
+	<li>Transactions with <code>BEGIN TRAN</code>, <code>SAVE TRAN</code> and <code>ROLLBACK TRAN</code> work; rqoon warns if a
+		batch leaves a transaction open that the client does not know about.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) shows the estimated plan as a tree, with costs,
+		rows and missing indexes. On the tab <span class="ui">SQL Server</span> of the <a href="settings.html#options">settings</a>,
+		<span class="ui">Execute statements when explaining (actual plan)</span> shows actual rows, times and reads; the statement
+		is rolled back afterwards. <span class="ui">Save Plan As...</span> in the context menu of the plan writes a
+		<code>.sqlplan</code> file for SQL Server Management Studio.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>The server item has the folders <span class="ui">Databases</span>, <span class="ui">Logins</span>, <span class="ui">Server
+Roles</span>, <span class="ui">Credentials</span>, <span class="ui">Linked Servers</span>, <span class="ui">Server Triggers</span> and
+<span class="ui">SQL Server Agent Jobs</span>. A database has its schemas, <span class="ui">Security</span> (users, roles,
+application roles), <span class="ui">Storage</span> (files, filegroups, partition functions and schemes, full-text catalogs) and
+<span class="ui">Database Triggers</span>. A schema has tables, views, synonyms, sequences, procedures, functions, types and other
+objects. Objects of other databases on the server can be browsed and queried as well.</p>
+
+<p><span class="ui">New › ...</span> and <span class="ui">Properties...</span> open editors for tables (with columns, identity,
+computed columns, constraints and foreign keys), views, indexes, triggers, sequences, synonyms, functions, procedures, schemas,
+logins, server roles, users and roles.</p>
+
+<h3>Actions</h3>
+
+<p>Depending on the object: <span class="ui">Drop</span>, <span class="ui">Truncate</span>, <span class="ui">Disable</span> and
+<span class="ui">Enable</span> for triggers, indexes and constraints, <span class="ui">Rebuild</span> for indexes, and
+<span class="ui">Start</span> and <span class="ui">Stop</span> for agent jobs.</p>
+
+<h3>Commands</h3>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="ui">Switch to Database...</span></td><td>On another database: switches the window to it, optionally saved
+		in the connection. Tabs with an open transaction switch after it.</td></tr>
+	<tr><td><span class="ui">Session Activity...</span></td><td>On the server: the sessions with login, database, program, status,
+		waits, blocking, CPU and locks. <span class="ui">Kill Session...</span> and <span class="ui">Copy Query to Editor</span>.
+		Reading needs the permission <code>VIEW SERVER STATE</code>.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>On a database or schema: tables with sizes, rows and outdated statistics;
+		indexes with fragmentation and use. <span class="ui">Update Statistics</span>, <span class="ui">Reorganize</span>,
+		<span class="ui">Rebuild...</span> and <span class="ui">Copy DROP to Editor</span>; <span class="ui">Only problems</span>
+		shows only what needs attention.</td></tr>
+	<tr><td><span class="ui">Permissions...</span></td><td>Grants, denies and revokes the permissions of the object, the schema,
+		the database or the server.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>Grants or revokes permissions on many objects at once.</td></tr>
+</table>
+
+<h2>Export and import</h2>
+
+<p><span class="ui">Export...</span> on a database, a schema, a folder or an object writes the structure, the data (with
+<code>IDENTITY_INSERT</code> and the current values of sequences and identities), indexes, triggers, permissions and extended
+properties into a SQL script file or a new script tab, optionally wrapped in <code>BEGIN TRANSACTION</code>/<code>COMMIT</code>.
+<span class="ui">Import...</span> on a database or schema runs such a script, also with <code>GO</code>, in one transaction if you
+like; the tab <span class="ui">Result</span> lists the errors. The CSV import of <a href="plugins.html#csv">CSV Support</a> uses the
+bulk copy of SQL Server.</p>
+
+<div class="tip">
+	<p>T-SQL is described at <a href="https://learn.microsoft.com/sql/t-sql/language-reference">learn.microsoft.com/sql/t-sql</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-postgresql.html"><small>Previous</small>PostgreSQL</a>
+				<a class="next" href="provider-mysql.html"><small>Next</small>MySQL</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

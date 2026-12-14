@@ -1,0 +1,45 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    command.switchdatabase = &Basculer vers la base de données…;
+    definition.routine = Le pilote ne fournit pas le corps des routines.;
+    definition.view = Vue $NAME. Le pilote ne fournit pas sa requête.;
+    error.nosource = Choisissez une source de données ou un pilote.;
+    property.dbms = SGBD;
+    property.driver = Pilote;
+    property.remarks = Remarques;
+    property.version = Version;
+    setting.attributes = Attributs;
+    setting.attributes.description = Autres attributs du pilote\, un nom\=valeur par ligne\, par exemple Server\=localhost.;
+    setting.commandtimeout = Délai d'expiration des instructions (secondes);
+    setting.commandtimeout.description = 0 permet aux instructions de s'exécuter sans limite.;
+    setting.datasource = Source de données (DSN);
+    setting.datasource.description = Nom d'une source de données de l'utilisateur ou du système. Vide pour se connecter avec un pilote.;
+    setting.driver = Pilote;
+    setting.password = Mot de passe;
+    setting.timeout = Délai d'expiration de la connexion (secondes);
+    setting.treatas = Traiter comme;
+    setting.treatas.description = auto reconnaît la base de données lors de la connexion\, odbc utilise uniquement les fonctions ODBC génériques\, une clé de fournisseur\, comme mariadb\, utilise ce fournisseur.;
+    setting.username = Utilisateur;
+    switch.accept = &Basculer;
+    switch.error.guest = Impossible de changer de base de données ici tant qu'un autre fournisseur travaille avec la connexion.;
+    switch.hint = L'explorateur et les onglets de la fenêtre basculent vers la base de données dans leurs sessions\, si le pilote le permet. Les onglets avec une transaction ouverte basculent à la fin de la transaction. Sans enregistrement\, la connexion utilise la base de données jusqu'à la fermeture de la fenêtre ou l'utilisation d'une autre connexion.;
+    switch.nosave = La connexion ne désigne aucune base de données (attribut Database ou Initial Catalog)\, le changement ne peut donc pas être enregistré.;
+    switch.page = Basculer;
+    switch.question = Basculer la connexion vers la base de données $name ?;
+    switch.running = Basculement vers $name…;
+    switch.save = &Enregistrer dans la connexion;
+    switch.title = Basculer vers la base de données : $name;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.odbc;
+    lang = fr;
+    name = databases.odbc.en;
+    prefixes = odbc;
+    version = 1.0;
+}

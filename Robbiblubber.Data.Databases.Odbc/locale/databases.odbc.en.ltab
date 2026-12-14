@@ -1,0 +1,45 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.odbc;
+    lang = en;
+    name = databases.odbc.en;
+    prefixes = odbc;
+    version = 1.0;
+}
+
+data
+{
+    command.switchdatabase = &Switch to Database…;
+    definition.routine = The driver does not report the body of routines.;
+    definition.view = View $NAME. The driver does not report its query.;
+    error.nosource = Choose a data source or a driver.;
+    property.dbms = DBMS;
+    property.driver = Driver;
+    property.remarks = Remarks;
+    property.version = Version;
+    setting.attributes = Attributes;
+    setting.attributes.description = Further attributes of the driver\, one name=value per line\, for example Server=localhost.;
+    setting.commandtimeout = Statement timeout (seconds);
+    setting.commandtimeout.description = 0 lets statements run without limit.;
+    setting.datasource = Data source (DSN);
+    setting.datasource.description = Name of a data source of the user or of the system. Empty to connect with a driver.;
+    setting.driver = Driver;
+    setting.treatas = Treat as;
+    setting.treatas.description = auto recognizes the database when connecting\, odbc uses generic ODBC functions only\, a provider key\, such as mariadb\, uses that provider.;
+    setting.password = Password;
+    setting.timeout = Connection timeout (seconds);
+    setting.username = User;
+    switch.accept = &Switch;
+    switch.error.guest = The database cannot be switched here while another provider works with the connection.;
+    switch.hint = The explorer and the tabs of the window switch to the database within their sessions\, if the driver can. Tabs with an open transaction switch when the transaction has ended. Without saving\, the connection uses the database until the window is closed or uses another connection.;
+    switch.nosave = The connection names no database (attribute Database or Initial Catalog)\, so the switch cannot be saved.;
+    switch.page = Switch;
+    switch.question = Switch the connection to the database $name?;
+    switch.running = Switching to $name…;
+    switch.save = &Save in the connection;
+    switch.title = Switch to Database: $name;
+}

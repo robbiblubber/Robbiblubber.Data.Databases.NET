@@ -1,0 +1,28 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.plugins;
+    lang = en;
+    name = databases.plugins.en;
+    prefixes = dbplugins;
+    version = 1.0;
+}
+
+data
+{
+    error.incompatible = Built for plug-in interface $built\; this application provides $provided.;
+    error.noplugins = The assembly contains no plug-ins.;
+    error.notnet = The file is not a .NET assembly.;
+    state.disabled = Disabled;
+    state.failed = Failed;
+    state.incompatible = Incompatible;
+    state.loaded = Loaded;
+    state.missing = File not found;
+    state.notloaded = Loaded at the next start;
+    warning.error = Error in $context: $message;
+    warning.extension = The extension $file cannot be loaded: $message;
+    warning.extensionfailed = The extension $name has failed: $message;
+}

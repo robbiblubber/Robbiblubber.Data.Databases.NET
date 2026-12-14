@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Historique et favoris – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/history.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/history.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/history.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">D&#233;marrage</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html" class="current">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules d&#39;extension</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Historique et favoris</h1>
+
+<p class="lead">rqoon conserve dans l&#39;historique de la connexion chaque instruction que vous ex&#233;cutez, et vous permet d&#39;enregistrer en favoris celles dont vous avez souvent besoin. Vous pouvez ins&#233;rer l&#39;une ou l&#39;autre dans l&#39;&#233;diteur, soit depuis leurs onglets respectifs, soit par une recherche rapide &#224; l&#39;emplacement du curseur.</p>
+
+<h2>Historique</h2>
+
+<p>Chaque instruction ex&#233;cut&#233;e dans un onglet de script est ajout&#233;e &#224; l&#39;historique de sa connexion, avec l&#39;heure, la dur&#233;e, le nombre de lignes et, en cas d&#39;&#233;chec, l&#39;erreur. Un script est enregistr&#233; instruction par instruction ; si la m&#234;me instruction est ex&#233;cut&#233;e deux fois de suite, une seule entr&#233;e est cr&#233;&#233;e. Les instructions que rqoon ex&#233;cute pour l&#39;explorateur, comme <span class="ui">Afficher les donn&#233;es</span>, ne sont pas enregistr&#233;es.</p>
+
+<p>Toutes les fen&#234;tres et tous les onglets d&#39;une connexion partagent son historique, de m&#234;me que le <a href="shell.html">Shell rqoon</a>. Une fen&#234;tre d&#39;une autre connexion poss&#232;de son propre historique.</p>
+
+<p>L&#39;onglet <span class="ui">Historique</span> (<span class="menu">Affichage › Historique</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span>) r&#233;pertorie les entr&#233;es, de la plus r&#233;cente &#224; la plus ancienne ; les instructions en &#233;chec sont affich&#233;es en rouge.</p>
+
+<table>
+	<tr><th>Pour</th><th>Proc&#233;dure</th></tr>
+	<tr><td>Rechercher une instruction</td><td>Saisissez du texte dans le filtre situ&#233; au-dessus de la liste ; la casse est ignor&#233;e. <kbd>Down</kbd> ou <kbd>Enter</kbd>
+		place le focus sur la liste, <kbd>Esc</kbd> efface le filtre.</td></tr>
+	<tr><td>Afficher l&#39;instruction compl&#232;te</td><td>Laissez le pointeur de la souris sur une entr&#233;e, ou appuyez sur <kbd>Space</kbd>: un aper&#231;u avec coloration syntaxique appara&#238;t sous la ligne.</td></tr>
+	<tr><td>L&#39;ins&#233;rer dans l&#39;&#233;diteur</td><td>Double-cliquez, ou appuyez sur <kbd>Enter</kbd>: l&#39;instruction est ins&#233;r&#233;e &#224; la position du curseur dans l&#39;onglet de script s&#233;lectionn&#233; en dernier. Si vous s&#233;lectionnez plusieurs entr&#233;es, elles sont ins&#233;r&#233;es de la plus ancienne &#224; la plus r&#233;cente.</td></tr>
+	<tr><td>La copier</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>.</td></tr>
+	<tr><td>La conserver comme favori</td><td><span class="ui">Ajouter aux favoris...</span> dans le menu contextuel.</td></tr>
+	<tr><td>Supprimer des entr&#233;es</td><td><kbd>Del</kbd> supprime les entr&#233;es s&#233;lectionn&#233;es ; <span class="ui">Effacer l&#39;historique...</span> supprime
+		toutes les entr&#233;es apr&#232;s confirmation.</td></tr>
+	<tr><td>Afficher les nouvelles entr&#233;es</td><td><kbd>F5</kbd> ou <span class="menu">Affichage › Actualiser</span>.</td></tr>
+</table>
+
+<p>Les m&#234;mes commandes se trouvent dans <span class="menu">Outils › Historique</span>. Lorsque l&#39;onglet est s&#233;lectionn&#233;, <kbd>F5</kbd> actualise la liste
+au lieu d&#39;ex&#233;cuter la requ&#234;te.</p>
+
+<h3>Param&#232;tres de l&#39;historique</h3>
+
+<ul>
+	<li><span class="ui">Historique</span> dans l&#39;&#233;diteur de connexion (sous <span class="ui">Avanc&#233;</span>) permet de d&#233;finir l&#39;&#233;tat de l&#39;historique d&#39;une
+		connexion : <span class="ui">Activ&#233;</span>, <span class="ui">D&#233;sactiv&#233;</span> ou <span class="ui">Chiffr&#233;</span>. Un historique chiffr&#233;
+		n&#39;est lisible que tant que le fichier de connexion correspondant est d&#233;verrouill&#233; ; voir <a href="connections.html">Connexions</a>.</li>
+	<li><span class="ui">Nombre maximal d&#39;entr&#233;es par connexion</span> sur la page <span class="ui">Ex&#233;cution</span> des
+		<a href="settings.html">param&#232;tres</a> limite la taille de l&#39;historique (10 000 par d&#233;faut ; 0 pour ne fixer aucune limite).</li>
+</ul>
+
+<h2>Favoris</h2>
+
+<p>Les favoris sont des instructions ou des scripts entiers que vous conservez sous un nom. Chaque connexion poss&#232;de ses propres favoris, partag&#233;s par toutes ses fen&#234;tres. Ils sont conserv&#233;s ind&#233;pendamment du param&#232;tre d&#39;historique et sont chiffr&#233;s si le fichier de connexion l&#39;est.</p>
+
+<p>Pour ajouter un favori :</p>
+
+<ul>
+	<li>Dans l&#39;&#233;diteur, <span class="menu">Requ&#234;te › Ajouter aux favoris...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span>) ajoute l&#39;instruction situ&#233;e au niveau du
+		curseur, ou le texte s&#233;lectionn&#233;. Une bo&#238;te de dialogue vous permet de saisir un nom facultatif et de modifier l&#39;instruction avant de l&#39;enregistrer.</li>
+	<li>Dans le <span class="ui">Journal d&#39;ex&#233;cution</span> et dans l&#39; <span class="ui">Historique</span>, <span class="ui">Ajouter aux favoris...</span>
+		du menu contextuel ajoute les instructions s&#233;lectionn&#233;es.</li>
+</ul>
+
+<p>Une instruction d&#233;j&#224; enregistr&#233;e comme favori n&#39;est pas ajout&#233;e une seconde fois. L&#39;onglet <span class="ui">Favoris</span> (<span class="menu">Affichage › Favoris</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span>) affiche les favoris par nom et fonctionne comme l&#39;historique : filtrez la liste, affichez un aper&#231;u, puis double-cliquez ou appuyez sur <kbd>Enter</kbd> pour ins&#233;rer, <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> pour copier, <kbd>Del</kbd> pour supprimer.
+<span class="ui">Modifier...</span> (<kbd>F2</kbd>) permet de changer le nom et l&#39;instruction d&#39;un favori.</p>
+
+<h2>Rappel au niveau du curseur</h2>
+
+<p>Le moyen le plus rapide de r&#233;utiliser une instruction est la commande <span class="menu">Requ&#234;te › Rappeler depuis l&#39;historique/les favoris...</span>
+(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span>) dans l&#39;&#233;diteur. Une liste s&#39;ouvre au niveau du curseur ; elle contient les favoris (&#233;toile) et les &#233;l&#233;ments de l&#39;historique (horloge) qui correspondent &#224; ce que vous avez d&#233;j&#224; saisi de l&#39;instruction en cours, avec un aper&#231;u &#224; c&#244;t&#233;.</p>
+
+<ul>
+	<li>Saisissez du texte pour filtrer la liste. Les lettres n&#39;ont pas besoin d&#39;&#234;tre cons&#233;cutives : ainsi, <code>sel cust</code> trouve
+		<code>SELECT * FROM customers</code>, et le nom des favoris est &#233;galement pris en compte dans la recherche.</li>
+	<li><kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Page Up</kbd> et <kbd>Page Down</kbd> permettent de s&#233;lectionner une entr&#233;e.</li>
+	<li><kbd>Enter</kbd> ou <kbd>Tab</kbd> remplace l&#39;instruction en cours par l&#39;entr&#233;e s&#233;lectionn&#233;e. Un seul appui sur <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> annule cette action.</li>
+	<li><kbd>Esc</kbd> ferme la liste.</li>
+</ul>
+
+<p>Une instruction ex&#233;cut&#233;e plusieurs fois n&#39;appara&#238;t qu&#39;une seule fois, et un favori n&#39;est pas r&#233;p&#233;t&#233; dans la partie consacr&#233;e &#224; l&#39;historique. La recherche porte sur les 2 000 derni&#232;res instructions de l&#39;historique.</p>
+			<div class="pager">
+				<a class="prev" href="explorer.html"><small>Pr&#233;c&#233;dent</small>Explorateur</a>
+				<a class="next" href="windows.html"><small>Suivant</small>Fen&#234;tres, onglets et barre lat&#233;rale</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

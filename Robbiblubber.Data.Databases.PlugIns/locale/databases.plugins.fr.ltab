@@ -1,0 +1,28 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    error.incompatible = Conçu pour l'interface de plug-ins $built \; cette application fournit $provided.;
+    error.noplugins = L'assembly ne contient aucun plug-in.;
+    error.notnet = Le fichier n'est pas un assembly .NET.;
+    state.disabled = Désactivé;
+    state.failed = Échec;
+    state.incompatible = Incompatible;
+    state.loaded = Chargé;
+    state.missing = Fichier introuvable;
+    state.notloaded = Chargé au prochain démarrage;
+    warning.error = Erreur dans $context : $message;
+    warning.extension = L'extension $file ne peut pas être chargée : $message;
+    warning.extensionfailed = L'extension $name a échoué : $message;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.plugins;
+    lang = fr;
+    name = databases.plugins.en;
+    prefixes = dbplugins;
+    version = 1.0;
+}

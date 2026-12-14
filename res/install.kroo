@@ -1,0 +1,117 @@
+
+#meta																			// metadata section
+{
+	version = 2.0:																// installer/file version
+	type = install.kangaroo;													// installer/file type
+}
+
+
+install																			// installation section
+{
+	<CopyStep>																	// step name
+	{
+		action = cp;															// defines copy step
+		run = init|final;														// execution time (default: final)
+		seq = <N>;																// sequence number
+		fail = error|warning|success;											// result on failure (default: warning)
+		source = <SourceFile>;													// source file full path
+		target = <TargetFile>;													// target file full path
+	}
+
+
+	<ExecStep>																	// step name
+	{
+		action = exec;															// defines execution step
+		run = init|final;														// execution time (default: final)
+		seq = <N>;																// sequence number
+		fail = error|warning|success;											// result on failure (default: warning)
+		command = <Command>;													// command to exeute
+	}
+
+
+	<RemoveFilesStep>															// step name
+	{
+		action = rm;															// defines remove file step
+		run = init|final;														// execution time (default: final)
+		seq = <N>;																// sequence number
+		fail = error|warning|success;											// result on failure (default: warning)
+		target = <TargetFile>, <TargetFile>, ...;								// target files, supports wildcards
+	}
+	
+	
+	<RemoveDirectoriesStep>														// step name
+	{
+		action = rmdir;															// defines remove directory step
+		run = init|final;														// execution time (default: final)
+		seq = <N>;																// sequence number
+		fail = error|warning|success;											// result on failure (default: warning)
+		target = <TargetFile>, <TargetFile>, ...;								// target directories, supports wildcards
+	}
+	
+	
+	<CreateFileAssociationStep>													// step name
+	{
+		action = assoc;															// defines create file association step
+		run = init|final;														// execution time (default: final)
+		seq = <N>;																// sequence number
+		fail = error|warning|success;											// result on failure (default: warning)
+		extension = <Extension>;												// file extension
+		application = <Application>;											// application full path
+		description = <Description>;											// file description
+		icon = <IconPath>;														// icon path
+		index = <IconIndex>;													// icon index
+	}
+	
+	
+	<RemoveFileAssociationStep>													// step name
+	{
+		action = rmassoc;														// defines remove file association step
+		run = init|final;														// execution time (default: final)
+		seq = <N>;																// sequence number
+		fail = error|warning|success;											// result on failure (default: warning)
+		fail = error|warning;													// result on failure (default: warning)
+		extension = <Extension>;												// file extension
+	}
+	
+	
+	<CreateLinkStep>															// step name
+	{
+		action = link;															// defines create link step
+		run = init|final;														// execution time (default: final)
+		seq = <N>;																// sequence number
+		fail = error|warning|success;											// result on failure (default: warning)
+		link = <LinkFileName>;													// link file full path
+		target = <TargetFile>;													// link target file full path
+		args = <Args>;															// link command line arguments
+		name = <Name>;															// link name
+		description = <Description>;											// link description
+		icon = <IconPath>;														// icon path
+		index = <IconIndex>;													// icon index
+	}
+	
+	
+	...																			// more steps to run on install
+}
+
+
+update																			// update section
+{
+	...																			// steps to run on update
+}
+
+
+uninstall
+{
+	...																			// steps to run on uninstall
+}
+
+
+register																		// windows registration section
+{
+	fail = error|warning|success;												// result on failure (default: warning)
+	name = <DisplayName>;														// application display name
+	publisher = <PublisherName>;												// publisher name
+	icon = <DisplayIcon>;														// application display icon
+	uninstall = <UninstallCommand>;												// uninstall command
+	quietuninstall = <UninstallCommand>;										// quiet uninstall command
+}

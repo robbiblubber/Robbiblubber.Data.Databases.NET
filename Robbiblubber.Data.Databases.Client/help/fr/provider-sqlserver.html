@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQL Server – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/provider-sqlserver.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-sqlserver.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/provider-sqlserver.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html" class="current">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQL Server</h1>
+
+<p class="lead">Le fournisseur SQL Server permet de se connecter &#224; Microsoft SQL Server 2017 et versions ult&#233;rieures, &#224; Azure SQL Database et &#224; Azure SQL Managed Instance. Il prend en charge les lots T-SQL ainsi que les commandes de <code>sqlcmd</code>, et propose des &#233;diteurs pour les tables et les autres objets de sch&#233;ma, les connexions, les utilisateurs, les r&#244;les et les autorisations, les plans d&#39;ex&#233;cution, l&#39;activit&#233; des sessions et les statistiques, ainsi que pour l&#39;export et l&#39;import de scripts SQL.</p>
+
+<h2>Param&#232;tres de connexion</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Serveur</span></td><td>Nom d&#39;h&#244;te ou adresse IP, suivi si n&#233;cessaire d&#39;une instance nomm&#233;e (<code>host\instance</code>) ou d&#39;un port (<code>host,1433</code>).</td></tr>
+	<tr><td><span class="ui">Base de donn&#233;es</span></td><td>Si ce champ est vide, la connexion utilise la base de donn&#233;es par d&#233;faut du compte de connexion.</td></tr>
+	<tr><td><span class="ui">Authentification</span></td><td><span class="ui">Connexion SQL Server</span> avec <span class="ui">Login</span> et
+		<span class="ui">Password</span>, <span class="ui">Windows (int&#233;gr&#233;e)</span> avec votre compte Windows, ou
+		<span class="ui">Microsoft Entra ID (Azure)</span>; voir <a href="#cloud">Authentification cloud</a>.</td></tr>
+	<tr><td><span class="ui">Chiffrement</span></td><td><span class="ui">Optional</span>, <span class="ui">Mandatory</span> ou
+		<span class="ui">Strict (TDS 8.0)</span>. Les options Mandatory et Strict chiffrent la connexion et v&#233;rifient le certificat du serveur.</td></tr>
+	<tr><td><span class="ui">Approuver le certificat du serveur</span></td><td>Accepte un certificat auto-sign&#233;, par exemple celui d&#39;un serveur local ou d&#39;un conteneur. La connexion reste chiffr&#233;e.</td></tr>
+</table>
+
+<p>Sous <span class="ui">Avanc&#233;</span>: <span class="ui">Nom de l&#39;application</span>, <span class="ui">Intention de lecture seule</span> (pour se connecter &#224; un r&#233;plica secondaire lisible d&#39;un groupe de disponibilit&#233;), <span class="ui">Basculement multi-sous-r&#233;seau</span> et
+<span class="ui">D&#233;lai d&#39;expiration de la connexion</span>.</p>
+
+<h3 id="cloud">Connexion au cloud</h3>
+
+<p>Avec <span class="ui">Microsoft Entra ID (Azure)</span>, <span class="ui">Connexion Entra ID</span> d&#233;finit le mode de connexion :
+<span class="ui">Automatique</span> utilise une connexion existante d&#39;Azure CLI, de Visual Studio ou une identit&#233; manag&#233;e ;
+<span class="ui">Interactive</span> ouvre le navigateur ; <span class="ui">Avec un code sur un autre appareil</span> affiche un code &#224; saisir sur un autre appareil ; <span class="ui">Application avec secret client</span> utilise le mot de passe comme secret.
+<span class="ui">Locataire Entra</span> (vide : le locataire du serveur) et <span class="ui">ID client Entra</span> sont obligatoires pour un secret client ; dans les autres cas, ils sont facultatifs.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Une ligne contenant uniquement <code>GO</code> termine un lot ; <code>GO 3</code> ex&#233;cute le lot trois fois. Dans un lot, les variables (<code>DECLARE @x</code>), <code>IF</code>, <code>WHILE</code> et <code>TRY ... CATCH</code> fonctionnent comme dans SQL Server Management Studio.</li>
+	<li>Les <code>sqlcmd</code> sqlcmd sont pris en charge : <code>:setvar</code> (utilis&#233;e sous la forme <code>$(name)</code>) et <code>:on error exit|ignore</code>
+		sont pris en charge. <code>:r</code>, <code>:connect</code>, <code>:out</code> et <code>!!</code> sont ignor&#233;es et provoquent un avertissement.</li>
+	<li><code>PRINT</code> et <code>RAISERROR</code> apparaissent dans la sortie ; en cas d&#39;erreur, la ligne concern&#233;e est signal&#233;e dans l&#39;&#233;diteur.</li>
+	<li>Les variables de liaison s&#39;&#233;crivent <code>:name</code>; <code>@name</code> reste une variable T-SQL.</li>
+	<li>Les transactions avec <code>BEGIN TRAN</code>, <code>SAVE TRAN</code> et <code>ROLLBACK TRAN</code> fonctionnent ; rqoon affiche un avertissement lorsqu&#39;un lot laisse ouverte une transaction que le client ne conna&#238;t pas.</li>
+	<li><span class="menu">Requ&#234;te › Expliquer</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) affiche le plan estim&#233; sous forme d&#39;arbre, avec les co&#251;ts, les lignes et les index manquants. Dans l&#39;onglet <span class="ui">SQL Server</span> des <a href="settings.html#options">param&#232;tres</a>,
+		<span class="ui">Ex&#233;cuter les instructions lors de l&#39;explication (plan r&#233;el)</span> affiche les lignes, les dur&#233;es et les lectures r&#233;elles ; l&#39;instruction est ensuite annul&#233;e (rollback). <span class="ui">Enregistrer le plan sous...</span> du menu contextuel du plan permet de cr&#233;er un fichier
+		<code>.sqlplan</code> destin&#233; &#224; SQL Server Management Studio.</li>
+</ul>
+
+<h2>Explorateur</h2>
+
+<p>L&#39;&#233;l&#233;ment serveur contient les dossiers <span class="ui">Bases de donn&#233;es</span>, <span class="ui">Connexions</span>, <span class="ui">R&#244;les de serveur</span>, <span class="ui">Informations d&#39;identification</span>, <span class="ui">Serveurs li&#233;s</span>, <span class="ui">D&#233;clencheurs de serveur</span> et
+<span class="ui">Travaux de l&#39;Agent SQL Server</span>. Une base de donn&#233;es contient ses sch&#233;mas, <span class="ui">S&#233;curit&#233;</span> (utilisateurs, r&#244;les,
+r&#244;les d&#39;application), <span class="ui">Storage</span> (fichiers, groupes de fichiers, fonctions et sch&#233;mas de partition, catalogues de texte int&#233;gral) et
+<span class="ui">Database Triggers</span>. Un sch&#233;ma contient des tables, des vues, des synonymes, des s&#233;quences, des proc&#233;dures, des fonctions, des types et d&#39;autres
+objets. Les objets des autres bases de donn&#233;es du serveur peuvent &#233;galement &#234;tre parcourus et interrog&#233;s.</p>
+
+<p><span class="ui">Nouveau › ...</span> et <span class="ui">Propri&#233;t&#233;s...</span> ouvrent des &#233;diteurs pour les tables (avec colonnes, identit&#233;,
+colonnes calcul&#233;es, contraintes et cl&#233;s &#233;trang&#232;res), les vues, les index, les d&#233;clencheurs, les s&#233;quences, les synonymes, les fonctions, les proc&#233;dures, les sch&#233;mas,
+les connexions, les r&#244;les de serveur, les utilisateurs et les r&#244;les.</p>
+
+<h3>Actions</h3>
+
+<p>Selon l&#39;objet : <span class="ui">Drop</span>, <span class="ui">Truncate</span>, <span class="ui">Disable</span> et
+<span class="ui">Enable</span> pour les d&#233;clencheurs, les index et les contraintes, <span class="ui">Rebuild</span> pour les index, et
+<span class="ui">Start</span> et <span class="ui">Stop</span> pour les travaux de l&#39;agent.</p>
+
+<h3>Commandes</h3>
+
+<table>
+	<tr><th>Commande</th><th>Effet</th></tr>
+	<tr><td><span class="ui">Switch to Database...</span></td><td>Sur une autre base de donn&#233;es : bascule la fen&#234;tre vers cette base, avec la possibilit&#233; de l&#39;enregistrer
+		dans la connexion. Les onglets ayant une transaction ouverte basculent une fois celle-ci termin&#233;e.</td></tr>
+	<tr><td><span class="ui">Session Activity...</span></td><td>Sur le serveur : affiche les sessions avec leur connexion, leur base de donn&#233;es, leur programme, leur &#233;tat,
+		leurs attentes, leurs blocages, leur utilisation du processeur et leurs verrous. <span class="ui">Kill Session...</span> et <span class="ui">Copier la requ&#234;te dans l&#39;&#233;diteur</span>.
+		La lecture n&#233;cessite l&#39;autorisation <code>VIEW SERVER STATE</code>.</td></tr>
+	<tr><td><span class="ui">Statistiques...</span></td><td>Sur une base de donn&#233;es ou un sch&#233;ma : les tables avec leur taille, leur nombre de lignes et leurs statistiques obsol&#232;tes ; les index avec leur fragmentation et leur utilisation. <span class="ui">Mettre &#224; jour les statistiques</span>, <span class="ui">R&#233;organiser</span>,
+		<span class="ui">Reconstruire...</span> et <span class="ui">Copier DROP dans l&#39;&#233;diteur</span>; <span class="ui">Uniquement les probl&#232;mes</span>
+		n&#39;affiche que les &#233;l&#233;ments qui demandent votre attention.</td></tr>
+	<tr><td><span class="ui">Autorisations...</span></td><td>Accorde, refuse et r&#233;voque les autorisations sur l&#39;objet, le sch&#233;ma, la base de donn&#233;es ou le serveur.</td></tr>
+	<tr><td><span class="ui">Assistant d&#39;octroi...</span></td><td>Accorde ou r&#233;voque des autorisations sur plusieurs objets en une seule op&#233;ration.</td></tr>
+</table>
+
+<h2>Exportation et importation</h2>
+
+<p><span class="ui">Exporter... sur une base de donn&#233;es, un sch&#233;ma, un dossier ou un objet &#233;crit la structure, les donn&#233;es (avec
+IDENTITY_INSERT et les valeurs actuelles des s&#233;quences et des colonnes d&#39;identit&#233;), les index, les d&#233;clencheurs, les autorisations et les propri&#233;t&#233;s &#233;tendues dans un fichier de script SQL ou dans un nouvel onglet de script, avec la possibilit&#233; d&#39;encadrer le tout par BEGIN TRANSACTION/COMMIT.
+Importer... sur une base de donn&#233;es ou un sch&#233;ma ex&#233;cute un tel script, y compris avec des instructions GO, dans une seule transaction si vous le souhaitez ; l&#39;onglet R&#233;sultat r&#233;pertorie les erreurs. L&#39;importation CSV de CSV Support utilise la
+copie en bloc de SQL Server.</span> sur une base de donn&#233;es, un sch&#233;ma, un dossier ou un objet &#233;crit la structure, les donn&#233;es (avec
+<code>IDENTITY_INSERT</code> et les valeurs actuelles des s&#233;quences et des colonnes d&#39;identit&#233;), les index, les d&#233;clencheurs, les autorisations et les propri&#233;t&#233;s &#233;tendues dans un fichier de script SQL ou dans un nouvel onglet de script, avec la possibilit&#233; d&#39;encadrer le tout par <code>BEGIN TRANSACTION</code>/<code>COMMIT</code>.
+<span class="ui">Importer...</span> sur une base de donn&#233;es ou un sch&#233;ma ex&#233;cute un tel script, y compris avec des instructions <code>GO</code>, dans une seule transaction si vous le souhaitez ; l&#39;onglet <span class="ui">R&#233;sultat</span> r&#233;pertorie les erreurs. L&#39;importation CSV de <a href="plugins.html#csv">CSV Support</a> utilise la
+copie en bloc de SQL Server.</p>
+
+<div class="tip">
+	<p>T-SQL est d&#233;crit &#224; l&#39;adresse <a href="https://learn.microsoft.com/sql/t-sql/language-reference">learn.microsoft.com/sql/t-sql</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-postgresql.html"><small>Pr&#233;c&#233;dent</small>PostgreSQL</a>
+				<a class="next" href="provider-mysql.html"><small>Suivant</small>MySQL</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

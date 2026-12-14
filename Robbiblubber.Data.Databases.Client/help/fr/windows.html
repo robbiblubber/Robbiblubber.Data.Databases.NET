@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Fen&#234;tres, onglets et barre lat&#233;rale – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/windows.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/windows.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/windows.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">D&#233;marrage</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html" class="current">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Fen&#234;tres, onglets et barre lat&#233;rale</h1>
+
+<p class="lead">rqoon peut afficher un nombre illimit&#233; de fen&#234;tres SQL. Cette page explique comment les fen&#234;tres et leurs onglets sont organis&#233;s, comment placer des panneaux tels que <a href="joey.html">Joey</a> peuvent &#234;tre plac&#233;s, et comment lancer rqoon depuis la ligne de commande.</p>
+
+<h2>Fen&#234;tres SQL</h2>
+
+<p>rqoon s&#39;ex&#233;cute en une seule instance par utilisateur et affiche toujours au moins une fen&#234;tre SQL ; le programme se termine &#224; la fermeture de la derni&#232;re fen&#234;tre. Chaque fen&#234;tre travaille avec une seule connexion, ou sans connexion, et reste ind&#233;pendante des autres.</p>
+
+<table>
+	<tr><th>Commande</th><th>Raccourci</th><th>Effet</th></tr>
+	<tr><td><span class="menu">Fichier › Nouvelle fen&#234;tre</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span></td><td>Ouvre une autre fen&#234;tre pour la m&#234;me connexion.</td></tr>
+	<tr><td><span class="ui">Dans une nouvelle fen&#234;tre</span> dans la bo&#238;te de dialogue <span class="ui">Connexions</span> de dialogue</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td>
+		<td>Ouvre une fen&#234;tre pour la connexion s&#233;lectionn&#233;e.</td></tr>
+	<tr><td><span class="menu">Fichier › Fermer la fen&#234;tre</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>F4</kbd></span></td><td>Ferme la fen&#234;tre.</td></tr>
+	<tr><td><span class="menu">Fichier › Quitter</span></td><td></td><td>Ferme toutes les fen&#234;tres et quitte rqoon.</td></tr>
+</table>
+
+<p>Le titre d&#39;une fen&#234;tre indique la connexion et le script de l&#39;onglet s&#233;lectionn&#233;, par exemple
+<code>Shop (orders.sql*) - rqoon</code>. Une deuxi&#232;me fen&#234;tre de la m&#234;me connexion est num&#233;rot&#233;e : <code>Shop (2)</code>. Le menu
+<span class="menu">Fen&#234;tre</span> r&#233;pertorie toutes les fen&#234;tres SQL et place au premier plan celle que vous choisissez.</p>
+
+<p>Avant la fermeture de fen&#234;tres, rqoon pose une seule fois les questions relatives &#224; tous les onglets concern&#233;s : il demande d&#39;abord s&#39;il faut annuler les scripts en cours d&#39;ex&#233;cution, puis s&#39;il faut valider les modifications non valid&#233;es, et enfin s&#39;il faut enregistrer les scripts non enregistr&#233;s. <span class="ui">Annuler</span> dans l&#39;une de ces questions laisse tout ouvert.</p>
+
+<p>La position et la taille des fen&#234;tres, ainsi que la largeur de l&#39;explorateur, sont r&#233;tablies au prochain d&#233;marrage.</p>
+
+<h2>Onglets</h2>
+
+<p>La partie droite d&#39;une fen&#234;tre SQL contient les onglets de script (voir <a href="editor.html">&#201;diteur SQL</a>), suivis d&#39;onglets que vous pouvez afficher ou masquer dans le menu <span class="menu">Affichage</span> menu :</p>
+
+<table>
+	<tr><th>Onglet</th><th>Touches</th><th>Contenu</th></tr>
+	<tr><td><span class="ui">Variables de liaison</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span></td><td>Les variables de liaison de la fen&#234;tre ; voir <a href="running.html#bind">Ex&#233;cution et r&#233;sultats</a>.</td></tr>
+	<tr><td><span class="ui">Historique</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span></td><td>Les instructions ex&#233;cut&#233;es ; voir
+		<a href="history.html">Historique et favoris</a>.</td></tr>
+	<tr><td><span class="ui">Favoris</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span></td><td>Les favoris de la connexion.</td></tr>
+	<tr><td>Panneaux des plug-ins</td><td>par exemple <span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span></td><td>Par exemple <a href="joey.html">Joey</a>, l&#39;assistant IA.</td></tr>
+</table>
+
+<p>Ces raccourcis permettent d&#39;afficher un onglet masqu&#233;, de placer le focus dans un onglet affich&#233; et de masquer l&#39;onglet qui a le focus. <span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>
+et <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span> parcourent tous les onglets. La croix d&#39;un onglet ou <span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span> le masque. Les onglets affich&#233;s sont conserv&#233;s pour les nouvelles fen&#234;tres et apr&#232;s un red&#233;marrage.</p>
+
+<h2>Panneaux</h2>
+
+<p>Les plug-ins peuvent ajouter des panneaux, tels que Joey. Un panneau appara&#238;t sous forme d&#39;onglet et peut &#234;tre d&#233;plac&#233; :</p>
+
+<ul>
+	<li><span class="ui">D&#233;tacher</span> dans le menu contextuel de son onglet affiche le panneau dans une fen&#234;tre distincte, &#224; c&#244;t&#233; de la fen&#234;tre SQL. <span class="ui">Ancrer</span> dans le menu syst&#232;me de cette fen&#234;tre (<span class="keys"><kbd>Alt</kbd>+<kbd>Space</kbd></span>) le replace dans un onglet.</li>
+	<li><span class="ui">D&#233;placer vers la barre lat&#233;rale</span> place le panneau &#224; c&#244;t&#233; de l&#39;explorateur (voir ci-dessous) ;
+		<span class="ui">D&#233;placer vers les onglets de script</span> le remet &#224; sa place d&#39;origine.</li>
+	<li>L&#39;emplacement de l&#39;onglet d&#39;un panneau parmi les autres onglets se r&#232;gle dans les param&#232;tres de son plug-in.</li>
+</ul>
+
+<p>Ces choix s&#39;appliquent &#224; toutes les fen&#234;tres SQL et sont conserv&#233;s apr&#232;s un red&#233;marrage.</p>
+
+<h2>La barre lat&#233;rale</h2>
+
+<p>L&#39;explorateur fait partie de la <strong>barre lat&#233;rale</strong>. Tant qu&#39;aucun panneau ne s&#39;y trouve, elle ressemble &#224; un simple explorateur ;
+lorsqu&#39;un panneau y est d&#233;plac&#233;, la barre lat&#233;rale affiche des onglets : <span class="ui">Explorateur</span> et le panneau.</p>
+
+<ul>
+	<li><span class="menu">Affichage › Explorateur</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span>) affiche ou masque la barre lat&#233;rale.</li>
+	<li><span class="menu">Affichage › Barre lat&#233;rale &#224; droite</span> d&#233;place la barre lat&#233;rale du c&#244;t&#233; gauche vers le c&#244;t&#233; droit de la fen&#234;tre, et inversement.</li>
+	<li>Faites glisser le s&#233;parateur pour modifier sa largeur ; cette largeur est conserv&#233;e pour toutes les fen&#234;tres et apr&#232;s un red&#233;marrage.</li>
+</ul>
+
+<h2>Ligne de commande</h2>
+
+<p>rqoon peut &#234;tre lanc&#233; avec une connexion et des scripts. Si rqoon est d&#233;j&#224; en cours d&#39;ex&#233;cution, la nouvelle instance lui transmet ses arguments puis se termine : un seul programme reste actif.</p>
+
+<pre><code>rqoon [options] [file [path]] [script ...]
+rqoon [options] --provider key --set name=value ... [script ...]</code></pre>
+
+<table>
+	<tr><th>Argument</th><th>Signification</th></tr>
+	<tr><td><code>file</code></td><td>Un fichier de connexion (<code>.rqoon</code>). Il est ajout&#233; &#224; la liste des fichiers de connexion. S&#39;il ne contient qu&#39;une seule connexion, une fen&#234;tre s&#39;y connecte ; sinon, la bo&#238;te de dialogue <span class="ui">Connexions</span> s&#39;ouvre avec ce fichier s&#233;lectionn&#233;.</td></tr>
+	<tr><td><code>path</code></td><td>La connexion du fichier, avec ses dossiers, s&#233;par&#233;s par <code>/</code>, par exemple
+		<code>Archive/Old</code>.</td></tr>
+	<tr><td><code>script</code></td><td>Scripts SQL &#224; ouvrir. Avec une connexion, ils s&#39;ouvrent dans une nouvelle fen&#234;tre de cette connexion ; sans connexion, ils s&#39;ouvrent dans la fen&#234;tre SQL qui a &#233;t&#233; active en dernier.</td></tr>
+	<tr><td><code>-p</code>, <code>--provider key</code></td><td>Le fournisseur d&#39;une connexion non enregistr&#233;e, par exemple
+		<code>sqlite</code>.</td></tr>
+	<tr><td><code>-s</code>, <code>--set name=value</code></td><td>Un param&#232;tre de cette connexion, par exemple
+		<code>--set File=C:\data\shop.db</code>. Peut &#234;tre indiqu&#233; plusieurs fois.</td></tr>
+	<tr><td><code>--lang key</code></td><td>La langue de l&#39;interface utilisateur pour cette session, par exemple <code>de</code> ou
+		<code>en</code>.</td></tr>
+	<tr><td><code>-h</code>, <code>--help</code></td><td>Affiche l&#39;aide sur l&#39;utilisation.</td></tr>
+</table>
+
+<p>Exemples :</p>
+
+<pre><code>rqoon work.rqoon Archive/Old
+rqoon --provider sqlite --set File=C:\data\shop.db report.sql
+rqoon report.sql other.sql</code></pre>
+
+<p>Si le fichier de connexion est verrouill&#233;, rqoon demande d&#39;abord son mot de passe. Pour ex&#233;cuter du SQL sans fen&#234;tre, utilisez le
+<a href="shell.html">rqoon Shell</a>.</p>
+			<div class="pager">
+				<a class="prev" href="history.html"><small>Pr&#233;c&#233;dent</small>Historique et favoris</a>
+				<a class="next" href="joey.html"><small>Suivant</small>Joey</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

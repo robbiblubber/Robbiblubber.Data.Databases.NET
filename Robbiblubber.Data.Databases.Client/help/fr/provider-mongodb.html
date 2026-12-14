@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MongoDB – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/provider-mongodb.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-mongodb.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/provider-mongodb.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html" class="current">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>MongoDB</h1>
+
+<p class="lead">Le fournisseur MongoDB permet de se connecter &#224; MongoDB 8.0 et versions ult&#233;rieures, ainsi qu&#39;&#224; MongoDB Atlas. Les instructions s&#39;&#233;crivent avec la syntaxe de
+<code>mongosh</code>, avec JavaScript ; les r&#233;sultats peuvent &#234;tre modifi&#233;s comme des tableaux. Il propose des &#233;diteurs pour les collections, les index, les vues, les utilisateurs et les r&#244;les, ainsi que pour Explain, les op&#233;rations en cours, le profileur, les statistiques, GridFS, et pour l&#39;export, l&#39;import, le dump et la restauration.</p>
+
+<h2>Param&#232;tres de connexion</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Serveur</span></td><td>H&#244;te et port, par exemple <code>localhost:27017</code>; pour un jeu de r&#233;plicas, indiquez plusieurs h&#244;tes s&#233;par&#233;s par des virgules. <span class="ui">Liste de graines DNS (mongodb+srv, Atlas)</span> : saisissez un nom d&#39;h&#244;te tel que
+		<code>cluster0.abcde.mongodb.net</code>.</td></tr>
+	<tr><td><span class="ui">Base de donn&#233;es</span></td><td>Base de donn&#233;es dans laquelle la fen&#234;tre d&#233;marre ; si le champ est vide, la fen&#234;tre d&#233;marre dans <code>test</code>.</td></tr>
+	<tr><td><span class="ui">Authentification</span></td><td><span class="ui">Aucune</span>, <span class="ui">Utilisateur et mot de passe (SCRAM)</span>
+		avec <span class="ui">Utilisateur</span>, <span class="ui">Mot de passe</span> et <span class="ui">Base de donn&#233;es d&#39;authentification</span>, ou
+		<span class="ui">Certificat client (X.509)</span>.</td></tr>
+	<tr><td><span class="ui">TLS</span></td><td><span class="ui">Chiffrer la connexion (TLS)</span>, <span class="ui">Autorit&#233;s de certification (PEM)</span>, <span class="ui">Certificat client</span> (PEM avec cl&#233;, ou PFX avec
+		<span class="ui">Mot de passe du certificat</span>) et <span class="ui">Accepter les certificats de serveur non valides</span>.</td></tr>
+	<tr><td><span class="ui">Jeu de r&#233;plicas</span></td><td>Nom du jeu de r&#233;plicas, <span class="ui">Se connecter uniquement &#224; cet h&#244;te</span>, et <span class="ui">Lire depuis</span> (membre principal, secondaire ou le plus proche).</td></tr>
+</table>
+
+<p>Sous <span class="ui">Avanc&#233;</span>:</p>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Nom de l&#39;application</span><br><span class="ui">D&#233;lai de connexion</span></td><td><code>rqoon</code> et
+		15 secondes.</td></tr>
+	<tr><td><span class="ui">R&#233;essayer les &#233;critures</span><br><span class="ui">Write concern</span></td><td>Le write concern est d&#233;fini sur
+		<code>majority</code> ou sur un nombre de membres ; si le champ est vide, la valeur par d&#233;faut du serveur s&#39;applique.</td></tr>
+	<tr><td><span class="ui">Afficher les documents sous forme de</span></td><td><span class="ui">Une colonne par champ</span> (par d&#233;faut) ou
+		<span class="ui">Document entier dans une colonne</span>.</td></tr>
+	<tr><td><span class="ui">Documents pour les colonnes</span></td><td>Nombre de documents (100) pris en compte pour d&#233;terminer les colonnes d&#39;un r&#233;sultat.
+		Les champs qui n&#39;apparaissent que dans des documents ult&#233;rieurs sont affich&#233;s dans la colonne <code>$more</code>.</td></tr>
+	<tr><td><span class="ui">JavaScript</span></td><td>Activ&#233; par d&#233;faut. Si l&#39;option est d&#233;sactiv&#233;e, seule la syntaxe du shell est ex&#233;cut&#233;e.</td></tr>
+	<tr><td><span class="ui">Requ&#234;tes SQL</span></td><td>D&#233;sactiv&#233; par d&#233;faut ; voir <a href="#sql">SQL</a>.</td></tr>
+	<tr><td><span class="ui">Autoriser les commandes &#224; acc&#233;der aux<br>fichiers locaux</span></td><td>Concerne GridFS, export, import, dump, restore et
+		<code>load()</code>.</td></tr>
+</table>
+
+<p>La connexion peut &#233;galement &#234;tre indiqu&#233;e sous forme d&#39;URI dans la cha&#238;ne de connexion &#233;tendue, par exemple
+<code>Uri=mongodb://localhost:27017/?replicaSet=rs0;Database=shop</code>. Un mot de passe indiqu&#233; dans l&#39;URI n&#39;est pas enregistr&#233;.</p>
+
+<h2>Syntaxe du shell et JavaScript</h2>
+
+<pre>use shop
+db.people.insertMany([{ name: 'Ann', age: 31 }, { name: 'Bob', age: 25 }])
+db.people.find({ age: { $gt: 20 } })
+  .sort({ name: 1 })
+show collections</pre>
+
+<ul>
+	<li>Chaque ligne est une instruction et affiche son propre r&#233;sultat. Une instruction se poursuit sur la ligne suivante &#224; l&#39;int&#233;rieur de parenth&#232;ses, crochets ou accolades, apr&#232;s un op&#233;rateur, avant une ligne commen&#231;ant par <code>.</code>, ainsi que dans les blocs de fonctions, de boucles, <code>if</code> et
+		<code>try</code>; <code>;</code> met fin &#224; une instruction &#224; l&#39;int&#233;rieur d&#39;une ligne.</li>
+	<li>Tout ce que la syntaxe du shell ne couvre pas est ex&#233;cut&#233; comme du JavaScript, par exemple <code>const n = 3</code>, des fonctions et des boucles
+		<code>for</code> . Les variables et les fonctions restent d&#233;finies tant que la fen&#234;tre est ouverte. <code>print()</code> et
+		<code>printjson()</code> &#233;crivent dans la sortie.</li>
+	<li>Les variables de liaison commencent par <code>@</code>: <code>db.people.find({ name: @name })</code>.</li>
+	<li>L&#39;&#233;diteur colore les m&#233;thodes et les op&#233;rateurs, affiche les signatures des m&#233;thodes et propose la compl&#233;tion des collections, des m&#233;thodes, des champs (y compris les champs imbriqu&#233;s, comme <code>"address.city"</code>), des op&#233;rateurs et des &#233;tapes de pipeline.</li>
+	<li><span class="menu">Requ&#234;te › Annuler</span> (<span class="keys"><kbd>Shift</kbd>+<kbd>F5</kbd></span>) interrompt &#233;galement les boucles infinies.</li>
+</ul>
+
+<h3 id="sql">SQL</h3>
+
+<p>Lorsque les <span class="ui">requ&#234;tes SQL</span> sont activ&#233;es, <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> et
+<code>DELETE</code> sont traduites dans la syntaxe du shell (<code>find</code>, <code>aggregate</code>, <code>insertOne</code> ...) ; la traduction s&#39;affiche dans la sortie. Les requ&#234;tes prennent en charge <code>INNER</code> et <code>LEFT JOIN</code>, <code>WHERE</code>,
+<code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code> et <code>OFFSET</code>, mais pas les sous-requ&#234;tes.</p>
+
+<h3>Transactions</h3>
+
+<p>Les transactions n&#233;cessitent un jeu de r&#233;plicas ou un cluster shard&#233;. En mode manuel, la premi&#232;re &#233;criture d&#233;marre une transaction ; les lectures n&#39;en d&#233;marrent pas. Les modifications de structure, telles que <code>createIndex</code>, sont refus&#233;es tant qu&#39;une transaction est ouverte. Si le serveur annule une transaction &#224; la suite d&#39;une erreur, rqoon l&#39;indique et la transaction est annul&#233;e (rollback). Un script peut &#233;galement utiliser
+<code>startTransaction()</code>, <code>commitTransaction()</code> et <code>abortTransaction()</code> d&#39;une session.</p>
+
+<h3>Explain</h3>
+
+<p><span class="menu">Requ&#234;te › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) ex&#233;cute <code>explain("executionStats")</code> et affiche les &#233;tapes du plan retenu, avec les documents renvoy&#233;s, les cl&#233;s et les documents examin&#233;s, ainsi que les dur&#233;es. Un parcours complet de la collection (collection scan) avec un filtre d&#233;clenche un avertissement. Les op&#233;rations d&#39;&#233;criture sont uniquement expliqu&#233;es : aucune donn&#233;e n&#39;est modifi&#233;e. Le plan peut &#234;tre enregistr&#233; au format JSON.</p>
+
+<h2>Explorateur</h2>
+
+<p>L&#39;&#233;l&#233;ment serveur contient les bases de donn&#233;es ; <code>admin</code>, <code>config</code> et <code>local</code> sont des objets syst&#232;me. Une base de donn&#233;es
+contient les dossiers <span class="ui">Collections</span>, <span class="ui">Vues</span>, <span class="ui">S&#233;ries temporelles</span>,
+<span class="ui">Collections syst&#232;me</span>, <span class="ui">Utilisateurs</span> et <span class="ui">R&#244;les</span>. Une collection contient ses
+<span class="ui">Champs</span>, lus &#224; partir d&#39;un &#233;chantillon de documents avec leurs types et leurs occurrences, et ses
+<span class="ui">Index</span>. Les d&#233;finitions sont des instructions du shell, telles que <code>db.createCollection(...)</code> et
+<code>createIndex(...)</code>.</p>
+
+<p><span class="ui">Nouveau › ...</span> et <span class="ui">Propri&#233;t&#233;s...</span> ouvrent des &#233;diteurs pour les collections (standard, plafonn&#233;es, s&#233;ries temporelles et clustered, avec validation et collation), les index, les vues, les utilisateurs et les r&#244;les. La derni&#232;re page de ces &#233;diteurs est
+<span class="ui">Shell</span>; elle affiche les instructions ex&#233;cut&#233;es.</p>
+
+<h3>Actions</h3>
+
+<p>Selon l&#39;objet : <span class="ui">Supprimer...</span>, <span class="ui">Supprimer tous les documents...</span>,
+<span class="ui">Valider</span> et <span class="ui">Compacter...</span> pour les collections, <span class="ui">Masquer</span> et
+<span class="ui">Unhide</span> pour les index. <kbd>F2</kbd> renomme une collection. La confirmation d&#39;une suppression (Drop) indique les vues qui d&#233;pendent de la collection, ainsi que les utilisateurs et les r&#244;les qui perdent un r&#244;le.</p>
+
+<h3>Commandes</h3>
+
+<table>
+	<tr><th>Commande</th><th>Effet</th></tr>
+	<tr><td><span class="ui">Current Operations...</span></td><td>Sur le serveur : affiche les op&#233;rations en cours avec leur espace de noms, leur dur&#233;e d&#39;ex&#233;cution, leur plan et leur commande, avec un filtre. <span class="ui">Kill Operation...</span> et <span class="ui">Copy Command to Editor</span>.</td></tr>
+	<tr><td><span class="ui">Profiler...</span></td><td>Sur une base de donn&#233;es : affiche le niveau du profileur et les entr&#233;es de
+		<code>system.profile</code>.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>Sur une base de donn&#233;es : affiche les collections avec leur taille, ainsi que les index avec leur taille et leur utilisation ; les index inutilis&#233;s sont signal&#233;s.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>Accorde ou r&#233;voque des actions sur plusieurs collections pour plusieurs r&#244;les, ou des r&#244;les pour plusieurs utilisateurs.</td></tr>
+	<tr><td><span class="ui">GridFS Files...</span></td><td>Les fichiers d&#39;un compartiment GridFS : t&#233;l&#233;versement, t&#233;l&#233;chargement, renommage et suppression.</td></tr>
+</table>
+
+<h2>Modification de documents</h2>
+
+<p>Les r&#233;sultats de <code>find()</code> sur une collection peuvent &#234;tre modifi&#233;s dans l&#39;&#233;diteur de tables et dans les tables de r&#233;sultats. Les champs du premier niveau forment les colonnes et <code>_id</code> est la cl&#233;. Les modifications sont enregistr&#233;es avec <code>updateOne</code>, <code>insertOne</code> et
+<code>deleteOne</code>; un document modifi&#233; entre-temps par un autre utilisateur provoque un conflit. Les valeurs se saisissent avec la syntaxe du shell, par exemple <code>{ city: "Linz" }</code> ou <code>ObjectId("...")</code>. Le filtre de l&#39;&#233;diteur de tables est un document de requ&#234;te, tel que <code>{ age: { $gt: 30 } }</code>, et le tri est un document de tri. <span class="menu">Data › Show Shell...</span> affiche les instructions avant leur application.</p>
+
+<p><span class="ui">Edit Document... et New Document... dans le menu contextuel d&#39;un r&#233;sultat modifiable ouvrent un document complet dans la syntaxe du shell, y compris les documents imbriqu&#233;s et les tableaux.</span> et <span class="ui">Nouveau document...</span> du menu contextuel d&#39;un r&#233;sultat modifi&#233; permettent d&#39;ouvrir un document entier dans la syntaxe du shell, y compris les documents imbriqu&#233;s et les tableaux.</p>
+
+<h2>Exportation, importation, dump et restauration</h2>
+
+<ul>
+	<li><span class="ui">Exporter...</span> sur une collection ou une vue &#233;crit les documents, &#233;ventuellement filtr&#233;s, tri&#233;s et limit&#233;s, au format JSON (un document par ligne ou sous forme de tableau, en Extended JSON Relaxed ou Canonical, ou dans la syntaxe du shell), CSV, TSV ou BSON.</li>
+	<li><span class="ui">Importer...</span> sur une base de donn&#233;es ou une collection lit ces fichiers. Modes disponibles : ins&#233;rer ; remplacer ou fusionner les documents correspondants et ins&#233;rer les autres ; ou supprimer les documents correspondants. L&#39;importation s&#39;ex&#233;cute sans transaction.</li>
+	<li><span class="ui">Dump...</span> et <span class="ui">Restaurer...</span> sur une base de donn&#233;es &#233;crivent et lisent un dump selon la structure de
+		<code>mongodump</code>, avec une compression gzip facultative. Les utilisateurs et les r&#244;les ne sont pas inclus dans le dump.</li>
+</ul>
+
+<div class="tip">
+	<p>La syntaxe du shell est d&#233;crite dans la
+	<a href="https://www.mongodb.com/docs/mongodb-shell/">documentation de MongoDB Shell</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-oracle.html"><small>Pr&#233;c&#233;dent</small>Oracle</a>
+				<a class="next" href="provider-h2.html"><small>Suivant</small>H2</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

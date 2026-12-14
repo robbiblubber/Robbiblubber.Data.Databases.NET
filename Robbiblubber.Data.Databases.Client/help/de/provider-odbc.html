@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ODBC – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-odbc.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-odbc.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-odbc.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html" class="current">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>ODBC</h1>
+
+<p class="lead">Der ODBC-Provider verbindet mit jeder Datenbank, für die es einen ODBC-Treiber gibt. Datenbanken, die rqoon kennt,
+übergibt er als Gast an den passenden Provider: Explorer, Editor und Werkzeuge sind dann die von
+<a href="provider-sqlite.html">SQLite</a>, <a href="provider-postgresql.html">PostgreSQL</a>,
+<a href="provider-sqlserver.html">SQL Server</a>, <a href="provider-mysql.html">MySQL</a>, <a href="provider-mariadb.html">MariaDB</a>
+oder <a href="provider-oracle.html">Oracle</a>. Andere Datenbanken erscheinen mit einem allgemeinen Katalog.</p>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Datenquelle (DSN)</span></td><td>Eine Benutzer- oder Systemdatenquelle des
+		ODBC-Datenquellen-Administrators (64 Bit). Die Liste wird bei jedem Öffnen neu gelesen; ein Name kann auch eingetippt
+		werden.</td></tr>
+	<tr><td><span class="ui">Treiber</span></td><td>Ein installierter Treiber, zum Beispiel <code>PostgreSQL Unicode</code>; nur
+		ohne Datenquelle verwendet.</td></tr>
+	<tr><td><span class="ui">Attribute</span></td><td>Weitere Attribute des Treibers, ein <code>Name=Wert</code> pro Zeile, zum
+		Beispiel <code>Server=localhost</code> und <code>Database=shop</code>.</td></tr>
+	<tr><td><span class="ui">Benutzer</span>, <span class="ui">Kennwort</span></td><td>Leer, wenn die Datenquelle sie enthält. Das
+		Kennwort wird nicht im Klartext gespeichert.</td></tr>
+	<tr><td><span class="ui">Zeitlimit für die Verbindung</span><br><span class="ui">Zeitlimit für Anweisungen</span></td><td>In Sekunden;
+		ein Zeitlimit für Anweisungen von 0 lässt Anweisungen ohne Limit laufen.</td></tr>
+	<tr><td><span class="ui">Behandeln als</span></td><td><code>auto</code> (Vorgabe) erkennt die Datenbank beim Verbinden;
+		<code>odbc</code> verwendet nur allgemeine ODBC-Funktionen; ein Provider-Schlüssel wie <code>mariadb</code> verwendet diesen
+		Provider ohne Erkennung.</td></tr>
+</table>
+
+<h2>Gäste</h2>
+
+<p>Mit <code>auto</code> erkennt rqoon SQLite, PostgreSQL, SQL Server, MySQL, MariaDB und Oracle. Die Statusleiste zeigt dann zum
+Beispiel <span class="ui">ODBC → MariaDB 10.11</span>, und die Verbindung hat das Symbol der Datenbank mit einem kleinen
+ODBC-Zeichen. Die erkannte Datenbank wird gemerkt, sodass der Editor beim nächsten Mal ihr SQL schon vor dem Verbinden
+hervorhebt.</p>
+
+<p>Ein Gast arbeitet wie auf der Seite seines Providers beschrieben, mit einigen Grenzen von ODBC und den Treibern:</p>
+
+<ul>
+	<li>Bei PostgreSQL und SQL Server haben Fehler des Servers keine Position im Editor.</li>
+	<li>Bei PostgreSQL und SQL Server verwenden Massen-Einfügungen wie der CSV-Import <code>INSERT</code>-Anweisungen statt des
+		schnellen Protokolls des Providers; bei PostgreSQL funktioniert <code>COPY ... FROM stdin</code> in Skripten und Importen auf diese Weise.</li>
+	<li>Manche Typen kommen anders zurück, zum Beispiel <code>bool</code> als 1 und 0, oder <code>INTERVAL</code> von Oracle gar
+		nicht. Benachrichtigungen von PostgreSQL (<code>LISTEN</code>) kommen nicht an.</li>
+	<li>Einige Befehle fehlen, zum Beispiel <span class="ui">Zu Container wechseln...</span> von Oracle.</li>
+</ul>
+
+<h2>Allgemeines ODBC</h2>
+
+<p>Ohne Gast arbeitet der Provider mit dem, was der Treiber meldet:</p>
+
+<ul>
+	<li>Der Explorer ist nach der Datenquelle benannt, oder nach der Datenbank und ihrer Version. Darunter stehen die Datenbanken oder
+		Schemas, oder direkt die Ordner, wenn es keine gibt. Jede hat <span class="ui">Tabellen</span>,
+		<span class="ui">Sichten</span> und <span class="ui">Prozeduren</span>; Tabellen haben Spalten und Indizes, Sichten
+		Spalten.</li>
+	<li>Die Definition einer Tabelle ist <code>CREATE TABLE</code> mit Spalten und Primärschlüssel, gefolgt von <code>CREATE
+		INDEX</code>; Sichten und Prozeduren zeigen, was der Treiber meldet.</li>
+	<li>Aktionen: <span class="ui">Löschen</span> für Tabellen, Sichten und Prozeduren, <span class="ui">Leeren</span> für
+		Tabellen.</li>
+	<li>Der Editor hebt ANSI-SQL mit den Bezeichner-Anführungszeichen der Datenbank hervor. Bind-Variablen werden
+		<code>:name</code> oder <code>$name</code> geschrieben; ein <code>?</code> in einer Zeichenkette oder einem Kommentar ist
+		kein Parameter.</li>
+	<li>Tabellen mit Primärschlüssel oder mit einem eindeutigen Index auf Spalten, die nicht NULL sind, lassen sich bearbeiten,
+		ebenso Ergebnisse einfacher Abfragen auf eine Tabelle.</li>
+</ul>
+
+<div class="tip">
+	<p>ODBC selbst ist in der
+	<a href="https://learn.microsoft.com/sql/odbc/reference/odbc-programmer-s-reference">ODBC Programmer's Reference</a>
+	beschrieben, die Attribute eines Treibers in seiner Dokumentation.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-h2.html"><small>Zurück</small>H2</a>
+				<a class="next" href="provider-jdbc.html"><small>Weiter</small>JDBC</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

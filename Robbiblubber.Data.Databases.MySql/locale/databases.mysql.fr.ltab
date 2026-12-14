@@ -1,0 +1,18 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    setting.allowpublickeyretrieval = Autoriser la récupération de la clé publique;
+    setting.allowpublickeyretrieval.description = Nécessaire uniquement sans SSL\, pour les comptes utilisant caching_sha2_password.;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.mysql;
+    lang = fr;
+    name = databases.mysql.en;
+    prefixes = mysql;
+    version = 1.0;
+}

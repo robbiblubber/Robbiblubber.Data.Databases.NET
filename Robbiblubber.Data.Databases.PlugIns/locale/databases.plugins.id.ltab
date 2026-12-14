@@ -1,0 +1,28 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    error.incompatible = Dibuat untuk antarmuka plug-in $built\; aplikasi ini menyediakan $provided.;
+    error.noplugins = Assembly tidak berisi plug-in.;
+    error.notnet = File ini bukan assembly .NET.;
+    state.disabled = Dinonaktifkan;
+    state.failed = Gagal;
+    state.incompatible = Tidak kompatibel;
+    state.loaded = Dimuat;
+    state.missing = File tidak ditemukan;
+    state.notloaded = Dimuat saat dimulai berikutnya;
+    warning.error = Kesalahan di $context: $message;
+    warning.extension = Ekstensi $file tidak dapat dimuat: $message;
+    warning.extensionfailed = Ekstensi $name gagal: $message;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.plugins;
+    lang = id;
+    name = databases.plugins.en;
+    prefixes = dbplugins;
+    version = 1.0;
+}

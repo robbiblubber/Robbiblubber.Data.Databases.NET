@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Oracle – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-oracle.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-oracle.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-oracle.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html" class="current">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Oracle</h1>
+
+<p class="lead">The Oracle provider connects to Oracle Database 19c and later, also to pluggable databases and Autonomous Database.
+It runs SQL and PL/SQL with the common SQL*Plus commands, and offers editors for the schema objects, users, roles, profiles and
+tablespaces, execution plans, session activity, statistics, the recycle bin, and export and import of SQL scripts.</p>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Connect with</span></td><td><span class="ui">Easy Connect</span> with <span class="ui">Host</span>,
+		<span class="ui">Port</span> (1521) and <span class="ui">Service name</span>, for example <code>FREEPDB1</code>; a
+		<span class="ui">Net service name</span> from <code>tnsnames.ora</code>; or a complete <span class="ui">Connect
+		descriptor</span>, for example for a SID.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>The account.</td></tr>
+	<tr><td><span class="ui">Sign in as</span></td><td><span class="ui">Normal user</span>, or with an administrative privilege such
+		as <span class="ui">SYSDBA</span> or <span class="ui">SYSOPER</span>.</td></tr>
+	<tr><td><span class="ui">Configuration folder<br>(TNS_ADMIN)</span></td><td>The folder of <code>tnsnames.ora</code> and
+		<code>sqlnet.ora</code>. Empty uses the environment variable <code>TNS_ADMIN</code>.</td></tr>
+	<tr><td><span class="ui">Wallet folder</span></td><td>The folder of <code>cwallet.sso</code>, for TCPS and Autonomous
+		Database.</td></tr>
+</table>
+
+<p>Under <span class="ui">Advanced</span>: <span class="ui">Show output of DBMS_OUTPUT</span> (like <code>SET SERVEROUTPUT
+ON</code>), <span class="ui">Container</span> (a pluggable database or <code>CDB$ROOT</code> the connection switches to) and
+<span class="ui">Connection timeout</span>.</p>
+
+<h2>SQL and PL/SQL</h2>
+
+<ul>
+	<li>A statement ends with <code>;</code> or with a line that contains only <code>/</code>. PL/SQL blocks and
+		<code>CREATE OR REPLACE</code> of procedures, functions, packages, triggers and types run as one statement up to the
+		<code>/</code> line.</li>
+	<li>Compilation errors are shown with line and column, for example <code>PROCEDURE P has been created with compilation
+		errors</code>; an error marks its position in the editor.</li>
+	<li>The output of <code>DBMS_OUTPUT</code> appears after the statement. <code>DBMS_SQL.RETURN_RESULT</code> shows implicit
+		results as result tables.</li>
+	<li>Bind variables are written <code>:name</code>; <code>:NEW</code> and <code>:OLD</code> in triggers are not bind
+		variables.</li>
+	<li><code>START TRANSACTION</code> begins a transaction in auto-commit mode; savepoints work as usual.</li>
+</ul>
+
+<h3>SQL*Plus commands</h3>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><code>EXEC</code>, <code>EXECUTE</code></td><td>Runs a call, for example <code>EXEC p(1)</code>.</td></tr>
+	<tr><td><code>DESC</code>, <code>DESCRIBE</code></td><td>Shows the columns of a table, view or synonym with name, Null? and
+		type, or the parameters of a procedure, function or package.</td></tr>
+	<tr><td><code>SHOW ERRORS</code></td><td>Lists the errors of the last compilation, or of a named object.</td></tr>
+	<tr><td><code>SET SERVEROUTPUT ON|OFF</code></td><td>Switches the output of <code>DBMS_OUTPUT</code>.</td></tr>
+	<tr><td><code>PROMPT</code>, <code>REM</code></td><td>Writes a text; a comment.</td></tr>
+</table>
+
+<p>Other SQL*Plus commands, for example <code>SPOOL</code>, <code>SET LINESIZE</code>, <code>@script.sql</code> or
+<code>VARIABLE</code>, are skipped with a notice.</p>
+
+<h3>Execution plans</h3>
+
+<p><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) shows the plan as <code>DBMS_XPLAN</code> does, also
+for adaptive plans, and leaves nothing in <code>PLAN_TABLE</code>. On the tab <span class="ui">Oracle</span> of the
+<a href="settings.html#options">settings</a>, <span class="ui">Execute statements when explaining (actual plan)</span> shows actual
+rows, times and buffers; this needs access to <code>V$SQL_PLAN_STATISTICS_ALL</code>, and the statement is rolled back
+afterwards.</p>
+
+<h2>Explorer</h2>
+
+<p>Below the server item come the current schema first, then the other schemas with objects, and the folders
+<span class="ui">Users</span>, <span class="ui">Roles</span>, <span class="ui">Profiles</span>, <span class="ui">Tablespaces</span>,
+<span class="ui">Directories</span> and <span class="ui">Contexts</span>. A schema has tables, views, materialized views, sequences,
+synonyms, functions, procedures, packages (with their functions and procedures), types, database links and other objects, and in
+your own schema the <span class="ui">Recycle Bin</span>. Invalid objects, for example a view with errors or a disabled trigger, are
+marked. Some details need <code>SELECT_CATALOG_ROLE</code>.</p>
+
+<p><span class="ui">New › ...</span> and <span class="ui">Properties...</span> open editors for tables (with columns, constraints and
+partitions), views, materialized views, indexes, triggers, sequences, synonyms, functions, procedures, packages, types, users (with
+quotas, roles and system privileges), roles, profiles and tablespaces.</p>
+
+<h3>Actions</h3>
+
+<p>Depending on the object: <span class="ui">Drop</span>, <span class="ui">Drop (Cascade)</span>, <span class="ui">Compile</span>
+(lists the errors), <span class="ui">Enable</span> and <span class="ui">Disable</span> for triggers and constraints,
+<span class="ui">Rebuild</span>, <span class="ui">Make Invisible</span> and <span class="ui">Make Visible</span> for indexes,
+<span class="ui">Refresh</span> for materialized views, <span class="ui">Lock Account</span> and <span class="ui">Unlock
+Account</span> for users, and <span class="ui">Restore</span> and <span class="ui">Purge</span> in the recycle bin.</p>
+
+<h3>Commands</h3>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="ui">Session Activity...</span></td><td>The sessions with user, application, status, waits, blocking and
+		locks. <span class="ui">Cancel Query</span>, <span class="ui">Disconnect...</span> (after the open transaction),
+		<span class="ui">Kill Session...</span> and <span class="ui">Copy Query to Editor</span>. Reading needs access to
+		<code>V$SESSION</code>.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>Tables with sizes, rows and the age of their statistics; indexes with
+		their structure. <span class="ui">Gather Statistics</span> and <span class="ui">Only problems</span>.</td></tr>
+	<tr><td><span class="ui">Switch to Container...</span></td><td>Switches the connection to another pluggable database; this
+		needs a common user with <code>SET CONTAINER</code>.</td></tr>
+	<tr><td><span class="ui">Privileges...</span></td><td>Grants and revokes the privileges on an object.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>Grants or revokes privileges on many objects at once.</td></tr>
+</table>
+
+<h2>Export and import</h2>
+
+<p><span class="ui">Export...</span> on the server, a schema, a folder or an object writes the structure, the data (as <code>INSERT
+ALL</code> statements, large LOBs in PL/SQL blocks), indexes, triggers and privileges, and optionally the storage clauses, drop
+blocks first and the schema, into a SQL script file or a new script tab. <span class="ui">Import...</span> on the server or your
+schema runs such a script, also with PL/SQL; compilation errors are listed with their line. The CSV import of
+<a href="plugins.html#csv">CSV Support</a> imports large files within seconds.</p>
+
+<div class="tip">
+	<p>The SQL of Oracle is described in the
+	<a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/">SQL Language Reference</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mariadb.html"><small>Previous</small>MariaDB</a>
+				<a class="next" href="provider-mongodb.html"><small>Next</small>MongoDB</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

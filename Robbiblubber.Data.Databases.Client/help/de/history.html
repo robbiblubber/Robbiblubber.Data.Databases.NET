@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>History und Favoriten – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/history.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/history.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/history.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html" class="current">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>History und Favoriten</h1>
+
+<p class="lead">rqoon merkt sich jede Anweisung, die Sie ausführen, in der History der Verbindung und bewahrt Anweisungen, die Sie
+oft brauchen, als Favoriten auf. Beide lassen sich aus ihren Tabs oder mit einer Schnellsuche an der Cursorposition in den Editor
+einfügen.</p>
+
+<h2>History</h2>
+
+<p>Jede in einem Skript-Tab ausgeführte Anweisung kommt in die History ihrer Verbindung, mit Zeit, Dauer, Anzahl der Zeilen und,
+wenn sie fehlgeschlagen ist, dem Fehler. Ein Skript wird Anweisung für Anweisung aufgezeichnet; wird dieselbe Anweisung zweimal
+hintereinander ausgeführt, entsteht ein Eintrag. Anweisungen, die rqoon für den Explorer ausführt, etwa
+<span class="ui">Daten anzeigen</span>, werden nicht aufgezeichnet.</p>
+
+<p>Alle Fenster und Tabs einer Verbindung teilen sich ihre History, ebenso die <a href="shell.html">rqoon Shell</a>. Ein Fenster
+einer anderen Verbindung hat eine eigene History.</p>
+
+<p>Der Tab <span class="ui">History</span> (<span class="menu">Ansicht › History</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span>) listet die
+Einträge, die neuesten zuerst; fehlgeschlagene Anweisungen sind rot.</p>
+
+<table>
+	<tr><th>Um</th><th>tun Sie Folgendes</th></tr>
+	<tr><td>eine Anweisung zu finden</td><td>Tippen Sie in den Filter über der Liste; Groß- und Kleinschreibung spielt keine Rolle.
+		<kbd>Nach unten</kbd> oder <kbd>Enter</kbd> wechselt in die Liste, <kbd>Esc</kbd> leert den Filter.</td></tr>
+	<tr><td>die ganze Anweisung zu sehen</td><td>Lassen Sie die Maus auf einem Eintrag ruhen oder drücken Sie die
+		<kbd>Leertaste</kbd>: Unter der Zeile erscheint eine Vorschau mit Syntaxfarben.</td></tr>
+	<tr><td>sie in den Editor einzufügen</td><td>Doppelklick oder <kbd>Enter</kbd>: Die Anweisung wird an der Cursorposition des
+		zuletzt ausgewählten Skript-Tabs eingefügt. Mehrere ausgewählte Einträge werden die ältesten zuerst eingefügt.</td></tr>
+	<tr><td>sie zu kopieren</td><td><span class="keys"><kbd>Strg</kbd>+<kbd>C</kbd></span>.</td></tr>
+	<tr><td>sie als Favorit zu behalten</td><td><span class="ui">Zu Favoriten hinzufügen...</span> im Kontextmenü.</td></tr>
+	<tr><td>Einträge zu entfernen</td><td><kbd>Entf</kbd> löscht die ausgewählten Einträge; <span class="ui">History leeren...</span>
+		löscht nach Rückfrage alle.</td></tr>
+	<tr><td>neue Einträge zu sehen</td><td><kbd>F5</kbd> oder <span class="menu">Ansicht › Aktualisieren</span>.</td></tr>
+</table>
+
+<p>Dieselben Befehle stehen unter <span class="menu">Extras › History</span>. Solange der Tab ausgewählt ist, aktualisiert
+<kbd>F5</kbd> die Liste, statt auszuführen.</p>
+
+<h3>Einstellungen der History</h3>
+
+<ul>
+	<li><span class="ui">History</span> im Verbindungseditor (unter <span class="ui">Erweitert</span>) schaltet die History einer
+		Verbindung <span class="ui">Ein</span>, <span class="ui">Aus</span> oder auf <span class="ui">Verschlüsselt</span>. Eine
+		verschlüsselte History ist nur lesbar, solange ihre Verbindungsdatei entsperrt ist; siehe
+		<a href="connections.html">Verbindungen</a>.</li>
+	<li><span class="ui">Maximale Einträge pro Verbindung</span> auf der Seite <span class="ui">Ausführung</span> der
+		<a href="settings.html">Einstellungen</a> begrenzt die History (standardmäßig 10.000; 0 für unbegrenzt).</li>
+</ul>
+
+<h2>Favoriten</h2>
+
+<p>Favoriten sind Anweisungen oder ganze Skripte, die Sie unter einem Namen aufbewahren. Jede Verbindung hat eigene Favoriten, die
+alle ihre Fenster teilen. Sie werden unabhängig von der Einstellung der History aufbewahrt und sind verschlüsselt, wenn die
+Verbindungsdatei verschlüsselt ist.</p>
+
+<p>Einen Favoriten fügen Sie so hinzu:</p>
+
+<ul>
+	<li>Im Editor fügt <span class="menu">Abfrage › Zu Favoriten hinzufügen...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>D</kbd></span>) die Anweisung
+		an der Cursorposition oder den markierten Text hinzu. Ein Dialog fragt nach einem optionalen Namen und lässt Sie die
+		Anweisung vorher ändern.</li>
+	<li>Im <span class="ui">Protokoll</span> und in der <span class="ui">History</span> fügt <span class="ui">Zu Favoriten
+		hinzufügen...</span> im Kontextmenü die ausgewählten Anweisungen hinzu.</li>
+</ul>
+
+<p>Eine Anweisung, die schon ein Favorit ist, wird nicht doppelt hinzugefügt. Der Tab <span class="ui">Favoriten</span>
+(<span class="menu">Ansicht › Favoriten</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span>) listet sie nach Namen und funktioniert wie die
+History: Filter, Vorschau, Doppelklick oder <kbd>Enter</kbd> zum Einfügen, <span class="keys"><kbd>Strg</kbd>+<kbd>C</kbd></span> zum Kopieren,
+<kbd>Entf</kbd> zum Löschen. <span class="ui">Bearbeiten...</span> (<kbd>F2</kbd>) ändert Name und Anweisung eines Favoriten.</p>
+
+<h2>Abrufen an der Cursorposition</h2>
+
+<p>Am schnellsten verwenden Sie eine Anweisung wieder mit <span class="menu">Abfrage › Aus History/Favoriten abrufen...</span>
+(<span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Leertaste</kbd></span>) im Editor. An der Cursorposition öffnet sich eine Liste mit den Favoriten
+(Stern) und der History (Uhr), die zu dem passen, was Sie von der aktuellen Anweisung schon getippt haben, mit einer Vorschau
+daneben.</p>
+
+<ul>
+	<li>Tippen filtert die Liste; die Buchstaben müssen nicht zusammenhängen, <code>sel cust</code> findet also
+		<code>SELECT * FROM customers</code>, und auch der Name eines Favoriten wird durchsucht.</li>
+	<li><kbd>Nach oben</kbd>, <kbd>Nach unten</kbd>, <kbd>Bild auf</kbd> und <kbd>Bild ab</kbd> wählen einen Eintrag.</li>
+	<li><kbd>Enter</kbd> oder <kbd>Tab</kbd> ersetzt die aktuelle Anweisung durch den Eintrag. Ein <span class="keys"><kbd>Strg</kbd>+<kbd>Z</kbd></span>
+		macht das rückgängig.</li>
+	<li><kbd>Esc</kbd> schließt die Liste.</li>
+</ul>
+
+<p>Eine mehrfach ausgeführte Anweisung erscheint nur einmal, und ein Favorit wird im History-Teil nicht wiederholt. Die Liste
+durchsucht die letzten 2.000 Anweisungen der History.</p>
+			<div class="pager">
+				<a class="prev" href="explorer.html"><small>Zurück</small>Explorer</a>
+				<a class="next" href="windows.html"><small>Weiter</small>Fenster, Tabs und Seitenleiste</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+This file enables the optional provider "h2" in rqoon (see DbProviderAttribute.Optional).

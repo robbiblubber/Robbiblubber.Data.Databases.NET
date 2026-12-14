@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PDO – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-pdo.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-pdo.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-pdo.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html" class="current">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>PDO</h1>
+
+<p class="lead">The PDO provider connects to any database for which the local PHP installation has a PDO driver. It starts the PHP
+host <code>rqhost.php</code>, which comes with rqoon, in the background; the host opens the database with PDO. For databases that
+rqoon knows, it hands the connection to the matching provider as a guest, like the <a href="provider-jdbc.html">JDBC provider</a>.
+Other databases are shown with a generic catalog.</p>
+
+<h2>Requirements</h2>
+
+<ul>
+	<li>PHP 8.2 or later. <code>php</code> on the path is used unless <span class="ui">PHP interpreter</span> names another one.</li>
+	<li>The PDO extension of the database, enabled in <code>php.ini</code>, for example <code>pdo_pgsql</code> or
+		<code>pdo_sqlite</code>. <code>php -m</code> lists the enabled extensions, <code>php --ini</code> shows the file.</li>
+</ul>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">PDO DSN</span></td><td>The data source name of PDO, for example
+		<code>pgsql:host=localhost;port=5432;dbname=shop</code> or <code>sqlite:C:/Data/shop.db</code>. The part before the colon
+		selects the driver.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>Passed to PDO; empty if the DSN holds them.
+		The password is not saved in clear text.</td></tr>
+	<tr><td><span class="ui">Treat as</span></td><td><code>auto</code> (default) recognizes the database when connecting;
+		<code>generic</code> uses the metadata of the host only; a provider key such as <code>postgresql</code> uses that provider
+		without recognition.</td></tr>
+	<tr><td><span class="ui">Connection timeout</span><br><span class="ui">Statement timeout</span></td><td>In seconds. The
+		connection timeout includes the start of PHP; 0 waits without a limit. A statement timeout of 0 uses the default of the host,
+		usually no limit.</td></tr>
+	<tr><td><span class="ui">PHP interpreter</span>, <span class="ui">PHP options</span></td><td>The PHP program and further
+		options for it, for example <code>-d memory_limit=512M</code>.</td></tr>
+	<tr><td><span class="ui">Host (rqhost.php)</span></td><td>Empty for the host that comes with rqoon.</td></tr>
+	<tr><td><span class="ui">Host configuration</span></td><td>The configuration file of the host. Empty for
+		<code>rqhost.config.php</code> next to the options file of rqoon if there is one, otherwise the host runs without
+		configuration.</td></tr>
+</table>
+
+<h2>Drivers</h2>
+
+<p>Without configuration, every PDO driver of the PHP installation can be used. A host configuration can limit the drivers and
+set options for them in its section <code>drivers</code>; the name of an entry is the prefix of the DSN, <code>pgsql</code> for
+<code>pgsql:...</code>:</p>
+
+<pre><code>'drivers' => [
+    'sqlite' => [],
+    'pgsql' => ['product' => 'PostgreSQL'],
+],</code></pre>
+
+<p>If PHP has no driver for a DSN, the message of the connection names the extension to enable. The further settings, for example
+the access rules, are described in the README of the PHP host.</p>
+
+<h2>Guests</h2>
+
+<p>With <code>auto</code>, rqoon recognizes the database by the driver, for example SQLite, MySQL, MariaDB, PostgreSQL or SQL
+Server. The status bar then shows, for example, <span class="ui">PDO → PostgreSQL 17.2</span>. The recognized database is
+remembered, so the next time the editor highlights its SQL even before connecting. As with JDBC, a few functions of a guest are
+limited, for example bulk inserts and notifications.</p>
+
+<p>Results of queries cannot be edited, with or without a guest, because PDO does not report the table columns behind a
+result.</p>
+
+<h2>Generic PDO</h2>
+
+<p>Without a guest, the provider works with the metadata the host reads from the database. The host knows the metadata of SQLite,
+MySQL, MariaDB, PostgreSQL and SQL Server; for other drivers the explorer shows the connection only.</p>
+
+<ul>
+	<li>The explorer is named after the database and its version. Below it are the databases or schemas, or the folders directly if
+		there are none. Each has <span class="ui">Tables</span>, <span class="ui">Views</span>, <span class="ui">Procedures</span> and
+		<span class="ui">Functions</span>. Tables have columns, constraints (primary and foreign keys), indexes and the tables that
+		reference them; views have columns.</li>
+	<li>The definition of a table is <code>CREATE TABLE</code> with columns and keys, followed by <code>CREATE INDEX</code>.</li>
+	<li>Actions: <span class="ui">Drop</span> for tables, views, routines and named constraints, <span class="ui">Truncate</span> for
+		tables.</li>
+	<li>The editor highlights ANSI SQL with the identifier quotes of the database. Bind variables are written <code>:name</code> or
+		<code>$name</code>.</li>
+</ul>
+
+<h2>The host process</h2>
+
+<p>All windows of a connection share one PHP process; it ends when the last of them is closed. If PHP cannot be started or ends
+early, the message of the connection shows the last lines of its output.</p>
+
+<div class="tip">
+	<p>PDO and the DSN of each driver are described in the <a href="https://www.php.net/manual/en/book.pdo.php">PHP manual</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-jdbc.html"><small>Previous</small>JDBC</a>
+				<a class="next" href="provider-remote.html"><small>Next</small>Remote</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

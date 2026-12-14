@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ex&#233;cution et r&#233;sultats – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/running.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/running.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/running.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">D&#233;marrage</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html" class="current">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules d&#39;extension</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">Shell rqoon</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Ex&#233;cution et r&#233;sultats</h1>
+
+<p class="lead">Cette page explique comment ex&#233;cuter des scripts et comment rqoon affiche les r&#233;sultats. Elle d&#233;crit &#233;galement la modification des donn&#233;es dans les tables de r&#233;sultats et dans l&#39;&#233;diteur de table, ainsi que le fonctionnement des variables de liaison, des plans d&#39;ex&#233;cution et des transactions.</p>
+
+<h2>Ex&#233;cution</h2>
+
+<table>
+	<tr><th>Commande</th><th>Raccourci</th><th>Action</th></tr>
+	<tr><td><span class="menu">Requ&#234;te › Ex&#233;cuter</span></td><td><kbd>F5</kbd></td><td>Ex&#233;cute le texte s&#233;lectionn&#233; ou, en l&#39;absence de s&#233;lection, le script entier.</td></tr>
+	<tr><td><span class="menu">Requ&#234;te › Ex&#233;cuter l&#39;instruction</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td><td>Ex&#233;cute l&#39;instruction situ&#233;e &#224; la position du curseur.</td></tr>
+	<tr><td><span class="menu">Requ&#234;te › Expliquer</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span></td><td>N&#39;ex&#233;cute rien : affiche le plan d&#39;ex&#233;cution de l&#39;instruction situ&#233;e &#224; la position du curseur ou des instructions s&#233;lectionn&#233;es (voir ci-dessous).</td></tr>
+	<tr><td><span class="menu">Requ&#234;te › Annuler</span></td><td><span class="keys"><kbd>Shift</kbd>+<kbd>F5</kbd></span></td><td>Annule le script en cours d&#39;ex&#233;cution.</td></tr>
+</table>
+
+<p>Pendant l&#39;ex&#233;cution d&#39;un script, la barre d&#39;&#233;tat affiche le nombre de secondes &#233;coul&#233;es. Une fois le script termin&#233;, elle indique le nombre d&#39;instructions ex&#233;cut&#233;es, le nombre d&#39;instructions en &#233;chec et la dur&#233;e totale. L&#39;&#233;diteur conserve le focus : vous pouvez donc continuer &#224; saisir du texte. Chaque onglet de script s&#39;ex&#233;cute sur sa propre connexion : vous pouvez lancer un script dans un autre onglet pendant qu&#39;un script est en cours d&#39;ex&#233;cution.</p>
+
+<ul>
+	<li><span class="menu">Requ&#234;te › Arr&#234;ter en cas d&#39;erreur</span> (activ&#233;e par d&#233;faut) interrompt un script &#224; la premi&#232;re erreur et place le curseur au d&#233;but de l&#39;instruction en &#233;chec. Si cette option est d&#233;sactiv&#233;e, le script poursuit son ex&#233;cution avec l&#39;instruction suivante.</li>
+	<li>Si la fen&#234;tre est d&#233;connect&#233;e, rqoon demande s&#39;il faut d&#39;abord se connecter, ou se connecte sans poser de question si l&#39;option
+		<span class="ui">Reconnexion automatique &#224; l&#39;ex&#233;cution</span> est activ&#233;e.</li>
+	<li>Apr&#232;s les instructions qui modifient la structure de la base de donn&#233;es (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>), l&#39;explorateur est actualis&#233;, y compris dans les autres fen&#234;tres utilisant la m&#234;me connexion.</li>
+	<li>Les instructions ex&#233;cut&#233;es sont ajout&#233;es &#224; l&#39; <a href="history.html">historique</a>.</li>
+</ul>
+
+<h2>R&#233;sultats</h2>
+
+<p>Les r&#233;sultats de l&#39;onglet de script s&#233;lectionn&#233; s&#39;affichent dans des onglets situ&#233;s sous l&#39;&#233;diteur :</p>
+
+<table>
+	<tr><th>Onglet</th><th>Contenu</th></tr>
+	<tr><td>Tables de r&#233;sultats</td><td>Un onglet par instruction qui renvoie des donn&#233;es, nomm&#233; d&#39;apr&#232;s sa table (<code>customers</code>) ou
+		<span class="ui">R&#233;sultat n</span>. L&#39;infobulle de l&#39;en-t&#234;te d&#39;une colonne indique son type de donn&#233;es.</td></tr>
+	<tr><td><span class="ui">Sortie</span></td><td>Chaque instruction avec son r&#233;sultat sous forme de texte, comme dans le
+		<a href="shell.html">rqoon Shell</a>.</td></tr>
+	<tr><td><span class="ui">Journal d&#39;ex&#233;cution</span></td><td>Une ligne par instruction avec son r&#233;sultat (<code>2 rows</code>,
+		<code>1 row affected</code>, l&#39;erreur), l&#39;heure et les variables de liaison utilis&#233;es pour l&#39;ex&#233;cuter. Double-cliquez sur une ligne pour s&#233;lectionner l&#39;instruction dans l&#39;&#233;diteur.</td></tr>
+	<tr><td><span class="ui">Journal des transactions</span></td><td>Les modifications de la transaction ouverte ; voir
+		<a href="#transactions">Transactions</a>.</td></tr>
+	<tr><td>D&#233;finition</td><td>La d&#233;finition (DDL) de l&#39;&#233;l&#233;ment s&#233;lectionn&#233; dans l&#39;explorateur ; voir
+		<a href="explorer.html">Explorateur</a>.</td></tr>
+	<tr><td>Plans</td><td><span class="ui">Plan n</span>: les plans d&#39;ex&#233;cution de <span class="menu">Query › Explain</span>.</td></tr>
+</table>
+
+<p>Par d&#233;faut, un tableau de r&#233;sultats affiche au maximum 1 000 lignes ; le journal d&#39;ex&#233;cution indique alors <code>(more available)</code>. Vous pouvez modifier cette limite dans les <a href="settings.html">param&#232;tres</a> (la valeur 0 affiche toutes les lignes). S&#233;lectionnez des cellules et appuyez sur <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> pour les copier, s&#233;par&#233;es par des tabulations, par exemple dans Excel.</p>
+
+<h3>&#201;pingler et fermer</h3>
+
+<p>Chaque onglet de r&#233;sultats comporte une &#233;pingle et une croix dans son en-t&#234;te. La prochaine ex&#233;cution remplace les tableaux de r&#233;sultats et les plans de l&#39;onglet ; les onglets
+<strong>&#233;pingl&#233;s</strong> sont conserv&#233;s, et l&#39;heure de leur ex&#233;cution appara&#238;t dans le titre. Pour &#233;pingler un onglet, cliquez sur son &#233;pingle, utilisez son menu contextuel ou la commande
+<span class="menu">View › Pin Result</span>. Pour fermer des onglets, cliquez sur la croix, faites un clic central ou utilisez
+<span class="menu">View › Close Result</span>. <span class="menu">View › Output</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>5</kbd></span>),
+<span class="menu">View › Run Log</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>6</kbd></span>) et <span class="menu">View › Transaction Log</span>
+(<span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span>) rouvrent les onglets ferm&#233;s.</p>
+
+<p>L&#39;onglet qui passe au premier plan apr&#232;s une ex&#233;cution est d&#233;fini par <span class="ui">Afficher apr&#232;s l&#39;ex&#233;cution</span> dans les param&#232;tres. Par d&#233;faut, rqoon conserve au premier plan <span class="ui">Output</span> ou <span class="ui">Run Log</span> si l&#39;un de ces onglets &#233;tait affich&#233; auparavant. Sinon, il affiche la premi&#232;re table, ou le journal d&#39;ex&#233;cution s&#39;il n&#39;y a aucune donn&#233;e ou en cas d&#39;erreur.</p>
+
+<h2>Modification des donn&#233;es</h2>
+
+<p>Les r&#233;sultats d&#39;une seule table qui contiennent sa cl&#233; peuvent &#234;tre modifi&#233;s directement. Un crayon dans l&#39;en-t&#234;te de l&#39;onglet indique si la modification est possible ; si ce n&#39;est pas le cas, son infobulle en donne la raison (par exemple une vue, une expression ou l&#39;absence de colonne de cl&#233;).</p>
+
+<ol class="steps">
+	<li>Lancez la modification avec <kbd>F2</kbd>, un double-clic, le crayon ou <span class="menu">Data › Edit Data</span>.</li>
+	<li>Modifiez les cellules en saisissant les valeurs ; <kbd>Esc</kbd> annule la saisie dans la cellule. Les cellules modifi&#233;es passent en jaune. <kbd>Ins</kbd>
+		(<span class="menu">Data › Add Row</span>) ajoute une ligne (en vert), <kbd>Del</kbd> (<span class="menu">Data › Delete Rows</span>) marque comme supprim&#233;es les lignes des cellules s&#233;lectionn&#233;es, <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> d&#233;finit les cellules s&#233;lectionn&#233;es sur NULL,
+		<span class="menu">Data › Revert</span> annule les modifications des cellules ou des lignes s&#233;lectionn&#233;es.</li>
+	<li>Appliquez les modifications avec <span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> (<span class="menu">Data › Apply Changes</span>) ou abandonnez-les avec
+		<span class="menu">Data › Discard Changes</span>.</li>
+</ol>
+
+<p>Si une valeur n&#39;est pas compatible avec la colonne, un message s&#39;affiche sous la cellule. <span class="menu">Data › Show SQL...</span> affiche les instructions qui seront ex&#233;cut&#233;es et permet de les copier dans l&#39;&#233;diteur. L&#39;application des modifications ex&#233;cute ces instructions dans la session de l&#39;onglet de script : en mode de transaction manuelle, elles restent non valid&#233;es tant que vous ne validez pas la transaction. Vous pouvez aussi coller plusieurs cellules copi&#233;es depuis Excel ou depuis une autre table.</p>
+
+<p>Avant de modifier ou de supprimer une ligne, rqoon v&#233;rifie que personne d&#39;autre ne l&#39;a modifi&#233;e depuis sa lecture. Si c&#39;est le cas, vous devez choisir : <span class="ui">Overwrite</span> applique quand m&#234;me votre modification, <span class="ui">Reload</span> annule votre modification et affiche les valeurs actuelles.</p>
+
+<h3>Valeurs longues et fichiers</h3>
+
+<p><span class="menu">Data › Edit Value...</span> (<span class="keys"><kbd>Shift</kbd>+<kbd>F2</kbd></span>) ouvre une cellule dans une fen&#234;tre d&#233;di&#233;e, avec les sauts de ligne, le retour automatique &#224; la ligne et le nombre de caract&#232;res ; les valeurs binaires sont affich&#233;es sous forme de chiffres hexad&#233;cimaux. Si vous ne modifiez pas la valeur, utilisez
+<span class="menu">View Value...</span> , qui est en lecture seule. <span class="menu">Data › Load from File...</span> et
+<span class="menu">Save to File...</span> permettent de lire une valeur depuis un fichier ou de l&#39;&#233;crire dans un fichier, par exemple une image dans une colonne blob.</p>
+
+<h3>&#201;diteur de table</h3>
+
+<p><span class="ui">Edit Data...</span> dans le menu contextuel d&#39;une table de l&#39;explorateur, ou <span class="menu">Data › Edit
+Table...</span>, ouvre la table dans une fen&#234;tre d&#233;di&#233;e, directement modifiable. <span class="ui">Filter</span> accepte la condition d&#39;une clause <code>WHERE</code> WHERE ; <span class="ui">Order by</span> d&#233;finit l&#39;ordre de tri (un clic sur l&#39;en-t&#234;te d&#39;une colonne trie &#233;galement) ;
+<span class="ui">Limit</span> d&#233;finit le nombre maximal de lignes. Appuyez sur <kbd>Enter</kbd> ou sur <kbd>F5</kbd> pour lire les lignes. L&#39;&#233;diteur de table dispose de sa propre connexion et de son propre mode de transaction, avec <span class="ui">Commit</span> et <span class="ui">Rollback</span>. La recherche et le remplacement fonctionnent aussi dans ses cellules.</p>
+
+<h2 id="bind">Variables de liaison</h2>
+
+<p>L&#39;onglet <span class="ui">Bind Variables</span> (<span class="menu">Affichage › Variables de liaison</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span>) affiche les variables de liaison de la fen&#234;tre, avec leur nom, leur type et leur valeur. Vous pouvez les modifier dans cet onglet ou les d&#233;finir avec <code>/set</code> dans un script (voir <a href="concepts.html">Notions de base</a>).</p>
+
+<ul>
+	<li><span class="ui">Pr&#233;fixes</span>: pr&#233;fixes du fournisseur qui identifient une variable de liaison, par exemple <code>:</code>,
+		<code>@</code> et <code>$</code>.</li>
+	<li><span class="ui">Confirmer avant l&#39;ex&#233;cution</span>: <span class="ui">Toujours</span>, <span class="ui">Si des variables sont manquantes</span> (valeur par d&#233;faut) ou <span class="ui">Jamais</span>. Lorsque rqoon demande une confirmation, une bo&#238;te de dialogue affiche les variables du script et leurs valeurs.</li>
+	<li><span class="ui">Ajouter depuis le script</span> ajoute les variables utilis&#233;es par le script s&#233;lectionn&#233;.</li>
+	<li><span class="ui">Exporter...</span> et <span class="ui">Importer...</span> enregistrent les variables sous forme de script compos&#233; de lignes
+		<code>/set</code> et les relisent. Ctrl+C copie les lignes s&#233;lectionn&#233;es sous la m&#234;me forme. <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> copie les lignes s&#233;lectionn&#233;es sous la m&#234;me forme.</li>
+</ul>
+
+<p>Le journal d&#39;ex&#233;cution affiche les valeurs avec lesquelles chaque instruction a &#233;t&#233; ex&#233;cut&#233;e ; l&#39;historique conserve l&#39;instruction telle qu&#39;elle a &#233;t&#233; saisie.</p>
+
+<h2>Plans d&#39;ex&#233;cution</h2>
+
+<p><span class="menu">Requ&#234;te › Expliquer</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) demande &#224; la base de donn&#233;es comment elle ex&#233;cuterait l&#39;instruction situ&#233;e &#224; la position du curseur, ou chacune des instructions s&#233;lectionn&#233;es, et affiche le plan sous forme d&#39;arborescence dans un onglet <span class="ui">Plan n</span>. L&#39;instruction n&#39;est pas ex&#233;cut&#233;e : aucune donn&#233;e n&#39;est modifi&#233;e, aucune transaction ne d&#233;marre et rien n&#39;est ajout&#233; &#224; l&#39;historique. <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> dans l&#39;arborescence copie le plan sous forme de texte indent&#233;. Certains fournisseurs peuvent aussi afficher le plan r&#233;el d&#39;une instruction ex&#233;cut&#233;e ; consultez leurs pages sous <a href="providers.html">Fournisseurs</a>.</p>
+
+<div class="tip">
+	<p><a href="joey.html">Joey</a> peut vous expliquer une erreur ou analyser un plan d&#39;ex&#233;cution.</p>
+</div>
+
+<h2 id="transactions">Transactions</h2>
+
+<p>Chaque onglet de script d&#233;marre en mode auto-commit. <span class="menu">Query › Auto-Commit</span> fait passer l&#39;onglet en mode de transactions manuelles ; ensuite, <span class="menu">Query › Commit</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) et
+<span class="menu">Query › Rollback</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span>) terminent la transaction. En mode auto-commit,
+<code>BEGIN</code> dans un script d&#233;marre &#233;galement une transaction, qui dure jusqu&#39;&#224; l&#39;ex&#233;cution de <code>COMMIT</code> ou <code>ROLLBACK</code>.</p>
+
+<p>La barre d&#39;&#233;tat indique le mode actif et, accompagn&#233; d&#39;un point rouge, le nombre de modifications non valid&#233;es. L&#39;onglet
+<span class="ui">Transaction Log</span> appara&#238;t d&#232;s la premi&#232;re modification. Il r&#233;pertorie chaque modification avec son r&#233;sultat et son heure, les points de sauvegarde (savepoints), ainsi qu&#39;une ligne pour chaque validation (commit) ou annulation (rollback). Les modifications annul&#233;es jusqu&#39;&#224; un point de sauvegarde sont barr&#233;es.</p>
+
+<p>Si des modifications ne sont pas valid&#233;es lorsque vous repassez en mode auto-commit, vous vous d&#233;connectez, vous vous connectez &#224; une autre connexion ou vous fermez un onglet ou une fen&#234;tre, rqoon vous demande si vous souhaitez les valider. Une transaction sans modification est annul&#233;e sans confirmation.</p>
+			<div class="pager">
+				<a class="prev" href="editor.html"><small>Pr&#233;c&#233;dent</small>&#201;diteur SQL</a>
+				<a class="next" href="explorer.html"><small>Suivant</small>Explorer</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

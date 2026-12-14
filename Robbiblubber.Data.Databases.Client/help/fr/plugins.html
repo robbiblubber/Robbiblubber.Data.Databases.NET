@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Plug-ins – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/plugins.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/plugins.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/plugins.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html" class="current">Plug-ins</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Plug-ins</h1>
+
+<p class="lead">Les plug-ins ajoutent des fonctionnalit&#233;s &#224; rqoon : commandes de menu, commandes client, panneaux et param&#232;tres. rqoon est fourni avec trois plug-ins :
+<a href="joey.html">Joey</a> (l&#39;assistant IA), CSV Support et GUID Support. Les fournisseurs destin&#233;s &#224; d&#39;autres bases de donn&#233;es s&#39;installent de la m&#234;me mani&#232;re.</p>
+
+<h2>Gestion des plug-ins</h2>
+
+<p><span class="menu">Outils › Plug-Ins...</span> ouvre la bo&#238;te de dialogue des plug-ins. L&#39;onglet <span class="ui">Plug-Ins</span> r&#233;pertorie les plug-ins avec leur nom, leur &#233;diteur, leur version, leur &#233;tat et leur fichier ; <span class="ui">Fournisseurs</span> r&#233;pertorie les fournisseurs de la m&#234;me mani&#232;re.</p>
+
+<table>
+	<tr><th>Pour</th><th>Proc&#233;dure</th></tr>
+	<tr><td>D&#233;sactiver un plug-in</td><td>D&#233;cochez sa case. Le plug-in n&#39;est pas charg&#233; au prochain d&#233;marrage ; pour le r&#233;activer, cochez de nouveau la case.</td></tr>
+	<tr><td>Ajouter un plug-in</td><td><span class="ui">Ajouter...</span> et s&#233;lectionnez sa DLL. Le plug-in est charg&#233; au prochain d&#233;marrage.</td></tr>
+	<tr><td>Supprimer un plug-in ajout&#233;</td><td>S&#233;lectionnez-le et cliquez sur <span class="ui">Supprimer</span>. Les plug-ins fournis avec rqoon ne peuvent pas &#234;tre supprim&#233;s, seulement d&#233;sactiv&#233;s.</td></tr>
+	<tr><td>Consulter l&#39;aide d&#39;un plug-in</td><td><span class="ui">Afficher l&#39;aide... (F1), &#233;galement pour les fournisseurs.</span> (<kbd>F1</kbd>), &#233;galement pour les fournisseurs.</td></tr>
+</table>
+
+<p>Sous la liste, la zone de d&#233;tails affiche la description de l&#39;entr&#233;e s&#233;lectionn&#233;e et, en cas de probl&#232;me, l&#39;erreur ou les avertissements, par exemple un raccourci d&#233;j&#224; utilis&#233; par une autre commande. Les plug-ins qui ne peuvent pas &#234;tre charg&#233;s sont signal&#233;s au d&#233;marrage de rqoon, qui fonctionne sans eux.</p>
+
+<p>rqoon charge les plug-ins situ&#233;s dans son dossier de programme, y compris ceux plac&#233;s dans un sous-dossier portant le nom du plug-in, ainsi que ceux que vous avez ajout&#233;s. Le
+<a href="shell.html">rqoon Shell</a> charge les m&#234;mes plug-ins, sans leurs fen&#234;tres.</p>
+
+<div class="note">
+	<p>Les modifications effectu&#233;es dans la bo&#238;te de dialogue des plug-ins prennent effet au prochain d&#233;marrage de rqoon.</p>
+</div>
+
+<p><span class="menu">Aide › Aide sur</span> r&#233;pertorie les fournisseurs et les plug-ins qui disposent de leur propre aide.</p>
+
+<h2 id="csv">CSV Support</h2>
+
+<p>CSV Support exporte des r&#233;sultats, des tables et des vues vers des fichiers CSV, et importe des fichiers CSV dans des tables, par exemple pour &#233;changer des donn&#233;es avec Excel.</p>
+
+<h3>Exportation</h3>
+
+<p>Pour lancer l&#39;exportation, utilisez <span class="menu">Donn&#233;es › Exporter › CSV...</span>ou la commande <span class="ui">Exporter au format CSV...</span> dans le menu contextuel d&#39;un tableau de r&#233;sultats, d&#39;une table ou d&#39;une vue de l&#39;explorateur. Un tableau de r&#233;sultats exporte les lignes qu&#39;il affiche ; une table ou une vue de l&#39;explorateur exporte toutes ses lignes, lues sur une connexion distincte.</p>
+
+<table>
+	<tr><th>Option</th><th>Effet</th></tr>
+	<tr><td><span class="ui">S&#233;parateur</span></td><td>Virgule, point-virgule ou tabulation. Un Excel configur&#233; en allemand attend un point-virgule.</td></tr>
+	<tr><td><span class="ui">Noms de colonnes en premi&#232;re ligne</span></td><td>&#201;crit une ligne d&#39;en-t&#234;te.</td></tr>
+	<tr><td><span class="ui">Format num&#233;rique r&#233;gional</span></td><td>&#201;crit les nombres avec le s&#233;parateur d&#233;cimal de votre langue au lieu du point <code>.</code>.</td></tr>
+	<tr><td><span class="ui">Guillemets</span></td><td><span class="ui">Selon les besoins</span> (uniquement les valeurs qui contiennent le s&#233;parateur, des guillemets ou des sauts de ligne), <span class="ui">Tous les textes</span> ou <span class="ui">Toutes les valeurs</span>.</td></tr>
+	<tr><td><span class="ui">Encodage</span></td><td>UTF-8 avec ou sans BOM, ou ANSI (Windows-1252).</td></tr>
+</table>
+
+<p>NULL est &#233;crit sous forme de valeur vide, les dates au format <code>yyyy-MM-dd HH:mm:ss</code>, et les valeurs binaires sous la forme <code>0x...</code>. Une exportation volumineuse s&#39;ex&#233;cute en arri&#232;re-plan et peut &#234;tre annul&#233;e. Les options et le dossier sont m&#233;moris&#233;s.</p>
+
+<h3>Importation</h3>
+
+<p><span class="ui">Importer un CSV...</span> dans le menu contextuel d&#39;une table, ou bien <span class="menu">Donn&#233;es › Importer › CSV...</span> apr&#232;s avoir s&#233;lectionn&#233; la table dans l&#39;explorateur, importe un fichier dans la table.</p>
+
+<ul>
+	<li>Choisissez le fichier ; <span class="ui">S&#233;parateur</span> et <span class="ui">Encodage</span> sont d&#233;tect&#233;s automatiquement et peuvent &#234;tre modifi&#233;s. L&#39;aper&#231;u affiche les premi&#232;res lignes.</li>
+	<li>Avec l&#39;option <span class="ui">Noms de colonnes en premi&#232;re ligne</span>, <span class="ui">Affecter les colonnes</span> d&#233;termine si les colonnes du fichier sont affect&#233;es aux colonnes de la table d&#39;apr&#232;s leur nom ou leur position. Vous pouvez modifier chaque affectation sous
+		<span class="ui">Colonnes</span>; les colonnes de la table d&#233;finies sur <span class="ui">(Aucune)</span> re&#231;oivent leurs valeurs par d&#233;faut.</li>
+	<li>Par d&#233;faut, l&#39;importation s&#39;effectue en une seule transaction : si une ligne &#233;choue, l&#39;erreur indique le num&#233;ro de la ligne concern&#233;e et rien n&#39;est import&#233;.
+		<span class="ui">Valider toutes les ... lignes</span> valide les donn&#233;es par lots : les lignes pr&#233;c&#233;dant une erreur restent donc import&#233;es.
+		<span class="ui">Validation explicite</span> importe toutes les lignes, puis vous laisse choisir entre <span class="ui">Valider</span> et
+		<span class="ui">Annuler</span>.</li>
+</ul>
+
+<p>Les valeurs vides sans guillemets deviennent NULL ; <code>""</code> devient une cha&#238;ne de texte vide.</p>
+
+<h2 id="guid">GUID Support</h2>
+
+<p>GUID Support g&#233;n&#232;re des GUID et des cha&#238;nes al&#233;atoires, par exemple pour des cl&#233;s ou des donn&#233;es de test. Les commandes se trouvent dans
+<span class="menu">Outils › GUID</span> et <span class="menu">Outils › Cha&#238;ne unique</span>:</p>
+
+<table>
+	<tr><th>Commande</th><th>Touches</th><th>Effet</th></tr>
+	<tr><td><span class="menu">GUID › Ins&#233;rer</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></span></td><td>Ins&#232;re un nouveau GUID &#224; l&#39;emplacement du curseur dans l&#39;&#233;diteur.</td></tr>
+	<tr><td><span class="menu">GUID › Copier</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></span></td><td>Copie un nouveau GUID dans le presse-papiers.</td></tr>
+	<tr><td><span class="menu">Cha&#238;ne unique › Ins&#233;rer</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></span></td><td>Ins&#232;re une cha&#238;ne alphanum&#233;rique al&#233;atoire.</td></tr>
+	<tr><td><span class="menu">Cha&#238;ne unique › Copier</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd></span></td><td>Copie une cha&#238;ne dans le presse-papiers.</td></tr>
+	<tr><td><span class="menu">Cha&#238;ne unique › Cr&#233;er...</span></td><td></td><td>Ouvre une fen&#234;tre dans laquelle vous choisissez la longueur (24 par d&#233;faut), puis cr&#233;ez, copiez ou ins&#233;rez des cha&#238;nes. Cette longueur s&#39;applique &#233;galement aux autres commandes.</td></tr>
+</table>
+
+<p>Dans les scripts et dans le shell, la commande client <code>/guid [count]</code> &#233;crit un ou plusieurs nouveaux GUID.</p>
+			<div class="pager">
+				<a class="prev" href="joey.html"><small>Pr&#233;c&#233;dent</small>Joey</a>
+				<a class="next" href="settings.html"><small>Suivant</small>Param&#232;tres</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

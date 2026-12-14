@@ -1,0 +1,83 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    answer.no = t;
+    answer.once = s;
+    answer.yes = y;
+    error.cancelled = Dibatalkan.;
+    error.choose = File koneksi berisi beberapa koneksi\; tentukan jalur koneksi.;
+    error.commit = Commit gagal: $message;
+    error.connect = Koneksi gagal: $message;
+    error.connectusage = Penggunaan: $usage;
+    error.empty = File koneksi tidak berisi koneksi apa pun.;
+    error.file = File $file tidak dapat dibaca: $message;
+    error.history = Riwayat tidak tersedia: $message;
+    error.locked = File koneksi tidak dapat dibuka kuncinya.;
+    error.noconnection = File koneksi atau --provider diperlukan.;
+    error.notconnected = Tidak terhubung. Buka koneksi dengan $command.;
+    error.notexecuted = Tidak dijalankan.;
+    error.notfound = Koneksi "$path" tidak ditemukan.;
+    error.plugin = Plug-in $name tidak dimuat: $message;
+    error.pluginlist = Daftar plug-in tidak dapat dibaca: $message;
+    error.provider = Provider tidak dikenal "$key".;
+    error.rollback = Rollback gagal: $message;
+    error.runusage = Penggunaan: $usage;
+    error.secret = Rahasia salah.;
+    error.signin = Masuk gagal: $message;
+    error.unexpected = Kesalahan tak terduga: $message\nRincian ada di log kesalahan: $file;
+    help.clear = Menghapus transaksi yang telah ditutup dari log transaksi.;
+    help.connect = Membuka file koneksi atau koneksi ad-hoc sebagai pengganti koneksi saat ini.;
+    help.exit = Mengakhiri shell.;
+    help.log = Menampilkan log transaksi.;
+    help.run = Menjalankan file skrip.;
+    help.shell = Perintah shell:;
+    prompt.bind = Nilai untuk $name:;
+    prompt.choose = Koneksi:;
+    prompt.commit = Commit $count perubahan? [y\/t];
+    prompt.commit1 = Commit 1 perubahan? [y\/t];
+    prompt.password = Kata sandi untuk $user:;
+    prompt.passwordonly = Kata sandi:;
+    prompt.secret = Rahasia untuk $file:;
+    prompt.setting = $setting untuk $name:;
+    prompt.user = Pengguna:;
+    prompt.userdefault = Pengguna [$user]:;
+    ssh.hostkey.changed = PERINGATAN: Kunci host $server telah berubah. Seseorang mungkin sedang mencegat koneksi.;
+    ssh.hostkey.known = Kunci yang dikenal:;
+    ssh.hostkey.new = Kunci baru:;
+    ssh.hostkey.replace = Ganti kunci yang dikenal? [y \= selalu\, s \= sekali\, t \= tidak];
+    ssh.hostkey.trust = Percayai kunci ini? [y \= selalu\, s \= sekali\, t \= tidak];
+    ssh.hostkey.unknown = Kunci host $server tidak dikenal.;
+    ssh.passphrase = Frasa sandi untuk $file:;
+    ssh.passphrase.wrong = Frasa sandi salah.;
+    ssh.password = Kata sandi SSH untuk $user@$server:;
+    ssh.password.wrong = Masuk SSH gagal.;
+    text.committed = Di-commit.;
+    text.connected = Terhubung ke $name ($provider). Ketik \/help untuk bantuan.;
+    text.elapsed = $time dtk;
+    text.log.affected = $count baris terpengaruh;
+    text.log.affected1 = 1 baris terpengaruh;
+    text.log.cleared = Transaksi yang ditutup telah dihapus.;
+    text.log.committed = Di-commit;
+    text.log.connectionclosed = Koneksi ditutup\, di-rollback;
+    text.log.ddlcommitted = Di-commit (DDL);
+    text.log.done = Selesai;
+    text.log.empty = Log transaksi kosong.;
+    text.log.rolledback = Di-rollback;
+    text.log.savepoint = Savepoint $name;
+    text.log.savepointreleased = Savepoint $name (dilepas);
+    text.log.undone = (dibatalkan);
+    text.notconnected = Tidak terhubung. Buka koneksi dengan $command\; ketik $help untuk bantuan.;
+    text.rolledback = Di-rollback.;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.shell;
+    lang = id;
+    name = databases.shell.en;
+    prefixes = dbshell;
+    version = 1.0;
+}

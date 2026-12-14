@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Plug-in – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/plugins.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/plugins.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/plugins.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html" class="current">Plug-in</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Plug-in</h1>
+
+<p class="lead">Plug-in menambahkan fungsi ke rqoon, yaitu perintah menu, perintah klien, panel, dan pengaturan. rqoon menyertakan tiga plug-in bawaan:
+<a href="joey.html">Joey</a> (asisten AI), CSV Support, dan GUID Support. Provider untuk database lain dipasang dengan cara yang
+sama.</p>
+
+<h2>Mengelola plug-in</h2>
+
+<p><span class="menu">Tools › Plug-Ins...</span> membuka dialog plug-in. Tab <span class="ui">Plug-Ins</span> menampilkan daftar
+plug-in beserta nama, vendor, versi, status, dan file-nya; <span class="ui">Providers</span> menampilkan daftar provider dengan cara yang sama.</p>
+
+<table>
+	<tr><th>Tujuan</th><th>Langkah</th></tr>
+	<tr><td>Menonaktifkan plug-in</td><td>Hapus centang pada kotak centangnya. Plug-in tidak dimuat saat rqoon dijalankan berikutnya. Centang kembali kotak tersebut untuk mengaktifkannya.</td></tr>
+	<tr><td>Menambahkan plug-in</td><td><span class="ui">Add...</span> lalu pilih file DLL-nya. Plug-in dimuat saat rqoon dijalankan berikutnya.</td></tr>
+	<tr><td>Menghapus plug-in yang telah ditambahkan</td><td>Pilih plug-in tersebut, lalu klik <span class="ui">Remove</span>. Plug-in bawaan rqoon tidak dapat dihapus, hanya dapat dinonaktifkan.</td></tr>
+	<tr><td>Membaca bantuan plug-in</td><td><span class="ui">Show Help...</span> (<kbd>F1</kbd>), juga untuk provider.</td></tr>
+</table>
+
+<p>Di bawah daftar, panel detail menampilkan deskripsi entri yang dipilih serta, jika terjadi masalah, pesan kesalahan atau peringatan, misalnya pintasan yang sudah digunakan oleh perintah lain. Plug-in yang tidak dapat dimuat akan dicantumkan saat rqoon dijalankan; rqoon tetap dapat bekerja tanpa plug-in tersebut.</p>
+
+<p>rqoon memuat plug-in yang ada di folder programnya, termasuk yang berada di subfolder dengan nama yang sama dengan plug-in, serta plug-in yang telah Anda tambahkan.
+<a href="shell.html">rqoon Shell</a> memuat plug-in yang sama, tanpa jendelanya.</p>
+
+<div class="note">
+	<p>Perubahan di dialog plug-in berlaku saat rqoon dijalankan berikutnya.</p>
+</div>
+
+<p><span class="menu">Help › Help On</span> menampilkan daftar provider dan plug-in yang memiliki bantuan sendiri.</p>
+
+<h2 id="csv">CSV Support</h2>
+
+<p>CSV Support mengekspor hasil kueri, tabel, dan tampilan (view) ke file CSV, serta mengimpor file CSV ke dalam tabel, misalnya untuk bertukar data dengan
+Excel.</p>
+
+<h3>Ekspor</h3>
+
+<p>Buka dialog ekspor melalui <span class="menu">Data › Export › CSV...</span>, atau melalui <span class="ui">Export to CSV...</span> di menu konteks tabel hasil, tabel, atau view di explorer. Tabel hasil mengekspor baris yang ditampilkannya, sedangkan tabel atau view dari explorer mengekspor semua barisnya, yang dibaca melalui koneksi tersendiri.</p>
+
+<table>
+	<tr><th>Opsi</th><th>Efek</th></tr>
+	<tr><td><span class="ui">Delimiter</span></td><td>Koma, titik koma, atau tab. Excel berbahasa Jerman memerlukan titik koma.</td></tr>
+	<tr><td><span class="ui">Column Names in First Row</span></td><td>Menulis baris header.</td></tr>
+	<tr><td><span class="ui">Regional Number Format</span></td><td>Menulis angka dengan pemisah desimal sesuai bahasa Anda, bukan dengan <code>.</code>.</td></tr>
+	<tr><td><span class="ui">Quotes</span></td><td><span class="ui">As Needed</span> (hanya nilai yang berisi delimiter, tanda kutip, atau jeda baris), <span class="ui">All Texts</span> atau <span class="ui">All Values</span>.</td></tr>
+	<tr><td><span class="ui">Encoding</span></td><td>UTF-8 dengan atau tanpa BOM, atau ANSI (Windows-1252).</td></tr>
+</table>
+
+<p>NULL ditulis sebagai nilai kosong, tanggal dengan format <code>yyyy-MM-dd HH:mm:ss</code>, dan nilai biner dengan format <code>0x...</code>. Ekspor berukuran besar berjalan di latar belakang dan dapat dibatalkan. Opsi dan folder yang dipilih akan diingat.</p>
+
+<h3>Impor</h3>
+
+<p><span class="ui">Import CSV...</span> di menu konteks tabel, atau <span class="menu">Data › Import › CSV...</span> dengan tabel yang dipilih di explorer, akan mengimpor file ke dalam tabel tersebut.</p>
+
+<ul>
+	<li>Pilih file; <span class="ui">Delimiter</span> dan <span class="ui">Encoding</span> dikenali secara otomatis dan dapat diubah. Pratinjau menampilkan beberapa baris pertama.</li>
+	<li>Jika opsi <span class="ui">Column Names in First Row</span>, <span class="ui">Assign Columns</span> menentukan apakah kolom dalam file dipetakan ke tabel berdasarkan nama atau berdasarkan posisi. Setiap pemetaan dapat diubah di bagian
+		<span class="ui">Columns</span>; kolom tabel yang diatur ke <span class="ui">(None)</span> akan diisi dengan nilai default.</li>
+	<li>Secara default, impor dijalankan sebagai satu transaksi: jika sebuah baris gagal, pesan kesalahan menyebutkan nomor barisnya dan tidak ada data yang diimpor.
+		<span class="ui">Commit Every ... Rows</span> melakukan commit secara bertahap, sehingga baris sebelum terjadinya kesalahan tetap tersimpan.
+		<span class="ui">Explicit Commit</span> mengimpor semua baris, lalu Anda dapat memilih <span class="ui">Commit</span> atau
+		<span class="ui">Rollback</span>.</li>
+</ul>
+
+<p>Nilai kosong tanpa tanda kutip menjadi NULL, <code>""</code> menjadi teks kosong.</p>
+
+<h2 id="guid">GUID Support</h2>
+
+<p>GUID Support membuat GUID dan string acak, misalnya untuk kunci dan data uji. Perintahnya tersedia di
+<span class="menu">Tools › GUID</span> dan <span class="menu">Tools › Unique String</span>:</p>
+
+<table>
+	<tr><th>Perintah</th><th>Pintasan</th><th>Fungsi</th></tr>
+	<tr><td><span class="menu">GUID › Insert</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></span></td><td>Menyisipkan GUID baru pada posisi kursor di editor.</td></tr>
+	<tr><td><span class="menu">GUID › Copy</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></span></td><td>Menyalin GUID baru ke clipboard.</td></tr>
+	<tr><td><span class="menu">Unique String › Insert</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></span></td><td>Menyisipkan string alfanumerik acak.</td></tr>
+	<tr><td><span class="menu">Unique String › Copy</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd></span></td><td>Menyalin string semacam itu ke clipboard.</td></tr>
+	<tr><td><span class="menu">Unique String › Create...</span></td><td></td><td>Membuka jendela untuk menentukan panjang string (default 24), lalu membuat, menyalin, atau menyisipkan string. Panjang yang ditentukan juga berlaku untuk perintah lainnya.</td></tr>
+</table>
+
+<p>Di skrip dan di shell, perintah klien <code>/guid [count]</code> menulis satu atau beberapa GUID baru.</p>
+			<div class="pager">
+				<a class="prev" href="joey.html"><small>Sebelumnya</small>Joey</a>
+				<a class="next" href="settings.html"><small>Berikutnya</small>Pengaturan</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

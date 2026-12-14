@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.MongoDb</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Core\Robbiblubber.Data.Databases.Core.csproj" />
+    <ProjectReference Include="..\..\Robbiblubber.Data.MongoDb.NET\Robbiblubber.Data.MongoDb\Robbiblubber.Data.MongoDb.csproj" />
+    <ProjectReference Include="..\..\Robbiblubber.Data.MongoDb.NET\Robbiblubber.Data.MongoDb.JavaScript\Robbiblubber.Data.MongoDb.JavaScript.csproj" />
+    <ProjectReference Include="..\..\Robbiblubber.Data.MongoDb.NET\Robbiblubber.Data.MongoDb.Sql\Robbiblubber.Data.MongoDb.Sql.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locale\databases.mongodb.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="locale\databases.mongodb.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="functions\mongodb.functions" LogicalName="mongodb.functions" />
+  </ItemGroup>
+
+</Project>

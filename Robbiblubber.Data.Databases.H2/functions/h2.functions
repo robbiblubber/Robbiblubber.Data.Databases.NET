@@ -1,0 +1,209 @@
+﻿# Signatures of the H2 2.x built-in functions (https://h2database.com/html/functions.html).
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+# A parameter ending in ... can be repeated. Overloads are listed with the fewest parameters first.
+
+# numeric functions
+
+abs(x) -> NUMERIC | Returns the absolute value of x.
+acos(x) -> DOUBLE PRECISION | Returns the arc cosine of x.
+asin(x) -> DOUBLE PRECISION | Returns the arc sine of x.
+atan(x) -> DOUBLE PRECISION | Returns the arc tangent of x.
+atan2(y, x) -> DOUBLE PRECISION | Returns the angle of the point (x, y) in radians.
+bitand(x, y) -> BIGINT | Returns the bitwise AND of x and y.
+bitor(x, y) -> BIGINT | Returns the bitwise OR of x and y.
+bitxor(x, y) -> BIGINT | Returns the bitwise XOR of x and y.
+bitnot(x) -> BIGINT | Returns the bitwise NOT of x.
+ceiling(x) -> NUMERIC | Returns the smallest integer that is greater than or equal to x.
+cos(x) -> DOUBLE PRECISION | Returns the cosine of x (radians).
+cot(x) -> DOUBLE PRECISION | Returns the cotangent of x (radians).
+degrees(x) -> DOUBLE PRECISION | Converts radians to degrees.
+exp(x) -> DOUBLE PRECISION | Returns e raised to the power of x.
+floor(x) -> NUMERIC | Returns the largest integer that is less than or equal to x.
+ln(x) -> DOUBLE PRECISION | Returns the natural logarithm of x.
+log(base, x) -> DOUBLE PRECISION | Returns the logarithm of x to the base.
+log10(x) -> DOUBLE PRECISION | Returns the logarithm of x to the base 10.
+mod(x, y) -> NUMERIC | Returns the remainder of x divided by y.
+pi() -> DOUBLE PRECISION | Returns the value of pi.
+power(x, y) -> DOUBLE PRECISION | Returns x raised to the power of y.
+radians(x) -> DOUBLE PRECISION | Converts degrees to radians.
+rand() -> DOUBLE PRECISION | Returns a random number between 0 (inclusive) and 1 (exclusive).
+rand(seed) -> DOUBLE PRECISION | Returns a random number between 0 and 1 and sets the seed of the session first.
+random_uuid() -> UUID | Returns a new random UUID (version 4).
+round(x) -> NUMERIC | Rounds x to an integer.
+round(x, digits) -> NUMERIC | Rounds x to the number of digits after the decimal point.
+sign(x) -> INTEGER | Returns -1, 0 or 1 by the sign of x.
+sin(x) -> DOUBLE PRECISION | Returns the sine of x (radians).
+sqrt(x) -> DOUBLE PRECISION | Returns the square root of x.
+tan(x) -> DOUBLE PRECISION | Returns the tangent of x (radians).
+trunc(x) -> NUMERIC | Truncates x to an integer; a timestamp to the date.
+trunc(x, digits) -> NUMERIC | Truncates x to the number of digits after the decimal point.
+
+# string functions
+
+ascii(string) -> INTEGER | Returns the code of the first character of the string.
+bit_length(string) -> BIGINT | Returns the number of bits of the string.
+char(code) -> CHARACTER | Returns the character with the Unicode code.
+char_length(string) -> BIGINT | Returns the number of characters of the string.
+concat(string, more...) -> CHARACTER VARYING | Returns the concatenation of the arguments; NULL arguments are ignored.
+concat_ws(separator, string, more...) -> CHARACTER VARYING | Returns the arguments that are not NULL, joined with the separator.
+difference(string1, string2) -> INTEGER | Returns the difference of the SOUNDEX values (0 to 4, 4 is the same sound).
+hextoraw(string) -> CHARACTER VARYING | Converts hexadecimal digits (four per character) to a string.
+insert(string, start, length, replacement) -> CHARACTER VARYING | Replaces the characters from start with the replacement.
+instr(string, search) -> INTEGER | Returns the position of the search string (from 1), 0 if it does not occur.
+instr(string, search, start) -> INTEGER | Returns the position of the search string from the start position; a negative start searches backwards.
+left(string, count) -> CHARACTER VARYING | Returns the first characters of the string.
+length(string) -> BIGINT | Returns the number of characters of the string.
+locate(search, string) -> INTEGER | Returns the position of the search string in the string (from 1), 0 if it does not occur.
+locate(search, string, start) -> INTEGER | Returns the position of the search string from the start position.
+lower(string) -> CHARACTER VARYING | Converts the string to lower case.
+lpad(string, length) -> CHARACTER VARYING | Pads the string on the left with spaces to the length.
+lpad(string, length, padding) -> CHARACTER VARYING | Pads the string on the left with the padding to the length.
+ltrim(string) -> CHARACTER VARYING | Removes leading spaces.
+ltrim(string, characters) -> CHARACTER VARYING | Removes the leading characters.
+octet_length(string) -> BIGINT | Returns the number of bytes of the string.
+position(search, string) -> INTEGER | Returns the position of the search string in the string (from 1).
+rawtohex(string) -> CHARACTER VARYING | Converts the string or binary value to hexadecimal digits.
+regexp_like(string, regex) -> BOOLEAN | Returns TRUE if the string matches the regular expression.
+regexp_like(string, regex, flags) -> BOOLEAN | Returns TRUE if the string matches the regular expression; flags: i, c, n, m.
+regexp_replace(string, regex, replacement) -> CHARACTER VARYING | Replaces the matches of the regular expression.
+regexp_replace(string, regex, replacement, flags) -> CHARACTER VARYING | Replaces the matches of the regular expression; flags: i, c, n, m.
+regexp_substr(string, regex) -> CHARACTER VARYING | Returns the first match of the regular expression.
+regexp_substr(string, regex, position, occurrence, flags, group) -> CHARACTER VARYING | Returns a match of the regular expression or one of its groups.
+repeat(string, count) -> CHARACTER VARYING | Returns the string repeated count times.
+replace(string, search) -> CHARACTER VARYING | Removes all occurrences of the search string.
+replace(string, search, replacement) -> CHARACTER VARYING | Replaces all occurrences of the search string.
+right(string, count) -> CHARACTER VARYING | Returns the last characters of the string.
+rpad(string, length) -> CHARACTER VARYING | Pads the string on the right with spaces to the length.
+rpad(string, length, padding) -> CHARACTER VARYING | Pads the string on the right with the padding to the length.
+rtrim(string) -> CHARACTER VARYING | Removes trailing spaces.
+rtrim(string, characters) -> CHARACTER VARYING | Removes the trailing characters.
+soundex(string) -> CHARACTER VARYING | Returns the four-character SOUNDEX code of the string.
+space(count) -> CHARACTER VARYING | Returns a string of spaces.
+stringdecode(string) -> CHARACTER VARYING | Converts Java escapes (\n, A) to characters.
+stringencode(string) -> CHARACTER VARYING | Converts special characters to Java escapes.
+substring(string, start) -> CHARACTER VARYING | Returns the characters from the start position (from 1).
+substring(string, start, length) -> CHARACTER VARYING | Returns length characters from the start position (from 1).
+to_char(value) -> CHARACTER VARYING | Converts a number or date and time to a string.
+to_char(value, format) -> CHARACTER VARYING | Converts a number or date and time to a string in the format, like Oracle.
+translate(string, from, to) -> CHARACTER VARYING | Replaces each character of from with the character of to at the same position.
+trim(string) -> CHARACTER VARYING | Removes leading and trailing spaces; also TRIM(BOTH|LEADING|TRAILING 'x' FROM string).
+upper(string) -> CHARACTER VARYING | Converts the string to upper case.
+utf8tostring(bytes) -> CHARACTER VARYING | Converts UTF-8 bytes to a string.
+stringtoutf8(string) -> BINARY VARYING | Converts the string to UTF-8 bytes.
+quote_ident(string) -> CHARACTER VARYING | Quotes the string as identifier.
+
+# date and time functions
+
+current_date -> DATE | Returns the current date.
+current_time -> TIME WITH TIME ZONE | Returns the current time with time zone.
+current_timestamp -> TIMESTAMP WITH TIME ZONE | Returns the start time of the transaction with time zone.
+localtime -> TIME | Returns the current time.
+localtimestamp -> TIMESTAMP | Returns the start time of the transaction.
+dateadd(unit, count, date) -> TIMESTAMP | Adds count units (YEAR, MONTH, DAY, HOUR, MINUTE, SECOND, …) to the date.
+datediff(unit, start, end) -> BIGINT | Returns the number of unit boundaries between start and end.
+date_trunc(unit, date) -> TIMESTAMP | Truncates the date to the unit.
+dayname(date) -> CHARACTER VARYING | Returns the name of the day.
+day_of_month(date) -> INTEGER | Returns the day of the month (1 to 31).
+day_of_week(date) -> INTEGER | Returns the day of the week (1 to 7, by the locale).
+day_of_year(date) -> INTEGER | Returns the day of the year (1 to 366).
+extract(field FROM date) -> NUMERIC | Returns a field of the date, for example EXTRACT(YEAR FROM d).
+formatdatetime(date, format) -> CHARACTER VARYING | Formats the date with a java.time.format.DateTimeFormatter pattern.
+formatdatetime(date, format, locale, timezone) -> CHARACTER VARYING | Formats the date with a pattern, a locale and a time zone.
+hour(date) -> INTEGER | Returns the hour (0 to 23).
+iso_week(date) -> INTEGER | Returns the ISO week of the year.
+iso_year(date) -> INTEGER | Returns the ISO week-based year.
+minute(date) -> INTEGER | Returns the minute (0 to 59).
+month(date) -> INTEGER | Returns the month (1 to 12).
+monthname(date) -> CHARACTER VARYING | Returns the name of the month.
+parsedatetime(string, format) -> TIMESTAMP WITH TIME ZONE | Parses the string with a java.time.format.DateTimeFormatter pattern.
+quarter(date) -> INTEGER | Returns the quarter (1 to 4).
+second(date) -> INTEGER | Returns the second (0 to 59).
+week(date) -> INTEGER | Returns the week of the year.
+year(date) -> INTEGER | Returns the year.
+
+# system functions
+
+array_agg(value) -> ARRAY | Returns the values of the group as array.
+array_contains(array, value) -> BOOLEAN | Returns TRUE if the array contains the value.
+array_length(array) -> INTEGER | Returns the number of elements of the array.
+array_slice(array, start, end) -> ARRAY | Returns the elements from start to end (from 1).
+cardinality(array) -> INTEGER | Returns the number of elements of the array.
+casewhen(condition, then, else) -> ANY | Returns then if the condition is TRUE, otherwise else.
+coalesce(value, more...) -> ANY | Returns the first argument that is not NULL.
+convert(value, type) -> ANY | Converts the value to the data type.
+csvread(file) -> TABLE | Reads a CSV file as table: SELECT * FROM CSVREAD('data.csv').
+csvread(file, columns, options) -> TABLE | Reads a CSV file with the column names and options as table.
+csvwrite(file, query) -> INTEGER | Writes the result of the query to a CSV file.
+csvwrite(file, query, options) -> INTEGER | Writes the result of the query to a CSV file with options.
+current_catalog -> CHARACTER VARYING | Returns the name of the database.
+current_schema -> CHARACTER VARYING | Returns the name of the current schema.
+current_user -> CHARACTER VARYING | Returns the name of the current user.
+database_path() -> CHARACTER VARYING | Returns the path of the database without extension, NULL for in-memory databases.
+data_type_sql(schema, object, type, identifier) -> CHARACTER VARYING | Returns the SQL data type of a column, domain or parameter.
+db_object_id(type, schema, name) -> INTEGER | Returns the internal id of an object.
+db_object_sql(type, schema, name) -> CHARACTER VARYING | Returns the SQL that creates an object.
+decode(value, when, then, more...) -> ANY | Returns the then value of the first when value equal to value, like Oracle.
+disk_space_used(table) -> BIGINT | Returns the approximate number of bytes the table uses.
+file_read(file) -> BINARY LARGE OBJECT | Reads a file or URL as binary value.
+file_read(file, charset) -> CHARACTER LARGE OBJECT | Reads a file or URL as text in the character set.
+file_write(value, file) -> BIGINT | Writes the value to a file and returns its size.
+greatest(value, more...) -> ANY | Returns the largest value.
+h2version() -> CHARACTER VARYING | Returns the version of H2.
+ifnull(value, other) -> ANY | Returns value if it is not NULL, otherwise other.
+least(value, more...) -> ANY | Returns the smallest value.
+lock_mode() -> INTEGER | Returns the lock mode.
+lock_timeout() -> INTEGER | Returns the lock timeout of the session in milliseconds.
+nextval(sequence) -> BIGINT | Increments the sequence and returns its value; also NEXT VALUE FOR sequence.
+currval(sequence) -> BIGINT | Returns the current value of the sequence in the session; also CURRENT VALUE FOR sequence.
+nullif(value, other) -> ANY | Returns NULL if value equals other, otherwise value.
+nvl2(value, notnull, null) -> ANY | Returns notnull if value is not NULL, otherwise null.
+readonly() -> BOOLEAN | Returns TRUE if the database is read-only.
+rownum() -> BIGINT | Returns the number of the row in the result.
+session_id() -> INTEGER | Returns the id of the session.
+set(@variable, value) -> ANY | Sets a session variable and returns the value.
+table(name type = values, more...) -> TABLE | Returns a table of the given columns: SELECT * FROM TABLE(id INT = (1, 2)).
+transaction_id() -> CHARACTER VARYING | Returns the id of the current transaction, NULL without changes.
+truncate_value(value, length, force) -> ANY | Truncates a string or binary value to the length.
+unnest(array, more...) -> TABLE | Returns the elements of arrays as rows.
+user() -> CHARACTER VARYING | Returns the name of the current user.
+
+# aggregate and window functions
+
+any_value(value) -> ANY | Returns any value of the group.
+avg(value) -> NUMERIC | Returns the average of the values of the group; NULL values are ignored.
+bit_and_agg(value) -> BIGINT | Returns the bitwise AND of the values of the group.
+bit_or_agg(value) -> BIGINT | Returns the bitwise OR of the values of the group.
+bool_and(value) -> BOOLEAN | Returns TRUE if all values of the group are TRUE.
+bool_or(value) -> BOOLEAN | Returns TRUE if any value of the group is TRUE.
+count(*) -> BIGINT | Returns the number of rows of the group.
+count(value) -> BIGINT | Returns the number of values of the group that are not NULL.
+cume_dist() -> DOUBLE PRECISION | Returns the relative rank of the row in its window.
+dense_rank() -> BIGINT | Returns the rank of the row in its window without gaps.
+first_value(value) -> ANY | Returns the value of the first row of the window frame.
+json_arrayagg(value) -> JSON | Returns the values of the group as JSON array.
+json_objectagg(key: value) -> JSON | Returns the keys and values of the group as JSON object.
+lag(value) -> ANY | Returns the value of the previous row of the window.
+lag(value, offset, default) -> ANY | Returns the value of a previous row of the window.
+last_value(value) -> ANY | Returns the value of the last row of the window frame.
+lead(value) -> ANY | Returns the value of the next row of the window.
+lead(value, offset, default) -> ANY | Returns the value of a following row of the window.
+listagg(value, separator) -> CHARACTER VARYING | Returns the values of the group joined with the separator; WITHIN GROUP (ORDER BY …) sets the order.
+max(value) -> ANY | Returns the largest value of the group.
+median(value) -> ANY | Returns the median of the values of the group.
+min(value) -> ANY | Returns the smallest value of the group.
+mode() -> ANY | Returns the most frequent value of the group: MODE() WITHIN GROUP (ORDER BY value).
+nth_value(value, n) -> ANY | Returns the value of the n-th row of the window frame.
+ntile(buckets) -> BIGINT | Returns the number of the bucket of the row in its window.
+percent_rank() -> DOUBLE PRECISION | Returns the relative rank of the row in its window (0 to 1).
+rank() -> BIGINT | Returns the rank of the row in its window with gaps.
+row_number() -> BIGINT | Returns the number of the row in its window.
+stddev_pop(value) -> DOUBLE PRECISION | Returns the population standard deviation of the group.
+stddev_samp(value) -> DOUBLE PRECISION | Returns the sample standard deviation of the group.
+sum(value) -> NUMERIC | Returns the sum of the values of the group.
+var_pop(value) -> DOUBLE PRECISION | Returns the population variance of the group.
+var_samp(value) -> DOUBLE PRECISION | Returns the sample variance of the group.
+
+# JSON functions
+
+json_array(value, more...) -> JSON | Returns a JSON array of the values.
+json_object(key: value, more...) -> JSON | Returns a JSON object of the keys and values.

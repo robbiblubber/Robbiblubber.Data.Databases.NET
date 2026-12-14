@@ -1,0 +1,84 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.remote;
+    lang = de;
+    name = databases.remote.de;
+    prefixes = remote;
+    version = 1.0;
+}
+
+data
+{
+    definition.routine = Der Host liefert den Rumpf von Routinen nicht.;
+    definition.view = Sicht $NAME. Der Host liefert ihre Abfrage nicht.;
+    error.badcodec = Unbekannter Codec „$NAME“: verwenden Sie msgpack oder json.;
+    error.badendpoint = Der Endpunkt ist keine http- oder https-Adresse: $URL;
+    error.nodriver = Der Host hat keinen JDBC-Treiber für "$NAME": kopieren Sie seine Jars in $DIR oder konfigurieren Sie ihn in $FILE.;
+    error.nodsn = Geben Sie einen PDO-DSN ein.;
+    error.noendpoint = Geben Sie den Endpunkt des Hosts an.;
+    error.nohost = Die Verbindung nennt keinen Host.;
+    error.nopdo = PHP hat keinen PDO-Treiber für "$NAME": aktivieren Sie die Erweiterung pdo_$NAME in der php.ini (php --ini zeigt die Datei).;
+    error.nopdoconfig = Der Host hat keinen PDO-Treiber für "$NAME": aktivieren Sie die PHP-Erweiterung pdo_$NAME und den Treiber in $FILE.;
+    error.notarget = Die Verbindung nennt keine Datenbank.;
+    error.nourl = Geben Sie eine JDBC-URL ein.;
+    error.remote401 = Der Host hat das Token abgelehnt: prüfen Sie das Token in den Verbindungseinstellungen.;
+    error.remote403 = Der Host hat den Zugriff verweigert: prüfen Sie seine Konfiguration.;
+    error.remote404 = Unter $URL gibt es keinen Host: prüfen Sie den Pfad des Endpunkts.;
+    error.remotecert = Dem Zertifikat des Hosts wird nicht vertraut: installieren Sie es oder das Zertifikat seines Ausstellers in Windows.;
+    error.remotenotarget = Der Host hat keine Standardverbindung: geben Sie ein Ziel an.;
+    error.remoteunreachable = Prüfen Sie die Adresse und ob der Host läuft und von diesem Computer erreichbar ist.;
+    error.timeout = Der Host hat nicht innerhalb von $SECONDS Sekunden geantwortet.;
+    property.constraint = Fremdschlüssel;
+    property.dbms = DBMS;
+    property.driver = Treiber;
+    property.endpoint = Endpunkt;
+    property.ondelete = Beim Löschen;
+    property.onupdate = Beim Ändern;
+    property.parameters = Parameter;
+    property.predicate = Bedingung;
+    property.process = Host-Prozess;
+    property.remarks = Anmerkungen;
+    property.returns = Rückgabe;
+    property.target = Ziel;
+    property.version = Version;
+    setting.codec = Codec;
+    setting.codec.description = msgpack (Vorgabe) oder json\; json ist beim Debuggen leichter zu lesen.;
+    setting.commandtimeout = Zeitlimit für Anweisungen (Sekunden);
+    setting.commandtimeout.description = 0 verwendet die Vorgabe des Hosts\, meist ohne Limit.;
+    setting.dsn = PDO-DSN;
+    setting.dsn.description = Zum Beispiel pgsql:host=localhost\;dbname=shop oder sqlite:C:/Daten/shop.db.;
+    setting.endpoint = Endpunkt;
+    setting.endpoint.description = Adresse des Hosts\, zum Beispiel https://server/rq/ oder http://localhost:8080/.;
+    setting.hostconfig = Host-Konfiguration;
+    setting.hostconfig.description = Leer für rqhost.config neben der Optionsdatei\, falls vorhanden\, sonst neben rqhost.jar. Dort werden die JDBC-Treiber konfiguriert.;
+    setting.hostjar = Host (rqhost.jar);
+    setting.hostjar.description = Leer für den mit dem Provider gelieferten Host.;
+    setting.hostscript = Host (rqhost.php);
+    setting.hostscript.description = Leer für den Host\, der mit dem Provider geliefert wird.;
+    setting.java = Java-Laufzeit;
+    setting.java.description = java verwendet die Laufzeit im Pfad. Java 21 oder neuer.;
+    setting.javaoptions = Java-Optionen;
+    setting.javaoptions.description = Zum Beispiel -Xmx512m.;
+    setting.password = Kennwort;
+    setting.php = PHP-Interpreter;
+    setting.php.description = php verwendet den Interpreter im Pfad. PHP 8.2 oder neuer.;
+    setting.phphostconfig = Host-Konfiguration;
+    setting.phphostconfig.description = Leer für rqhost.config.php neben der Optionsdatei\, falls vorhanden. Ohne Konfiguration steht jeder PDO-Treiber von PHP zur Verfügung.;
+    setting.phpoptions = PHP-Optionen;
+    setting.phpoptions.description = Zum Beispiel -d extension=pdo_pgsql oder -c C:/PHP/php.ini.;
+    setting.target = Ziel;
+    setting.target.description = Verbindungszeichenfolge\, die der Host öffnet\, zum Beispiel sqlite:Data Source=shop.db (.NET)\, jdbc:postgresql://db/shop (Java) oder pgsql:host=db\;dbname=shop (PHP). Leer überlässt die Wahl dem Host.;
+    setting.timeout = Zeitlimit für die Verbindung (Sekunden);
+    setting.timeout.description = Inklusive Start des Hosts. 0 wartet ohne Limit.;
+    setting.token = Token;
+    setting.token.description = Bearer-Token des Hosts\, leer\, wenn der Host keines braucht.;
+    setting.treatas = Behandeln als;
+    setting.treatas.description = auto erkennt die Datenbank beim Verbinden\, generic verwendet nur die Metadaten des Hosts\, ein Provider-Schlüssel wie postgresql verwendet diesen Provider.;
+    setting.url = JDBC-URL;
+    setting.url.description = Zum Beispiel jdbc:postgresql://localhost:5432/shop oder jdbc:sqlite:C:/Data/shop.db.;
+    setting.username = Benutzer;
+}

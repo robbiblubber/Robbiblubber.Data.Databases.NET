@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Keyboard shortcuts – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/shortcuts.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/shortcuts.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/shortcuts.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html" class="current">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Keyboard shortcuts</h1>
+
+<p class="lead">The shortcuts of the SQL window at a glance. Plug-ins can add further shortcuts; the plug-in dialog shows a warning
+if one of them is already used.</p>
+
+<h2>File</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span></td><td>New window</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td><td>New script tab</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></td><td>Open a script</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span></td><td>Save the script (in a result table that is being edited: apply the changes)</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span></td><td>Save the script as</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span></td><td>Close the tab</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>F4</kbd></span></td><td>Close the window</td></tr>
+	<tr><td><kbd>F12</kbd></td><td>Connections dialog</td></tr>
+	<tr><td><span class="keys"><kbd>Shift</kbd>+<kbd>F12</kbd></span></td><td>Connect without a connection file (ad hoc)</td></tr>
+</table>
+
+<h2>Editor</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Y</kbd></span></td><td>Undo, redo</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>X</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></td><td>Cut, copy,
+		paste</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>A</kbd></span></td><td>Select all</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span></td><td>Find</td></tr>
+	<tr><td><kbd>F3</kbd>, <span class="keys"><kbd>Shift</kbd>+<kbd>F3</kbd></span></td><td>Find next, find previous</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>H</kbd></span></td><td>Replace</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span></td><td>Show the suggestions of the auto completion</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span></td><td>Show the parameter help</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span></td><td>Insert a statement from the history or the favorites</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span></td><td>Add the statement at the cursor to the favorites</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span></td><td>Next tab, previous tab</td></tr>
+	<tr><td><kbd>Ctrl</kbd>+mouse wheel, <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span></td><td>Zoom, reset the zoom (editor and text
+		output)</td></tr>
+</table>
+
+<h2>Executing</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><kbd>F5</kbd></td><td>Execute the script or the selection</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td><td>Execute the statement at the cursor</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span></td><td>Show the execution plan</td></tr>
+	<tr><td><span class="keys"><kbd>Shift</kbd>+<kbd>F5</kbd></span></td><td>Cancel the execution</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span></td><td>Commit</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span></td><td>Rollback</td></tr>
+</table>
+
+<h2>Result tables</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><kbd>F2</kbd></td><td>Start editing</td></tr>
+	<tr><td><span class="keys"><kbd>Shift</kbd>+<kbd>F2</kbd></span></td><td>Edit the value in a window of its own</td></tr>
+	<tr><td><kbd>Ins</kbd></td><td>Add a row</td></tr>
+	<tr><td><kbd>Del</kbd></td><td>Delete the rows of the selected cells</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span></td><td>Set the selected cells to NULL</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span></td><td>Apply the changes</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Copy the selected cells</td></tr>
+	<tr><td><kbd>Ctrl</kbd>+mouse wheel</td><td>Zoom</td></tr>
+</table>
+
+<h2>View</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span></td><td>Explorer</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span></td><td>Bind variables</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span></td><td>History</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span></td><td>Favorites</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>5</kbd></span></td><td>Output</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>6</kbd></span></td><td>Run log</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span></td><td>Transaction log</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span></td><td>Refresh the explorer</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span></td><td>Joey</td></tr>
+</table>
+
+<p><span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span> to <span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span> show a hidden panel and put the focus into it; pressed again
+while the panel has the focus, they hide it.</p>
+
+<h2>Explorer</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Copy the name</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span></td><td>Copy the qualified name</td></tr>
+	<tr><td><kbd>F2</kbd></td><td>Rename</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span></td><td>Properties</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span></td><td>Refresh</td></tr>
+</table>
+
+<h2>History and favorites</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><kbd>Enter</kbd></td><td>Copy the entry to the editor</td></tr>
+	<tr><td><kbd>Space</kbd></td><td>Preview</td></tr>
+	<tr><td><kbd>F2</kbd></td><td>Edit a favorite</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Copy</td></tr>
+	<tr><td><kbd>Del</kbd></td><td>Delete</td></tr>
+	<tr><td><kbd>F5</kbd></td><td>Refresh</td></tr>
+</table>
+
+<h2>Tools, Joey and help</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></span></td><td>Open in the <a href="shell.html">shell</a></td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></span></td><td>Insert a new GUID,
+		copy a new GUID</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd></span></td><td>Insert a unique
+		string, copy one</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span></td><td>Joey: explain the statement</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></td><td>Joey: improve the statement</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></span></td><td>Joey: complete the statement</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td><td>Joey: analyze the execution plan</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span></td><td>Joey: explain the last error</td></tr>
+	<tr><td><kbd>F1</kbd></td><td>Show the help</td></tr>
+</table>
+
+<h2>Connections dialog</h2>
+
+<table>
+	<tr><th>Keys</th><th>Command</th></tr>
+	<tr><td><kbd>Enter</kbd></td><td>Connect the window</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td><td>Connect in a new window</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></td><td>Open a connection file</td></tr>
+	<tr><td><kbd>F2</kbd></td><td>Rename</td></tr>
+	<tr><td><kbd>Del</kbd></td><td>Delete</td></tr>
+	<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span></td><td>Properties</td></tr>
+</table>
+			<div class="pager">
+				<a class="prev" href="shell.html"><small>Previous</small>rqoon Shell</a>
+				<a class="next" href="providers.html"><small>Next</small>Overview</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

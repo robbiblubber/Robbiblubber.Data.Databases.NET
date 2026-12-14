@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Joey – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/joey.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/joey.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/joey.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Premiers pas</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html" class="current">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Joey</h1>
+
+<p class="lead">Joey est l&#39;assistant IA de rqoon. Il r&#233;pond &#224; vos questions sur SQL, sur votre base de donn&#233;es et sur rqoon. Il explique et am&#233;liore les instructions, et analyse les erreurs et les plans d&#39;ex&#233;cution. Il peut aussi consulter la structure de la base de donn&#233;es, ex&#233;cuter des requ&#234;tes en lecture seule et lire le code source que vous l&#39;autorisez &#224; consulter. Joey ne modifie jamais lui-m&#234;me votre base de donn&#233;es.</p>
+
+<h2>Configuration</h2>
+
+<p>Joey a besoin d&#39;un mod&#232;le de langage. Il reste d&#233;sactiv&#233; tant que vous ne l&#39;avez pas configur&#233; dans <span class="menu">Outils › Param&#232;tres...</span>, onglet
+<span class="ui">Joey (IA)</span>:</p>
+
+<ol class="steps">
+	<li>Cochez <span class="ui">Activer la prise en charge de l&#39;IA</span>.</li>
+	<li>Cliquez sur <span class="ui">Configurer le mod&#232;le...</span> et choisissez un mod&#232;le : <strong>Ollama</strong> sur votre ordinateur (par exemple
+		<code>llama3.2</code>; rqoon d&#233;marre ou installe Ollama si n&#233;cessaire), un service <strong>compatible OpenAI</strong> avec son
+		adresse et sa cl&#233;, ou <strong>GitHub Copilot</strong>. La ligne situ&#233;e en dessous indique le mod&#232;le utilis&#233; et pr&#233;cise s&#39;il s&#39;ex&#233;cute en local ou dans le
+		cloud.</li>
+	<li>Cliquez sur <span class="ui">OK</span>. Ouvrez Joey avec <span class="menu">Affichage › Joey</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span>).</li>
+</ol>
+
+<p><span class="ui">Utiliser les param&#232;tres de mod&#232;le partag&#233;s</span> utilise le m&#234;me mod&#232;le que les autres applications robbiblubber.org, par exemple l&#39;&#233;diteur de
+localisation. <span class="ui">Prot&#233;ger les param&#232;tres du mod&#232;le par un mot de passe</span> chiffre les param&#232;tres, par exemple une cl&#233; d&#39;API ; rqoon demande alors le mot de passe une seule fois par session.</p>
+
+<div class="note">
+	<p>Avec un mod&#232;le cloud, vos questions et les informations que Joey y joint quittent votre ordinateur. Joey n&#39;envoie la structure de la base de donn&#233;es
+	que si vous l&#39;y autorisez, les donn&#233;es uniquement pour les requ&#234;tes que vous confirmez, et les fichiers uniquement pour les sources que vous ajoutez (voir ci-dessous).</p>
+</div>
+
+<h2>Le chat</h2>
+
+<p>Le panneau de Joey est un onglet de la fen&#234;tre SQL. Comme tous les panneaux, il peut &#234;tre d&#233;tach&#233; dans une fen&#234;tre distincte ou d&#233;plac&#233; dans la barre lat&#233;rale,
+&#224; c&#244;t&#233; de l&#39;explorateur ; voir <a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a>.</p>
+
+<p>Saisissez une question et appuyez sur <kbd>Enter</kbd> (<span class="keys"><kbd>Shift</kbd>+<kbd>Enter</kbd></span> ins&#232;re un saut de ligne). La r&#233;ponse s&#39;affiche
+progressivement ; <span class="ui">Arr&#234;ter</span> y met fin. Joey r&#233;pond dans la langue de la question. <kbd>Ctrl</kbd>+molette de la souris,
+<span class="keys"><kbd>Ctrl</kbd>+<kbd>+</kbd></span> et <span class="keys"><kbd>Ctrl</kbd>+<kbd>-</kbd></span> zoomez dans le chat ; <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> r&#233;tablit le zoom par d&#233;faut.</p>
+
+<p>Le SQL contenu dans une r&#233;ponse s&#39;affiche avec coloration syntaxique, accompagn&#233; des liens suivants :</p>
+
+<table>
+	<tr><th>Lien</th><th>Effet</th></tr>
+	<tr><td><span class="ui">Copier</span></td><td>Copie le SQL.</td></tr>
+	<tr><td><span class="ui">Ins&#233;rer</span></td><td>Ins&#232;re le SQL &#224; l&#39;emplacement du curseur dans l&#39;onglet de script actif.</td></tr>
+	<tr><td><span class="ui">Remplacer l&#39;instruction</span></td><td>Remplace l&#39;instruction sur laquelle porte la question pos&#233;e &#224; Joey, ou celle situ&#233;e &#224; l&#39;emplacement du curseur ;
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> annule le remplacement.</td></tr>
+	<tr><td><span class="ui">Nouvel onglet</span></td><td>Ouvre un nouvel onglet de script contenant le SQL.</td></tr>
+	<tr><td><span class="ui">Ex&#233;cuter...</span></td><td>Ex&#233;cute le SQL dans l&#39;onglet de script actif apr&#232;s confirmation. Un avertissement s&#39;affiche si l&#39;ex&#233;cution peut modifier des donn&#233;es ou la structure de la base.</td></tr>
+</table>
+
+<p>Le menu contextuel d&#39;un message permet de le copier sous forme de texte ou de Markdown, ou de l&#39;enregistrer dans un fichier <code>.md</code> ; les tableaux des r&#233;ponses peuvent &#234;tre copi&#233;s pour Excel. <span class="ui">Envoy&#233;...</span> affiche exactement ce qui a &#233;t&#233; transmis au mod&#232;le avec la derni&#232;re question.</p>
+
+<h2>Poser des questions sur des instructions</h2>
+
+<p>Ces commandes s&#39;appliquent au texte s&#233;lectionn&#233; ou &#224; l&#39;instruction situ&#233;e &#224; l&#39;emplacement du curseur. Elles sont disponibles dans la barre d&#39;outils de Joey, dans
+<span class="menu">Requ&#234;te › Joey</span> et dans le menu contextuel de l&#39;&#233;diteur :</p>
+
+<table>
+	<tr><th>Commande</th><th>Raccourci</th><th>Joey...</th></tr>
+	<tr><td><span class="ui">Expliquer</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span></td><td>explique ce que fait l&#39;instruction.</td></tr>
+	<tr><td><span class="ui">Improve</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></td><td>propose une version am&#233;lior&#233;e de l&#39;instruction et indique les modifications apport&#233;es.</td></tr>
+	<tr><td><span class="ui">Complete</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></span></td><td>termine une instruction inachev&#233;e.</td></tr>
+	<tr><td><span class="ui">Plan</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td><td>d&#233;termine le plan d&#39;ex&#233;cution (sans ex&#233;cuter l&#39;instruction) et l&#39;analyse, par exemple pour sugg&#233;rer un index.</td></tr>
+	<tr><td><span class="ui">Explain Last Error</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span></td><td>explique pourquoi la derni&#232;re ex&#233;cution a &#233;chou&#233; et comment corriger le probl&#232;me.</td></tr>
+</table>
+
+<p>Lorsqu&#39;une instruction &#233;choue ou que vous expliquez un plan avec <span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> alors que le panneau est affich&#233;, le chat propose un lien permettant de poser la question &#224; Joey. Le menu contextuel du journal d&#39;ex&#233;cution <span class="ui">Run Log</span> propose les m&#234;mes commandes pour une seule entr&#233;e.</p>
+
+<p>Autres commandes :</p>
+
+<ul>
+	<li>Dans l&#39;explorateur, le menu contextuel d&#39;une table ou d&#39;une vue contient <span class="ui">Joey › Describe Table</span>,
+		<span class="ui">Example Queries</span> et <span class="ui">Documentation</span> (une description au format Markdown que vous pouvez enregistrer). Sur un sch&#233;ma ou une base de donn&#233;es, <span class="ui">Joey › Document Tables...</span> g&#233;n&#232;re une telle description pour chaque table et chaque vue s&#233;lectionn&#233;e, et l&#39;enregistre dans un dossier.</li>
+	<li>Le menu contextuel d&#39;une table de r&#233;sultats contient <span class="ui">Joey › Explain Result</span>.</li>
+	<li>La commande client <code>/ai question</code> dans un script interroge Joey ; la r&#233;ponse s&#39;affiche dans le panneau pendant que le script se poursuit.</li>
+</ul>
+
+<h2>Ce que Joey voit</h2>
+
+<p>Joey ne conna&#238;t que les informations qui lui sont envoy&#233;es. Les param&#232;tres de l&#39;onglet <span class="ui">Joey (AI)</span> d&#233;finissent ce qui peut lui &#234;tre transmis :</p>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Send the database structure</span></td><td>Les noms des tables, leurs colonnes et leurs cl&#233;s aident Joey &#224; &#233;crire du SQL correct. <span class="ui">Demander d&#39;abord</span> (valeur par d&#233;faut) pose la question une fois par requ&#234;te, avec les choix <span class="ui">Envoyer une fois</span>,
+		<span class="ui">Toujours pour cette connexion</span> et <span class="ui">Ne pas envoyer</span>.</td></tr>
+	<tr><td><span class="ui">Autoriser Joey &#224; consulter les tables, les colonnes et les d&#233;finitions</span></td><td>Joey consulte les informations dont il a besoin pendant qu&#39;il &#233;labore sa r&#233;ponse, dans la mesure o&#249; la structure peut &#234;tre envoy&#233;e. D&#233;sactivez cette option si le mod&#232;le ne prend pas en charge les outils.</td></tr>
+	<tr><td><span class="ui">Autoriser Joey &#224; ex&#233;cuter des requ&#234;tes en lecture seule</span></td><td>Joey peut proposer une requ&#234;te pour r&#233;pondre &#224; une question sur vos donn&#233;es. Vous la validez avec (<span class="ui">Ex&#233;cuter</span>, <span class="ui">Autoriser pour ce chat</span> ou
+		<span class="ui">Ne pas ex&#233;cuter</span>). La requ&#234;te s&#39;ex&#233;cute sur une connexion distincte, et jusqu&#39;&#224; 50 lignes de son r&#233;sultat sont envoy&#233;es. Les instructions qui modifient des donn&#233;es sont toujours refus&#233;es.</td></tr>
+	<tr><td><span class="ui">Envoyer les lignes de r&#233;sultat avec &#171; Expliquer le r&#233;sultat &#187;</span></td><td>D&#233;termine si <span class="ui">Expliquer le r&#233;sultat</span>
+		peut envoyer des lignes (apr&#232;s confirmation) ou seulement l&#39;instruction et les colonnes.</td></tr>
+</table>
+
+<p><span class="ui">Notes...</span> dans la barre d&#39;outils permet de conserver des notes sur la connexion, que Joey utilise dans tous les chats, par exemple &#171; Les montants sont en centimes. &#187; Joey effectue aussi des recherches dans cette aide pour r&#233;pondre aux questions sur rqoon.</p>
+
+<h2>Chats et m&#233;moire</h2>
+
+<p>Chaque connexion poss&#232;de ses propres chats, qui sont conserv&#233;s apr&#232;s un red&#233;marrage. New Chat d&#233;marre un nouveau chat et conserve le chat en cours. Le menu Chats de la barre d&#39;outils permet de passer &#224; un autre chat et propose Remember This Chat... et Manage Chats and Memory.... <span class="ui">Nouveau chat</span> d&#233;marre un nouveau chat et conserve le chat en cours. Le menu <span class="ui">Chats</span> de la barre d&#39;outils permet de passer &#224; un autre chat et propose
+<span class="ui">M&#233;moriser ce chat...</span> et <span class="ui">G&#233;rer les chats et la m&#233;moire...</span>.</p>
+
+<p><strong>M&#233;morisation : Joey s&#233;lectionne dans un chat les points qui m&#233;ritent d&#39;&#234;tre conserv&#233;s, par exemple les tables qui vont ensemble ou la signification d&#39;une colonne, et il les utilise dans tous les chats ult&#233;rieurs avec cette connexion. Si l&#39;option Afficher ce que Joey va m&#233;moriser est coch&#233;e dans les r&#233;glages, vous pouvez d&#39;abord modifier ces points. M&#233;moriser de nouveau un chat remplace ses points.</strong>: Joey retient les points d&#39;une conversation qui m&#233;ritent d&#39;&#234;tre conserv&#233;s, par exemple quelles tables vont ensemble ou ce que signifie une colonne, et s&#39;en sert dans toutes les conversations ult&#233;rieures avec la connexion. Si <span class="ui">Afficher ce que Joey va
+m&#233;moriser</span> est coch&#233;e dans les param&#232;tres, vous pouvez d&#39;abord modifier les points. M&#233;moriser &#224; nouveau une conversation remplace ses points.</p>
+
+<p><span class="ui">G&#233;rer les conversations et la m&#233;moire...</span> ouvre une fen&#234;tre comportant trois onglets :</p>
+
+<ul>
+	<li><span class="ui">Conversations</span>: permet d&#39;ouvrir, de renommer, d&#39;enregistrer ou de supprimer des conversations. La case &#224; cocher d&#39;une conversation indique si Joey la m&#233;morise ; en la d&#233;cochant, vous lui faites oublier ses points.</li>
+	<li><span class="ui">M&#233;moire</span>: tous les points que Joey m&#233;morise pour la connexion. Vous pouvez les ajouter, les modifier ou les supprimer.</li>
+	<li><span class="ui">Sources</span>: voir ci-dessous.</li>
+</ul>
+
+<p>Dans une longue conversation, Joey r&#233;sume de temps en temps les &#233;changes pr&#233;c&#233;dents afin qu&#39;ils tiennent dans les limites du mod&#232;le ; la conversation elle-m&#234;me reste compl&#232;te.</p>
+
+<h2>Sources</h2>
+
+<p>Les sources sont des dossiers et des fichiers, par exemple le code source d&#39;une application qui utilise la base de donn&#233;es. Joey peut les lister, y effectuer des recherches et les lire lorsque cela l&#39;aide &#224; r&#233;pondre. Ajoutez-les dans l&#39;onglet <span class="ui">Sources</span> (&#233;galement <span class="ui">Sources...</span>
+dans le menu <span class="ui">Conversations</span> ) avec <span class="ui">Ajouter un dossier...</span>, <span class="ui">Ajouter des fichiers...</span> ou par
+glisser-d&#233;poser. Pour un dossier, le champ <span class="ui">Fichiers</span> permet de limiter les fichiers lus, par exemple avec
+<code>*.cs; *.sql</code>; les dossiers tels que <code>.git</code>, <code>bin</code> et <code>obj</code> sont exclus. Une description indique &#224;
+Joey ce que contient la source.</p>
+
+<p>Avant de lire, Joey demande l&#39;autorisation (<span class="ui">Lire pour cette question</span> ou <span class="ui">Ne pas lire</span>), sauf si l&#39;option
+<span class="ui">Joey peut lire les sources sans demander</span> est coch&#233;e. Les noms et le contenu des fichiers qu&#39;il lit sont envoy&#233;s au mod&#232;le.</p>
+
+<div class="tip">
+	<p>Joey peut se tromper. V&#233;rifiez ses suggestions avant de les ex&#233;cuter, en particulier les instructions qui modifient des donn&#233;es.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="windows.html"><small>Pr&#233;c&#233;dent</small>Fen&#234;tres, onglets et barre lat&#233;rale</a>
+				<a class="next" href="plugins.html"><small>Suivant</small>Modules externes</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

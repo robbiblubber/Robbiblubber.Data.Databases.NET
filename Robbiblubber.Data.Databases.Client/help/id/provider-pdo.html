@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PDO – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-pdo.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-pdo.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-pdo.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html" class="current">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>PDO</h1>
+
+<p class="lead">Provider PDO menghubungkan rqoon ke database apa pun yang driver PDO-nya tersedia di instalasi PHP lokal. Provider ini menjalankan host PHP <code>rqhost.php</code>, yang disertakan dengan rqoon, di latar belakang; host tersebut membuka database menggunakan PDO. Untuk database yang dikenali rqoon, koneksi diteruskan ke provider yang sesuai sebagai tamu, seperti pada <a href="provider-jdbc.html">provider JDBC</a>.
+Database lain ditampilkan dengan katalog generik.</p>
+
+<h2>Persyaratan</h2>
+
+<ul>
+	<li>PHP 8.2 atau yang lebih baru. <code>php</code> di path akan digunakan, kecuali jika <span class="ui">PHP interpreter</span> menentukan interpreter lain.</li>
+	<li>Ekstensi PDO untuk database tersebut, diaktifkan di <code>php.ini</code>, misalnya <code>pdo_pgsql</code> atau
+		<code>pdo_sqlite</code>. <code>php -m</code> menampilkan daftar ekstensi yang diaktifkan, <code>php --ini</code> menampilkan lokasi file tersebut.</li>
+</ul>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Keterangan</th></tr>
+	<tr><td><span class="ui">PDO DSN</span></td><td>Data source name PDO, misalnya
+		<code>pgsql:host=localhost;port=5432;dbname=shop</code> atau <code>sqlite:C:/Data/shop.db</code>. Bagian sebelum titik dua menentukan driver yang digunakan.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>Diteruskan ke PDO; kosongkan jika sudah tercantum di DSN. Password tidak disimpan dalam teks biasa.</td></tr>
+	<tr><td><span class="ui">Perlakukan sebagai</span></td><td><code>auto</code> (default) mengenali database saat koneksi dibuat;
+		<code>generic</code> hanya menggunakan metadata dari host; kunci provider seperti <code>postgresql</code> menggunakan provider tersebut tanpa pengenalan otomatis.</td></tr>
+	<tr><td><span class="ui">Connection timeout</span><br><span class="ui">Statement timeout</span></td><td>Dalam detik. Connection timeout mencakup waktu untuk memulai PHP; nilai 0 berarti menunggu tanpa batas. Statement timeout bernilai 0 akan memakai default host, yang biasanya tanpa batas waktu.</td></tr>
+	<tr><td><span class="ui">PHP interpreter</span>, <span class="ui">PHP options</span></td><td>Program PHP beserta opsi tambahan untuk program tersebut, misalnya <code>-d memory_limit=512M</code>.</td></tr>
+	<tr><td><span class="ui">Host (rqhost.php)</span></td><td>Biarkan kosong untuk memakai host bawaan rqoon.</td></tr>
+	<tr><td><span class="ui">Konfigurasi host</span></td><td>File konfigurasi host. Jika dikosongkan, yang dipakai adalah
+		<code>rqhost.config.php</code> di samping file opsi rqoon, jika file tersebut ada. Jika tidak ada, host berjalan tanpa konfigurasi.</td></tr>
+</table>
+
+<h2>Driver</h2>
+
+<p>Tanpa konfigurasi, semua driver PDO yang terpasang pada instalasi PHP dapat digunakan. Konfigurasi host dapat membatasi driver dan menentukan opsinya di bagian <code>drivers</code>; nama setiap entri adalah awalan DSN, <code>pgsql</code> untuk
+<code>pgsql:...</code>:</p>
+
+<pre><code>'drivers' => [
+    'sqlite' => [],
+    'pgsql' => ['product' => 'PostgreSQL'],
+],</code></pre>
+
+<p>Jika PHP tidak memiliki driver untuk suatu DSN, pesan kesalahan koneksi menyebutkan ekstensi yang perlu diaktifkan. Pengaturan lainnya, misalnya aturan akses, dijelaskan dalam README host PHP.</p>
+
+<h2>Guest</h2>
+
+<p>Dengan <code>auto</code>, rqoon mengenali database berdasarkan driver, misalnya SQLite, MySQL, MariaDB, PostgreSQL, atau SQL Server. Bilah status kemudian menampilkan, misalnya, <span class="ui">PDO → PostgreSQL 17.2</span>. Database yang dikenali akan diingat, sehingga pada kesempatan berikutnya editor sudah menyorot sintaks SQL-nya bahkan sebelum koneksi dibuat. Seperti pada JDBC, beberapa fungsi guest dibatasi, misalnya sisipan massal (bulk insert) dan notifikasi.</p>
+
+<p>Hasil kueri tidak dapat diedit, baik dengan guest maupun tanpa guest, karena PDO tidak melaporkan kolom tabel yang menjadi sumber hasil tersebut.</p>
+
+<h2>PDO generik</h2>
+
+<p>Tanpa guest, provider bekerja dengan metadata yang dibaca host dari database. Host mengenali metadata SQLite, MySQL, MariaDB, PostgreSQL, dan SQL Server; untuk driver lain, explorer hanya menampilkan koneksinya.</p>
+
+<ul>
+	<li>Explorer diberi nama sesuai database beserta versinya. Di bawahnya terdapat database atau skema, atau langsung folder jika keduanya tidak ada. Masing-masing berisi <span class="ui">Tables</span>, <span class="ui">Views</span>, <span class="ui">Procedures</span> dan
+		<span class="ui">Functions</span>. Tabel memiliki kolom, constraint (primary key dan foreign key), indeks, serta tabel yang mereferensikannya; view memiliki kolom.</li>
+	<li>Definisi tabel berupa <code>CREATE TABLE</code> dengan kolom dan kunci, diikuti oleh <code>CREATE INDEX</code>.</li>
+	<li>Aksi: <span class="ui">Drop</span> untuk tabel, view, rutin, dan constraint bernama, <span class="ui">Truncate</span> untuk tabel.</li>
+	<li>Editor menyorot sintaks ANSI SQL dengan tanda kutip pengenal (identifier quote) sesuai database. Bind variable ditulis sebagai <code>:name</code> atau
+		<code>$name</code>.</li>
+</ul>
+
+<h2>Proses host</h2>
+
+<p>Semua jendela dalam satu koneksi menggunakan satu proses PHP yang sama, dan proses ini berakhir saat jendela terakhir ditutup. Jika PHP tidak dapat dijalankan atau berhenti lebih awal, pesan koneksi akan menampilkan beberapa baris terakhir dari keluarannya.</p>
+
+<div class="tip">
+	<p>PDO dan DSN untuk setiap driver dijelaskan dalam <a href="https://www.php.net/manual/en/book.pdo.php">manual PHP</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-jdbc.html"><small>Sebelumnya</small>JDBC</a>
+				<a class="next" href="provider-remote.html"><small>Berikutnya</small>Remote</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

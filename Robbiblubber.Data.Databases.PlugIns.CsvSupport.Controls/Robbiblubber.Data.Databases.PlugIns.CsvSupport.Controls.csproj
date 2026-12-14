@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls</RootNamespace>
+  </PropertyGroup>
+
+  <!-- The extension of the plug-in CSV Support with the export and import windows and their commands; rqoon loads it with the
+       plug-in (Robbiblubber.Data.Databases.PlugIns.CsvSupport.dll next to it), the shell does not. The texts are in the language
+       tables of the plug-in. -->
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <!-- The interfaces are provided by the application and the plug-in, so they are referenced but not copied next to the
+       extension. rqoon copies the extension to its output directory. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns\Robbiblubber.Data.Databases.PlugIns.csproj" Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.PlugIns.CsvSupport\Robbiblubber.Data.Databases.PlugIns.CsvSupport.csproj" Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\..\Robbiblubber.Spellbook.NET\Robbiblubber.Spellbook.Controls\Robbiblubber.Spellbook.Controls.csproj" Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dasar-dasar – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/concepts.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/concepts.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/concepts.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html" class="current">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah samping</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Dasar-dasar</h1>
+
+<p class="lead">Halaman ini menjelaskan istilah-istilah yang digunakan di seluruh bagian bantuan: koneksi dan file koneksi, provider, jendela SQL, skrip dan pernyataan, variabel bind, serta transaksi.</p>
+
+<h2>Koneksi dan file koneksi</h2>
+
+<p>Sebuah <strong>koneksi</strong> menjelaskan cara menjangkau database: jenis database beserta pengaturannya, misalnya file database SQLite, atau server, port, database, dan pengguna untuk database PostgreSQL. Setiap koneksi memiliki nama dan disimpan dalam
+<strong>file koneksi</strong> (<code>.rqoon</code>), tempat Anda dapat menyusunnya ke dalam folder. File koneksi dapat dienkripsi dengan kata sandi; file tersebut akan terkunci sampai Anda memasukkan kata sandinya.</p>
+
+<p>Dialog <span class="ui">Koneksi</span> (<span class="menu">File › Koneksi...</span>, <kbd>F12</kbd>) menampilkan semua file koneksi yang pernah Anda buat atau buka. Anda juga dapat terhubung tanpa menyimpan koneksi melalui
+<span class="menu">File › Hubungkan...</span>. Lihat <a href="connections.html">Koneksi</a>.</p>
+
+<h2>Provider</h2>
+
+<p>Sebuah <strong>provider</strong> memungkinkan rqoon bekerja dengan satu jenis database. Provider mengetahui cara membuat koneksi, pengaturan apa yang diperlukan koneksi, dialek SQL apa yang digunakan database (untuk pewarnaan sintaks, pelengkapan otomatis, dan pemisahan skrip menjadi pernyataan), serta struktur katalog database. Banyak provider juga menambahkan perintah dan editor tersendiri ke explorer, misalnya untuk tabel, indeks, atau cadangan.</p>
+
+<p>rqoon dilengkapi provider untuk SQLite, PostgreSQL, SQL Server, MySQL, MariaDB, Oracle, MongoDB, dan ODBC; masing-masing memiliki halaman tersendiri di bagian <a href="providers.html">Provider</a>. Provider lainnya dapat dipasang sebagai plug-in.</p>
+
+<h2>Jendela SQL</h2>
+
+<p>Sebuah <strong>jendela SQL</strong> bekerja dengan satu koneksi, atau tanpa koneksi. Di sisi kiri jendela ditampilkan <a href="explorer.html">explorer</a> database, sedangkan di sisi kanan terdapat satu tab skrip atau lebih. Setiap bagian jendela memiliki koneksi sendiri: explorer dan setiap tab skrip terhubung secara terpisah. Karena itu, kueri yang berjalan lama di satu tab tidak memblokir explorer maupun tab lain, dan setiap tab memiliki transaksinya sendiri.</p>
+
+<p>Anda dapat membuka beberapa jendela SQL, termasuk untuk koneksi yang sama. Setiap jendela berdiri sendiri, dengan explorer, tab, dan transaksinya masing-masing. File › Koneksi... menghubungkan jendela saat ini ke koneksi lain atau membuka jendela baru untuk koneksi tersebut. rqoon berhenti saat jendela SQL terakhir ditutup. <span class="menu">File › Koneksi...</span> menghubungkan jendela saat ini ke koneksi lain atau membuka jendela baru untuk koneksi tersebut. rqoon berhenti saat jendela SQL terakhir ditutup.</p>
+
+<h2>Skrip dan pernyataan</h2>
+
+<p>Teks dalam tab skrip adalah sebuah skrip. Skrip dapat berisi sejumlah pernyataan yang dipisahkan oleh ;. Tanda ; di dalam string, di dalam komentar (-- ... atau /* ... */), atau di dalam blok yang merupakan satu kesatuan, misalnya isi prosedur, tidak mengakhiri pernyataan; bentuk blok bergantung pada provider. <strong>skrip</strong>. Skrip dapat berisi sejumlah <strong>pernyataan</strong>, yang dipisahkan oleh
+<code>;</code>. Tanda <code>;</code> di dalam string, komentar (<code>-- ...</code> atau <code>/* ... */</code>), atau blok yang merupakan satu kesatuan, misalnya isi prosedur, tidak mengakhiri pernyataan. Bentuk blok bergantung pada provider.</p>
+
+<table>
+	<tr><th>Perintah</th><th>Menjalankan</th></tr>
+	<tr><td><span class="menu">Query › Execute</span> (<kbd>F5</kbd>)</td><td>Teks yang dipilih, atau seluruh skrip jika tidak ada teks yang dipilih.</td></tr>
+	<tr><td><span class="menu">Query › Execute Statement</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>)</td><td>Pernyataan di posisi kursor. Editor menandainya dengan latar belakang terang.</td></tr>
+</table>
+
+<p>Pernyataan dijalankan satu per satu. Jika Query › Stop on Error aktif (default), <span class="menu">Query › Stop on Error</span> (default), skrip berhenti pada kesalahan pertama. Jika tidak aktif, skrip dilanjutkan dengan pernyataan berikutnya. Lihat
+<a href="running.html">Menjalankan dan hasil</a>.</p>
+
+<h2 id="clientcommands">Perintah klien</h2>
+
+<p>Baris yang diawali dengan <code>/</code> diikuti satu kata adalah <strong>perintah klien</strong>: rqoon menjalankannya sendiri dan tidak mengirimkannya ke database. Perintah berakhir di akhir baris. <code>/help</code> menampilkan daftar perintah klien yang tersedia pada koneksi.</p>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><code>/set name = value</code></td><td>Menetapkan variabel bind (lihat di bawah). Nilainya dapat berupa literal, ekspresi, atau kueri, misalnya <code>/set id = 1</code> atau <code>/set (n, e) = SELECT name, email FROM customers WHERE id = 1</code>.
+		<code>/set</code> tanpa argumen menampilkan daftar variabel.</td></tr>
+	<tr><td><code>/unset name, ...</code></td><td>Menghapus variabel bind; <code>/unset *</code> menghapus semuanya.</td></tr>
+	<tr><td><code>/transactions [on|off]</code></td><td>Beralih ke transaksi manual (<code>on</code>) atau ke auto-commit
+		(<code>off</code>); tanpa argumen, perintah ini menampilkan mode saat ini.</td></tr>
+	<tr><td><code>/help</code></td><td>Menampilkan daftar perintah klien beserta sintaksnya.</td></tr>
+</table>
+
+<p>Provider dan plug-in dapat menambahkan perintah lain, misalnya <code>/savepoints</code> untuk PostgreSQL, <code>/guid</code> untuk
+membuat GUID baru, atau <code>/ai</code> untuk mengajukan pertanyaan kepada <a href="joey.html">Joey</a>.</p>
+
+<h2>Bind variable</h2>
+
+<p>Sebuah <strong>bind variable</strong> adalah nilai bernama yang digunakan pernyataan sebagai pengganti literal, misalnya <code>:id</code> pada
+<code>SELECT * FROM customers WHERE id = :id;</code>. rqoon meneruskan nilai tersebut ke database sebagai parameter, sehingga Anda tidak perlu
+memikirkan tanda kutip atau format. Awalan yang menandai bind variable bergantung pada provider (misalnya <code>:</code>,
+<code>@</code> dan <code>$</code> untuk SQLite); sebuah <code>:id</code> di dalam string atau komentar bukan bind variable.</p>
+
+<p>Bind variable dimiliki oleh jendela SQL: semua tab skrip di dalamnya menggunakan nilai yang sama. Anda menetapkan nilainya dengan <code>/set</code> di dalam
+skrip atau di tab <span class="ui">Bind Variables</span> (<span class="menu">View › Bind Variables</span>,
+<span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span>). Jika sebuah skrip memakai variabel yang belum memiliki nilai, rqoon akan memintanya sebelum eksekusi. Lihat
+<a href="running.html#bind">Executing and results</a>.</p>
+
+<h2>Transaksi</h2>
+
+<p>Tab skrip baru bekerja dalam mode <strong>auto-commit</strong> : setiap pernyataan langsung di-commit. Dengan
+<span class="menu">Query › Auto-Commit</span> Anda mengalihkan tab ke <strong>transaksi manual</strong>: perubahan tetap
+belum di-commit sampai Anda memilih <span class="menu">Query › Commit</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) atau
+<span class="menu">Query › Rollback</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span>). Bilah status menampilkan mode yang aktif dan menandai perubahan yang belum di-commit dengan titik merah.</p>
+
+<p>Karena setiap tab skrip memiliki koneksinya sendiri, setiap tab juga memiliki transaksinya sendiri. Perubahan di satu tab tidak terlihat di tab atau jendela lain sampai perubahan tersebut di-commit. Sebelum tab atau jendela ditutup, koneksinya diputus, atau tab dihubungkan ke koneksi lain, rqoon menanyakan apakah perubahan yang belum di-commit akan di-commit atau di-rollback.</p>
+
+<div class="note">
+	<p>Jendela <span class="ui">Log Transaksi</span> (<span class="menu">Tampilan › Log Transaksi</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span>), menampilkan daftar perubahan dalam transaksi pada sebuah tab, beserta commit, rollback, dan savepoint, sehingga Anda dapat melihat data apa saja yang akan terpengaruh oleh commit atau rollback.</p>
+</div>
+
+<h2>Lokasi penyimpanan data rqoon</h2>
+
+<p>Pengaturan, tema, tata letak jendela, dan daftar file koneksi disimpan di folder konfigurasi rqoon pada profil pengguna Anda. <a href="history.html">Riwayat dan favorit</a> juga disimpan di folder tersebut, dalam sebuah database kecil yang digunakan bersama oleh rqoon dan
+<a href="shell.html">rqoon Shell</a> . Untuk koneksi dalam file koneksi terenkripsi, datanya juga dienkripsi. File koneksi itu sendiri berada di lokasi tempat Anda menyimpannya, sedangkan skrip adalah file biasa berekstensi <code>.sql</code> .sql.</p>
+			<div class="pager">
+				<a class="prev" href="index.html"><small>Sebelumnya</small>Awal</a>
+				<a class="next" href="connections.html"><small>Berikutnya</small>Koneksi</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQLite – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-sqlite.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-sqlite.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-sqlite.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html" class="current">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQLite</h1>
+
+<p class="lead">Der SQLite-Provider öffnet SQLite-Datenbankdateien. Er braucht keinen Server: Die Datenbank ist eine einzige Datei
+auf Ihrem Computer oder in einem Netzwerkordner. Neben dem SQL-Fenster bietet er Editoren für Tabellen, Sichten, Indizes, Trigger
+und virtuelle Tabellen, Export und Import, Sicherung, eine Prüfung der Datenbank und angehängte Datenbanken.</p>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Datenbankdatei</span></td><td>Die Datei, zum Beispiel <code>shop.db</code>. Ein relativer Pfad ist
+		relativ zum Ordner der Verbindungsdatei. <code>:memory:</code> öffnet eine Datenbank im Arbeitsspeicher, die beim Schließen
+		der Verbindung verschwindet.</td></tr>
+	<tr><td><span class="ui">Datei anlegen, wenn sie nicht existiert</span></td><td>Standardmäßig aus, damit ein vertippter Pfad
+		keine leere Datenbank anlegt.</td></tr>
+	<tr><td><span class="ui">Schreibgeschützt</span></td><td>Öffnet die Datenbank nur zum Lesen.</td></tr>
+	<tr><td><span class="ui">Fremdschlüssel prüfen</span></td><td>Standardmäßig an. SQLite selbst prüft Fremdschlüssel nur, wenn das
+		für die Verbindung eingeschaltet ist.</td></tr>
+	<tr><td><span class="ui">Angehängte Datenbanken</span></td><td>Weitere Datenbankdateien, die jede Verbindung anhängt, eine pro
+		Zeile als <code>alias=datei</code> oder nur als Datei, zum Beispiel <code>archiv=archiv.db</code>.</td></tr>
+</table>
+
+<p>Auf der Befehlszeile: <code>rqoon --provider sqlite --set File=C:\Daten\shop.db</code>.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Die Autovervollständigung kennt die Tabellen, Sichten und Spalten der Hauptdatenbank und angehängter Datenbanken sowie die
+		eingebauten Funktionen von SQLite mit ihren Parametern.</li>
+	<li><span class="menu">Abfrage › Ausführungsplan</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span>) zeigt das Ergebnis von <code>EXPLAIN
+		QUERY PLAN</code> als Baum, zum Beispiel <code>SEARCH orders USING INDEX ...</code> oder <code>SCAN orders</code>. Die
+		Anweisung wird nicht ausgeführt.</li>
+	<li><span class="menu">Abfrage › Abbrechen</span> unterbricht eine laufende Anweisung.</li>
+	<li>SQLite kann auch <code>CREATE</code>, <code>ALTER</code> und <code>DROP</code> zurückrollen; mit manuellen Transaktionen
+		gehören sie zur Transaktion.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>Der Explorer zeigt die Hauptdatenbank und die angehängten Datenbanken, jeweils mit <span class="ui">Tabellen</span> und
+<span class="ui">Sichten</span>, in den Tabellen <span class="ui">Spalten</span>, <span class="ui">Constraints</span>,
+<span class="ui">Indizes</span> und <span class="ui">Trigger</span>. Indizes, die SQLite für einen Primärschlüssel oder ein
+<code>UNIQUE</code>-Constraint angelegt hat, werden angezeigt, lassen sich aber nicht ändern.</p>
+
+<h3>Befehle der Datenbank</h3>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><span class="ui">Neu › Tabelle...</span>, <span class="ui">Sicht...</span>,
+		<span class="ui">Virtuelle Tabelle...</span></td><td>Öffnen die unten beschriebenen Editoren.</td></tr>
+	<tr><td><span class="ui">Exportieren...</span>, <span class="ui">Importieren...</span></td><td>Siehe
+		<a href="#export">Export und Import</a>.</td></tr>
+	<tr><td><span class="ui">Sichern...</span>, <span class="ui">Wiederherstellen...</span></td><td>Siehe
+		<a href="#backup">Sicherung</a>.</td></tr>
+	<tr><td><span class="ui">Prüfen...</span></td><td>Prüft Datei, Indizes und Constraints (<code>integrity_check</code>, oder das
+		schnellere <code>quick_check</code> ohne Indizes) und die Fremdschlüssel (<code>foreign_key_check</code>). Probleme werden
+		mit Prüfung, Tabelle, Zeile und Meldung aufgelistet. Auf einer Tabelle wird nur diese geprüft.</td></tr>
+	<tr><td><span class="ui">Datenbank anhängen...</span></td><td>Hängt eine weitere Datenbankdatei unter einem Alias an, für den
+		Explorer und alle Tabs des Fensters. <span class="ui">In der Verbindung speichern</span> trägt sie in die Einstellung
+		<span class="ui">Angehängte Datenbanken</span> ein. Tabs mit offener Transaktion hängen sie nach der Transaktion an.</td></tr>
+	<tr><td><span class="ui">Datenbank abhängen...</span></td><td>Auf einer angehängten Datenbank: hängt sie ab und entfernt sie auf
+		Wunsch aus der gespeicherten Verbindung.</td></tr>
+	<tr><td><span class="ui">Datenbank komprimieren</span>, <span class="ui">Analysieren</span>,
+		<span class="ui">Neu aufbauen</span></td><td>Die Aktionen <code>VACUUM</code>, <code>ANALYZE</code> und
+		<code>REINDEX</code>.</td></tr>
+	<tr><td><span class="ui">Eigenschaften...</span></td><td>Zeigt Name, Datei, Größe und Kodierung und legt Journal-Modus (zum
+		Beispiel WAL), Auto-Vacuum, Seitengröße, Benutzerversion und Anwendungs-ID fest. Eine Änderung von Auto-Vacuum oder
+		Seitengröße komprimiert die Datenbank.</td></tr>
+</table>
+
+<h3>Editoren</h3>
+
+<table>
+	<tr><th>Editor</th><th>Inhalt</th></tr>
+	<tr><td>Tabelle</td><td>Spalten mit Typ, <span class="ui">Not Null</span>, Standardwert, Sortierfolge und berechneten Spalten;
+		der Primärschlüssel; <code>UNIQUE</code>- und <code>CHECK</code>-Constraints; Fremdschlüssel mit
+		<span class="ui">Beim Löschen</span> und <span class="ui">Beim Ändern</span>; die Optionen <span class="ui">STRICT</span>,
+		<span class="ui">WITHOUT ROWID</span> und <span class="ui">AUTOINCREMENT</span>. Änderungen, die <code>ALTER TABLE</code>
+		nicht kann, werden durchgeführt, indem die Tabelle neu angelegt und die Zeilen kopiert werden, zusammen mit ihren Indizes und
+		Triggern.</td></tr>
+	<tr><td>Sicht</td><td>Name, optionale Spaltennamen und die Abfrage, mit einer <span class="ui">Vorschau</span> von bis zu 100
+		Zeilen.</td></tr>
+	<tr><td>Index</td><td>Spalten und Ausdrücke mit Reihenfolge und Sortierfolge, <span class="ui">Eindeutig</span> und ein
+		<span class="ui">Filter</span> für einen partiellen Index.</td></tr>
+	<tr><td>Trigger</td><td>Zeitpunkt (<code>BEFORE</code>, <code>AFTER</code> oder bei Sichten <code>INSTEAD OF</code>), Ereignis,
+		die Spalten für <code>UPDATE OF</code>, eine <code>WHEN</code>-Bedingung und die Anweisungen.</td></tr>
+	<tr><td>Virtuelle Tabelle</td><td>Eine Volltextsuche (FTS5) mit Tokenizer, Präfix-Indizes und optionaler Inhaltstabelle, die
+		Trigger aktuell halten, oder ein R*Tree-Index.</td></tr>
+	<tr><td>Constraints</td><td><span class="ui">Neu › Spalte...</span>, <span class="ui">Unique-Constraint...</span>,
+		<span class="ui">Check-Constraint...</span> und <span class="ui">Fremdschlüssel...</span> auf einer Tabelle öffnen den
+		Tabelleneditor auf dem passenden Tab.</td></tr>
+</table>
+
+<h2 id="export">Export und Import</h2>
+
+<p><span class="ui">Exportieren...</span> auf der Datenbank, einem Ordner, einer Tabelle oder einer Sicht schreibt die Struktur
+(<code>CREATE ...</code>), die Daten (<code>INSERT</code>, mit einer wählbaren Zahl von Zeilen pro Anweisung), Indizes und Trigger.
+Vorhandene Objekte können vorher gelöscht oder mit <code>IF NOT EXISTS</code> angelegt werden; das Skript kann in
+<code>BEGIN</code>/<code>COMMIT</code> eingepackt werden und die Fremdschlüssel während des Laufs ausschalten. Ziel ist eine
+SQL-Skriptdatei, ein neuer Skript-Tab oder eine neue SQLite-Datenbankdatei.</p>
+
+<p><span class="ui">Importieren...</span> auf der Datenbank führt ein SQL-Skript aus, auf Wunsch in einer Transaktion, oder kopiert
+Tabellen und Sichten aus einer anderen SQLite-Datenbankdatei. Vorhandene Tabellen können übersprungen, ersetzt oder um die neuen
+Zeilen ergänzt werden. Der Tab <span class="ui">Ergebnis</span> listet die Fehler mit ihrer Zeile.</p>
+
+<h2 id="backup">Sicherung</h2>
+
+<p><span class="ui">Sichern...</span> schreibt eine konsistente Kopie der Datenbank, auch während sie verwendet wird, und kann sie
+danach prüfen (<code>quick_check</code>). <span class="ui">Wiederherstellen...</span> ersetzt nach einer Prüfung der Datei und einer
+Rückfrage alle Objekte und Zeilen der Datenbank durch eine Sicherung. Das lässt sich nicht rückgängig machen.</p>
+
+<div class="tip">
+	<p>Das SQL von SQLite ist unter <a href="https://sqlite.org/lang.html">sqlite.org/lang.html</a> beschrieben.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="providers.html"><small>Zurück</small>Übersicht</a>
+				<a class="next" href="provider-postgresql.html"><small>Weiter</small>PostgreSQL</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

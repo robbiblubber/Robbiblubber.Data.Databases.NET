@@ -1,0 +1,23 @@
+﻿# Signatures of the built-in functions of MariaDB that MySQL does not have.
+# The functions that both share are in mysqlbase.functions.
+# Format: name(parameter, parameter, last...) -> TYPE | Description.
+
+column_create(name, value, more...) -> BLOB | Creates a dynamic column value.
+column_get(columns, name) -> ANY | Returns a dynamic column (with AS type).
+column_json(columns) -> VARCHAR | Returns the dynamic columns as JSON.
+decode_histogram(type, histogram) -> VARCHAR | Returns the values of a histogram.
+json_compact(json) -> VARCHAR | Removes the unnecessary spaces of a JSON document.
+json_detailed(json) -> VARCHAR | Formats a JSON document.
+json_equals(json1, json2) -> INT | Returns 1 if the documents are equal.
+json_exists(json, path) -> INT | Returns 1 if the path exists.
+json_loose(json) -> VARCHAR | Formats a JSON document on one line, with spaces.
+json_normalize(json) -> VARCHAR | Normalizes a JSON document for comparisons.
+json_query(json, path) -> VARCHAR | Returns the object or array at the path.
+lastval(sequence) -> BIGINT | Returns the last value of a sequence in the session.
+natural_sort_key(text) -> VARCHAR | Returns a key that sorts numbers in the text naturally.
+nextval(sequence) -> BIGINT | Returns the next value of a sequence.
+setval(sequence, value) -> BIGINT | Sets the next value of a sequence.
+setval(sequence, value, is_used, round) -> BIGINT | Sets the next value of a sequence in a round.
+sformat(format, value...) -> VARCHAR | Formats values in the style of Python and fmtlib, for example '{} {}'.
+sys_guid() -> VARCHAR | Returns a GUID without dashes.
+to_char(value, format) -> VARCHAR | Formats a date in the style of Oracle.

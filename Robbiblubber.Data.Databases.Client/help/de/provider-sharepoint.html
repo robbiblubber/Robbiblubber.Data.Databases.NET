@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SharePoint-Listen – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-sharepoint.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-sharepoint.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-sharepoint.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SharePoint-Listen</h1>
+
+<p class="lead">Der SharePoint-Provider behandelt die Listen einer SharePoint-Site als Tabellen. Er liest und ändert Elemente mit SQL
+über Microsoft Graph und legt Listen und Spalten an und ändert sie. Er braucht eine App-Registrierung in Microsoft Entra ID.</p>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Site</span></td><td>Die Adresse der Site, zum Beispiel
+		<code>https://contoso.sharepoint.com/sites/team</code>.</td></tr>
+	<tr><td><span class="ui">Client-ID</span></td><td>Die Anwendungs-ID (Client-ID) der App-Registrierung.</td></tr>
+	<tr><td><span class="ui">Mandant</span></td><td>Domäne oder ID des Mandanten; leer wird er aus der Site ermittelt.</td></tr>
+	<tr><td><span class="ui">Anmeldung</span></td><td><span class="ui">Interaktiv (Browser)</span>,
+		<span class="ui">Gerätecode</span>, <span class="ui">Geheimer Clientschlüssel (nur App)</span> oder
+		<span class="ui">Zertifikat (nur App)</span> mit <span class="ui">Zertifikatsdatei</span> und
+		<span class="ui">Zertifikatskennwort</span> oder einem <span class="ui">Zertifikatsfingerabdruck</span> aus dem Speicher des
+		aktuellen Benutzers. Der Dialog zeigt nur die Einstellungen der gewählten Anmeldung.</td></tr>
+</table>
+
+<p>Unter <span class="ui">Erweitert</span>: <span class="ui">Mit dem Windows-Konto anmelden (Web Account Manager)</span>,
+<span class="ui">Anmeldung merken</span> (auch über einen Neustart), <span class="ui">Umleitungs-URI</span> (leer verwendet
+<code>http://localhost</code>), <span class="ui">Bereiche (Scopes)</span> (leer fordert die Berechtigungen der App-Registrierung an),
+<span class="ui">Elemente pro Anfrage</span> (500) und <span class="ui">Zeitlimit</span> (100 Sekunden).
+<span class="ui">Abmelden</span> im Verbindungsdialog vergisst die Anmeldung, sodass sich die nächste Verbindung neu anmeldet.</p>
+
+<p>Mit <span class="ui">Gerätecode</span> zeigt rqoon die Meldung von Microsoft Entra ID und legt den Code in die Zwischenablage;
+<span class="ui">Ja</span> öffnet die Anmeldeseite im Browser.</p>
+
+<h2>Explorer</h2>
+
+<p>Die Site hat die Ordner <span class="ui">Listen</span>, <span class="ui">Dokumentbibliotheken</span> und
+<span class="ui">Systemlisten</span> (bei angezeigten Systemobjekten). Eine Liste hat <span class="ui">Spalten</span> und
+<span class="ui">Systemspalten</span>; <code>ID</code> ist der Primärschlüssel. Die Definition einer Liste ist eine
+<code>CREATE TABLE</code>-Anweisung, die unter einem anderen Namen ausgeführt die Liste ohne ihre Elemente kopiert.</p>
+
+<p><span class="ui">Neu › Liste...</span>, <span class="ui">Neu › Spalte...</span> und <span class="ui">Eigenschaften...</span> öffnen
+den Listeneditor mit den Seiten <span class="ui">Allgemein</span>, <span class="ui">Spalten</span> und <span class="ui">SQL</span>.
+<span class="ui">Löschen</span> löscht eine Liste (in den Papierkorb von SharePoint) oder eine Spalte.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li><code>SELECT</code> mit <code>WHERE</code>, <code>ORDER BY</code> und <code>TOP</code>; <code>INSERT</code>,
+		<code>UPDATE</code> und <code>DELETE</code>. Listennamen mit Leerzeichen stehen in Anführungszeichen:
+		<code>SELECT * FROM "Team Tasks"</code>. Parameter werden <code>@name</code> geschrieben.</li>
+	<li>Hinweise des Treibers, etwa zu einem Filter auf eine nicht indizierte Spalte, erscheinen im Protokoll.</li>
+	<li><code>CREATE TABLE</code>, <code>ALTER TABLE ... ADD COLUMN</code>, <code>ALTER COLUMN ... SET NOT NULL, SET DEFAULT ...,
+		SET DISPLAY '...'</code>, <code>DROP COLUMN</code> und <code>DROP TABLE</code> ändern Listen. Typen: <code>TEXT(n)</code>,
+		<code>NOTE</code>, <code>NUMBER</code>, <code>CURRENCY</code>, <code>DATE</code>, <code>DATE_TIME</code>,
+		<code>BOOLEAN</code>, <code>CHOICE('a', 'b')</code>, <code>LOOKUP(liste)</code>, <code>PERSON</code>,
+		<code>HYPERLINK</code> und weitere; Optionen <code>NOT NULL</code>, <code>DEFAULT</code>, <code>UNIQUE</code>,
+		<code>INDEXED</code>, <code>DISPLAY</code> und <code>DESCRIPTION</code>. Listen lassen sich nicht umbenennen.</li>
+	<li>Es gibt keine Transaktionen: Jede Anweisung wirkt sofort, und die Befehle für Commit und Rollback fehlen.</li>
+</ul>
+
+<p>Im Tabelleneditor lassen sich Elemente bearbeiten, einfügen und löschen; ein Element, das fehlschlägt, bleibt mit seinem Fehler
+markiert. Dokumentbibliotheken sind schreibgeschützt.</p>
+
+<div class="tip">
+	<p>Listen in Microsoft Graph sind unter
+	<a href="https://learn.microsoft.com/graph/api/resources/list">list resource type</a> beschrieben.</p>
+</div>
+			<div class="pager">
+
+			</div>
+		</main>
+	</div>
+</body>
+</html>

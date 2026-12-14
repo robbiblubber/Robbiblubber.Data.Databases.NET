@@ -1,0 +1,84 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    definition.routine = Host tidak melaporkan isi rutin.;
+    definition.view = View $NAME. Host tidak melaporkan kuerinya.;
+    error.badcodec = Codec "$NAME" tidak dikenal: gunakan msgpack atau json.;
+    error.badendpoint = Endpoint bukan alamat http atau https: $URL;
+    error.nodriver = Host tidak memiliki driver JDBC untuk "$NAME": salin jar-nya ke $DIR atau konfigurasikan di $FILE.;
+    error.nodsn = Masukkan DSN PDO.;
+    error.noendpoint = Masukkan endpoint host.;
+    error.nohost = Koneksi tidak menyebutkan host.;
+    error.nopdo = PHP tidak memiliki driver PDO untuk "$NAME": aktifkan ekstensi pdo_$NAME di php.ini (php --ini menampilkan file tersebut).;
+    error.nopdoconfig = Host tidak memiliki driver PDO untuk "$NAME": aktifkan ekstensi PHP pdo_$NAME dan driver tersebut di $FILE.;
+    error.notarget = Koneksi tidak menyebutkan database.;
+    error.nourl = Masukkan URL JDBC.;
+    error.remote401 = Host menolak token: periksa token di pengaturan koneksi.;
+    error.remote403 = Host menolak akses: periksa konfigurasinya.;
+    error.remote404 = Tidak ada host di $URL: periksa path endpoint.;
+    error.remotecert = Sertifikat host tidak tepercaya: instal sertifikat tersebut atau sertifikat penerbitnya di Windows.;
+    error.remotenotarget = Host tidak memiliki koneksi default: masukkan target.;
+    error.remoteunreachable = Periksa alamat dan pastikan host berjalan serta dapat dijangkau dari komputer ini.;
+    error.timeout = Host tidak menjawab dalam $SECONDS detik.;
+    property.constraint = Kunci asing;
+    property.dbms = DBMS;
+    property.driver = Driver;
+    property.endpoint = Endpoint;
+    property.ondelete = Saat dihapus;
+    property.onupdate = Saat diperbarui;
+    property.parameters = Parameter;
+    property.predicate = Kondisi;
+    property.process = Proses host;
+    property.remarks = Catatan;
+    property.returns = Mengembalikan;
+    property.target = Target;
+    property.version = Versi;
+    setting.codec = Codec;
+    setting.codec.description = msgpack (default) atau json\; json lebih mudah dibaca saat debugging.;
+    setting.commandtimeout = Batas waktu pernyataan (detik);
+    setting.commandtimeout.description = 0 menggunakan default host\, biasanya tanpa batas.;
+    setting.dsn = DSN PDO;
+    setting.dsn.description = Misalnya pgsql:host\=localhost\;dbname\=shop atau sqlite:C:\/Data\/shop.db.;
+    setting.endpoint = Endpoint;
+    setting.endpoint.description = Alamat host\, misalnya https:\/\/server\/rq\/ atau http:\/\/localhost:8080\/.;
+    setting.hostconfig = Konfigurasi host;
+    setting.hostconfig.description = Kosong berarti rqhost.config di samping file opsi jika ada\, jika tidak di samping rqhost.jar. Driver JDBC dikonfigurasi di sana.;
+    setting.hostjar = Host (rqhost.jar);
+    setting.hostjar.description = Kosong berarti host yang disertakan bersama provider.;
+    setting.hostscript = Host (rqhost.php);
+    setting.hostscript.description = Kosong berarti host yang disertakan bersama provider.;
+    setting.java = Runtime Java;
+    setting.java.description = java menggunakan runtime yang ada di path. Java 21 atau lebih baru.;
+    setting.javaoptions = Opsi Java;
+    setting.javaoptions.description = Misalnya -Xmx512m.;
+    setting.password = Kata sandi;
+    setting.php = Interpreter PHP;
+    setting.php.description = php menggunakan interpreter yang ada di path. PHP 8.2 atau lebih baru.;
+    setting.phphostconfig = Konfigurasi host;
+    setting.phphostconfig.description = Kosong berarti rqhost.config.php di samping file opsi jika ada. Tanpa konfigurasi\, setiap driver PDO milik PHP tersedia.;
+    setting.phpoptions = Opsi PHP;
+    setting.phpoptions.description = Misalnya -d extension\=pdo_pgsql atau -c C:\/PHP\/php.ini.;
+    setting.target = Target;
+    setting.target.description = String koneksi yang dibuka host\, misalnya sqlite:Data Source\=shop.db (.NET)\, jdbc:postgresql:\/\/db\/shop (Java) atau pgsql:host\=db\;dbname\=shop (PHP). Jika kosong\, pilihan diserahkan kepada host.;
+    setting.timeout = Batas waktu koneksi (detik);
+    setting.timeout.description = Termasuk waktu start host. 0 menunggu tanpa batas.;
+    setting.token = Token;
+    setting.token.description = Bearer token host\, kosongkan jika host tidak memerlukannya.;
+    setting.treatas = Perlakukan sebagai;
+    setting.treatas.description = auto mengenali database saat menghubungkan\, generic hanya menggunakan metadata host\, kunci provider\, seperti postgresql\, menggunakan provider tersebut.;
+    setting.url = URL JDBC;
+    setting.url.description = Misalnya jdbc:postgresql:\/\/localhost:5432\/shop atau jdbc:sqlite:C:\/Data\/shop.db.;
+    setting.username = Pengguna;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.remote;
+    lang = id;
+    name = databases.remote.en;
+    prefixes = remote;
+    version = 1.0;
+}

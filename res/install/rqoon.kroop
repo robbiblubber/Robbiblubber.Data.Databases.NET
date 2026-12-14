@@ -1,0 +1,1278 @@
+﻿#meta
+{
+    type = kroop.kangaroo;
+    version = 1;
+}
+
+project
+{
+    name = rqoon;
+}
+
+installation
+{
+    key = rqoon;
+    name = rqoon:install.name, rqoon;
+    description = rqoon:install.description, The robbiblubber.org database developer studio.;
+    publisher = robbiblubber.org;
+    required = 0.40.0;
+    source = ;
+    available = 0.40.68;
+    uninstall = $INSTALLDIR\\kangaroo.exe -U -k rqoon;
+    quietuninstall = $INSTALLDIR\\kangaroo.exe -U -S -k rqoon;
+
+    local
+    {
+        signaturefile = rqoon.exe;
+    }
+
+    register
+    {
+        name = rqoon:install.registration, rqoon;
+        publisher = robbiblubber.org;
+        icon = $INSTALLDIR\\rqoon.exe;
+        fail = warning;
+    }
+}
+
+build
+{
+    output = dist;
+}
+
+packages
+{
+    default
+    {
+        name = rqoon.core.name, rqoon;
+        description = rqoon.core.description, Required components of the rqoon Database Developer Studio.;
+        icon = rqoon;
+        required = true;
+        selected = true;
+
+        #meta
+        {
+            packagekey = rqoon.core;
+        }
+
+        files
+        {
+            lib
+            {
+                recursive = false;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows;
+                patterns = *.exe, *.dll, *.json;
+            }
+
+            locale
+            {
+                recursive = true;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows\\locale;
+                patterns = *.*;
+                target = locale;
+            }
+
+            runtimes
+            {
+                recursive = true;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows\\runtimes;
+                patterns = *.*;
+                target = runtimes;
+            }
+
+            help
+            {
+                recursive = true;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows\\help;
+                patterns = *.*;
+                target = help;
+            }
+
+            remote-lib
+            {
+                recursive = false;
+                patterns = *.dll, *.json, *.jar;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote\\bin\\Release\\net10.0;
+            }
+
+            remote-locale
+            {
+                recursive = true;
+                patterns = *.*;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote\\bin\\Release\\net10.0\\locale;
+                target = locale;
+            }
+
+            remote-php
+            {
+                recursive = true;
+                patterns = *.*;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote\\bin\\Release\\net10.0\\rqhost-php;
+                target = rqhost-php;
+            }
+        }
+
+        packages
+        {
+            package20
+            {
+                name = rqoon.desktop.name, Desktop Link;
+                description = rqoon.desktop.description, Creates a desktop link for rqoon.;
+                icon = link;
+                required = false;
+                selected = true;
+                depends = default;
+
+                #meta
+                {
+                    packagekey = rqoon.desktop;
+                }
+
+                install
+                {
+                    link
+                    {
+                        action = link;
+                        run = final;
+                        fail = warning;
+                        link = $DESKTOP\\rqoon.lnk;
+                        target = $INSTALLDIR\\rqoon.exe;
+                    }
+                }
+
+                uninstall
+                {
+                    unlink
+                    {
+                        action = rm;
+                        run = final;
+                        fail = warning;
+                        target = $DESKTOP\\rqoon.lnk;
+                    }
+                }
+            }
+        }
+
+        install
+        {
+            link
+            {
+                action = link;
+                run = final;
+                fail = warning;
+                link = $START_MENU\\Programs\\rqoon.lnk;
+                target = $INSTALLDIR\\rqoon.exe;
+            }
+        }
+
+        uninstall
+        {
+            unlink
+            {
+                action = rm;
+                run = final;
+                fail = warning;
+                target = $START_MENU\\Programs\\rqoon.lnk;
+            }
+        }
+    }
+
+    package19
+    {
+        name = rqoon.shell.name, rqsh;
+        description = rqoon.shell.description, The rqsh shell.;
+        icon = rqsh;
+        required = false;
+        selected = true;
+
+        #meta
+        {
+            packagekey = rqoon.shell;
+        }
+
+        uninstall
+        {
+            remove
+            {
+                action = rm;
+                run = final;
+                fail = warning;
+                target = $INSTALLDIR\\rqsh.*;
+            }
+        }
+
+        files
+        {
+            lib
+            {
+                recursive = false;
+                patterns = rqsh.*;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Shell\\bin\\Release\\net10.0;
+            }
+
+            runtimes
+            {
+                recursive = true;
+                patterns = *.*;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Shell\\bin\\Release\\net10.0\\runtimes;
+                target = runtimes;
+            }
+        }
+    }
+
+    package13
+    {
+        name = rqoon.ai.name, AI Support;
+        description = rqoon.ai.description, The rqoon AI assistant Joey.;
+        icon = joey;
+        required = false;
+        selected = true;
+
+        #meta
+        {
+            packagekey = rqoon.ai;
+        }
+
+        files
+        {
+            lib
+            {
+                recursive = false;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.AiAssistant\\bin\\Release\\net10.0-windows;
+                patterns = *.dll, *.json;
+            }
+
+            locale
+            {
+                recursive = true;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.AiAssistant\\bin\\Release\\net10.0-windows\\locale;
+                patterns = *.*;
+                target = locale;
+            }
+
+            runtimes
+            {
+                recursive = true;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.AiAssistant\\bin\\Release\\net10.0-windows\\runtimes;
+                patterns = *.*;
+                target = runtimes;
+            }
+        }
+
+        uninstall
+        {
+            remove
+            {
+                action = rm;
+                run = final;
+                fail = warning;
+                target = $INSTALLDIR\\Robbiblubber.Data.Databases.PlugIns.AiAssistant.*;
+            }
+        }
+    }
+
+    package2
+    {
+        name = rqoon.prov.name, Providers;
+        description = rqoon.prov.description, Database providers.;
+        icon = prov;
+        required = false;
+        selected = true;
+
+        #meta
+        {
+            packagekey = rqoon.prov;
+        }
+
+        packages
+        {
+            package3
+            {
+                name = rqoon.prov.rdbms.name, RDBMS;
+                description = rqoon.prov.rdbms.description, Providers for relational databases.;
+                icon = prov;
+                required = false;
+                selected = true;
+
+                #meta
+                {
+                    packagekey = rqoon.prov.rdbms;
+                }
+
+                packages
+                {
+                    package4
+                    {
+                        name = rqoon.prov.rdbms.pg.name, PostgreSQL;
+                        description = rqoon.prov.rdbms.pg.description, Database provider for PostgreSQL.;
+                        icon = pg;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.rdbms.pg;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Controls\\bin\\Release\\net10.0-windows;
+                                patterns = *.dll, *.json;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                patterns = *.*;
+                                target = locale;
+                            }
+                        }
+
+                        packages
+                        {
+                            package6
+                            {
+                                name = rqoon.prov.rdbms.pg.aws.name, AWS Support;
+                                description = rqoon.prov.rdbms.pg.aws.description, Support for PostgreSQL on AWS.;
+                                icon = aws;
+                                required = false;
+                                selected = true;
+                                depends = package4;
+
+                                #meta
+                                {
+                                    packagekey = rqoon.prov.rdbms.pg.aws;
+                                }
+
+                                files
+                                {
+                                    lib
+                                    {
+                                        recursive = false;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Aws\\bin\\Release\\net10.0;
+                                        patterns = *.dll, *.json;
+                                    }
+                                }
+
+                                uninstall
+                                {
+                                    remove
+                                    {
+                                        action = rm;
+                                        run = final;
+                                        fail = warning;
+                                        target = $INSTALLDIR\\Robbiblubber.Data.Databases.PostgreSql.Aws.*;
+                                    }
+                                }
+                            }
+
+                            package7
+                            {
+                                name = rqoon.prov.rdbms.pg.azure.name, Azure Support;
+                                description = rqoon.prov.rdbms.pg.azure.description, Support for PostgreSQL on Microsoft Azure.;
+                                icon = azure;
+                                required = false;
+                                selected = true;
+                                depends = package4;
+
+                                files
+                                {
+                                    lib
+                                    {
+                                        recursive = false;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Azure\\bin\\Release\\net10.0;
+                                        patterns = *.dll, *.json;
+                                    }
+
+                                    runtimes
+                                    {
+                                        recursive = true;
+                                        patterns = *.*;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Azure\\bin\\Release\\net10.0\\runtimes;
+                                        target = runtimes;
+                                    }
+                                }
+
+                                #meta
+                                {
+                                    packagekey = rqoon.prov.rdbms.pg.azure;
+                                }
+
+                                uninstall
+                                {
+                                    remove
+                                    {
+                                        action = rm;
+                                        run = final;
+                                        fail = warning;
+                                        target = $INSTALLDIR\\Robbiblubber.Data.Databases.PostgreSql.Azure.*;
+                                    }
+                                }
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.PostgreSql.*;
+                            }
+                        }
+                    }
+
+                    package5
+                    {
+                        name = rqoon.prov.rdbms.mariadb.name, MariaDB;
+                        description = rqoon.prov.rdbms.mariadb.description, Database provider for MariaDB.;
+                        icon = mariadb;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.rdbms.mariadb;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MariaDb.Controls\\bin\\Release\\net10.0-windows;
+                                patterns = *.dll, *.json;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MariaDb.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                patterns = *.*;
+                                target = locale;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.MariaDb.*;
+                            }
+                        }
+                    }
+
+                    package8
+                    {
+                        name = rqoon.prov.rdbms.mysql.name, MySQL;
+                        description = rqoon.prov.rdbms.mysql.description, Database provider for MySQL.;
+                        icon = mysql;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.rdbms.mysql;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MySql.Controls\\bin\\Release\\net10.0-windows;
+                                patterns = *.dll, *.json;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MySql.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                patterns = *.*;
+                                target = locale;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.MySql.*;
+                            }
+                        }
+                    }
+
+                    package10
+                    {
+                        name = rqoon.prov.rdbms.oracle.name, Oracle;
+                        description = rqoon.prov.rdbms.oracle.description, Database provider for Oracle.;
+                        icon = oracle;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.rdbms.oracle;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Oracle.Controls\\bin\\Release\\net10.0-windows;
+                                patterns = *.dll, *.json;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Oracle.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                patterns = *.*;
+                                target = locale;
+                            }
+
+                            runtimes
+                            {
+                                recursive = true;
+                                patterns = *.*;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Oracle.Controls\\bin\\Release\\net10.0-windows\\runtimes;
+                                target = runtimes;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.Oracle.*;
+                            }
+                        }
+                    }
+
+                    package12
+                    {
+                        name = rqoon.prov.rdbms.mssql.name, SQL Server;
+                        description = rqoon.prov.rdbms.mssql.description, Database provider for Microsoft SQL Server.;
+                        icon = mssql;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.rdbms.mssql;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.SqlServer.Controls\\bin\\Release\\net10.0-windows;
+                                patterns = *.dll, *.json;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.SqlServer.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                patterns = *.*;
+                                target = locale;
+                            }
+
+                            runtimes
+                            {
+                                recursive = true;
+                                patterns = *.*;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.SqlServer.Controls\\bin\\Release\\net10.0-windows\\runtimes;
+                                target = runtimes;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.SqlServer.*;
+                            }
+                        }
+                    }
+                }
+            }
+
+            package21
+            {
+                name = rqoon.prov.nosql.name, NoSQL;
+                description = rqoon.prov.nosql.description, Providers for NoSQL databases.;
+                icon = prov;
+                required = false;
+                selected = true;
+
+                #meta
+                {
+                    packagekey = rqoon.prov.nosql;
+                }
+
+                packages
+                {
+                    package22
+                    {
+                        name = rqoon.prov.nosql.mongo.name, MongoDB;
+                        description = rqoon.prov.nosql.mongo.description, Database provider for MongoDB.;
+                        icon = mongo;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.nosql.mongo;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                patterns = *.dll, *.json;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MongoDb.Controls\\bin\\Release\\net10.0-windows;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                patterns = *.*;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MongoDb.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                target = locale;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.MongoDb.*;
+                            }
+                        }
+                    }
+                }
+            }
+
+            package23
+            {
+                name = rqoon.prov.lw.name, Lightweight;
+                description = rqoon.prov.lw.description, Providers for lightweight databases.;
+                icon = prov;
+                required = false;
+                selected = true;
+
+                #meta
+                {
+                    packagekey = rqoon.prov.lw;
+                }
+
+                packages
+                {
+                    package9
+                    {
+                        name = rqoon.prov.lw.sqlite.name, SQLite;
+                        description = rqoon.prov.lw.sqlite.description, Database provider for SQLite.;
+                        icon = sqlite;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.lw.sqlite;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Sqlite.Controls\\bin\\Release\\net10.0-windows;
+                                patterns = *.dll, *.json;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Sqlite.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                patterns = *.*;
+                                target = locale;
+                            }
+
+                            runtimes
+                            {
+                                recursive = true;
+                                patterns = *.*;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Sqlite.Controls\\bin\\Release\\net10.0-windows\\runtimes;
+                                target = runtimes;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.Sqlite.*;
+                            }
+                        }
+                    }
+
+                    package24
+                    {
+                        name = rqoon.prov.lw.h2.name, H2;
+                        description = rqoon.prov.lw.h2.description, Database provider for H2.;
+                        icon = h2;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.lw.h2;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                patterns = *.dll, *.json, h2.provider;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.H2.Controls\\bin\\Release\\net10.0-windows;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                patterns = *.*;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.H2.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                target = locale;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.H2.*;
+                            }
+                        }
+                    }
+                }
+            }
+
+            package25
+            {
+                name = rqoon.prov.gen.name, Generic;
+                description = rqoon.prov.gen.description, Generic database providers.;
+                icon = prov;
+                required = false;
+                selected = true;
+
+                #meta
+                {
+                    packagekey = rqoon.prov.gen;
+                }
+
+                packages
+                {
+                    package11
+                    {
+                        name = rqoon.prov.gen.odbc.name, ODBC;
+                        description = rqoon.prov.gen.odbc.description, Database provider for ODBC connections.;
+                        icon = odbc;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.gen.odbc;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Odbc.Controls\\bin\\Release\\net10.0-windows;
+                                patterns = *.dll, *.json;
+                            }
+
+                            locale
+                            {
+                                recursive = true;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Odbc.Controls\\bin\\Release\\net10.0-windows\\locale;
+                                patterns = *.*;
+                                target = locale;
+                            }
+
+                            runtimes
+                            {
+                                recursive = true;
+                                patterns = *.*;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Odbc.Controls\\bin\\Release\\net10.0-windows\\runtimes;
+                                target = runtimes;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\Robbiblubber.Data.Databases.Odbc.*;
+                            }
+                        }
+                    }
+
+                    package26
+                    {
+                        name = rqoon.prov.gen.jdbc.name, JDBC;
+                        description = rqoon.prov.gen.jdbc.description, Database provider for JDBC connections.;
+                        icon = jdbc;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.gen.jdbc;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                patterns = jdbc.provider;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote.Controls\\bin\\Release\\net10.0-windows;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\jdbc.provider;
+                            }
+                        }
+
+                        packages
+                        {
+                            package29
+                            {
+                                name = rqoon.prov.gen.jdbc.sqlite.name, SQLite Driver;
+                                description = rqoon.prov.gen.jdbc.sqlite.description, JDBC driver for SQLite.;
+                                icon = jar;
+                                required = false;
+                                selected = true;
+                                depends = package26;
+
+                                #meta
+                                {
+                                    packagekey = rqoon.prov.gen.jdbc.sqlite;
+                                }
+                            }
+
+                            package30
+                            {
+                                name = rqoon.prov.gen.jdbc.h2.name, H2 Driver;
+                                description = rqoon.prov.gen.jdbc.h2.description, JDBC driver for H2.;
+                                icon = jar;
+                                required = false;
+                                selected = true;
+                                depends = package26;
+
+                                #meta
+                                {
+                                    packagekey = rqoon.prov.gen.jdbc.h2;
+                                }
+
+                                files
+                                {
+                                    lib
+                                    {
+                                        recursive = false;
+                                        patterns = *.jar;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\res\\jdbc_drivers\\h2;
+                                        target = drivers;
+                                    }
+                                }
+
+                                uninstall
+                                {
+                                    remove
+                                    {
+                                        action = rm;
+                                        run = final;
+                                        fail = warning;
+                                        target = $INSTALLDIR\\drivers\\h2*.jar;
+                                    }
+                                }
+                            }
+
+                            package31
+                            {
+                                name = rqoon.prov.gen.jdbc.pg.name, PostgreSQL Driver;
+                                description = rqoon.prov.gen.jdbc.pg.description, JDBC driver for PostrgeSQL.;
+                                icon = jar;
+                                required = false;
+                                selected = true;
+                                depends = package26;
+
+                                #meta
+                                {
+                                    packagekey = rqoon.prov.gen.jdbc.pg;
+                                }
+
+                                files
+                                {
+                                    lib
+                                    {
+                                        recursive = false;
+                                        patterns = *.jar;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\res\\jdbc_drivers\\postgresql;
+                                        target = drivers;
+                                    }
+                                }
+
+                                uninstall
+                                {
+                                    remove
+                                    {
+                                        action = rm;
+                                        run = final;
+                                        fail = warning;
+                                        target = $INSTALLDIR\\drivers\\postgresql*.jar;
+                                    }
+                                }
+                            }
+
+                            package32
+                            {
+                                name = rqoon.prov.gen.jdbc.derby.name, Derby Driver;
+                                description = rqoon.prov.gen.jdbc.derby.description, JDBC driver for Apache Derby.;
+                                icon = jar;
+                                required = false;
+                                selected = true;
+                                depends = package26;
+
+                                #meta
+                                {
+                                    packagekey = rqoon.prov.gen.jdbc.derby;
+                                }
+
+                                files
+                                {
+                                    lib
+                                    {
+                                        recursive = false;
+                                        patterns = *.jar;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\res\\jdbc_drivers\\derby;
+                                        target = drivers;
+                                    }
+                                }
+
+                                uninstall
+                                {
+                                    remove
+                                    {
+                                        action = rm;
+                                        run = final;
+                                        fail = warning;
+                                        target = $INSTALLDIR\\drivers\\derby*.jar;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    package27
+                    {
+                        name = rqoon.prov.gen.pdo.name, PDO;
+                        description = rqoon.prov.gen.pdo.description, Database provider for PDO.;
+                        icon = pdo;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.gen.pdo;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                patterns = pdo.provider;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote.Controls\\bin\\Release\\net10.0-windows;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\pdo.provider;
+                            }
+                        }
+                    }
+
+                    package28
+                    {
+                        name = rqoon.prov.gen.remote.name, Remote;
+                        description = rqoon.prov.gen.remote.description, Database provider for robbiblubber.org Remote Databases.;
+                        icon = robbiblubber;
+                        required = false;
+                        selected = true;
+
+                        #meta
+                        {
+                            packagekey = rqoon.prov.gen.remote;
+                        }
+
+                        files
+                        {
+                            lib
+                            {
+                                recursive = false;
+                                patterns = remote.provider;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote.Controls\\bin\\Release\\net10.0-windows;
+                            }
+                        }
+
+                        uninstall
+                        {
+                            remove
+                            {
+                                action = rm;
+                                run = final;
+                                fail = warning;
+                                target = $INSTALLDIR\\remote.provider;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    package14
+    {
+        name = rqoon.plugins.name, Plug-Ins;
+        description = rqoon.plugins.description, Plug-ins for rqoon.;
+        icon = plugins;
+        required = false;
+        selected = true;
+
+        #meta
+        {
+            packagekey = rqoon.plugins;
+        }
+
+        packages
+        {
+            package15
+            {
+                name = rqoon.plugins.csv.name, CSV Support;
+                description = rqoon.plugins.csv.description, The CSV Support plug-in allows importing and exporting CSV files.;
+                icon = plugin;
+                required = false;
+                selected = true;
+
+                #meta
+                {
+                    packagekey = rqoon.plugins.csv;
+                }
+
+                files
+                {
+                    lib
+                    {
+                        recursive = false;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport\\bin\\Release\\net10.0;
+                        patterns = *.dll, *.json;
+                    }
+
+                    locale
+                    {
+                        recursive = true;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport\\bin\\Release\\net10.0\\locale;
+                        patterns = *.*;
+                        target = locale;
+                    }
+
+                    controls.lib
+                    {
+                        recursive = false;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls\\bin\\Release\\net10.0-windows;
+                        patterns = *.dll, *.json;
+                    }
+
+                    controls.locale
+                    {
+                        recursive = true;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls\\bin\\Release\\net10.0-windows\\locale;
+                        patterns = *.*;
+                        target = locale;
+                    }
+                }
+
+                uninstall
+                {
+                    remove
+                    {
+                        action = rm;
+                        run = final;
+                        fail = warning;
+                        target = $INSTALLDIR\\Robbiblubber.Data.Databases.PlugIns.CsvSupport.*;
+                    }
+                }
+            }
+
+            package16
+            {
+                name = rqoon.plugins.guid.name, GUID Support;
+                description = rqoon.plugins.guid.description, The GUID Support plug-in provides creation of GUIDs and unique strings.;
+                icon = plugin;
+                required = false;
+                selected = true;
+
+                #meta
+                {
+                    packagekey = rqoon.plugins.guid;
+                }
+
+                files
+                {
+                    lib
+                    {
+                        recursive = false;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport\\bin\\Release\\net10.0;
+                        patterns = *.dll, *.json;
+                    }
+
+                    locale
+                    {
+                        recursive = true;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport\\bin\\Release\\net10.0\\locale;
+                        patterns = *.*;
+                        target = locale;
+                    }
+
+                    controls.lib
+                    {
+                        recursive = false;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls\\bin\\Release\\net10.0-windows;
+                        patterns = *.dll, *.json;
+                    }
+
+                    controls.locale
+                    {
+                        recursive = true;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls\\bin\\Release\\net10.0-windows\\locale;
+                        patterns = *.*;
+                        target = locale;
+                    }
+                }
+
+                uninstall
+                {
+                    remove
+                    {
+                        action = rm;
+                        run = final;
+                        fail = warning;
+                        target = $INSTALLDIR\\Robbiblubber.Data.Databases.PlugIns.GuidSupport.*;
+                    }
+                }
+            }
+        }
+    }
+
+    package17
+    {
+        name = rqoon.locale.name, Language Packs;
+        description = rqoon.locale.description, Language packs for rqoon.;
+        icon = locales;
+        required = false;
+        selected = true;
+
+        #meta
+        {
+            packagekey = rqoon.locale;
+        }
+
+        packages
+        {
+            package18
+            {
+                name = rqoon.locale.default.name, Default Languages;
+                description = rqoon.locale.default.description, Default language pack (English\, German\, French\, Indonesian).;
+                icon = locale;
+                required = true;
+                selected = true;
+
+                #meta
+                {
+                    packagekey = rqoon.locale.default;
+                }
+            }
+        }
+    }
+}
+
+resources
+{
+    resources
+    {
+        source = resources;
+        target = res.kroo;
+    }
+}
+
+deployments
+{
+    target0416970660234b9282a251f2c8cef7ec
+    {
+        type = web;
+        apikey = AQAAANCMnd8BFdERjHoAwE\/Cl+sBAAAANCSpCh5dOEWmncVA\/IW5pgAAAAACAAAAAAADZgAAwAAAABAAAACmPFCcbyxfpVC5BIA6Pc4QAAAAAASAAACgAAAAEAAAAGODhYKGQ4fcenc7h4XVptQgAAAAbP1jnsx4w8ln\/ZTn7Ct1fPI6UeLSj2E2frXK4fBfRrsUAAAAKIPLIjJnz4nJ4SazxMIdFhFmfKs\=;
+        endpoint = https:\/\/robbiblubber.org\/api\/instll\/publish\/;
+        repository = https:\/\/robbiblubber.org\/instll\/;
+    }
+}

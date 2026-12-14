@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Grundlagen – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/concepts.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/concepts.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/concepts.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html" class="current">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Grundlagen</h1>
+
+<p class="lead">Diese Seite erklärt die Begriffe, die der Rest der Hilfe verwendet: Verbindungen und Verbindungsdateien, Provider,
+SQL-Fenster, Skripte und Anweisungen, Bind-Variablen und Transaktionen.</p>
+
+<h2>Verbindungen und Verbindungsdateien</h2>
+
+<p>Eine <strong>Verbindung</strong> beschreibt, wie eine Datenbank erreicht wird: die Art der Datenbank und ihre Einstellungen,
+zum Beispiel die Datei einer SQLite-Datenbank oder Server, Port, Datenbank und Benutzer einer PostgreSQL-Datenbank. Verbindungen
+haben einen Namen und werden in <strong>Verbindungsdateien</strong> (<code>.rqoon</code>) aufbewahrt, in denen Sie sie in Ordnern
+anordnen können. Eine Verbindungsdatei kann mit einem Kennwort verschlüsselt werden; sie ist dann gesperrt, bis Sie das Kennwort
+eingeben.</p>
+
+<p>Der Dialog <span class="ui">Verbindungen</span> (<span class="menu">Datei › Verbindungen...</span>, <kbd>F12</kbd>) zeigt
+alle Verbindungsdateien, die Sie angelegt oder geöffnet haben. Mit <span class="menu">Datei › Verbinden...</span> können Sie sich
+auch verbinden, ohne die Verbindung zu speichern. Siehe <a href="connections.html">Verbindungen</a>.</p>
+
+<h2>Provider</h2>
+
+<p>Ein <strong>Provider</strong> lässt rqoon mit einer Art von Datenbank arbeiten. Er weiß, wie man sich verbindet, welche
+Einstellungen eine Verbindung braucht, welchen SQL-Dialekt die Datenbank spricht (für Syntaxfarben, Autovervollständigung und das
+Aufteilen eines Skripts in Anweisungen) und wie der Katalog der Datenbank aussieht. Viele Provider bringen außerdem eigene Befehle
+und Editoren für den Explorer mit, zum Beispiel für Tabellen, Indizes oder Sicherungen.</p>
+
+<p>rqoon enthält Provider für SQLite, PostgreSQL, SQL Server, MySQL, MariaDB, Oracle, MongoDB und ODBC; jeder
+hat eine eigene Seite unter <a href="providers.html">Provider</a>. Weitere Provider lassen sich als Plug-ins installieren.</p>
+
+<h2>SQL-Fenster</h2>
+
+<p>Ein <strong>SQL-Fenster</strong> arbeitet mit einer Verbindung oder mit keiner. Es zeigt links den
+<a href="explorer.html">Explorer</a> der Datenbank und rechts einen oder mehrere Skript-Tabs. Jeder Teil des Fensters hat eine
+eigene Verbindung: Der Explorer und jeder Skript-Tab verbinden sich getrennt. Eine lange Abfrage in einem Tab blockiert daher weder
+den Explorer noch die anderen Tabs, und jeder Tab hat seine eigene Transaktion.</p>
+
+<p>Sie können mehrere SQL-Fenster öffnen, auch für dieselbe Verbindung. Jedes ist unabhängig: eigener Explorer, eigene Tabs und
+eigene Transaktionen. <span class="menu">Datei › Verbindungen...</span> verbindet das aktuelle Fenster mit einer anderen Verbindung
+oder öffnet ein neues Fenster dafür. rqoon wird beendet, wenn das letzte SQL-Fenster geschlossen wird.</p>
+
+<h2>Skripte und Anweisungen</h2>
+
+<p>Der Text in einem Skript-Tab ist ein <strong>Skript</strong>. Es kann beliebig viele <strong>Anweisungen</strong> enthalten,
+getrennt durch <code>;</code>. Ein <code>;</code> in einem String, in einem Kommentar (<code>-- ...</code> oder
+<code>/* ... */</code>) oder in einem zusammengehörenden Block, etwa dem Rumpf einer Prozedur, beendet keine Anweisung; wie Blöcke
+aussehen, hängt vom Provider ab.</p>
+
+<table>
+	<tr><th>Befehl</th><th>Führt aus</th></tr>
+	<tr><td><span class="menu">Abfrage › Ausführen</span> (<kbd>F5</kbd>)</td><td>Den markierten Text oder, wenn nichts markiert
+		ist, das ganze Skript.</td></tr>
+	<tr><td><span class="menu">Abfrage › Anweisung ausführen</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>Enter</kbd></span>)</td><td>Die Anweisung an
+		der Cursorposition. Der Editor hebt sie mit einem hellen Hintergrund hervor.</td></tr>
+</table>
+
+<p>Die Anweisungen werden nacheinander ausgeführt. Mit <span class="menu">Abfrage › Bei Fehler anhalten</span> (Standard) stoppt
+das Skript beim ersten Fehler, sonst geht es mit der nächsten Anweisung weiter. Siehe
+<a href="running.html">Ausführen und Ergebnisse</a>.</p>
+
+<h2 id="clientcommands">Client-Befehle</h2>
+
+<p>Eine Zeile, die mit <code>/</code> und einem Wort beginnt, ist ein <strong>Client-Befehl</strong>: rqoon führt ihn selbst aus
+und schickt ihn nicht an die Datenbank. Er endet am Zeilenende. <code>/help</code> listet die Client-Befehle, die die Verbindung
+anbietet.</p>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><code>/set name = wert</code></td><td>Setzt eine Bind-Variable (siehe unten). Der Wert kann ein Literal, ein Ausdruck
+		oder eine Abfrage sein, zum Beispiel <code>/set id = 1</code> oder
+		<code>/set (n, e) = SELECT name, email FROM customers WHERE id = 1</code>. <code>/set</code> allein listet die
+		Variablen.</td></tr>
+	<tr><td><code>/unset name, ...</code></td><td>Entfernt Bind-Variablen; <code>/unset *</code> entfernt alle.</td></tr>
+	<tr><td><code>/transactions [on|off]</code></td><td>Schaltet auf manuelle Transaktionen (<code>on</code>) oder auf Auto-Commit
+		(<code>off</code>); ohne Argument zeigt er den aktuellen Modus.</td></tr>
+	<tr><td><code>/help</code></td><td>Listet die Client-Befehle mit ihrer Syntax.</td></tr>
+</table>
+
+<p>Provider und Plug-ins können weitere Befehle ergänzen, zum Beispiel <code>/savepoints</code> für PostgreSQL,
+<code>/guid</code> für neue GUIDs oder <code>/ai</code> für eine Frage an <a href="joey.html">Joey</a>.</p>
+
+<h2>Bind-Variablen</h2>
+
+<p>Eine <strong>Bind-Variable</strong> ist ein benannter Wert, den eine Anweisung anstelle eines Literals verwendet, zum Beispiel
+<code>:id</code> in <code>SELECT * FROM customers WHERE id = :id;</code>. rqoon übergibt den Wert als Parameter an die Datenbank,
+Sie müssen sich also nicht um Anführungszeichen oder Formate kümmern. Welche Präfixe eine Bind-Variable kennzeichnen, hängt vom
+Provider ab (bei SQLite zum Beispiel <code>:</code>, <code>@</code> und <code>$</code>); ein <code>:id</code> in einem String oder
+Kommentar ist keine Bind-Variable.</p>
+
+<p>Die Bind-Variablen gehören zum SQL-Fenster: Alle seine Skript-Tabs verwenden dieselben Werte. Sie setzen sie mit
+<code>/set</code> in einem Skript oder im Tab <span class="ui">Bind-Variablen</span> (<span class="menu">Ansicht › Bind-Variablen</span>,
+<span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span>). Verwendet ein Skript eine Variable ohne Wert, fragt rqoon vor dem Ausführen danach. Siehe
+<a href="running.html#bind">Ausführen und Ergebnisse</a>.</p>
+
+<h2>Transaktionen</h2>
+
+<p>Ein neuer Skript-Tab arbeitet im Modus <strong>Auto-Commit</strong>: Jede Anweisung wird sofort festgeschrieben. Mit
+<span class="menu">Abfrage › Auto-Commit</span> schalten Sie den Tab auf <strong>manuelle Transaktionen</strong>: Änderungen bleiben
+offen, bis Sie <span class="menu">Abfrage › Commit</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) oder
+<span class="menu">Abfrage › Rollback</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span>) wählen. Die Statusleiste zeigt den
+Modus und markiert offene Änderungen mit einem roten Punkt.</p>
+
+<p>Da jeder Skript-Tab eine eigene Verbindung hat, hat auch jeder Tab seine eigene Transaktion: Änderungen in einem Tab sind in den
+anderen Tabs und Fenstern erst sichtbar, wenn sie festgeschrieben sind. Bevor ein Tab oder Fenster geschlossen, getrennt oder mit
+einer anderen Verbindung verbunden wird, fragt rqoon, ob offene Änderungen festgeschrieben oder zurückgenommen werden sollen.</p>
+
+<div class="note">
+	<p>Der Tab <span class="ui">Transaktionen</span> (<span class="menu">Ansicht › Transaktionen</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>7</kbd></span>)
+	listet die Änderungen der Transaktion eines Tabs mit Commits, Rollbacks und Savepoints. So sehen Sie, was ein Commit oder
+	Rollback betrifft.</p>
+</div>
+
+<h2>Wo rqoon seine Daten aufbewahrt</h2>
+
+<p>Einstellungen, Designs, Fensterlayouts und die Liste der Verbindungsdateien liegen im Konfigurationsordner von rqoon in Ihrem
+Benutzerprofil. Dort liegen auch <a href="history.html">History und Favoriten</a>, in einer kleinen Datenbank, die rqoon und die
+<a href="shell.html">rqoon Shell</a> gemeinsam nutzen; bei Verbindungen aus einer verschlüsselten Verbindungsdatei sind sie
+ebenfalls verschlüsselt. Die Verbindungsdateien selbst liegen dort, wo Sie sie gespeichert haben; Skripte sind gewöhnliche
+<code>.sql</code>-Dateien.</p>
+			<div class="pager">
+				<a class="prev" href="index.html"><small>Zurück</small>Start</a>
+				<a class="next" href="connections.html"><small>Weiter</small>Verbindungen</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Riwayat dan favorit – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/history.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/history.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/history.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html" class="current">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Riwayat dan favorit</h1>
+
+<p class="lead">rqoon mencatat setiap pernyataan yang Anda jalankan ke dalam riwayat koneksi, dan menyimpan pernyataan yang sering Anda perlukan sebagai favorit. Pernyataan dari keduanya dapat disisipkan ke editor melalui tab masing-masing atau dengan pencarian cepat di posisi kursor.</p>
+
+<h2>Riwayat</h2>
+
+<p>Setiap pernyataan yang dijalankan di tab skrip ditambahkan ke riwayat koneksinya, lengkap dengan waktu, durasi, jumlah baris, dan pesan kesalahan jika pernyataan tersebut gagal. Skrip dicatat per pernyataan; menjalankan pernyataan yang sama dua kali berturut-turut hanya menghasilkan satu entri. Pernyataan yang dijalankan rqoon untuk explorer, seperti <span class="ui">Show Data</span>, tidak dicatat.</p>
+
+<p>Semua jendela dan tab dalam satu koneksi berbagi riwayat koneksi tersebut, begitu pula <a href="shell.html">rqoon Shell</a>. Jendela dari koneksi lain memiliki riwayatnya sendiri.</p>
+
+<p>Tab <span class="ui">Riwayat</span> (<span class="menu">View › History</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span>) menampilkan daftar entri, dengan yang terbaru di bagian atas; pernyataan yang gagal ditampilkan dengan warna merah.</p>
+
+<table>
+	<tr><th>Untuk</th><th>Lakukan ini</th></tr>
+	<tr><td>Mencari pernyataan</td><td>Ketik di filter di atas daftar; huruf besar dan kecil tidak dibedakan. <kbd>Down</kbd> atau <kbd>Enter</kbd>
+		memindahkan fokus ke daftar, <kbd>Esc</kbd> menghapus isi filter.</td></tr>
+	<tr><td>Melihat pernyataan secara lengkap</td><td>Arahkan kursor ke sebuah entri, atau tekan <kbd>Space</kbd>: pratinjau dengan pewarnaan sintaks muncul di bawah baris tersebut.</td></tr>
+	<tr><td>Menyisipkan pernyataan ke editor</td><td>Klik dua kali atau tekan <kbd>Enter</kbd>: pernyataan disisipkan pada posisi kursor di tab skrip yang terakhir dipilih. Jika Anda memilih beberapa entri, entri disisipkan mulai dari yang terlama.</td></tr>
+	<tr><td>Menyalin pernyataan</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>.</td></tr>
+	<tr><td>Menyimpannya sebagai favorit</td><td><span class="ui">Add to Favorites...</span> di menu konteks.</td></tr>
+	<tr><td>Menghapus entri</td><td><kbd>Del</kbd> menghapus entri yang dipilih; <span class="ui">Clear History...</span> menghapus semuanya setelah meminta konfirmasi.</td></tr>
+	<tr><td>Tampilkan entri baru</td><td><kbd>F5</kbd> atau <span class="menu">View › Refresh</span>.</td></tr>
+</table>
+
+<p>Perintah yang sama tersedia di <span class="menu">Tools › History</span>. Saat tab ini dipilih, <kbd>F5</kbd> akan menyegarkan daftar, bukan menjalankan pernyataan.</p>
+
+<h3>Pengaturan riwayat</h3>
+
+<ul>
+	<li><span class="ui">History</span> di editor koneksi (di bawah <span class="ui">Advanced</span>) mengatur riwayat suatu koneksi menjadi <span class="ui">On</span>, <span class="ui">Off</span> atau <span class="ui">Encrypted</span>. Riwayat terenkripsi hanya dapat dibaca selama file koneksinya tidak terkunci; lihat <a href="connections.html">Connections</a>.</li>
+	<li><span class="ui">Maximum entries per connection</span> di halaman <span class="ui">Execution</span> pada
+		<a href="settings.html">settings</a> membatasi jumlah entri riwayat (default 10.000; isi 0 untuk tanpa batas).</li>
+</ul>
+
+<h2>Favorit</h2>
+
+<p>Favorit adalah pernyataan atau skrip utuh yang Anda simpan dengan sebuah nama. Setiap koneksi memiliki favoritnya sendiri, yang dipakai bersama oleh semua jendelanya. Favorit disimpan terlepas dari pengaturan riwayat, dan dienkripsi jika file koneksinya dienkripsi.</p>
+
+<p>Untuk menambahkan favorit:</p>
+
+<ul>
+	<li>Di editor, <span class="menu">Query › Add to Favorites...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span>) menambahkan pernyataan pada posisi kursor atau teks yang dipilih. Sebuah dialog meminta nama (opsional) dan memungkinkan Anda mengubah pernyataan terlebih dahulu.</li>
+	<li>Di <span class="ui">Run Log</span> dan di <span class="ui">History</span>, <span class="ui">Add to Favorites...</span>
+		pada menu konteks akan menambahkan pernyataan yang dipilih.</li>
+</ul>
+
+<p>Pernyataan yang sudah menjadi favorit tidak akan ditambahkan dua kali. Tab <span class="ui">Favorites</span> (<span class="menu">View › Favorites</span>, <span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span>) menampilkan daftar favorit berdasarkan namanya dan cara kerjanya sama seperti riwayat: Anda dapat memfilter, melihat pratinjau, mengeklik dua kali atau menekan <kbd>Enter</kbd> untuk menyisipkan, <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> untuk menyalin, <kbd>Del</kbd> untuk menghapus.
+<span class="ui">Edit...</span> (<kbd>F2</kbd>) mengubah nama dan pernyataan sebuah favorit.</p>
+
+<h2>Memanggil kembali di posisi kursor</h2>
+
+<p>Cara tercepat untuk menggunakan kembali sebuah pernyataan adalah dengan <span class="menu">Query › Recall from History/Favorites...</span>
+(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span>) di editor. Sebuah daftar akan terbuka di posisi kursor, berisi favorit (bintang) dan riwayat (jam) yang cocok dengan bagian pernyataan saat ini yang sudah Anda ketik, lengkap dengan pratinjau di sebelahnya.</p>
+
+<ul>
+	<li>Ketik untuk memfilter daftar. Huruf yang diketik tidak harus berurutan langsung, sehingga <code>sel cust</code> akan menemukan
+		<code>SELECT * FROM customers</code>. Nama favorit juga ikut dicari.</li>
+	<li><kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Page Up</kbd> dan <kbd>Page Down</kbd> memilih entri.</li>
+	<li><kbd>Enter</kbd> atau <kbd>Tab</kbd> mengganti pernyataan saat ini dengan entri tersebut. Satu kali <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> akan membatalkannya.</li>
+	<li><kbd>Esc</kbd> menutup daftar.</li>
+</ul>
+
+<p>Pernyataan yang dijalankan beberapa kali hanya ditampilkan sekali, dan favorit tidak diulang pada bagian riwayat. Daftar ini mencari di antara 2.000 pernyataan terakhir dalam riwayat.</p>
+			<div class="pager">
+				<a class="prev" href="explorer.html"><small>Sebelumnya</small>Explorer</a>
+				<a class="next" href="windows.html"><small>Berikutnya</small>Jendela, tab, dan bilah sisi</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

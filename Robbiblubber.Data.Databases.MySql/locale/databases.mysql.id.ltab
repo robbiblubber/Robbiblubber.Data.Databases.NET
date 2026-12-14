@@ -1,0 +1,18 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    setting.allowpublickeyretrieval = Izinkan pengambilan kunci publik;
+    setting.allowpublickeyretrieval.description = Hanya diperlukan tanpa SSL\, untuk akun dengan caching_sha2_password.;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.mysql;
+    lang = id;
+    name = databases.mysql.en;
+    prefixes = mysql;
+    version = 1.0;
+}

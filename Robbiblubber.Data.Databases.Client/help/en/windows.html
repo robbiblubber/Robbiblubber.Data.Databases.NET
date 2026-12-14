@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Windows, tabs and sidebar – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/windows.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/windows.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/windows.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html" class="current">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Windows, tabs and sidebar</h1>
+
+<p class="lead">rqoon can show any number of SQL windows. This page describes how windows and their tabs are arranged, how panels
+such as <a href="joey.html">Joey</a> can be placed, and how rqoon is started from the command line.</p>
+
+<h2>SQL windows</h2>
+
+<p>rqoon runs as a single program per user and always shows at least one SQL window; it ends when the last window is closed. Each
+window works with one connection, or with none, and is independent of the others.</p>
+
+<table>
+	<tr><th>Command</th><th>Keys</th><th>Effect</th></tr>
+	<tr><td><span class="menu">File › New Window</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span></td><td>Opens another window for
+		the same connection.</td></tr>
+	<tr><td><span class="ui">In New Window</span> in the <span class="ui">Connections</span> dialog</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></td>
+		<td>Opens a window for the selected connection.</td></tr>
+	<tr><td><span class="menu">File › Close Window</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>F4</kbd></span></td><td>Closes the window.</td></tr>
+	<tr><td><span class="menu">File › Exit</span></td><td></td><td>Closes all windows and ends rqoon.</td></tr>
+</table>
+
+<p>The title of a window shows the connection and the script of the selected tab, for example
+<code>Shop (orders.sql*) - rqoon</code>. A second window of the same connection is numbered: <code>Shop (2)</code>. The
+<span class="menu">Window</span> menu lists all SQL windows and brings the one you choose to the front.</p>
+
+<p>Before windows are closed, rqoon asks once for all tabs concerned: first whether running scripts are to be cancelled, then
+whether uncommitted changes are to be committed, then whether unsaved scripts are to be saved. <span class="ui">Cancel</span> in any
+of these questions keeps everything open.</p>
+
+<p>Positions and sizes of the windows, and the width of the explorer, are restored at the next start.</p>
+
+<h2>Tabs</h2>
+
+<p>The right side of a SQL window has the script tabs (see <a href="editor.html">SQL editor</a>), followed by tabs you can show or
+hide in the <span class="menu">View</span> menu:</p>
+
+<table>
+	<tr><th>Tab</th><th>Keys</th><th>Content</th></tr>
+	<tr><td><span class="ui">Bind Variables</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>2</kbd></span></td><td>The bind variables of the window;
+		see <a href="running.html#bind">Executing and results</a>.</td></tr>
+	<tr><td><span class="ui">History</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>3</kbd></span></td><td>The executed statements; see
+		<a href="history.html">History and favorites</a>.</td></tr>
+	<tr><td><span class="ui">Favorites</span></td><td><span class="keys"><kbd>Alt</kbd>+<kbd>4</kbd></span></td><td>The favorites of the connection.</td></tr>
+	<tr><td>Panels of plug-ins</td><td>for example <span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span></td><td>For example <a href="joey.html">Joey</a>,
+		the AI assistant.</td></tr>
+</table>
+
+<p>The keys show a hidden tab, put the focus into a shown one, and hide a tab that has the focus. <span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>
+and <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span> go through all tabs. The cross of a tab or <span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span> hides
+it. Which tabs are shown is kept for new windows and after a restart.</p>
+
+<h2>Panels</h2>
+
+<p>Plug-ins can add panels, such as Joey. A panel appears as a tab and can be moved:</p>
+
+<ul>
+	<li><span class="ui">Undock</span> in the context menu of its tab shows the panel in a window of its own next to the SQL
+		window. <span class="ui">Dock</span> in the system menu of that window (<span class="keys"><kbd>Alt</kbd>+<kbd>Space</kbd></span>) makes it a tab
+		again.</li>
+	<li><span class="ui">Move to the Sidebar</span> puts the panel next to the explorer (see below);
+		<span class="ui">Move to the Script Tabs</span> brings it back.</li>
+	<li>Where a panel's tab is placed among the other tabs can be set in the settings of its plug-in.</li>
+</ul>
+
+<p>These choices apply to all SQL windows and are kept after a restart.</p>
+
+<h2>The sidebar</h2>
+
+<p>The explorer is part of the <strong>sidebar</strong>. As long as no panel is in the sidebar, it looks like a plain explorer;
+when a panel is moved there, the sidebar shows tabs: <span class="ui">Explorer</span> and the panel.</p>
+
+<ul>
+	<li><span class="menu">View › Explorer</span> (<span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span>) shows or hides the sidebar.</li>
+	<li><span class="menu">View › Sidebar on the Right</span> moves the sidebar from the left to the right side of the window and
+		back.</li>
+	<li>Drag the splitter to change its width; the width is kept for all windows and after a restart.</li>
+</ul>
+
+<h2>Command line</h2>
+
+<p>rqoon can be started with a connection and scripts. If rqoon is already running, the new start passes its arguments to it and
+ends; no second program runs.</p>
+
+<pre><code>rqoon [options] [file [path]] [script ...]
+rqoon [options] --provider key --set name=value ... [script ...]</code></pre>
+
+<table>
+	<tr><th>Argument</th><th>Meaning</th></tr>
+	<tr><td><code>file</code></td><td>A connection file (<code>.rqoon</code>). It is added to the list of connection files. If it
+		has a single connection, a window connects to it; otherwise the <span class="ui">Connections</span> dialog opens with the
+		file selected.</td></tr>
+	<tr><td><code>path</code></td><td>The connection in the file, with its folders, separated by <code>/</code>, for example
+		<code>Archive/Old</code>.</td></tr>
+	<tr><td><code>script</code></td><td>SQL scripts to open. With a connection, they open in a new window of that connection;
+		without one, in the SQL window that was active last.</td></tr>
+	<tr><td><code>-p</code>, <code>--provider key</code></td><td>The provider of a connection that is not saved, for example
+		<code>sqlite</code>.</td></tr>
+	<tr><td><code>-s</code>, <code>--set name=value</code></td><td>A setting of that connection, for example
+		<code>--set File=C:\data\shop.db</code>. Can be given several times.</td></tr>
+	<tr><td><code>--lang key</code></td><td>The language of the user interface for this session, for example <code>de</code> or
+		<code>en</code>.</td></tr>
+	<tr><td><code>-h</code>, <code>--help</code></td><td>Shows the usage.</td></tr>
+</table>
+
+<p>Examples:</p>
+
+<pre><code>rqoon work.rqoon Archive/Old
+rqoon --provider sqlite --set File=C:\data\shop.db report.sql
+rqoon report.sql other.sql</code></pre>
+
+<p>If the connection file is locked, rqoon asks for its password first. To execute SQL without a window, use the
+<a href="shell.html">rqoon Shell</a>.</p>
+			<div class="pager">
+				<a class="prev" href="history.html"><small>Previous</small>History and favorites</a>
+				<a class="next" href="joey.html"><small>Next</small>Joey</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

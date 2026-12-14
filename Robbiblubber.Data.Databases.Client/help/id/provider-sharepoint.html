@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Daftar SharePoint – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-sharepoint.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-sharepoint.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-sharepoint.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Jarak jauh</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Daftar SharePoint</h1>
+
+<p class="lead">Provider SharePoint memperlakukan daftar pada situs SharePoint sebagai tabel. Dengan provider ini, Anda dapat membaca dan mengubah item menggunakan SQL melalui Microsoft Graph, serta membuat dan mengubah daftar beserta kolomnya. Provider ini memerlukan pendaftaran aplikasi di Microsoft Entra ID.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Situs</span></td><td>Alamat situs, misalnya
+		<code>https://contoso.sharepoint.com/sites/team</code>.</td></tr>
+	<tr><td><span class="ui">Client ID</span></td><td>ID aplikasi (klien) dari pendaftaran aplikasi.</td></tr>
+	<tr><td><span class="ui">Tenant</span></td><td>Domain atau ID tenant. Jika dikosongkan, tenant ditentukan dari situs.</td></tr>
+	<tr><td><span class="ui">Masuk</span></td><td><span class="ui">Interaktif (browser)</span>, <span class="ui">Kode perangkat</span>, <span class="ui">Rahasia klien (khusus aplikasi)</span> atau <span class="ui">Sertifikat (khusus aplikasi)</span> dengan
+		<span class="ui">File sertifikat</span> dan <span class="ui">Kata sandi sertifikat</span>, atau
+		<span class="ui">Thumbprint sertifikat</span> dari penyimpanan sertifikat pengguna saat ini. Dialog hanya menampilkan pengaturan untuk metode masuk yang dipilih.</td></tr>
+</table>
+
+<p>Di bawah <span class="ui">Lanjutan</span>: <span class="ui">Masuk dengan akun Windows (Web Account Manager)</span>,
+<span class="ui">Ingat info masuk</span> (juga setelah dimulai ulang), <span class="ui">URI pengalihan</span> (jika kosong, digunakan
+<code>http://localhost</code>), <span class="ui">Cakupan</span> (jika kosong, izin dari pendaftaran aplikasi yang diminta),
+<span class="ui">Item per permintaan</span> (500) dan <span class="ui">Timeout</span> (100 detik).
+<span class="ui">Sign out</span> di dialog koneksi akan menghapus data masuk yang tersimpan, sehingga koneksi berikutnya meminta Anda masuk lagi.</p>
+
+<p>Dengan opsi <span class="ui">Device code</span>, rqoon menampilkan pesan dari Microsoft Entra ID dan menyalin kode ke clipboard;
+<span class="ui">Yes</span> membuka halaman masuk di browser.</p>
+
+<h2>Explorer</h2>
+
+<p>Situs memiliki folder <span class="ui">Lists</span>, <span class="ui">Document Libraries</span> dan
+<span class="ui">System Lists</span> (ditampilkan bersama objek sistem). Sebuah daftar memiliki <span class="ui">Columns</span> dan
+<span class="ui">System Columns</span>; <code>ID</code> adalah kunci primer. Definisi daftar berupa pernyataan <code>CREATE TABLE</code>
+yang dapat dijalankan lagi dengan nama lain untuk menyalin daftar tanpa itemnya.</p>
+
+<p><span class="ui">New › List...</span>, <span class="ui">New › Column...</span> dan <span class="ui">Properties...</span> membuka editor daftar dengan halaman <span class="ui">General</span>, <span class="ui">Columns</span> dan <span class="ui">SQL</span>.
+<span class="ui">Drop</span> menghapus daftar (ke recycle bin SharePoint) atau kolom.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li><code>SELECT</code> dengan <code>WHERE</code>, <code>ORDER BY</code> dan <code>TOP</code>; <code>INSERT</code>,
+		<code>UPDATE</code> dan <code>DELETE</code>. Nama daftar yang mengandung spasi harus diapit tanda kutip: <code>SELECT * FROM "Team Tasks"</code>.
+		Parameter ditulis dengan format <code>@name</code>.</li>
+	<li>Catatan dari driver, misalnya tentang filter pada kolom yang tidak diindeks, ditampilkan di log eksekusi.</li>
+	<li><code>CREATE TABLE</code>, <code>ALTER TABLE ... ADD COLUMN</code>, <code>ALTER COLUMN ... SET NOT NULL, SET DEFAULT ...,
+		SET DISPLAY '...'</code>, <code>DROP COLUMN</code> dan <code>DROP TABLE</code> mengubah daftar. Tipe data: <code>TEXT(n)</code>,
+		<code>NOTE</code>, <code>NUMBER</code>, <code>CURRENCY</code>, <code>DATE</code>, <code>DATE_TIME</code>,
+		<code>BOOLEAN</code>, <code>CHOICE('a', 'b')</code>, <code>LOOKUP(list)</code>, <code>PERSON</code>,
+		<code>HYPERLINK</code> dan lainnya; opsi: <code>NOT NULL</code>, <code>DEFAULT</code>, <code>UNIQUE</code>,
+		<code>INDEXED</code>, <code>DISPLAY</code> dan <code>DESCRIPTION</code>. Nama daftar tidak dapat diubah.</li>
+	<li>Transaksi tidak didukung: setiap pernyataan langsung diterapkan, dan perintah commit serta rollback tidak ditampilkan.</li>
+</ul>
+
+<p>Di editor tabel, Anda dapat mengedit, menyisipkan, dan menghapus item; item yang gagal diproses tetap ditandai beserta pesan kesalahannya. Pustaka dokumen bersifat hanya-baca.</p>
+
+<div class="tip">
+	<p>Daftar di Microsoft Graph dijelaskan di
+	<a href="https://learn.microsoft.com/graph/api/resources/list">list resource type</a>.</p>
+</div>
+			<div class="pager">
+
+			</div>
+		</main>
+	</div>
+</body>
+</html>

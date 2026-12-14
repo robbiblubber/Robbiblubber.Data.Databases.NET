@@ -1,0 +1,33 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    command.description = Écrit de nouveaux GUID.;
+    command.syntax = Syntaxe invalide. Utilisez : $syntax (nombre de 1 à $max);
+    menu.guid = &GUID;
+    menu.guid.copy = &Copier;
+    menu.guid.insert = &Insérer;
+    menu.unique = Chaîne &unique;
+    menu.unique.copy = &Copier;
+    menu.unique.create = &Créer…;
+    menu.unique.insert = &Insérer;
+    message.copied = Un nouveau GUID a été copié dans le presse-papiers.;
+    message.uniquecopied = Une chaîne unique a été copiée dans le presse-papiers.;
+    window.close = Fermer;
+    window.copy = &Copier;
+    window.create = &Créer;
+    window.insert = &Insérer;
+    window.length = &Longueur :;
+    window.title = Chaîne unique;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.guidsupport;
+    lang = fr;
+    name = databases.guidsupport.en;
+    prefixes = dbguid;
+    version = 1.0;
+}

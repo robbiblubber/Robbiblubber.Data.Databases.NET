@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>robbiblubber.org Remote – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-remote.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-remote.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-remote.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Mulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah samping</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html" class="current">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>robbiblubber.org Remote</h1>
+
+<p class="lead">Provider Remote terhubung ke database melalui host Robbiblubber.Data.Remote yang berjalan di server dan diakses melalui HTTP atau HTTPS. Host tersebut dapat berupa host .NET <code>rqhost</code>, host Java <code>rqhost.jar</code> atau host <code>rqhost.php</code> pada server web; rqoon hanya memerlukan alamatnya. Untuk database yang dikenalinya, rqoon menyerahkan koneksi kepada provider yang sesuai sebagai tamu, seperti pada <a href="provider-jdbc.html">provider JDBC</a>. Database lain ditampilkan dengan katalog generik.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Arti</th></tr>
+	<tr><td><span class="ui">Endpoint</span></td><td>Alamat host, misalnya <code>https://server/rq/</code> atau
+		<code>http://localhost:8080/</code>.</td></tr>
+	<tr><td><span class="ui">Target</span></td><td>String koneksi yang dibuka oleh host, dalam format host tersebut, misalnya
+		<code>sqlite:Data Source=shop.db</code> untuk host .NET, <code>jdbc:postgresql://db/shop</code> untuk host Java, atau
+		<code>pgsql:host=db;dbname=shop</code> untuk host PHP. Jika dikosongkan, pilihan diserahkan kepada host; jika host tidak memiliki nilai default, koneksi akan melaporkan kesalahan.</td></tr>
+	<tr><td><span class="ui">Pengguna</span>, <span class="ui">Kata sandi</span></td><td>Diteruskan ke database melalui host. Kata sandi tidak disimpan sebagai teks biasa.</td></tr>
+	<tr><td><span class="ui">Token</span></td><td>Bearer token untuk host; kosongkan jika host tidak memerlukannya. Token tidak disimpan sebagai teks biasa.</td></tr>
+	<tr><td><span class="ui">Perlakukan sebagai</span></td><td><code>auto</code> (default) mengenali database saat koneksi dibuat;
+		<code>generic</code> hanya menggunakan metadata dari host; kunci provider seperti <code>postgresql</code> menggunakan provider tersebut tanpa pengenalan.</td></tr>
+	<tr><td><span class="ui">Batas waktu koneksi</span><br><span class="ui">Batas waktu pernyataan</span></td><td>Dalam detik; 0 berarti menunggu tanpa batas. Batas waktu pernyataan 0 menggunakan nilai default host.</td></tr>
+	<tr><td><span class="ui">Codec</span></td><td><code>msgpack</code> (default) atau <code>json</code>, yang lebih mudah dibaca saat men-debug host.</td></tr>
+</table>
+
+<h2>Host</h2>
+
+<p>Host menentukan database mana yang boleh dibuka: konfigurasinya memuat daftar driver, token, serta aturan akses untuk connection string dan pengguna. Cara menyiapkan host di server dijelaskan dalam README-nya. Gunakan HTTPS jika koneksi keluar dari jaringan lokal, karena pengguna, kata sandi, dan data dikirim pada setiap permintaan.</p>
+
+<p>Jika koneksi gagal, pesan yang tampil menjelaskan penyebabnya, misalnya host tidak dapat dijangkau, token ditolak, host tidak ditemukan pada alamat tersebut, atau sertifikat host tidak dipercaya oleh Windows.</p>
+
+<h2>Guest dan katalog generik</h2>
+
+<p>Pengenalan database, guest, dan katalog generik bekerja seperti pada <a href="provider-jdbc.html">provider JDBC</a>: dengan
+<code>auto</code>, rqoon mengenali database, misalnya PostgreSQL, SQL Server, MySQL, MariaDB, Oracle, atau SQLite, dan bilah status menampilkan, misalnya, <span class="ui">robbiblubber.org Remote → PostgreSQL 17.2</span>. Tanpa guest, penjelajah menampilkan metadata yang dilaporkan oleh host. Apakah hasil kueri dapat diedit bergantung pada host: host .NET dan Java biasanya melaporkan kolom tabel di balik sebuah hasil, sedangkan host PHP tidak.</p>
+			<div class="pager">
+				<a class="prev" href="provider-pdo.html"><small>Sebelumnya</small>PDO</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    delimiter.comma = Virgule (\,);
+    delimiter.semicolon = Point-virgule (\;);
+    delimiter.tab = Tabulation;
+    encoding.ansi = ANSI ($CODEPAGE);
+    encoding.utf8 = UTF-8 sans BOM;
+    encoding.utf8bom = UTF-8 avec BOM;
+    error.nofile = Veuillez saisir un nom de fichier.;
+    error.read = Les données n'ont pas pu être lues : $MESSAGE;
+    error.write = Le fichier n'a pas pu être écrit : $MESSAGE;
+    import.askcommit = Les lignes importées n'ont pas encore été validées. Voulez-vous les valider ?;
+    import.assign = &Affecter les colonnes :;
+    import.automatic = Automatique;
+    import.byname = Par nom;
+    import.byposition = Par position;
+    import.cancelled = L'importation a été annulée \; aucune ligne n'a été importée.;
+    import.cancelledcommitted = L'importation a été annulée \; $ROWS lignes avaient été validées auparavant.;
+    import.column = Colonne $N;
+    import.commit = &Valider toutes les;
+    import.commitfailed = Les lignes n'ont pas pu être validées : $MESSAGE;
+    import.commitrows = lignes;
+    import.committed = $ROWS lignes avaient été validées auparavant et restent importées.;
+    import.docommit = &Valider;
+    import.done = $ROWS lignes ont été importées dans $NAME.;
+    import.dorollback = A&nnuler;
+    import.error = Le fichier n'a pas pu être importé : $MESSAGE;
+    import.explicit = Validation e&xplicite;
+    import.failed = Ligne $LINE : $MESSAGE;
+    import.filecolumn = Colonne du fichier;
+    import.import = &Importer;
+    import.importing = Importation en cours…;
+    import.info = $COLUMNS colonnes\, délimiteur $DELIMITER\, encodage $ENCODING;
+    import.invalid = Ligne $LINE\, colonne $COLUMN : "$VALUE" n'est pas une valeur valide.;
+    import.mapping = Colo&nnes :;
+    import.nocolumn = Veuillez affecter une colonne du fichier à au moins une colonne de la table.;
+    import.nofile = Veuillez choisir un fichier CSV lisible.;
+    import.none = (Aucune);
+    import.pending = $ROWS lignes ont été importées mais pas encore validées.;
+    import.preview = &Aperçu :;
+    import.progress = $ROWS lignes importées…;
+    import.rollbackfailed = L'importation dans $NAME n'a pas pu être annulée : $MESSAGE;
+    import.rolledback = Aucune ligne n'a été importée.;
+    import.rolledbackexplicit = L'importation dans $NAME a été annulée.;
+    import.tablecolumn = Colonne de la table;
+    import.title = Importer un CSV dans $NAME;
+    import.unreadable = Le fichier ne peut pas être lu : $MESSAGE;
+    import.utf8 = UTF-8;
+    menu.export = &CSV…;
+    menu.exportresult = &Exporter vers CSV…;
+    menu.import = &CSV…;
+    menu.importtable = &Importer un CSV…;
+    message.cancelled = L'exportation a été annulée.;
+    message.exported = $ROWS lignes ont été exportées vers $FILE.;
+    quoting.all = Toutes les valeurs;
+    quoting.asneeded = Si nécessaire;
+    quoting.texts = Tous les textes;
+    window.cancel = Annuler;
+    window.columnnames = &Noms de colonnes en première ligne;
+    window.delimiter = &Délimiteur :;
+    window.encoding = E&ncodage :;
+    window.export = &Exporter;
+    window.exporting = Exportation en cours…;
+    window.file = &Fichier :;
+    window.filter = Fichiers CSV (*.csv)|*.csv|Fichiers texte (*.txt)|*.txt|Tous les fichiers (*.*)|*.*;
+    window.info = $ROWS lignes\, $COLUMNS colonnes;
+    window.infoall = Toutes les lignes de $NAME sont lues depuis la base de données.;
+    window.morerows = La requête contient d'autres lignes \; seules les lignes lues sont exportées.;
+    window.progress = $ROWS lignes exportées…;
+    window.quoting = &Guillemets :;
+    window.regional = &Format numérique régional;
+    window.replace = $FILE existe déjà. Voulez-vous le remplacer ?;
+    window.title = Exporter le résultat vers CSV;
+    window.titleitem = Exporter $NAME vers CSV;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.csvsupport;
+    lang = fr;
+    name = databases.csvsupport.en;
+    prefixes = dbcsv;
+    version = 1.0;
+}

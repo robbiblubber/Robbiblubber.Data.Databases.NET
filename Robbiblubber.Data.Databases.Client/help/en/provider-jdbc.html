@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JDBC – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-jdbc.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-jdbc.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-jdbc.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html" class="current">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>JDBC</h1>
+
+<p class="lead">The JDBC provider connects to any database with a JDBC driver. It starts the Java host <code>rqhost</code>, which
+comes with rqoon, in the background; the host opens the database with the driver. For databases that rqoon knows, it hands the
+connection to the matching provider as a guest, like the <a href="provider-odbc.html">ODBC provider</a>. Other databases are shown
+with a generic catalog.</p>
+
+<h2>Requirements</h2>
+
+<ul>
+	<li>Java 21 or later. <code>java</code> on the path is used unless <span class="ui">Java runtime</span> names another one.</li>
+	<li>The JDBC driver of the database, configured in the host configuration (see below). SQLite works without configuration.</li>
+</ul>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">JDBC URL</span></td><td>The URL of the driver, for example
+		<code>jdbc:postgresql://localhost:5432/shop</code> or <code>jdbc:sqlite:C:/Data/shop.db</code>.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>Passed to the driver; empty if the URL holds
+		them. The password is not saved in clear text.</td></tr>
+	<tr><td><span class="ui">Treat as</span></td><td><code>auto</code> (default) recognizes the database when connecting;
+		<code>generic</code> uses the metadata of the driver only; a provider key such as <code>postgresql</code> uses that provider
+		without recognition.</td></tr>
+	<tr><td><span class="ui">Connection timeout</span><br><span class="ui">Statement timeout</span></td><td>In seconds. The
+		connection timeout includes the start of Java; 0 waits without a limit. A statement timeout of 0 uses the default of the host,
+		usually no limit.</td></tr>
+	<tr><td><span class="ui">Java runtime</span>, <span class="ui">Java options</span></td><td>The Java program and further options
+		for it, for example <code>-Xmx512m</code>.</td></tr>
+	<tr><td><span class="ui">Host (rqhost.jar)</span></td><td>Empty for the host that comes with rqoon.</td></tr>
+	<tr><td><span class="ui">Host configuration</span></td><td>The configuration file of the host. Empty for
+		<code>rqhost.config</code> next to the options file of rqoon if there is one, otherwise <code>rqhost.config</code> next to
+		<code>rqhost.jar</code>.</td></tr>
+</table>
+
+<h2>Configuring drivers</h2>
+
+<p>Drivers are found in a folder <code>drivers</code> next to <code>rqhost.jar</code> (in the rqoon folder) or next to the host
+configuration. Copying the jars of the driver there is enough, for example <code>derby.jar</code>, <code>derbyshared.jar</code> and
+<code>derbytools.jar</code> for <code>jdbc:derby:...</code>; each driver accepts the URLs it recognizes.</p>
+
+<p>A section in <code>drivers</code> of the host configuration is only needed for jars elsewhere or for further settings. The name
+of the section is the subprotocol of the URL, <code>postgresql</code> for <code>jdbc:postgresql:...</code>:</p>
+
+<pre><code>drivers
+{
+    postgresql { jar = C:/Jdbc/postgresql-42.7.4.jar; parameters = POSITIONAL; }
+}</code></pre>
+
+<p>Paths are relative to the configuration file. If the host has no driver for a URL, the message of the connection names the
+configuration file. The further settings of a section, for example the access rules, are described in the README of
+<code>rqhost</code>.</p>
+
+<h2>Guests</h2>
+
+<p>With <code>auto</code>, rqoon recognizes the database by the name the driver reports, for example PostgreSQL, SQL Server, MySQL,
+MariaDB or Oracle. The status bar then shows, for example, <span class="ui">JDBC → PostgreSQL 17.2</span>. The recognized database is
+remembered, so the next time the editor highlights its SQL even before connecting. As with ODBC, a few functions of a guest are
+limited, for example bulk inserts and notifications.</p>
+
+<h2>Generic JDBC</h2>
+
+<p>Without a guest, the provider works with the metadata of the driver:</p>
+
+<ul>
+	<li>The explorer is named after the database and its version. Below it are the databases or schemas, or the folders directly if
+		there are none. Each has <span class="ui">Tables</span>, <span class="ui">Views</span>, <span class="ui">Procedures</span> and
+		<span class="ui">Functions</span>. Tables have columns, constraints (primary and foreign keys), indexes and the tables that
+		reference them; views have columns.</li>
+	<li>The definition of a table is <code>CREATE TABLE</code> with columns and keys, followed by <code>CREATE INDEX</code>; views and
+		routines show what the driver reports.</li>
+	<li>Actions: <span class="ui">Drop</span> for tables, views, routines and named constraints, <span class="ui">Truncate</span> for
+		tables.</li>
+	<li>The editor highlights ANSI SQL with the identifier quotes and data types of the database. Bind variables are written
+		<code>:name</code> or <code>$name</code>; they are passed to the driver as <code>?</code>.</li>
+	<li>Warnings of the driver appear as messages of the statement.</li>
+</ul>
+
+<h2>The host process</h2>
+
+<p>All windows of a connection share one Java process; it ends when the last of them is closed. If Java cannot be started or ends
+early, the message of the connection shows the last lines of its output.</p>
+
+<div class="tip">
+	<p>JDBC itself is described in the <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/package-summary.html">java.sql
+	documentation</a>; the URL and the settings of a driver in its documentation.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-odbc.html"><small>Previous</small>ODBC</a>
+				<a class="next" href="provider-pdo.html"><small>Next</small>PDO</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

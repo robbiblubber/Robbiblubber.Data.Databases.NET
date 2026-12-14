@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Plug-ins – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/plugins.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/plugins.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/plugins.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html" class="current">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Plug-ins</h1>
+
+<p class="lead">Plug-ins add functions to rqoon: menu commands, client commands, panels and settings. rqoon comes with three of them:
+<a href="joey.html">Joey</a> (the AI assistant), CSV Support and GUID Support. Providers for further databases are installed the
+same way.</p>
+
+<h2>Managing plug-ins</h2>
+
+<p><span class="menu">Tools › Plug-Ins...</span> opens the plug-in dialog. The tab <span class="ui">Plug-Ins</span> lists the
+plug-ins with name, vendor, version, state and file; <span class="ui">Providers</span> lists the providers in the same way.</p>
+
+<table>
+	<tr><th>To</th><th>Do this</th></tr>
+	<tr><td>Disable a plug-in</td><td>Clear its check box. It is not loaded at the next start; checking it again enables it.</td></tr>
+	<tr><td>Add a plug-in</td><td><span class="ui">Add...</span> and choose its DLL. It is loaded at the next start.</td></tr>
+	<tr><td>Remove an added plug-in</td><td>Select it and click <span class="ui">Remove</span>. Plug-ins that come with rqoon cannot
+		be removed, only disabled.</td></tr>
+	<tr><td>Read its help</td><td><span class="ui">Show Help...</span> (<kbd>F1</kbd>), also for providers.</td></tr>
+</table>
+
+<p>Below the list, the details show the description of the selected entry and, if something went wrong, the error or warnings, for
+example a shortcut that another command uses already. Plug-ins that cannot be loaded are listed when rqoon starts; rqoon works
+without them.</p>
+
+<p>rqoon loads the plug-ins in its program folder, also in a subfolder named like the plug-in, and the ones you have added. The
+<a href="shell.html">rqoon Shell</a> loads the same plug-ins, without their windows.</p>
+
+<div class="note">
+	<p>Changes in the plug-in dialog take effect at the next start of rqoon.</p>
+</div>
+
+<p><span class="menu">Help › Help On</span> lists the providers and plug-ins that have their own help.</p>
+
+<h2 id="csv">CSV Support</h2>
+
+<p>CSV Support exports results, tables and views to CSV files and imports CSV files into tables, for example to exchange data with
+Excel.</p>
+
+<h3>Export</h3>
+
+<p>Open the export with <span class="menu">Data › Export › CSV...</span>, or with <span class="ui">Export to CSV...</span> in the
+context menu of a result table, a table or a view in the explorer. A result table exports the rows it shows; a table or view
+from the explorer exports all its rows, read on a connection of its own.</p>
+
+<table>
+	<tr><th>Option</th><th>Effect</th></tr>
+	<tr><td><span class="ui">Delimiter</span></td><td>Comma, semicolon or tab. A German Excel expects a semicolon.</td></tr>
+	<tr><td><span class="ui">Column Names in First Row</span></td><td>Writes a header row.</td></tr>
+	<tr><td><span class="ui">Regional Number Format</span></td><td>Writes numbers with the decimal separator of your language
+		instead of <code>.</code>.</td></tr>
+	<tr><td><span class="ui">Quotes</span></td><td><span class="ui">As Needed</span> (only values that contain the delimiter,
+		quotes or line breaks), <span class="ui">All Texts</span> or <span class="ui">All Values</span>.</td></tr>
+	<tr><td><span class="ui">Encoding</span></td><td>UTF-8 with or without BOM, or ANSI (Windows-1252).</td></tr>
+</table>
+
+<p>NULL is written as an empty value, dates as <code>yyyy-MM-dd HH:mm:ss</code>, binary values as <code>0x...</code>. A large
+export runs in the background and can be cancelled. The options and the folder are remembered.</p>
+
+<h3>Import</h3>
+
+<p><span class="ui">Import CSV...</span> in the context menu of a table, or <span class="menu">Data › Import › CSV...</span> with
+the table selected in the explorer, imports a file into the table.</p>
+
+<ul>
+	<li>Choose the file; <span class="ui">Delimiter</span> and <span class="ui">Encoding</span> are detected automatically and can
+		be changed. The preview shows the first rows.</li>
+	<li>With <span class="ui">Column Names in First Row</span>, <span class="ui">Assign Columns</span> decides whether the columns
+		of the file are assigned to the table by name or by position. Each assignment can be changed under
+		<span class="ui">Columns</span>; table columns set to <span class="ui">(None)</span> get their default values.</li>
+	<li>By default, the import is one transaction: if a row fails, the error names its line and nothing is imported.
+		<span class="ui">Commit Every ... Rows</span> commits in parts, so the rows before an error stay.
+		<span class="ui">Explicit Commit</span> imports all rows and then lets you choose <span class="ui">Commit</span> or
+		<span class="ui">Rollback</span>.</li>
+</ul>
+
+<p>Empty values without quotes become NULL, <code>""</code> becomes an empty text.</p>
+
+<h2 id="guid">GUID Support</h2>
+
+<p>GUID Support creates GUIDs and random strings, for example for keys and test data. The commands are in
+<span class="menu">Tools › GUID</span> and <span class="menu">Tools › Unique String</span>:</p>
+
+<table>
+	<tr><th>Command</th><th>Keys</th><th>Effect</th></tr>
+	<tr><td><span class="menu">GUID › Insert</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></span></td><td>Inserts a new GUID
+		at the cursor of the editor.</td></tr>
+	<tr><td><span class="menu">GUID › Copy</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></span></td><td>Copies a new GUID to
+		the clipboard.</td></tr>
+	<tr><td><span class="menu">Unique String › Insert</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></span></td><td>Inserts
+		a random alphanumeric string.</td></tr>
+	<tr><td><span class="menu">Unique String › Copy</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd></span></td><td>Copies one
+		to the clipboard.</td></tr>
+	<tr><td><span class="menu">Unique String › Create...</span></td><td></td><td>Opens a window where you choose the length
+		(24 by default) and create, copy or insert strings. The length applies to the other commands as well.</td></tr>
+</table>
+
+<p>In scripts and in the shell, the client command <code>/guid [count]</code> writes one or more new GUIDs.</p>
+			<div class="pager">
+				<a class="prev" href="joey.html"><small>Previous</small>Joey</a>
+				<a class="next" href="settings.html"><small>Next</small>Settings</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

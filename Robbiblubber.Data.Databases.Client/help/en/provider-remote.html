@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>robbiblubber.org Remote – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-remote.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-remote.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-remote.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html" class="current">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>robbiblubber.org Remote</h1>
+
+<p class="lead">The Remote provider connects to a database through a host of Robbiblubber.Data.Remote that runs on a server and
+is reached over HTTP or HTTPS. The host can be the .NET host <code>rqhost</code>, the Java host <code>rqhost.jar</code> or the PHP
+host <code>rqhost.php</code> on a web server; rqoon needs nothing but the address. For databases that rqoon knows, it hands the
+connection to the matching provider as a guest, like the <a href="provider-jdbc.html">JDBC provider</a>. Other databases are
+shown with a generic catalog.</p>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Endpoint</span></td><td>The address of the host, for example <code>https://server/rq/</code> or
+		<code>http://localhost:8080/</code>.</td></tr>
+	<tr><td><span class="ui">Target</span></td><td>The connection string the host opens, in the form of the host: for example
+		<code>sqlite:Data Source=shop.db</code> for the .NET host, <code>jdbc:postgresql://db/shop</code> for the Java host or
+		<code>pgsql:host=db;dbname=shop</code> for the PHP host. Empty leaves the choice to the host; if it has no default, the
+		connection reports an error.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>Passed to the database through the host. The
+		password is not saved in clear text.</td></tr>
+	<tr><td><span class="ui">Token</span></td><td>The bearer token of the host, empty if the host needs none. It is not saved in
+		clear text.</td></tr>
+	<tr><td><span class="ui">Treat as</span></td><td><code>auto</code> (default) recognizes the database when connecting;
+		<code>generic</code> uses the metadata of the host only; a provider key such as <code>postgresql</code> uses that provider
+		without recognition.</td></tr>
+	<tr><td><span class="ui">Connection timeout</span><br><span class="ui">Statement timeout</span></td><td>In seconds; 0 waits
+		without a limit. A statement timeout of 0 uses the default of the host.</td></tr>
+	<tr><td><span class="ui">Codec</span></td><td><code>msgpack</code> (default) or <code>json</code>, which is easier to read when
+		debugging the host.</td></tr>
+</table>
+
+<h2>The host</h2>
+
+<p>The host decides which databases may be opened: its configuration lists the drivers, the token and access rules for
+connection strings and users. How a host is set up on a server is described in its README. Use HTTPS when the connection leaves
+the local network, because user, password and data are sent with every request.</p>
+
+<p>If the connection fails, the message says why, for example that the host cannot be reached, rejects the token, does not exist
+at the address or has a certificate that Windows does not trust.</p>
+
+<h2>Guests and generic catalog</h2>
+
+<p>Recognition, guests and the generic catalog work as with the <a href="provider-jdbc.html">JDBC provider</a>: with
+<code>auto</code>, rqoon recognizes the database, for example PostgreSQL, SQL Server, MySQL, MariaDB, Oracle or SQLite, and the
+status bar shows, for example, <span class="ui">robbiblubber.org Remote → PostgreSQL 17.2</span>. Without a guest, the explorer shows the metadata
+the host reports. Whether results can be edited depends on the host: the .NET and Java hosts usually report the table columns behind a
+result, the PHP host does not.</p>
+			<div class="pager">
+				<a class="prev" href="provider-pdo.html"><small>Previous</small>PDO</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

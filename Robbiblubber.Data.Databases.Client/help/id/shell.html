@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>rqoon Shell – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/shell.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/shell.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/shell.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-in</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html" class="current">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>rqoon Shell</h1>
+
+<p class="lead">rqoon Shell <code>rqsh</code> f&#252;hrt SQL in einem Konsolenfenster oder aus Skripten und Batchdateien aus. Die Shell verwendet dieselben Verbindungsdateien, Provider, Plug-ins, Optionen und denselben Verlauf wie rqoon und unterst&#252;tzt dieselben Clientbefehle.</p>
+
+<h2>Shell starten</h2>
+
+<table>
+	<tr><th>Ausgangspunkt</th><th>Vorgehen</th></tr>
+	<tr><td>Ein SQL-Fenster</td><td><span class="menu">Extras › In Shell &#246;ffnen</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></span>)
+		&#246;ffnet die Shell mit der Verbindung des Fensters, seinen Bindevariablen und seinem Transaktionsmodus.
+		<span class="menu">Extras › Neue Shell</span> &#246;ffnet die Shell ohne Verbindung.</td></tr>
+	<tr><td>Der Verbindungsdialog</td><td><span class="menu">Verbinden › In Shell &#246;ffnen</span> oder das Kontextmen&#252; einer Verbindung.
+		Der Dialog bleibt ge&#246;ffnet.</td></tr>
+	<tr><td>Eine Eingabeaufforderung</td><td><code>rqsh</code> im Programmordner von rqoon aus, mit den unten beschriebenen Argumenten
+		<a href="#commandline">unten</a>.</td></tr>
+</table>
+
+<p>Wenn die Shell aus rqoon heraus ge&#246;ffnet wird, fragt sie das Kennwort einer gesperrten Verbindungsdatei selbst ab; in der Befehlszeile erscheinen keine vertraulichen Daten. Das Arbeitsverzeichnis ist der Ordner der Verbindungsdatei.</p>
+
+<h2>Arbeiten in der Shell</h2>
+
+<p>Nach <code>Connected to Shop (SQLite). Type /help for help.</code>zeigt die Eingabeaufforderung den Namen der Verbindung an, zum Beispiel
+<code>Shop&gt; </code>. Geben Sie Anweisungen ein und schlie&#223;en Sie jede mit <code>;</code>ab. Eine Anweisung kann sich &#252;ber mehrere Zeilen erstrecken; Folgezeilen beginnen mit <code>-&gt; </code>. Die Ergebnisse werden als Text ausgegeben, wie auf der Registerkarte <span class="ui">Ausgabe</span> von rqoon.</p>
+
+<table>
+	<tr><th>Taste</th><th>Wirkung</th></tr>
+	<tr><td><kbd>Up</kbd>, <kbd>Down</kbd></td><td>Ruft fr&#252;here Zeilen auf, auch die letzten Anweisungen aus dem Verlauf der Verbindung.</td></tr>
+	<tr><td><kbd>Esc</kbd></td><td>L&#246;scht die Zeile.</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>Bricht die laufende Anweisung ab.</td></tr>
+	<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span>)</td><td>In einer leeren Zeile: Beendet die Shell, wie
+		<code>/exit</code>.</td></tr>
+</table>
+
+<p>Dauert eine Anweisung l&#228;nger als etwa eine halbe Sekunde, zeigt die Shell einen Spinner mit der verstrichenen Zeit an. Verwendet eine Anweisung eine Bindevariable, die nicht gesetzt ist, fragt die Shell sie ab (<code>Value for :id:</code>); geben Sie den Wert wie bei <code>/set</code>, misalnya
+<code>42</code>, <code>'text'</code> atau <code>NULL</code>. Jika Anda tidak memasukkan apa pun, eksekusi dibatalkan (<code>Not executed.</code>).</p>
+
+<h3>Perintah shell</h3>
+
+<p>Semua <a href="concepts.html#clientcommands">perintah klien</a> rqoon dapat dijalankan di shell, misalnya <code>/set</code> dan
+<code>/transactions</code>, beserta perintah dari provider dan plug-in. Selain itu, tersedia perintah berikut:</p>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><code>/connect file [path]</code></td><td>Membuka koneksi dari file koneksi, sebagai pengganti koneksi yang sedang aktif. Jika file berisi beberapa koneksi dan Anda tidak menentukan path, shell akan meminta Anda memilih salah satu.</td></tr>
+	<tr><td><code>/connect --provider ...</code></td><td><code>/connect --provider key --set name=value ...</code> membuka koneksi ad hoc, misalnya
+		<code>/connect --provider sqlite --set "File=C:\data\shop.db"</code>. Gunakan tanda kutip untuk mengapit argumen yang mengandung spasi.</td></tr>
+	<tr><td><code>/run file</code></td><td>Menjalankan file skrip.</td></tr>
+	<tr><td><code>/transactions log</code></td><td>Menampilkan perubahan dalam transaksi beserta waktu, pernyataan, hasil, dan nilai bind, serta cara setiap transaksi diakhiri.</td></tr>
+	<tr><td><code>/transactions clear</code></td><td>Menghapus transaksi yang sudah ditutup dari log.</td></tr>
+	<tr><td><code>/exit</code>, <code>/quit</code></td><td>Menutup shell.</td></tr>
+</table>
+
+<p>Jika ada variabel bind dan mode transaksi yang sudah diatur, <code>/connect</code> mempertahankan nilai yang ada saat ini. Jika koneksi gagal, koneksi yang sedang aktif tetap digunakan.</p>
+
+<h3>Transaksi</h3>
+
+<p>Pada transaksi manual (<code>/transactions on</code>), prompt menampilkan jumlah perubahan yang belum di-commit, misalnya
+<code>Shop*3&gt; </code>. Jika Anda menutup shell saat masih ada perubahan yang belum di-commit, shell akan menanyakan <code>Commit 3 changes? [y/n]</code>.</p>
+
+<h3>Login</h3>
+
+<p>Jika login gagal karena nama pengguna atau kata sandi, shell meminta keduanya: User [anna]: (tekan Enter untuk mempertahankan nama) dan Password for anna:, dengan kata sandi yang tidak ditampilkan saat Anda mengetik. Setelah tiga kali salah memasukkan kata sandi, shell berhenti mencoba. Kata sandi tidak disimpan. Untuk koneksi yang login melalui browser atau dengan kode di perangkat lain, pesannya ditampilkan di konsol. <code>User [anna]:</code> (<kbd>Enter</kbd>
+untuk mempertahankan nama) dan <code>Password for anna:</code>, dengan kata sandi yang tidak ditampilkan saat Anda mengetik. Setelah tiga kali salah memasukkan kata sandi, shell berhenti mencoba. Kata sandi tidak disimpan. Untuk koneksi yang login melalui browser atau dengan kode di perangkat lain, pesannya ditampilkan di konsol.</p>
+
+<h2 id="commandline">Baris perintah</h2>
+
+<pre><code>rqsh &lt;connection file&gt; [&lt;connection path&gt;] [options]
+rqsh --provider &lt;key&gt; --set &lt;name&gt;=&lt;value&gt; [--set ...] [options]
+rqsh [options]</code></pre>
+
+<p>Jika tidak ada koneksi, shell dimulai dengan <code>rqsh&gt; </code>; buka koneksi dengan <code>/connect</code>.</p>
+
+<table>
+	<tr><th>Opsi</th><th>Wirkung</th></tr>
+	<tr><td><code>-c</code>, <code>--command</code> <code>script</code></td><td>F&#252;hrt das Skript aus und beendet die Shell.</td></tr>
+	<tr><td><code>-f</code>, <code>--file</code> <code>file</code></td><td>F&#252;hrt die Skriptdatei aus und beendet die Shell.</td></tr>
+	<tr><td><code>--init</code> <code>file</code></td><td>F&#252;hrt zuerst die Skriptdatei aus und l&#228;uft dann weiter, interaktiv oder mit
+		<code>-c</code> oder <code>-f</code>.</td></tr>
+	<tr><td><code>--delete-init</code></td><td>L&#246;scht die <code>--init</code> -Datei, nachdem sie gelesen wurde.</td></tr>
+	<tr><td><code>-p</code>, <code>--provider</code> <code>key</code></td><td>Der Provider einer Ad-hoc-Verbindung, zum Beispiel
+		<code>sqlite</code>; siehe <a href="providers.html">Provider</a>.</td></tr>
+	<tr><td><code>-s</code>, <code>--set</code> <code>name=value</code></td><td>Eine Einstellung der Ad-hoc-Verbindung, zum Beispiel
+		<code>File=data.db</code>.</td></tr>
+	<tr><td><code>--lang</code> <code>locale</code></td><td>Verwendet eine andere Sprache, zum Beispiel <code>de</code>.</td></tr>
+	<tr><td><code>--no-history</code></td><td>Liest und schreibt den Verlauf nicht.</td></tr>
+	<tr><td><code>--no-plugins</code></td><td>L&#228;dt keine Plug-ins.</td></tr>
+	<tr><td><code>-h</code>, <code>--help</code></td><td>Zeigt die Hilfe zur Verwendung an.</td></tr>
+</table>
+
+<p>Beispiele:</p>
+
+<pre><code>rqsh shop.rqoon Archive/Old
+rqsh shop.rqoon Shop -c "SELECT count(*) FROM customers;"
+rqsh --provider sqlite --set "File=C:\data\shop.db" -f update.sql</code></pre>
+
+<p>Bei <code>-c</code>, <code>-f</code> oder umgeleiteter Eingabe (<code>rqsh shop.rqoon Shop &lt; update.sql</code>) stellt die Shell keine R&#252;ckfragen: Nicht definierte Bind-Variablen und fehlgeschlagene Anmeldungen f&#252;hren zu Fehlern, und offene &#196;nderungen werden am Ende nicht committet.
+Der Exitcode ist <code>0</code> bei Erfolg, <code>1</code> wenn eine Anweisung fehlgeschlagen ist, und <code>2</code> bei falschen Argumenten oder einer fehlgeschlagenen Verbindung. So k&#246;nnen Batchdateien den Exitcode mit <code>%ERRORLEVEL%</code>.</p>
+			<div class="pager">
+				<a class="prev" href="settings.html"><small>Zur&#252;ck</small>Einstellungen</a>
+				<a class="next" href="shortcuts.html"><small>Weiter</small>Tastenkombinationen</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

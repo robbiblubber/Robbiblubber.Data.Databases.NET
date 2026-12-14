@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ODBC – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/provider-odbc.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-odbc.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/provider-odbc.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Premiers pas</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">Shell rqoon</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html" class="current">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>ODBC</h1>
+
+<p class="lead">Le fournisseur ODBC permet de se connecter &#224; toute base de donn&#233;es disposant d&#39;un pilote ODBC. Lorsque rqoon reconna&#238;t la base, il confie la connexion au fournisseur correspondant, en tant qu&#39;invit&#233; : l&#39;explorateur, l&#39;&#233;diteur et les outils sont alors ceux de
+<a href="provider-sqlite.html">SQLite</a>, <a href="provider-postgresql.html">PostgreSQL</a>,
+<a href="provider-sqlserver.html">SQL Server</a>, <a href="provider-mysql.html">MySQL</a>, <a href="provider-mariadb.html">MariaDB</a>
+ou <a href="provider-oracle.html">Oracle</a>. Les autres bases de donn&#233;es sont pr&#233;sent&#233;es avec un catalogue g&#233;n&#233;rique.</p>
+
+<h2>Param&#232;tres de connexion</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Source de donn&#233;es (DSN)</span></td><td>Source de donn&#233;es utilisateur ou syst&#232;me de l&#39;Administrateur de sources de donn&#233;es ODBC (64 bits). La liste est relue &#224; chaque ouverture ; il est &#233;galement possible de saisir un nom.</td></tr>
+	<tr><td><span class="ui">Pilote</span></td><td>Un pilote install&#233;, par exemple <code>PostgreSQL Unicode</code>; utilis&#233; uniquement en l&#39;absence de source de donn&#233;es.</td></tr>
+	<tr><td><span class="ui">Attributs</span></td><td>Autres attributs du pilote, un <code>Name=Value</code> par ligne, par
+		exemple <code>Server=localhost</code> et <code>Database=shop</code>.</td></tr>
+	<tr><td><span class="ui">Utilisateur</span>, <span class="ui">Mot de passe</span></td><td>&#192; laisser vide si la source de donn&#233;es les contient. Le mot de passe n&#39;est pas enregistr&#233; en clair.</td></tr>
+	<tr><td><span class="ui">D&#233;lai de connexion</span><br><span class="ui">D&#233;lai d&#39;ex&#233;cution des commandes</span></td><td>En secondes ; avec un d&#233;lai d&#39;ex&#233;cution de 0, les instructions s&#39;ex&#233;cutent sans limite de dur&#233;e.</td></tr>
+	<tr><td><span class="ui">Traiter comme</span></td><td><code>auto</code> (valeur par d&#233;faut) reconna&#238;t la base de donn&#233;es lors de la connexion ;
+		<code>odbc</code> utilise uniquement les fonctions ODBC g&#233;n&#233;riques ; une cl&#233; de fournisseur, telle que <code>mariadb</code> utilise ce fournisseur sans
+		reconnaissance.</td></tr>
+</table>
+
+<h2>Invit&#233;s</h2>
+
+<p>Avec <code>auto</code>, rqoon reconna&#238;t SQLite, PostgreSQL, SQL Server, MySQL, MariaDB et Oracle. La barre d&#39;&#233;tat affiche alors,
+par exemple, <span class="ui">ODBC → MariaDB 10.11</span>, et la connexion porte l&#39;ic&#244;ne de la base de donn&#233;es avec un petit badge ODBC.
+La base reconnue est m&#233;moris&#233;e : &#224; l&#39;ouverture suivante, l&#39;&#233;diteur colore donc la syntaxe de son SQL avant m&#234;me la connexion.</p>
+
+<p>Un invit&#233; fonctionne comme d&#233;crit sur la page de son fournisseur, avec quelques limites propres &#224; ODBC et aux pilotes :</p>
+
+<ul>
+	<li>Avec PostgreSQL et SQL Server, les erreurs du serveur n&#39;indiquent aucune position dans l&#39;&#233;diteur.</li>
+	<li>Avec PostgreSQL et SQL Server, les insertions en masse, comme l&#39;import CSV, utilisent des instructions <code>INSERT</code> au lieu du protocole rapide du fournisseur ; avec PostgreSQL, <code>COPY ... FROM stdin</code> dans les scripts et les imports fonctionne de la m&#234;me mani&#232;re.</li>
+	<li>Certains types sont renvoy&#233;s diff&#233;remment, par exemple <code>bool</code> sous forme de 1 et de 0, ou <code>INTERVAL</code> d&#39;Oracle, qui n&#39;est pas renvoy&#233; du tout.
+		Les notifications de PostgreSQL (<code>LISTEN</code>) ne sont pas re&#231;ues.</li>
+	<li>Quelques commandes ne sont pas propos&#233;es, par exemple <span class="ui">Switch to Container...</span> d&#39;Oracle.</li>
+</ul>
+
+<h2>ODBC g&#233;n&#233;rique</h2>
+
+<p>Sans invit&#233;, le fournisseur utilise les informations que renvoie le pilote :</p>
+
+<ul>
+	<li>L&#39;explorateur porte le nom de la source de donn&#233;es, ou celui de la base de donn&#233;es et de sa version. Il contient ensuite les bases de donn&#233;es ou les sch&#233;mas,
+		ou directement les dossiers s&#39;il n&#39;y en a pas. Chacun contient <span class="ui">Tables</span>, <span class="ui">Vues</span> et
+		<span class="ui">Proc&#233;dures</span>; les tables contiennent des colonnes et des index, les vues des colonnes.</li>
+	<li>La d&#233;finition d&#39;une table est une instruction <code>CREATE TABLE</code> avec les colonnes et la cl&#233; primaire, suivie de <code>CREATE
+		INDEX</code>; pour les vues et les proc&#233;dures, elle correspond &#224; ce que renvoie le pilote.</li>
+	<li>Actions : <span class="ui">Supprimer</span> pour les tables, les vues et les proc&#233;dures, <span class="ui">Tronquer</span> pour les tables.</li>
+	<li>L&#39;&#233;diteur colore la syntaxe ANSI SQL avec les guillemets d&#39;identifiants de la base de donn&#233;es. Les variables de liaison s&#39;&#233;crivent <code>:name</code> ou
+		<code>$name</code>; un <code>?</code> dans une cha&#238;ne de caract&#232;res ou un commentaire n&#39;est pas un param&#232;tre.</li>
+	<li>Vous pouvez modifier les tables qui poss&#232;dent une cl&#233; primaire ou un index unique sur des colonnes non nulles, ainsi que les r&#233;sultats de requ&#234;tes simples portant sur une seule table.</li>
+</ul>
+
+<div class="tip">
+	<p>ODBC lui-m&#234;me est d&#233;crit dans la
+	<a href="https://learn.microsoft.com/sql/odbc/reference/odbc-programmer-s-reference">ODBC Programmer&#39;s Reference</a>; les attributs d&#39;un pilote sont d&#233;crits dans sa documentation.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-h2.html"><small>Pr&#233;c&#233;dent</small>H2</a>
+				<a class="next" href="provider-jdbc.html"><small>Suivant</small>JDBC</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

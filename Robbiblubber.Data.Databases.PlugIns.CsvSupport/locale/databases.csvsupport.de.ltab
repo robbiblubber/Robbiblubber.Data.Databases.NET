@@ -1,0 +1,88 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.csvsupport;
+    lang = de;
+    name = databases.csvsupport.de;
+    prefixes = dbcsv;
+    version = 1.0;
+}
+
+data
+{
+    delimiter.comma = Komma (\,);
+    delimiter.semicolon = Semikolon (\;);
+    delimiter.tab = Tabulator;
+    encoding.ansi = ANSI ($CODEPAGE);
+    encoding.utf8 = UTF-8 ohne BOM;
+    encoding.utf8bom = UTF-8 mit BOM;
+    error.nofile = Bitte geben Sie einen Dateinamen ein.;
+    error.read = Die Daten konnten nicht gelesen werden: $MESSAGE;
+    error.write = Die Datei konnte nicht geschrieben werden: $MESSAGE;
+    import.askcommit = Die importierten Zeilen sind noch nicht committet. Möchten Sie sie committen?;
+    import.assign = Zu&ordnen:;
+    import.automatic = Automatisch;
+    import.byname = Nach Name;
+    import.byposition = Nach Position;
+    import.cancelled = Der Import wurde abgebrochen\; es wurden keine Zeilen importiert.;
+    import.cancelledcommitted = Der Import wurde abgebrochen\; $ROWS Zeilen waren bereits committet.;
+    import.column = Spalte $N;
+    import.commit = &Commit alle;
+    import.commitfailed = Die Zeilen konnten nicht committet werden: $MESSAGE;
+    import.commitrows = Zeilen;
+    import.committed = $ROWS Zeilen waren bereits committet und bleiben importiert.;
+    import.docommit = Comm&it;
+    import.done = $ROWS Zeilen wurden in $NAME importiert.;
+    import.dorollback = Roll&back;
+    import.error = Die Datei konnte nicht importiert werden: $MESSAGE;
+    import.explicit = E&xplizites Commit;
+    import.failed = Zeile $LINE: $MESSAGE;
+    import.filecolumn = Spalte der Datei;
+    import.import = &Importieren;
+    import.importing = Importiere…;
+    import.info = $COLUMNS Spalten\, Trennzeichen $DELIMITER\, Kodierung $ENCODING;
+    import.invalid = Zeile $LINE\, Spalte $COLUMN: "$VALUE" ist kein gültiger Wert.;
+    import.mapping = &Zuordnung:;
+    import.nocolumn = Bitte ordnen Sie mindestens einer Tabellenspalte eine Spalte der Datei zu.;
+    import.nofile = Bitte wählen Sie eine lesbare CSV-Datei.;
+    import.none = (Keine);
+    import.pending = $ROWS Zeilen wurden importiert\, aber noch nicht committet.;
+    import.preview = &Vorschau:;
+    import.progress = $ROWS Zeilen importiert…;
+    import.rolledback = Es wurden keine Zeilen importiert.;
+    import.rollbackfailed = Der Import in $NAME konnte nicht rückgängig gemacht werden: $MESSAGE;
+    import.rolledbackexplicit = Der Import in $NAME wurde rückgängig gemacht.;
+    import.tablecolumn = Tabellenspalte;
+    import.title = CSV in $NAME importieren;
+    import.unreadable = Die Datei kann nicht gelesen werden: $MESSAGE;
+    import.utf8 = UTF-8;
+    menu.export = &CSV…;
+    menu.exportresult = Als CSV &exportieren…;
+    menu.import = &CSV…;
+    menu.importtable = CSV &importieren…;
+    message.cancelled = Der Export wurde abgebrochen.;
+    message.exported = $ROWS Zeilen wurden nach $FILE exportiert.;
+    quoting.all = Alle Werte;
+    quoting.asneeded = Bei Bedarf;
+    quoting.texts = Alle Texte;
+    window.cancel = Abbrechen;
+    window.columnnames = &Spaltennamen in der ersten Zeile;
+    window.delimiter = &Trennzeichen:;
+    window.encoding = &Kodierung:;
+    window.export = &Exportieren;
+    window.exporting = Exportiere…;
+    window.file = &Datei:;
+    window.filter = CSV-Dateien (*.csv)|*.csv|Textdateien (*.txt)|*.txt|Alle Dateien (*.*)|*.*;
+    window.info = $ROWS Zeilen\, $COLUMNS Spalten;
+    window.infoall = Alle Zeilen von $NAME werden aus der Datenbank gelesen.;
+    window.morerows = Die Abfrage hat weitere Zeilen\; exportiert werden nur die gelesenen Zeilen.;
+    window.progress = $ROWS Zeilen exportiert…;
+    window.quoting = &Anführungszeichen:;
+    window.regional = &Regionales Zahlenformat;
+    window.replace = $FILE ist bereits vorhanden. Möchten Sie die Datei ersetzen?;
+    window.title = Ergebnis als CSV exportieren;
+    window.titleitem = $NAME als CSV exportieren;
+}

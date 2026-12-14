@@ -1,0 +1,18 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    setting.serverspn = Prinsipal layanan Kerberos (gssapi);
+    setting.serverspn.description = Hanya untuk akun dengan gssapi. Jika kosong\, gunakan nama yang dikirim server.;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.mariadb;
+    lang = id;
+    name = databases.mariadb.en;
+    prefixes = mariadb;
+    version = 1.0;
+}

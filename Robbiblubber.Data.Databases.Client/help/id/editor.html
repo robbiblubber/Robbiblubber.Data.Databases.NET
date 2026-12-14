@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Editor SQL – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/editor.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/editor.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/editor.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html" class="current">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ringkasan</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Editor SQL</h1>
+
+<p class="lead">Setiap tab skrip di jendela SQL memiliki editor SQL tersendiri. Editor ini memberi warna pada sintaks SQL, menyorot pernyataan yang berada di posisi kursor, menyarankan nama dan kata kunci saat Anda mengetik, serta menampilkan parameter fungsi.</p>
+
+<h2>Tab skrip</h2>
+
+<p>Jendela SQL memiliki satu tab skrip atau lebih. Setiap tab memiliki editor, hasil, koneksi, dan transaksinya sendiri, sehingga kueri yang berjalan lama di satu tab tidak memblokir tab lainnya.</p>
+
+<table>
+	<tr><th>Perintah</th><th>Tombol</th><th>Fungsi</th></tr>
+	<tr><td><span class="menu">File › New Tab</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td><td>Membuka tab kosong baru
+		<span class="ui">Script n</span>.</td></tr>
+	<tr><td><span class="menu">File › Close Tab</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span></td><td>Menutup tab yang dipilih. Tanda silang pada tab dan klik tengah mouse juga menutup tab. Jika tab terakhir ditutup, tab kosong yang baru akan dibuka.</td></tr>
+	<tr><td>Tab berikutnya atau sebelumnya</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>,
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span></td><td>Beralih ke tab berikutnya atau sebelumnya dan menempatkan kursor di editornya.</td></tr>
+</table>
+
+<p>Sebelum tab ditutup, rqoon akan meminta Anda, secara berurutan, untuk membatalkan skrip yang sedang berjalan, melakukan commit atau rollback atas perubahan yang belum di-commit, dan menyimpan perubahan yang belum disimpan.</p>
+
+<h2>Skrip dan file</h2>
+
+<p>Skrip dapat disimpan ke file dan dibuka kembali:</p>
+
+<ul>
+	<li><span class="menu">File › Open...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>) membuka skrip di tab baru, atau di tab yang dipilih jika tab tersebut kosong dan belum terkait dengan file. Anda juga dapat menyeret <code>.sql</code> dari Windows Explorer ke editor atau ke header tab.</li>
+	<li><span class="menu">File › Save</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>) dan <span class="menu">File › Save As...</span>
+		(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>) menyimpan skrip.</li>
+	<li><span class="menu">File › Recent Files</span> menampilkan daftar skrip yang terakhir dibuka di semua jendela. Klik kanan sebuah entri untuk menyematkannya ke daftar atau menghapusnya.</li>
+</ul>
+
+<p>Tab dan judul jendela menampilkan nama file, atau <span class="ui">Script n</span> untuk skrip yang belum memiliki file, disertai tanda
+<code>*</code> selama ada perubahan yang belum disimpan. Skrip yang sudah terbuka tidak dibuka dua kali: tab-nya akan dipilih, juga jika berada di jendela lain, dan dimuat ulang dari file jika tidak ada perubahan yang belum disimpan.</p>
+
+<p>rqoon mempertahankan encoding dan jeda baris pada file. Skrip baru disimpan sebagai UTF-8 dengan jeda baris Windows (CRLF).</p>
+
+<h3>Bilah info</h3>
+
+<p>Di bawah editor, bilah info menampilkan baris dan kolom kursor, pernyataan tempat kursor berada (misalnya
+<span class="ui">Statement 2 of 5</span>), ukuran skrip dan seleksi, serta encoding dan jenis baris baru (line break) pada file.</p>
+
+<h2>Menulis SQL</h2>
+
+<p>Editor menggunakan font lebar tetap dan hanya menyisipkan teks biasa: teks yang ditempel dari Word atau halaman web kehilangan formatnya. Undo (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>) dan redo (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Y</kbd></span>) bekerja per kata.</p>
+
+<ul>
+	<li><strong>Warna sintaks</strong>: kata kunci, fungsi, tipe data, string, angka, komentar, parameter, nama yang diberi tanda kutip, dan perintah klien masing-masing memiliki warna tersendiri. String atau komentar yang tidak ditutup ditampilkan dengan warna teks tidak valid hingga akhir skrip.</li>
+	<li><strong>Pernyataan saat ini</strong>: pernyataan di posisi kursor memiliki latar belakang terang; pernyataan inilah yang dijalankan oleh
+		<span class="menu">Query › Execute Statement</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>) .</li>
+	<li><strong>Tanda kurung</strong>: tanda kurung di posisi kursor dan pasangannya disorot; tanda kurung tanpa pasangan berwarna kemerahan.</li>
+	<li><strong>Nama dari explorer</strong>: seret tabel atau kolom dari explorer ke editor untuk menyisipkan namanya, atau gunakan <span class="ui">Copy Name to Editor</span> dan <span class="ui">Copy Qualified Name to Editor</span> di menu konteks explorer.</li>
+</ul>
+
+<h2>Pelengkapan otomatis</h2>
+
+<p>Saat Anda mengetik, daftar saran akan terbuka: setelah <code>FROM</code> akan muncul tabel dan view; setelah alias tabel dan titik akan muncul kolomnya; setelah <code>WHERE</code> akan muncul kolom dan kemudian operator; di awal pernyataan akan muncul kata kunci pernyataan. Anda dapat membukanya kapan saja dengan <span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>. Daftar ini menggunakan katalog koneksi dan mengenali alias, subkueri, serta common table expression (<code>WITH</code>).</p>
+
+<table>
+	<tr><th>Tombol</th><th>Fungsi</th></tr>
+	<tr><td>Mengetik</td><td>Menyaring daftar; huruf tidak harus berurutan, sehingga <code>cord</code> akan menemukan
+		<code>customer_orders</code>.</td></tr>
+	<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Menyisipkan saran yang dipilih.</td></tr>
+	<tr><td><kbd>.</kbd> <kbd>,</kbd> <kbd>(</kbd> <kbd>)</kbd></td><td>Menyisipkan saran yang dipilih diikuti karakter tersebut. Setelah nama tabel atau skema, <kbd>.</kbd> langsung membuka daftar kolom atau objeknya.</td></tr>
+	<tr><td><kbd>Space</kbd></td><td>Menyisipkan saran yang dipilih diikuti spasi, kecuali jika kata tersebut tampak seperti alias
+		(<code>FROM customers c</code>). Anda dapat menonaktifkan perilaku ini di pengaturan.</td></tr>
+	<tr><td><kbd>Esc</kbd></td><td>Menutup daftar.</td></tr>
+</table>
+
+<p>Beberapa rincian:</p>
+
+<ul>
+	<li>Fungsi disisipkan beserta tanda kurung, dengan kursor berada di antara keduanya. Kata kunci dan fungsi ditulis dengan huruf kapital (dapat diubah).</li>
+	<li>Setelah <code>JOIN</code>, tabel yang berelasi melalui foreign key ditampilkan paling atas; setelah <code>ON</code>, kondisi join ditawarkan
+		secara utuh, misalnya <code>o.customer_id = c.id</code>.</li>
+	<li>Kolom yang muncul di beberapa tabel dalam pernyataan akan disisipkan beserta aliasnya.</li>
+	<li>Nama yang memerlukan tanda kutip akan disisipkan beserta tanda kutipnya.</li>
+	<li>Tanda <code>/</code> di awal baris menampilkan daftar perintah klien.</li>
+	<li>Saran yang sering Anda pilih akan naik ke posisi lebih atas dalam daftar.</li>
+	<li>Di dalam string dan komentar, daftar saran tidak dibuka.</li>
+</ul>
+
+<h2>Bantuan parameter</h2>
+
+<p>Saat Anda mengetik tanda kurung buka pada pemanggilan fungsi, jendela kecil menampilkan parameter fungsi tersebut, dengan
+parameter yang sedang diisi disorot, beserta deskripsinya. Fungsi dengan beberapa varian menampilkan penghitung; <kbd>Up</kbd> dan
+<kbd>Down</kbd> beralih di antara varian tersebut. Pada <code>INSERT ... VALUES (</code> jendela ini menampilkan kolom tabel beserta tipe datanya. <kbd>Esc</kbd> menutup jendela, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span> menampilkannya kembali.</p>
+
+<h2 id="find">Cari dan ganti</h2>
+
+<p><span class="menu">Edit › Find...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span>) membuka jendela Find. Jendela ini tetap berada di depan jendela SQL
+dan selalu bekerja pada jendela yang terakhir aktif.</p>
+
+<ul>
+	<li><span class="ui">Look in</span> menentukan cakupan pencarian: editor pada tab yang dipilih, <span class="ui">Output</span>,
+		tabel hasil, <span class="ui">Run Log</span>, definisi, dan explorer. Pencarian di explorer mencakup hingga tingkat
+		kolom, termasuk node yang belum pernah diperluas. Pada database besar, pencarian pertama memerlukan waktu sejenak dan dapat
+		dihentikan.</li>
+	<li>Opsi: <span class="ui">Match case</span>, <span class="ui">Cocokkan seluruh kata</span> dan
+		<span class="ui">Ekspresi reguler</span> (sintaks .NET).</li>
+	<li><span class="menu">Edit › Find Next</span> (<kbd>F3</kbd>) dan <span class="keys"><kbd>Shift</kbd>+<kbd>F3</kbd></span> mencari maju dan mundur menggunakan teks pencarian terakhir, bahkan saat jendela pencarian ditutup.</li>
+</ul>
+
+<p><span class="menu">Edit › Replace...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>H</kbd></span>) membuka jendela dengan opsi
+<span class="ui">Replace with</span>; fitur ini hanya berfungsi di editor. <span class="ui">Replace</span> mengganti kecocokan saat ini lalu memilih kecocokan berikutnya, <span class="ui">Replace All</span> mengganti semua kecocokan, atau jika opsi <span class="ui">In selection</span> hanya teks yang dipilih. Pada ekspresi reguler, <code>$1</code>, <code>$2</code> dan seterusnya menyisipkan grup dari kecocokan.
+Setiap penggantian dapat dibatalkan dengan <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>; <span class="ui">Ganti Semua</span> sebagai satu langkah.</p>
+
+<p>Jendela ini menyimpan 10 teks pencarian dan penggantian terakhir beserta opsinya, bahkan setelah aplikasi dimulai ulang.</p>
+
+<div class="tip">
+	<p>Untuk menyisipkan pernyataan dari riwayat atau favorit, tekan <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span> di
+	editor. Lihat <a href="history.html">Riwayat dan favorit</a>.</p>
+</div>
+
+<h2>Pengaturan</h2>
+
+<p>Di <span class="menu">Alat › Pengaturan...</span>, halaman <span class="ui">Editor SQL</span>,
+<span class="ui">Warna Sintaks</span> dan <span class="ui">Pelengkapan Otomatis</span> mengaktifkan atau menonaktifkan penyorotan sintaks, kata kunci tebal, dan sorotan lainnya, mengatur warna untuk tema terang dan gelap, serta mengontrol kapan saran muncul, apakah
+<kbd>Space</kbd> Spasi dapat menerimanya, huruf besar atau kecil kata kunci yang disisipkan, dan bantuan parameter. Lihat <a href="settings.html">Pengaturan</a>.</p>
+			<div class="pager">
+				<a class="prev" href="connections.html"><small>Sebelumnya</small>Koneksi</a>
+				<a class="next" href="running.html"><small>Berikutnya</small>Eksekusi dan hasil</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

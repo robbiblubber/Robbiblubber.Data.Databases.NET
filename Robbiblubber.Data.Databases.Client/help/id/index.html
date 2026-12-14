@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>rqoon – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/index.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/index.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/index.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html" class="current">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Jarak jauh</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>rqoon</h1>
+
+<p class="lead">rqoon adalah studio pengembangan database. Dengan rqoon, Anda dapat terhubung ke database, menelusuri tabel, view, dan objek lainnya, menulis serta menjalankan SQL, lalu melihat dan mengedit hasilnya. rqoon mendukung sumber data SQLite, PostgreSQL, SQL Server, MySQL, MariaDB, Oracle, MongoDB, dan ODBC. Plugin menambahkan fungsi lain, seperti impor dan ekspor CSV atau Joey, asisten AI.</p>
+
+<h2>Langkah pertama</h2>
+
+<ol class="steps">
+	<li>Saat pertama kali dijalankan, rqoon menampilkan jendela SQL dan dialog <span class="ui">Connections</span> di depannya. Anda dapat membuka dialog tersebut kapan saja dengan <span class="menu">File › Connections...</span> (<kbd>F12</kbd>).</li>
+	<li>Buat file koneksi dengan <span class="menu">File › New › File...</span> di dalam dialog, misalnya
+		<code>work.rqoon</code>. File koneksi menyimpan koneksi Anda dan dapat dilindungi dengan kata sandi.</li>
+	<li>Buat koneksi dengan <span class="menu">File › New › Connection...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span>): pilih jenis database, beri nama koneksi, lalu isi pengaturannya, misalnya file database SQLite atau server, database, dan pengguna PostgreSQL. Lihat <a href="connections.html">Connections</a>.</li>
+	<li>Klik dua kali koneksi tersebut (atau pilih koneksi, lalu tekan <kbd>Enter</kbd>). Jendela akan terhubung ke database, dan
+		<a href="explorer.html">explorer</a> di sebelah kiri menampilkan objek-objek database.</li>
+	<li>Ketik pernyataan di editor, misalnya <code>SELECT * FROM customers;</code>, lalu tekan <kbd>F5</kbd>. Hasilnya muncul di tab di bawah editor. <span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span> hanya menjalankan pernyataan yang ada di posisi kursor. Lihat
+		<a href="running.html">Executing and results</a>.</li>
+</ol>
+
+<div class="tip">
+	<p>Tekan <kbd>F1</kbd> di jendela rqoon mana pun untuk membuka halaman bantuan yang sesuai dengan jendela tersebut.
+	<span class="menu">Help › Help On</span> menampilkan daftar provider dan plug-in yang memiliki bantuan tersendiri.</p>
+</div>
+
+<h2>Jendela SQL</h2>
+
+<p>Semua pekerjaan dilakukan di jendela SQL. Setiap jendela SQL bekerja dengan satu koneksi dan terdiri atas bagian-bagian berikut:</p>
+
+<table>
+	<tr><th>Bagian</th><th>Fungsi</th></tr>
+	<tr><td>Explorer</td><td>Berada di sisi kiri: katalog database beserta skema, tabel, view, kolom, dan objek lainnya. Menu konteks menyediakan perintah seperti <span class="ui">Tampilkan Data</span>, <span class="ui">Baru › Tabel...</span> atau
+		<span class="ui">Ekspor...</span>. Lihat <a href="explorer.html">Explorer</a>.</td></tr>
+	<tr><td>Tab skrip</td><td>Di sebelah kanan terdapat satu skrip atau lebih. Setiap skrip dibuka di tab tersendiri dengan editor SQL-nya sendiri. Skrip dapat disimpan ke file dan dibuka kembali. Lihat <a href="editor.html">Editor SQL</a>.</td></tr>
+	<tr><td>Hasil</td><td>Di bawah editor terdapat tabel hasil dari tab skrip yang dipilih, <span class="ui">Output</span> yang menampilkan hasil dalam bentuk teks, dan <span class="ui">Run Log</span> yang mencatat setiap pernyataan yang dijalankan.</td></tr>
+	<tr><td>Bilah status</td><td>Di bagian bawah terdapat status koneksi dan transaksi, pesan, serta provider dan file koneksi.</td></tr>
+</table>
+
+<p>Tab lain, seperti <span class="ui">Bind Variables</span>, <span class="ui">History</span> dan
+<span class="ui">Favorites</span> dapat ditampilkan di samping tab skrip melalui menu <span class="menu">View</span> . Anda dapat membuka jendela SQL sebanyak yang diperlukan, termasuk untuk koneksi yang sama. Lihat <a href="windows.html">Jendela, tab, dan sidebar</a>.</p>
+
+<h2>Topik</h2>
+
+<div class="cards">
+	<a href="concepts.html"><strong>Dasar-dasar</strong><span>Koneksi, provider, jendela SQL, skrip, pernyataan, dan transaksi.</span></a>
+	<a href="connections.html"><strong>Koneksi</strong><span>File koneksi, dialog koneksi, kata sandi, dan proses masuk.</span></a>
+	<a href="editor.html"><strong>Editor SQL</strong><span>Tab skrip, pelengkapan otomatis, bantuan parameter, serta cari dan ganti.</span></a>
+	<a href="running.html"><strong>Eksekusi dan hasil</strong><span>Menjalankan skrip, melihat hasil, mengedit data, serta menggunakan variabel bind dan transaksi.</span></a>
+	<a href="explorer.html"><strong>Explorer</strong><span>Katalog database beserta perintah dan editor untuk objek-objeknya.</span></a>
+	<a href="history.html"><strong>Riwayat dan favorit</strong><span>Menemukan kembali pernyataan yang pernah dijalankan dan menyimpan pernyataan yang sering Anda perlukan.</span></a>
+	<a href="windows.html"><strong>Jendela, tab, dan sidebar</strong><span>Beberapa jendela, panel, sidebar, dan command line.</span></a>
+	<a href="joey.html"><strong>Joey</strong><span>Asisten AI: obrolan, penjelasan dan perbaikan SQL, riwayat obrolan, memori, dan sumber.</span></a>
+	<a href="plugins.html"><strong>Plug-in</strong><span>Mengelola plug-in; impor dan ekspor CSV, serta GUID.</span></a>
+	<a href="settings.html"><strong>Pengaturan</strong><span>Bahasa, tema, editor, warna, eksekusi, output, serta opsi provider dan plug-in.</span></a>
+	<a href="shell.html"><strong>rqoon Shell</strong><span>Menjalankan SQL di command line dengan rqsh.</span></a>
+	<a href="shortcuts.html"><strong>Pintasan keyboard</strong><span>Ringkasan semua pintasan.</span></a>
+	<a href="providers.html"><strong>Provider</strong><span>Database yang didukung rqoon, beserta kekhasan masing-masing.</span></a>
+</div>
+
+<h2>Jenis file</h2>
+
+<table>
+	<tr><th>Ekstensi</th><th>Isi</th></tr>
+	<tr><td><code>.rqoon</code></td><td>File koneksi: koneksi yang disusun dalam folder, dengan opsi enkripsi menggunakan kata sandi.</td></tr>
+	<tr><td><code>.sql</code></td><td>Skrip: teks SQL seperti yang Anda tulis di tab skrip.</td></tr>
+</table>
+			<div class="pager">
+				<a class="next" href="concepts.html"><small>Berikutnya</small>Dasar-dasar</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

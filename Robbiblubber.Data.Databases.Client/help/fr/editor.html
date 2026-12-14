@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>&#201;diteur SQL – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/editor.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/editor.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/editor.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">D&#233;marrage</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html" class="current">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>&#201;diteur SQL</h1>
+
+<p class="lead">Chaque onglet de script d&#39;une fen&#234;tre SQL dispose de son propre &#233;diteur SQL. Celui-ci applique la coloration syntaxique, met en surbrillance l&#39;instruction situ&#233;e sous le curseur, propose des noms et des mots-cl&#233;s pendant la saisie et affiche les param&#232;tres des fonctions.</p>
+
+<h2>Onglets de script</h2>
+
+<p>Une fen&#234;tre SQL contient un ou plusieurs onglets de script. Chaque onglet dispose de son propre &#233;diteur, de ses propres r&#233;sultats, de sa propre connexion et de sa propre transaction. Une requ&#234;te longue dans un onglet ne bloque donc pas les autres.</p>
+
+<table>
+	<tr><th>Commande</th><th>Raccourci</th><th>Effet</th></tr>
+	<tr><td><span class="menu">Fichier › Nouvel onglet</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td><td>Ouvre un nouvel onglet vide
+		<span class="ui">Script n</span>.</td></tr>
+	<tr><td><span class="menu">Fichier › Fermer l&#39;onglet</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F4</kbd></span></td><td>Ferme l&#39;onglet s&#233;lectionn&#233;. La croix de l&#39;onglet et le clic avec le bouton central produisent le m&#234;me effet. Si vous fermez le dernier onglet, un nouvel onglet vide s&#39;ouvre.</td></tr>
+	<tr><td>Onglet suivant ou pr&#233;c&#233;dent</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>,
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span></td><td>Passe &#224; l&#39;onglet suivant ou pr&#233;c&#233;dent et place le curseur dans son &#233;diteur.</td></tr>
+</table>
+
+<p>Avant la fermeture d&#39;un onglet, rqoon vous propose, dans cet ordre, d&#39;annuler un script en cours d&#39;ex&#233;cution, de valider ou d&#39;annuler les modifications non valid&#233;es, puis d&#39;enregistrer les modifications non enregistr&#233;es.</p>
+
+<h2>Scripts et fichiers</h2>
+
+<p>Vous pouvez enregistrer un script dans un fichier, puis le rouvrir :</p>
+
+<ul>
+	<li><span class="menu">Fichier › Ouvrir... (Ctrl+O) ouvre un script dans un nouvel onglet, ou dans l&#39;onglet s&#233;lectionn&#233; s&#39;il est vide et n&#39;est associ&#233; &#224; aucun fichier. Vous pouvez &#233;galement faire glisser des fichiers .sql depuis l&#39;Explorateur Windows vers l&#39;&#233;diteur ou vers les en-t&#234;tes d&#39;onglets.</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>) ouvre un script dans un nouvel onglet, ou dans l&#39;onglet s&#233;lectionn&#233; s&#39;il est vide et n&#39;est associ&#233; &#224; aucun fichier. Vous pouvez &#233;galement faire glisser des fichiers <code>.sql</code> depuis l&#39;Explorateur Windows vers l&#39;&#233;diteur ou vers les en-t&#234;tes d&#39;onglets.</li>
+	<li><span class="menu">Fichier › Enregistrer</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>) et <span class="menu">Fichier › Enregistrer sous...</span>
+		(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>) enregistrent le script.</li>
+	<li><span class="menu">Fichier › Fichiers r&#233;cents</span> affiche la liste des derniers scripts ouverts, toutes fen&#234;tres confondues. Cliquez avec le bouton droit sur une entr&#233;e pour l&#39;&#233;pingler &#224; la liste ou la supprimer.</li>
+</ul>
+
+<p>L&#39;onglet et le titre de la fen&#234;tre affichent le nom du fichier, ou <span class="ui">Script n</span> pour un script sans fichier, suivi d&#39;un
+<code>*</code> tant que des modifications n&#39;ont pas &#233;t&#233; enregistr&#233;es. Un script d&#233;j&#224; ouvert n&#39;est pas ouvert une seconde fois : son onglet est s&#233;lectionn&#233;, m&#234;me s&#39;il se trouve dans une autre fen&#234;tre, et son contenu est recharg&#233; depuis le fichier s&#39;il ne comporte aucune modification non enregistr&#233;e.</p>
+
+<p>rqoon conserve l&#39;encodage et les sauts de ligne d&#39;un fichier. Les nouveaux scripts sont enregistr&#233;s en UTF-8 avec des sauts de ligne Windows (CRLF).</p>
+
+<h3>Barre d&#39;informations</h3>
+
+<p>Sous l&#39;&#233;diteur, la barre d&#39;informations indique la ligne et la colonne du curseur, l&#39;instruction dans laquelle il se trouve (par exemple
+<span class="ui">Instruction 2 sur 5</span>), la taille du script et de la s&#233;lection, ainsi que l&#39;encodage et les sauts de ligne du
+fichier.</p>
+
+<h2>&#201;crire du SQL</h2>
+
+<p>L&#39;&#233;diteur utilise une police &#224; chasse fixe et n&#39;ins&#232;re que du texte brut : le texte coll&#233; depuis Word ou une page web perd sa mise en forme. Les commandes Annuler
+(<span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>) et R&#233;tablir (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Y</kbd></span>) agissent mot par mot.</p>
+
+<ul>
+	<li><strong>Coloration syntaxique</strong>: les mots-cl&#233;s, fonctions, types de donn&#233;es, cha&#238;nes, nombres, commentaires, param&#232;tres, noms entre guillemets et commandes client ont chacun leur couleur. Une cha&#238;ne ou un commentaire non termin&#233; s&#39;affiche dans la couleur du texte non valide jusqu&#39;&#224; la fin du script.</li>
+	<li><strong>Instruction courante</strong>: l&#39;instruction situ&#233;e &#224; la position du curseur est affich&#233;e sur un fond clair ; c&#39;est celle qu&#39;ex&#233;cute la commande
+		<span class="menu">Requ&#234;te › Ex&#233;cuter l&#39;instruction</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>).</li>
+	<li><strong>Parenth&#232;ses</strong>: la parenth&#232;se situ&#233;e &#224; la position du curseur et la parenth&#232;se correspondante sont mises en &#233;vidence ; une parenth&#232;se sans correspondante appara&#238;t en rouge clair.</li>
+	<li><strong>Noms depuis l&#39;explorateur</strong>: faites glisser une table ou une colonne de l&#39;explorateur vers l&#39;&#233;diteur pour en ins&#233;rer le nom, ou utilisez les commandes <span class="ui">Copy Name to Editor</span> et <span class="ui">Copy Qualified Name to Editor</span> du menu contextuel de l&#39;explorateur.</li>
+</ul>
+
+<h2>Saisie semi-automatique</h2>
+
+<p>Pendant la saisie, une liste de suggestions s&#39;ouvre : apr&#232;s <code>FROM</code> les tables et les vues ; apr&#232;s un alias de table suivi d&#39;un point, les colonnes de cette table ; apr&#232;s <code>WHERE</code> les colonnes, puis les op&#233;rateurs ; au d&#233;but d&#39;une instruction, les mots-cl&#233;s d&#39;instruction. Vous pouvez ouvrir la liste &#224; tout moment avec <span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>. La liste s&#39;appuie sur le catalogue de la connexion et tient compte des alias, des sous-requ&#234;tes et des expressions de table commune (<code>WITH</code>).</p>
+
+<table>
+	<tr><th>Touche</th><th>Effet</th></tr>
+	<tr><td>Saisie de caract&#232;res</td><td>Filtre la liste ; les lettres n&#39;ont pas besoin d&#39;&#234;tre cons&#233;cutives : ainsi, <code>cord</code> trouve
+		<code>customer_orders</code>.</td></tr>
+	<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Ins&#232;re la suggestion s&#233;lectionn&#233;e.</td></tr>
+	<tr><td><kbd>.</kbd> <kbd>,</kbd> <kbd>(</kbd> <kbd>)</kbd></td><td>Ins&#232;rent la suggestion s&#233;lectionn&#233;e, suivie du caract&#232;re saisi. Apr&#232;s une table ou un sch&#233;ma, <kbd>.</kbd> ouvre aussit&#244;t la liste de ses colonnes ou de ses objets.</td></tr>
+	<tr><td><kbd>Space</kbd></td><td>Ins&#232;re la suggestion s&#233;lectionn&#233;e suivie d&#39;une espace, sauf si le mot ressemble &#224; un alias
+		(<code>FROM customers c</code>). Vous pouvez d&#233;sactiver ce comportement dans les param&#232;tres.</td></tr>
+	<tr><td><kbd>Esc</kbd></td><td>Ferme la liste.</td></tr>
+</table>
+
+<p>Quelques pr&#233;cisions :</p>
+
+<ul>
+	<li>Les fonctions sont ins&#233;r&#233;es avec des parenth&#232;ses, le curseur se pla&#231;ant entre elles ; les mots-cl&#233;s et les fonctions sont ins&#233;r&#233;s en majuscules (r&#233;glable).</li>
+	<li>Apr&#232;s <code>JOIN</code>, les tables li&#233;es par une cl&#233; &#233;trang&#232;re apparaissent en premier ; apr&#232;s <code>ON</code>, la condition de jointure est propos&#233;e
+		dans son ensemble, par exemple <code>o.customer_id = c.id</code>.</li>
+	<li>Une colonne pr&#233;sente dans plusieurs tables de l&#39;instruction est ins&#233;r&#233;e avec son alias.</li>
+	<li>Les noms qui n&#233;cessitent des guillemets sont ins&#233;r&#233;s avec ceux-ci.</li>
+	<li>Un <code>/</code> en d&#233;but de ligne affiche la liste des commandes client.</li>
+	<li>Les suggestions que vous choisissez souvent remontent dans la liste.</li>
+	<li>Dans les cha&#238;nes de caract&#232;res et les commentaires, aucune liste ne s&#39;ouvre.</li>
+</ul>
+
+<h2>Aide sur les param&#232;tres</h2>
+
+<p>Lorsque vous saisissez la parenth&#232;se ouvrante d&#39;un appel de fonction, une petite fen&#234;tre affiche les param&#232;tres de la fonction, avec le
+param&#232;tre courant en surbrillance, ainsi que sa description. Pour les fonctions qui existent en plusieurs variantes, un compteur s&#39;affiche ; <kbd>Up</kbd> et
+<kbd>Down</kbd> permettent de passer d&#39;une variante &#224; l&#39;autre. Dans <code>INSERT ... VALUES (</code> la fen&#234;tre affiche les colonnes de la table avec leurs types de
+donn&#233;es. <kbd>Esc</kbd> ferme la fen&#234;tre, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span> l&#39;affiche de nouveau.</p>
+
+<h2 id="find">Rechercher et remplacer</h2>
+
+<p><span class="menu">&#201;dition › Rechercher...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span>) ouvre la fen&#234;tre Rechercher. Elle reste au premier plan par rapport aux fen&#234;tres
+SQL et agit toujours sur la fen&#234;tre qui a &#233;t&#233; active en dernier.</p>
+
+<ul>
+	<li><span class="ui">Rechercher dans</span> d&#233;termine l&#39;&#233;tendue de la recherche : l&#39;&#233;diteur de l&#39;onglet s&#233;lectionn&#233;, <span class="ui">Sortie</span>,
+		les tables de r&#233;sultats, le <span class="ui">Journal d&#39;ex&#233;cution</span>, les d&#233;finitions et l&#39;explorateur. Dans l&#39;explorateur, la recherche descend jusqu&#39;aux
+		colonnes, y compris dans les nœuds qui n&#39;ont jamais &#233;t&#233; d&#233;velopp&#233;s ; sur une grande base de donn&#233;es, la premi&#232;re recherche prend un moment et peut &#234;tre
+		interrompue.</li>
+	<li>Options : <span class="ui">Respecter la casse</span>, <span class="ui">Mot entier</span> et
+		<span class="ui">Expressions r&#233;guli&#232;res</span> (syntaxe .NET).</li>
+	<li><span class="menu">Edit › Find Next</span> (<kbd>F3</kbd>) et <span class="keys"><kbd>Shift</kbd>+<kbd>F3</kbd></span> lancent la recherche vers l&#39;avant et vers l&#39;arri&#232;re avec le dernier texte recherch&#233;, m&#234;me si la fen&#234;tre est ferm&#233;e.</li>
+</ul>
+
+<p><span class="menu">Edit › Replace...</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>H</kbd></span>) ouvre la fen&#234;tre avec le champ
+<span class="ui">Replace with</span>; elle ne fonctionne que dans l&#39;&#233;diteur. <span class="ui">Replace</span> remplace l&#39;occurrence courante et s&#233;lectionne la suivante, <span class="ui">Replace All</span> les remplace toutes, ou, avec l&#39;option <span class="ui">In selection</span> uniquement
+les occurrences dans le texte s&#233;lectionn&#233;. Avec les expressions r&#233;guli&#232;res, <code>$1</code>, <code>$2</code> et ainsi de suite ins&#232;rent les groupes de la correspondance.
+Chaque remplacement peut &#234;tre annul&#233; avec <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>; <span class="ui">Tout remplacer</span> en une seule &#233;tape.</p>
+
+<p>La fen&#234;tre conserve les 10 derniers textes recherch&#233;s et remplac&#233;s, ainsi que ses options, m&#234;me apr&#232;s un red&#233;marrage.</p>
+
+<div class="tip">
+	<p>Pour ins&#233;rer une instruction issue de l&#39;historique ou des favoris, appuyez sur <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span> dans l&#39;
+	&#233;diteur. Voir <a href="history.html">Historique et favoris</a>.</p>
+</div>
+
+<h2>Param&#232;tres</h2>
+
+<p>Dans <span class="menu">Outils › Param&#232;tres...</span>, les pages <span class="ui">&#201;diteur SQL</span>,
+<span class="ui">Couleurs de la syntaxe</span> et <span class="ui">Saisie semi-automatique</span> permettent d&#39;activer ou de d&#233;sactiver la coloration syntaxique, les mots-cl&#233;s en gras et les surlignages, de d&#233;finir les couleurs des th&#232;mes clair et sombre, et de r&#233;gler le moment o&#249; les suggestions apparaissent, l&#39;acceptation des suggestions avec
+<kbd>Space</kbd> la touche Espace, la casse des mots-cl&#233;s ins&#233;r&#233;s et l&#39;aide sur les param&#232;tres. Voir <a href="settings.html">Param&#232;tres</a>.</p>
+			<div class="pager">
+				<a class="prev" href="connections.html"><small>Pr&#233;c&#233;dent</small>Connexions</a>
+				<a class="next" href="running.html"><small>Suivant</small>Ex&#233;cution et r&#233;sultats</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

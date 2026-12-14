@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>rqoon – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/index.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/index.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/index.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html" class="current">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>rqoon</h1>
+
+<p class="lead">rqoon ist ein Entwicklungsstudio für Datenbanken: Sie verbinden sich mit einer Datenbank, sehen sich ihre Tabellen,
+Sichten und anderen Objekte an, schreiben und führen SQL aus und sehen sich die Ergebnisse an oder bearbeiten sie. rqoon arbeitet mit
+SQLite, PostgreSQL, SQL Server, MySQL, MariaDB, Oracle, MongoDB und ODBC-Datenquellen; Plug-ins ergänzen weitere
+Funktionen wie CSV-Import und -Export oder Joey, den KI-Assistenten.</p>
+
+<h2>Erste Schritte</h2>
+
+<ol class="steps">
+	<li>Beim ersten Start zeigt rqoon ein SQL-Fenster und davor den Dialog <span class="ui">Verbindungen</span>. Sie können den
+		Dialog jederzeit mit <span class="menu">Datei › Verbindungen...</span> (<kbd>F12</kbd>) öffnen.</li>
+	<li>Legen Sie im Dialog mit <span class="menu">Datei › Neu › Datei...</span> eine Verbindungsdatei an, zum Beispiel
+		<code>arbeit.rqoon</code>. Eine Verbindungsdatei enthält Ihre Verbindungen und kann mit einem Kennwort geschützt werden.</li>
+	<li>Legen Sie mit <span class="menu">Datei › Neu › Verbindung...</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>N</kbd></span>) eine Verbindung an:
+		Wählen Sie die Art der Datenbank, geben Sie der Verbindung einen Namen und füllen Sie ihre Einstellungen aus, zum Beispiel
+		die Datei einer SQLite-Datenbank oder Server, Datenbank und Benutzer bei PostgreSQL. Siehe
+		<a href="connections.html">Verbindungen</a>.</li>
+	<li>Doppelklicken Sie auf die Verbindung (oder wählen Sie sie aus und drücken Sie <kbd>Enter</kbd>). Das Fenster verbindet sich;
+		der <a href="explorer.html">Explorer</a> links zeigt die Objekte der Datenbank.</li>
+	<li>Geben Sie im Editor eine Anweisung ein, zum Beispiel <code>SELECT * FROM customers;</code>, und drücken Sie
+		<kbd>F5</kbd>. Das Ergebnis erscheint in einem Tab unter dem Editor. <span class="keys"><kbd>Strg</kbd>+<kbd>Enter</kbd></span> führt nur die
+		Anweisung an der Cursorposition aus. Siehe <a href="running.html">Ausführen und Ergebnisse</a>.</li>
+</ol>
+
+<div class="tip">
+	<p>Drücken Sie in einem Fenster von rqoon <kbd>F1</kbd>, um die passende Hilfeseite zu öffnen.
+	<span class="menu">Hilfe › Hilfe zu</span> listet die Provider und Plug-ins, die eine eigene Hilfe haben.</p>
+</div>
+
+<h2>Das SQL-Fenster</h2>
+
+<p>Alles geschieht in SQL-Fenstern. Jedes SQL-Fenster arbeitet mit einer Verbindung und besteht aus diesen Teilen:</p>
+
+<table>
+	<tr><th>Teil</th><th>Zweck</th></tr>
+	<tr><td>Explorer</td><td>Links: der Katalog der Datenbank mit Schemas, Tabellen, Sichten, Spalten und anderen Objekten.
+		Kontextmenüs bieten Befehle wie <span class="ui">Daten anzeigen</span>, <span class="ui">Neu › Tabelle...</span> oder
+		<span class="ui">Exportieren...</span>. Siehe <a href="explorer.html">Explorer</a>.</td></tr>
+	<tr><td>Skript-Tabs</td><td>Rechts: ein oder mehrere Skripte, jedes in einem eigenen Tab mit eigenem SQL-Editor. Ein Skript
+		kann in einer Datei gespeichert und wieder geöffnet werden. Siehe <a href="editor.html">SQL-Editor</a>.</td></tr>
+	<tr><td>Ergebnisse</td><td>Unter dem Editor: die Ergebnistabellen des ausgewählten Skript-Tabs, <span class="ui">Ausgabe</span>
+		mit den Ergebnissen als Text und <span class="ui">Protokoll</span> mit jeder ausgeführten Anweisung.</td></tr>
+	<tr><td>Statusleiste</td><td>Unten: der Zustand der Verbindung und der Transaktion, Meldungen sowie Provider und Datei der
+		Verbindung.</td></tr>
+</table>
+
+<p>Weitere Tabs wie <span class="ui">Bind-Variablen</span>, <span class="ui">History</span> und
+<span class="ui">Favoriten</span> lassen sich über das Menü <span class="menu">Ansicht</span> neben den Skript-Tabs einblenden.
+Sie können beliebig viele SQL-Fenster öffnen, auch für dieselbe Verbindung; siehe
+<a href="windows.html">Fenster, Tabs und Seitenleiste</a>.</p>
+
+<h2>Themen</h2>
+
+<div class="cards">
+	<a href="concepts.html"><strong>Grundlagen</strong><span>Verbindungen, Provider, SQL-Fenster, Skripte, Anweisungen und Transaktionen.</span></a>
+	<a href="connections.html"><strong>Verbindungen</strong><span>Verbindungsdateien, der Verbindungsdialog, Passwörter und Anmeldung.</span></a>
+	<a href="editor.html"><strong>SQL-Editor</strong><span>Skript-Tabs, Autovervollständigung, Parameterhilfe, Suchen und Ersetzen.</span></a>
+	<a href="running.html"><strong>Ausführen und Ergebnisse</strong><span>Skripte ausführen, Ergebnisse, Daten bearbeiten, Bind-Variablen und Transaktionen.</span></a>
+	<a href="explorer.html"><strong>Explorer</strong><span>Der Katalog der Datenbank und die Befehle und Editoren für seine Objekte.</span></a>
+	<a href="history.html"><strong>History und Favoriten</strong><span>Ausgeführte Anweisungen wiederfinden und häufig benötigte aufheben.</span></a>
+	<a href="windows.html"><strong>Fenster, Tabs und Seitenleiste</strong><span>Mehrere Fenster, Panels, die Seitenleiste und die Befehlszeile.</span></a>
+	<a href="joey.html"><strong>Joey</strong><span>Der AI-Assistent: Chat, SQL erklären und verbessern, Chats, Gedächtnis und Quellen.</span></a>
+	<a href="plugins.html"><strong>Plug-ins</strong><span>Plug-ins verwalten; CSV-Import und -Export, GUIDs.</span></a>
+	<a href="settings.html"><strong>Einstellungen</strong><span>Sprache, Theme, Editor, Farben, Ausführung, Ausgabe und die Optionen von Providern und Plug-ins.</span></a>
+	<a href="shell.html"><strong>rqoon Shell</strong><span>SQL auf der Kommandozeile mit rqsh ausführen.</span></a>
+	<a href="shortcuts.html"><strong>Tastenkürzel</strong><span>Alle Tastenkürzel auf einen Blick.</span></a>
+	<a href="providers.html"><strong>Provider</strong><span>Die Datenbanken, mit denen rqoon arbeitet, und ihre Besonderheiten.</span></a>
+</div>
+
+<h2>Dateiarten</h2>
+
+<table>
+	<tr><th>Endung</th><th>Inhalt</th></tr>
+	<tr><td><code>.rqoon</code></td><td>Verbindungsdatei: Verbindungen in Ordnern, auf Wunsch mit einem Kennwort verschlüsselt.</td></tr>
+	<tr><td><code>.sql</code></td><td>Skript: SQL-Text, so wie Sie ihn in einem Skript-Tab schreiben.</td></tr>
+</table>
+			<div class="pager">
+				<a class="next" href="concepts.html"><small>Weiter</small>Grundlagen</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

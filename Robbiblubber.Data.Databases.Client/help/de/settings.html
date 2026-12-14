@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Einstellungen – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/settings.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/settings.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/settings.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html" class="current">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Einstellungen</h1>
+
+<p class="lead"><span class="menu">Extras › Einstellungen...</span> öffnet die Einstellungen von rqoon. Sie gelten für alle Fenster
+und bleiben nach einem Neustart erhalten. Die meisten Änderungen wirken, wenn Sie auf <span class="ui">OK</span> klicken;
+<span class="ui">Abbrechen</span> verwirft sie.</p>
+
+<p>Der Dialog hat sechs Tabs von rqoon, danach folgen die Optionen des Providers der aktuellen Verbindung und der Plug-ins (siehe
+<a href="#options">unten</a>).</p>
+
+<h2 id="environment">Umgebung</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Sprache der Benutzeroberfläche</span></td><td>Die Sprache von Menüs, Dialogen und Meldungen. Die Fenster
+		wechseln sofort, damit Sie das Ergebnis sehen; <span class="ui">Abbrechen</span> wechselt zurück. Die Befehlszeilenoption
+		<code>--lang</code> verwendet für eine Sitzung eine andere Sprache; siehe
+		<a href="windows.html">Fenster, Tabs und Seitenleiste</a>.</td></tr>
+	<tr><td><span class="ui">Theme</span></td><td>Helle oder dunkle Themes. Alle Fenster wechseln sofort;
+		<span class="ui">Abbrechen</span> stellt das vorherige Theme wieder her.</td></tr>
+	<tr><td><span class="ui">Nach Strukturänderungen automatisch aktualisieren</span></td><td>Der Explorer lädt nach Anweisungen wie
+		<code>CREATE TABLE</code> neu (standardmäßig an), bei MongoDB auch nach Schreibvorgängen, die eine Datenbank oder Collection
+		erst anlegen, etwa dem ersten <code>insertOne</code> in eine neue Collection. Ohne diese Einstellung verwenden Sie
+		<span class="menu">Ansicht › Explorer aktualisieren</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>F5</kbd></span>).</td></tr>
+	<tr><td><span class="ui">Updates automatisch installieren</span></td><td>Standardmäßig aus: Ist eine neue Version verfügbar,
+		zeigt die Statusleiste einen Link, und <span class="menu">Hilfe › Update installieren...</span> installiert sie. Mit der
+		Einstellung installiert rqoon neue Versionen beim nächsten Start ohne Rückfrage. <span class="ui">Jetzt suchen</span> sucht
+		sofort nach einem Update und meldet das Ergebnis, wie <span class="menu">Hilfe › Nach Updates suchen...</span>.</td></tr>
+</table>
+
+<h2 id="editor">SQL-Editor</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Syntax-Highlighting verwenden</span></td><td>Zeigt Schlüsselwörter, Zeichenketten, Kommentare usw. in
+		Farben (standardmäßig an). Die Farben legen Sie im Tab <a href="#colors">Syntaxfarben</a> fest.</td></tr>
+	<tr><td><span class="ui">Schlüsselwörter fett darstellen</span></td><td>Standardmäßig aus.</td></tr>
+	<tr><td><span class="ui">Passende Klammern hervorheben</span></td><td>Hebt das Gegenstück der Klammer am Cursor hervor, eine
+		Klammer ohne Partner in einer anderen Farbe (standardmäßig an).</td></tr>
+	<tr><td><span class="ui">Anweisung am Cursor hervorheben</span></td><td>Zeigt die Anweisung, die
+		<span class="menu">Abfrage › Anweisung ausführen</span> ausführen würde, mit einer Hintergrundfarbe (standardmäßig
+		an).</td></tr>
+	<tr><td><span class="ui">Vor dem Schließen nach dem Speichern fragen</span></td><td><span class="ui">Immer</span>,
+		<span class="ui">Nur bei Skripten mit Datei</span> (die Vorgabe) oder <span class="ui">Nie</span>. Mit der Vorgabe wird ein
+		neues, nie gespeichertes Skript ohne Rückfrage geschlossen.</td></tr>
+	<tr><td><span class="ui">Maximale Zeilen pro Ergebnis</span></td><td>rqoon liest höchstens so viele Zeilen eines Ergebnisses
+		(Vorgabe 1.000; 0 liest alle Zeilen). Gibt es mehr, steht im Protokoll <code>(weitere vorhanden)</code>.</td></tr>
+	<tr><td><span class="ui">„Daten anzeigen“ im Explorer öffnet die Daten editierbar</span></td><td><span class="ui">Daten
+		anzeigen</span> öffnet den Tabellen-Editor statt eines schreibgeschützten Ergebnisses (standardmäßig aus).</td></tr>
+	<tr><td><span class="ui">Zeilen in abwechselnden Farben anzeigen</span></td><td>Ergebnistabellen zeigen jede zweite Zeile mit
+		einem etwas anderen Hintergrund (standardmäßig aus).</td></tr>
+</table>
+
+<h2 id="colors">Syntaxfarben</h2>
+
+<p>Jedes Element des Syntax-Highlightings, zum Beispiel <span class="ui">Schlüsselwörter</span>,
+<span class="ui">Zeichenketten</span>, <span class="ui">Kommentare</span> oder <span class="ui">Hintergrund der aktuellen
+Anweisung</span>, hat eine Farbe für helle und eine für dunkle Themes.</p>
+
+<ol class="steps">
+	<li>Wählen Sie das Element unter <span class="ui">Element</span>.</li>
+	<li>Klicken Sie in der Zeile <span class="ui">Helles Theme</span> oder <span class="ui">Dunkles Theme</span> auf
+		<span class="ui">Ändern...</span> und wählen Sie eine Farbe. <span class="ui">Standard</span> kehrt zur Farbe des Themes
+		zurück.</li>
+	<li>Die <span class="ui">Vorschau</span> zeigt die Farben im aktuellen Theme. Um die anderen zu sehen, wechseln Sie im Tab
+		<span class="ui">Umgebung</span> das Theme.</li>
+</ol>
+
+<p><span class="ui">Alle zurücksetzen</span> setzt jedes Element auf seine Standardfarben zurück.</p>
+
+<h2 id="completion">Autovervollständigung</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Vorschläge beim Tippen anzeigen</span></td><td>Die Vorschlagsliste öffnet sich beim Tippen von selbst
+		(standardmäßig an). Ohne diese Einstellung öffnet sie sich nur mit <span class="keys"><kbd>Strg</kbd>+<kbd>Leertaste</kbd></span>.</td></tr>
+	<tr><td><span class="ui">Leertaste übernimmt den gewählten Vorschlag</span></td><td>Außer <kbd>Enter</kbd> und
+		<kbd>Tab</kbd> fügt auch die <kbd>Leertaste</kbd> den gewählten Vorschlag ein (standardmäßig an).</td></tr>
+	<tr><td><span class="ui">Schlüsselwörter und Funktionen einfügen in</span></td><td><span class="ui">Großbuchstaben</span>
+		(die Vorgabe), <span class="ui">Kleinbuchstaben</span> oder <span class="ui">Wie getippt</span>.</td></tr>
+	<tr><td><span class="ui">Parameterhilfe in Aufrufen anzeigen</span></td><td>Zeigt die Parameter einer Funktion, während Sie ihre
+		Argumente tippen (standardmäßig an); <span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Leertaste</kbd></span> zeigt sie jederzeit.</td></tr>
+</table>
+
+<p>Wie die Autovervollständigung arbeitet, steht unter <a href="editor.html">SQL-Editor</a>.</p>
+
+<h2 id="execution">Ausführung</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Beim ersten Fehler anhalten</span></td><td>Ein Skript hält bei der ersten Anweisung an, die
+		fehlschlägt (standardmäßig an). Ohne diese Einstellung werden die übrigen Anweisungen ausgeführt.
+		<span class="menu">Abfrage › Bei Fehler anhalten</span> schaltet dieselbe Einstellung um.</td></tr>
+	<tr><td><span class="ui">Beim Ausführen automatisch neu verbinden</span></td><td>Ist die Verbindung verloren gegangen, verbindet
+		rqoon vor dem Ausführen neu (standardmäßig aus); siehe <a href="connections.html">Verbindungen</a>.</td></tr>
+	<tr><td><span class="ui">Nach der Ausführung anzeigen</span></td><td>Welcher Ergebnis-Tab nach einer Ausführung nach vorne
+		kommt: <span class="ui">Dynamisch</span> (die Vorgabe: <span class="ui">Ausgabe</span> oder <span class="ui">Protokoll</span>,
+		wenn einer davon vorher angezeigt war, sonst die Daten), <span class="ui">Daten</span>, <span class="ui">Ausgabe</span>
+		oder <span class="ui">Protokoll</span>. Siehe <a href="running.html">Ausführen und Ergebnisse</a>.</td></tr>
+	<tr><td><span class="ui">Maximale Einträge pro Verbindung</span></td><td>Begrenzt die <a href="history.html">History</a> jeder
+		Verbindung (Vorgabe 10.000; 0 für unbegrenzt).</td></tr>
+</table>
+
+<h2 id="output">Ausgabe</h2>
+
+<p>Diese Einstellungen gelten für den Tab <span class="ui">Ausgabe</span>, der die Ergebnisse als Text zeigt:</p>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Anweisung vor ihren Ergebnissen ausgeben</span></td><td>Standardmäßig an.</td></tr>
+	<tr><td><span class="ui">Spalten mit senkrechten Linien trennen</span></td><td>Standardmäßig an.</td></tr>
+	<tr><td><span class="ui">Spaltennamen ausgeben</span></td><td>Schreibt eine Kopfzeile über die Zeilen (standardmäßig
+		an).</td></tr>
+</table>
+
+<h2 id="options">Optionen von Providern und Plug-ins</h2>
+
+<p>Nach den Tabs von rqoon zeigt der Dialog einen Tab mit den Optionen des Providers der aktuellen Verbindung, wenn er welche hat,
+und einen für jedes Plug-in mit Optionen, zum Beispiel <span class="ui">Joey (AI)</span> (siehe <a href="joey.html">Joey</a>).
+Die Optionen eines Providers gelten für alle seine Verbindungen; sie sind auf den <a href="providers.html">Provider-Seiten</a>
+beschrieben. Die Optionen werden geprüft, wenn Sie auf <span class="ui">OK</span> klicken; ein ungültiger Wert wird gemeldet, und
+der Dialog bleibt offen. Die <a href="shell.html">rqoon Shell</a> verwendet dieselben Optionen.</p>
+
+<div class="tip">
+	<p>Der Zoom des Editors, der Textausgabe und der Ergebnistabellen ist keine Einstellung im Dialog: Halten Sie <kbd>Strg</kbd>
+	gedrückt und drehen Sie das Mausrad darüber. Der Zoom gilt für alle Fenster und bleibt nach einem Neustart erhalten;
+	<span class="keys"><kbd>Strg</kbd>+<kbd>0</kbd></span> setzt ihn im Editor und in der Ausgabe zurück.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="plugins.html"><small>Zurück</small>Plug-ins</a>
+				<a class="next" href="shell.html"><small>Weiter</small>rqoon Shell</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

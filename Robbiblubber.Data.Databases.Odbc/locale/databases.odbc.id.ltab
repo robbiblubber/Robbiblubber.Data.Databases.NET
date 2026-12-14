@@ -1,0 +1,45 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    command.switchdatabase = &Beralih ke Database…;
+    definition.routine = Driver tidak melaporkan isi rutin.;
+    definition.view = View $NAME. Driver tidak melaporkan kuerinya.;
+    error.nosource = Pilih sumber data atau driver.;
+    property.dbms = DBMS;
+    property.driver = Driver;
+    property.remarks = Keterangan;
+    property.version = Versi;
+    setting.attributes = Atribut;
+    setting.attributes.description = Atribut tambahan dari driver\, satu name\=value per baris\, misalnya Server\=localhost.;
+    setting.commandtimeout = Batas waktu pernyataan (detik);
+    setting.commandtimeout.description = 0 membuat pernyataan berjalan tanpa batas.;
+    setting.datasource = Sumber data (DSN);
+    setting.datasource.description = Nama sumber data milik pengguna atau sistem. Kosongkan untuk terhubung dengan driver.;
+    setting.driver = Driver;
+    setting.password = Kata sandi;
+    setting.timeout = Batas waktu koneksi (detik);
+    setting.treatas = Perlakukan sebagai;
+    setting.treatas.description = auto mengenali database saat terhubung\, odbc hanya menggunakan fungsi ODBC generik\, kunci provider\, seperti mariadb\, menggunakan provider tersebut.;
+    setting.username = Pengguna;
+    switch.accept = &Beralih;
+    switch.error.guest = Database tidak dapat dialihkan di sini selama provider lain bekerja dengan koneksi ini.;
+    switch.hint = Penjelajah dan tab jendela beralih ke database dalam sesi masing-masing\, jika driver mendukungnya. Tab dengan transaksi terbuka beralih setelah transaksi berakhir. Tanpa menyimpan\, koneksi menggunakan database tersebut sampai jendela ditutup atau menggunakan koneksi lain.;
+    switch.nosave = Koneksi tidak menyebutkan database (atribut Database atau Initial Catalog)\, sehingga peralihan tidak dapat disimpan.;
+    switch.page = Beralih;
+    switch.question = Alihkan koneksi ke database $name?;
+    switch.running = Beralih ke $name…;
+    switch.save = &Simpan di koneksi;
+    switch.title = Beralih ke Database: $name;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.odbc;
+    lang = id;
+    name = databases.odbc.en;
+    prefixes = odbc;
+    version = 1.0;
+}

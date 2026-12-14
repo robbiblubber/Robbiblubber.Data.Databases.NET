@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQLite – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/provider-sqlite.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-sqlite.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-sqlite.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html" class="current">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQLite</h1>
+
+<p class="lead">The SQLite provider opens SQLite database files. It needs no server: the database is a single file on your
+computer or in a network folder. Besides the SQL window, it offers editors for tables, views, indexes, triggers and virtual tables,
+export and import, backup, a check of the database and attached databases.</p>
+
+<h2>Connection settings</h2>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Database file</span></td><td>The file, for example <code>shop.db</code>. A relative path is relative
+		to the folder of the connection file. <code>:memory:</code> opens a database in memory that is gone when the connection is
+		closed.</td></tr>
+	<tr><td><span class="ui">Create the file if it does not exist</span></td><td>Off by default, so that a mistyped path does not
+		create an empty database.</td></tr>
+	<tr><td><span class="ui">Read-only</span></td><td>Opens the database for reading only.</td></tr>
+	<tr><td><span class="ui">Enforce foreign keys</span></td><td>On by default. SQLite itself checks foreign keys only when this is
+		switched on for the connection.</td></tr>
+	<tr><td><span class="ui">Attached databases</span></td><td>Further database files that every connection attaches, one per
+		line as <code>alias=file</code> or just as a file, for example <code>archive=archive.db</code>.</td></tr>
+</table>
+
+<p>On the command line: <code>rqoon --provider sqlite --set File=C:\data\shop.db</code>.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>The auto completion knows the tables, views and columns of the main database and of attached databases, and the built-in
+		functions of SQLite with their parameters.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) shows the result of <code>EXPLAIN QUERY
+		PLAN</code> as a tree, for example <code>SEARCH orders USING INDEX ...</code> or <code>SCAN orders</code>. The statement is
+		not executed.</li>
+	<li><span class="menu">Query › Cancel</span> interrupts a running statement.</li>
+	<li>SQLite can roll back <code>CREATE</code>, <code>ALTER</code> and <code>DROP</code> as well; in manual transaction mode they
+		are part of the transaction.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>The explorer shows the main database and the attached databases, each with <span class="ui">Tables</span>,
+<span class="ui">Views</span>, and in the tables <span class="ui">Columns</span>, <span class="ui">Constraints</span>,
+<span class="ui">Indexes</span> and <span class="ui">Triggers</span>. Indexes that SQLite has created for a primary key or a
+<code>UNIQUE</code> constraint are shown, but cannot be changed.</p>
+
+<h3>Commands of the database</h3>
+
+<table>
+	<tr><th>Command</th><th>Effect</th></tr>
+	<tr><td><span class="ui">New › Table...</span>, <span class="ui">View...</span>,
+		<span class="ui">Virtual Table...</span></td><td>Open the editors described below.</td></tr>
+	<tr><td><span class="ui">Export...</span>, <span class="ui">Import...</span></td><td>See <a href="#export">Export and
+		import</a>.</td></tr>
+	<tr><td><span class="ui">Back Up...</span>, <span class="ui">Restore...</span></td><td>See <a href="#backup">Backup</a>.</td></tr>
+	<tr><td><span class="ui">Check...</span></td><td>Checks the file, indexes and constraints (<code>integrity_check</code>, or the
+		quicker <code>quick_check</code> without indexes) and the foreign keys (<code>foreign_key_check</code>). Problems are listed
+		with check, table, row and message. On a table, only that table is checked.</td></tr>
+	<tr><td><span class="ui">Attach Database...</span></td><td>Attaches another database file under an alias, for the explorer and
+		all tabs of the window. <span class="ui">Save in the connection</span> adds it to the setting
+		<span class="ui">Attached databases</span>. Tabs with an open transaction attach it after the transaction.</td></tr>
+	<tr><td><span class="ui">Detach Database...</span></td><td>On an attached database: detaches it, and optionally removes it
+		from the saved connection.</td></tr>
+	<tr><td><span class="ui">Compact Database</span>, <span class="ui">Analyze</span>, <span class="ui">Rebuild</span></td><td>The
+		actions <code>VACUUM</code>, <code>ANALYZE</code> and <code>REINDEX</code>.</td></tr>
+	<tr><td><span class="ui">Properties...</span></td><td>Shows name, file, size and encoding, and sets the journal mode (for
+		example WAL), auto vacuum, page size, user version and application ID. Changing auto vacuum or the page size compacts the
+		database.</td></tr>
+</table>
+
+<h3>Editors</h3>
+
+<table>
+	<tr><th>Editor</th><th>Contents</th></tr>
+	<tr><td>Table</td><td>Columns with type, <span class="ui">Not Null</span>, default, collation and generated columns; the
+		primary key; <code>UNIQUE</code> and <code>CHECK</code> constraints; foreign keys with <span class="ui">On Delete</span> and
+		<span class="ui">On Update</span>; the options <span class="ui">STRICT</span>, <span class="ui">WITHOUT ROWID</span> and
+		<span class="ui">AUTOINCREMENT</span>. Changes that <code>ALTER TABLE</code> cannot make are carried out by creating the
+		table again and copying the rows, together with its indexes and triggers.</td></tr>
+	<tr><td>View</td><td>Name, optional column names and the query, with a <span class="ui">Preview</span> of up to 100
+		rows.</td></tr>
+	<tr><td>Index</td><td>Columns and expressions with order and collation, <span class="ui">Unique</span>, and a
+		<span class="ui">Filter</span> for a partial index.</td></tr>
+	<tr><td>Trigger</td><td>Timing (<code>BEFORE</code>, <code>AFTER</code>, or <code>INSTEAD OF</code> on views), event, the
+		columns for <code>UPDATE OF</code>, a <code>WHEN</code> condition and the statements.</td></tr>
+	<tr><td>Virtual table</td><td>A full-text search table (FTS5) with tokenizer, prefix indexes and an optional content table
+		that triggers keep up to date, or an R*Tree index.</td></tr>
+	<tr><td>Constraints</td><td><span class="ui">New › Column...</span>, <span class="ui">Unique Constraint...</span>,
+		<span class="ui">Check Constraint...</span> and <span class="ui">Foreign Key...</span> on a table open the table editor on the
+		matching tab.</td></tr>
+</table>
+
+<h2 id="export">Export and import</h2>
+
+<p><span class="ui">Export...</span> on the database, a folder, a table or a view writes the structure (<code>CREATE ...</code>),
+the data (<code>INSERT</code>, with a number of rows per statement), indexes and triggers. Objects that exist already can be
+dropped first or created with <code>IF NOT EXISTS</code>; the script can be wrapped in <code>BEGIN</code>/<code>COMMIT</code> and
+switch the foreign keys off while it runs. The target is a SQL script file, a new script tab or a new SQLite database file.</p>
+
+<p><span class="ui">Import...</span> on the database runs a SQL script, in one transaction if you like, or copies tables and views
+from another SQLite database file. Existing tables can be skipped, replaced or extended with the new rows. The tab
+<span class="ui">Result</span> lists the errors with their line.</p>
+
+<h2 id="backup">Backup</h2>
+
+<p><span class="ui">Back Up...</span> writes a consistent copy of the database, also while it is in use, and can check it
+afterwards (<code>quick_check</code>). <span class="ui">Restore...</span> replaces all objects and rows of the database with a
+backup, after a check of the file and a confirmation. This cannot be undone.</p>
+
+<div class="tip">
+	<p>The SQL of SQLite is described at <a href="https://sqlite.org/lang.html">sqlite.org/lang.html</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="providers.html"><small>Previous</small>Overview</a>
+				<a class="next" href="provider-postgresql.html"><small>Next</small>PostgreSQL</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

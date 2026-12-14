@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Param&#232;tres – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/settings.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/settings.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/settings.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html" class="current">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Param&#232;tres</h1>
+
+<p class="lead"><span class="menu">Outils › Param&#232;tres... ouvre les param&#232;tres de rqoon. Ils s&#39;appliquent &#224; toutes les fen&#234;tres et sont conserv&#233;s apr&#232;s un red&#233;marrage. La plupart des modifications prennent effet lorsque vous cliquez sur OK ; Annuler les abandonne.</span> ouvre les param&#232;tres de rqoon. Ils s&#39;appliquent &#224; toutes les fen&#234;tres et sont conserv&#233;s apr&#232;s un red&#233;marrage. La plupart des modifications prennent effet lorsque vous cliquez sur <span class="ui">OK</span>; <span class="ui">Annuler</span> les abandonne.</p>
+
+<p>La bo&#238;te de dialogue comporte six onglets propres &#224; rqoon, suivis des options du fournisseur de la connexion active et de celles des modules externes (voir
+<a href="#options">ci-dessous</a>).</p>
+
+<h2 id="environment">Environnement</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Langue de l&#39;interface</span></td><td>Langue des menus, des bo&#238;tes de dialogue et des messages. Les fen&#234;tres changent de langue imm&#233;diatement, ce qui vous permet de voir le r&#233;sultat ; <span class="ui">Annuler</span> r&#233;tablit la langue pr&#233;c&#233;dente. L&#39;option de ligne de commande
+		<code>--lang</code> permet d&#39;utiliser une autre langue pour une seule session ; voir <a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a>.</td></tr>
+	<tr><td><span class="ui">Th&#232;me</span></td><td>Th&#232;me clair ou sombre. Toutes les fen&#234;tres changent de th&#232;me imm&#233;diatement ; <span class="ui">Annuler</span>
+		r&#233;tablit le th&#232;me pr&#233;c&#233;dent.</td></tr>
+	<tr><td><span class="ui">Actualiser automatiquement apr&#232;s les modifications de structure</span></td><td>L&#39;explorateur se recharge apr&#232;s des instructions telles que <code>CREATE TABLE</code> (activ&#233; par d&#233;faut). Avec MongoDB, il se recharge aussi apr&#232;s les &#233;critures qui cr&#233;ent une base de donn&#233;es ou une collection, par exemple le premier <code>insertOne</code> dans une nouvelle collection. Si l&#39;option est d&#233;sactiv&#233;e, utilisez <span class="menu">Affichage › Actualiser l&#39;explorateur</span>
+		(<span class="keys"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span>).</td></tr>
+	<tr><td><span class="ui">Installer les mises &#224; jour automatiquement</span></td><td>D&#233;sactiv&#233; par d&#233;faut : lorsqu&#39;une nouvelle version est disponible, la barre d&#39;&#233;tat affiche un lien, et la commande <span class="menu">Aide › Installer la mise &#224; jour...</span> l&#39;installe. Lorsque l&#39;option est activ&#233;e, rqoon installe les nouvelles versions au d&#233;marrage suivant, sans demander de confirmation. <span class="ui">V&#233;rifier maintenant</span> recherche imm&#233;diatement une mise &#224; jour et affiche le r&#233;sultat, comme le fait la commande <span class="menu">Aide › Rechercher des mises &#224; jour...</span> .</td></tr>
+</table>
+
+<h2 id="editor">&#201;diteur SQL</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Utiliser la coloration syntaxique</span></td><td>Affiche les mots-cl&#233;s, les cha&#238;nes, les commentaires, etc. en couleur (activ&#233; par d&#233;faut). Les couleurs se d&#233;finissent dans l&#39;onglet <a href="#colors">Couleurs de la syntaxe</a>.</td></tr>
+	<tr><td><span class="ui">Afficher les mots-cl&#233;s en gras</span></td><td>D&#233;sactiv&#233; par d&#233;faut.</td></tr>
+	<tr><td><span class="ui">Mettre en &#233;vidence les parenth&#232;ses correspondantes</span></td><td>Met en &#233;vidence la parenth&#232;se associ&#233;e &#224; celle qui se trouve au niveau du curseur, et affiche une parenth&#232;se sans correspondante dans une autre couleur (activ&#233; par d&#233;faut).</td></tr>
+	<tr><td><span class="ui">Mettre en &#233;vidence l&#39;instruction au niveau du curseur</span></td><td>Affiche avec une couleur d&#39;arri&#232;re-plan l&#39;instruction qu&#39;ex&#233;cuterait la commande
+		<span class="menu">Requ&#234;te › Ex&#233;cuter l&#39;instruction</span> (activ&#233; par d&#233;faut).</td></tr>
+	<tr><td><span class="ui">Proposer d&#39;enregistrer les modifications avant la fermeture</span></td><td><span class="ui">Toujours</span>,
+		<span class="ui">Uniquement pour les scripts associ&#233;s &#224; un fichier</span> (valeur par d&#233;faut) ou <span class="ui">Jamais</span>. Avec la valeur par d&#233;faut, un nouveau script qui n&#39;a jamais &#233;t&#233; enregistr&#233; se ferme sans demande de confirmation.</td></tr>
+	<tr><td><span class="ui">Nombre maximal de lignes par r&#233;sultat</span></td><td>rqoon lit au maximum ce nombre de lignes d&#39;un r&#233;sultat (1 000 par d&#233;faut ; 0 pour lire toutes les lignes). S&#39;il y en a davantage, le journal d&#39;ex&#233;cution indique <code>(more available)</code>.</td></tr>
+	<tr><td><span class="ui">&#171; Afficher les donn&#233;es &#187; dans l&#39;explorateur ouvre les donn&#233;es en modification</span></td><td><span class="ui">Afficher
+		les donn&#233;es</span> ouvre l&#39;&#233;diteur de table au lieu d&#39;un r&#233;sultat en lecture seule (d&#233;sactiv&#233; par d&#233;faut).</td></tr>
+	<tr><td><span class="ui">Afficher les lignes en couleurs altern&#233;es</span></td><td>Dans les tableaux de r&#233;sultats, une ligne sur deux est affich&#233;e avec un arri&#232;re-plan l&#233;g&#232;rement diff&#233;rent (d&#233;sactiv&#233; par d&#233;faut).</td></tr>
+</table>
+
+<h2 id="colors">Couleurs de la syntaxe</h2>
+
+<p>Chaque &#233;l&#233;ment de la coloration syntaxique, par exemple <span class="ui">Mots-cl&#233;s</span>, <span class="ui">Cha&#238;nes</span>,
+<span class="ui">Commentaires</span> ou <span class="ui">Arri&#232;re-plan de l&#39;instruction courante</span>, poss&#232;de une couleur pour les th&#232;mes clairs et une autre pour les th&#232;mes sombres.</p>
+
+<ol class="steps">
+	<li>S&#233;lectionnez l&#39;&#233;l&#233;ment dans la liste <span class="ui">&#201;l&#233;ment</span>.</li>
+	<li>Cliquez sur <span class="ui">Modifier...</span> dans la ligne <span class="ui">Th&#232;me clair</span> ou <span class="ui">Th&#232;me sombre</span>
+		puis choisissez une couleur. <span class="ui">Par d&#233;faut</span> r&#233;tablit la couleur d&#233;finie par le th&#232;me.</li>
+	<li>L&#39; <span class="ui">aper&#231;u</span> affiche les couleurs du th&#232;me actuel. Pour voir l&#39;autre jeu de couleurs, changez de th&#232;me dans l&#39;onglet <span class="ui">Environnement</span>.</li>
+</ol>
+
+<p><span class="ui">Tout r&#233;initialiser</span> r&#233;tablit les couleurs par d&#233;faut de tous les &#233;l&#233;ments.</p>
+
+<h2 id="completion">Saisie semi-automatique</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Afficher les suggestions pendant la saisie</span></td><td>La liste de suggestions s&#39;ouvre automatiquement pendant la saisie (option activ&#233;e par d&#233;faut). Si l&#39;option est d&#233;sactiv&#233;e, la liste ne s&#39;ouvre qu&#39;avec Ctrl+Espace. <span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>.</td></tr>
+	<tr><td><span class="ui">La barre d&#39;espace valide la suggestion s&#233;lectionn&#233;e</span></td><td>En plus de <kbd>Enter</kbd> et <kbd>Tab</kbd>,
+		<kbd>Space</kbd> la barre d&#39;espace ins&#232;re la suggestion s&#233;lectionn&#233;e (option activ&#233;e par d&#233;faut).</td></tr>
+	<tr><td><span class="ui">Ins&#233;rer les mots-cl&#233;s et les fonctions en</span></td><td><span class="ui">Majuscules</span> (valeur par d&#233;faut),
+		<span class="ui">Minuscules</span> ou <span class="ui">Comme saisi</span>.</td></tr>
+	<tr><td><span class="ui">Afficher l&#39;aide sur les param&#232;tres dans les appels</span></td><td>Affiche les param&#232;tres d&#39;une fonction pendant la saisie de ses arguments (activ&#233; par d&#233;faut) ; <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span> affiche ces param&#232;tres &#224; tout moment.</td></tr>
+</table>
+
+<p>Pour le fonctionnement de la saisie semi-automatique, voir <a href="editor.html">&#201;diteur SQL</a> .</p>
+
+<h2 id="execution">Ex&#233;cution</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Arr&#234;ter &#224; la premi&#232;re erreur</span></td><td>Un script s&#39;arr&#234;te &#224; la premi&#232;re instruction qui &#233;choue (activ&#233; par d&#233;faut). Si cette option est d&#233;sactiv&#233;e, les instructions restantes sont ex&#233;cut&#233;es. <span class="menu">Requ&#234;te › Arr&#234;ter en cas d&#39;erreur</span> permet d&#39;activer ou de d&#233;sactiver ce m&#234;me param&#232;tre.</td></tr>
+	<tr><td><span class="ui">Se reconnecter automatiquement &#224; l&#39;ex&#233;cution</span></td><td>Si la connexion a &#233;t&#233; perdue, rqoon se reconnecte avant d&#39;ex&#233;cuter la requ&#234;te (d&#233;sactiv&#233; par d&#233;faut). Voir <a href="connections.html">Connexions</a>.</td></tr>
+	<tr><td><span class="ui">Afficher apr&#232;s l&#39;ex&#233;cution</span></td><td>Onglet de r&#233;sultats qui passe au premier plan apr&#232;s une ex&#233;cution :
+		<span class="ui">Dynamique</span> (valeur par d&#233;faut : <span class="ui">Sortie</span> ou <span class="ui">Journal d&#39;ex&#233;cution</span> si l&#39;un d&#39;eux &#233;tait affich&#233; auparavant, sinon les donn&#233;es), <span class="ui">Donn&#233;es</span>, <span class="ui">Sortie</span> ou
+		<span class="ui">Journal d&#39;ex&#233;cution</span>. Voir <a href="running.html">Ex&#233;cution et r&#233;sultats</a>.</td></tr>
+	<tr><td><span class="ui">Nombre maximal d&#39;entr&#233;es par connexion</span></td><td>Limite la taille de l&#39; <a href="history.html">historique</a> de chaque connexion (10 000 par d&#233;faut ; 0 pour aucune limite).</td></tr>
+</table>
+
+<h2 id="output">Sortie</h2>
+
+<p>Ces param&#232;tres s&#39;appliquent &#224; l&#39;onglet <span class="ui">Sortie</span>, qui affiche les r&#233;sultats sous forme de texte :</p>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">&#201;crire l&#39;instruction avant ses r&#233;sultats</span></td><td>Activ&#233; par d&#233;faut.</td></tr>
+	<tr><td><span class="ui">S&#233;parer les colonnes par des barres verticales</span></td><td>Activ&#233; par d&#233;faut.</td></tr>
+	<tr><td><span class="ui">&#201;crire les noms des colonnes</span></td><td>&#201;crit une ligne d&#39;en-t&#234;te au-dessus des lignes de r&#233;sultats (activ&#233; par d&#233;faut).</td></tr>
+</table>
+
+<h2 id="options">Options des fournisseurs et des plug-ins</h2>
+
+<p>Apr&#232;s les onglets de rqoon, la bo&#238;te de dialogue affiche un onglet pour les options du fournisseur de la connexion active, si celui-ci en poss&#232;de, ainsi qu&#39;un onglet pour chaque plug-in dot&#233; d&#39;options, par exemple <span class="ui">Joey (IA)</span> (voir <a href="joey.html">Joey</a>). Les options d&#39;un fournisseur s&#39;appliquent &#224; toutes ses connexions ; elles sont d&#233;crites dans les <a href="providers.html">pages des fournisseurs</a>. Les options sont v&#233;rifi&#233;es lorsque vous cliquez sur <span class="ui">OK</span>; si une valeur n&#39;est pas valide, un message l&#39;indique et la bo&#238;te de dialogue reste ouverte. Le
+<a href="shell.html">rqoon Shell</a> utilise les m&#234;mes options.</p>
+
+<div class="tip">
+	<p>Le zoom de l&#39;&#233;diteur, de la sortie texte et des tableaux de r&#233;sultats ne se r&#232;gle pas dans la bo&#238;te de dialogue : maintenez la touche <kbd>Ctrl</kbd> enfonc&#233;e et faites tourner la molette de la souris sur l&#39;&#233;l&#233;ment concern&#233;. Le zoom s&#39;applique &#224; toutes les fen&#234;tres et est conserv&#233; apr&#232;s un red&#233;marrage ; <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span>
+	le r&#233;tablit dans l&#39;&#233;diteur et dans la sortie.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="plugins.html"><small>Pr&#233;c&#233;dent</small>Plug-ins</a>
+				<a class="next" href="shell.html"><small>Suivant</small>rqoon Shell</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

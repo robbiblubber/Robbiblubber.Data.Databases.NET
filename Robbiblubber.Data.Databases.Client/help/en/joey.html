@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Joey – rqoon Help</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon Help</a>
+		<div class="languages"><span title="English">en</span> <a href="../de/joey.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/joey.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/joey.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Contents</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Basics</a></li>
+				<li><a href="connections.html">Connections</a></li>
+				<li><a href="editor.html">SQL editor</a></li>
+				<li><a href="running.html">Executing and results</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History and favorites</a></li>
+				<li><a href="windows.html">Windows, tabs and sidebar</a></li>
+				<li><a href="joey.html" class="current">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+			</ul>
+			<h2>Providers</h2>
+			<ul>
+				<li><a href="providers.html">Overview</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Joey</h1>
+
+<p class="lead">Joey is the AI assistant of rqoon. He answers questions about SQL, your database and rqoon, explains and improves
+statements, explains errors and execution plans, and can look up the structure of the database, run read-only queries and read
+source code you allow him to see. Joey never changes your database himself.</p>
+
+<h2>Setting up</h2>
+
+<p>Joey needs a language model. He is switched off until you set him up in <span class="menu">Tools › Settings...</span>, tab
+<span class="ui">Joey (AI)</span>:</p>
+
+<ol class="steps">
+	<li>Check <span class="ui">Enable AI support</span>.</li>
+	<li>Click <span class="ui">Configure model...</span> and choose a model: <strong>Ollama</strong> on your computer (for example
+		<code>llama3.2</code>; rqoon starts or installs Ollama if needed), an <strong>OpenAI compatible</strong> service with its
+		address and key, or <strong>GitHub Copilot</strong>. The line below shows the model and whether it runs locally or in the
+		cloud.</li>
+	<li>Click <span class="ui">OK</span>. Open Joey with <span class="menu">View › Joey</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>J</kbd></span>).</li>
+</ol>
+
+<p><span class="ui">Use the shared model settings</span> uses the same model as other robbiblubber.org applications, for example the
+Localization Editor. <span class="ui">Protect the model settings with a password</span> encrypts the settings, for example an API
+key; rqoon then asks for the password once per session.</p>
+
+<div class="note">
+	<p>With a cloud model, your questions and what Joey sends with them leave your computer. Joey sends the structure of the database
+	only if you allow it, data only from queries you confirm, and files only from the sources you add (see below).</p>
+</div>
+
+<h2>The chat</h2>
+
+<p>Joey's panel is a tab of the SQL window. Like every panel, it can be undocked into a window of its own or moved to the sidebar
+next to the explorer; see <a href="windows.html">Windows, tabs and sidebar</a>.</p>
+
+<p>Type a question and press <kbd>Enter</kbd> (<span class="keys"><kbd>Shift</kbd>+<kbd>Enter</kbd></span> starts a new line). The answer appears step by
+step; <span class="ui">Stop</span> ends it. Joey answers in the language of the question. <kbd>Ctrl</kbd>+mouse wheel,
+<span class="keys"><kbd>Ctrl</kbd>+<kbd>+</kbd></span> and <span class="keys"><kbd>Ctrl</kbd>+<kbd>-</kbd></span> zoom the chat, <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> resets it.</p>
+
+<p>SQL in an answer is shown with syntax colors and these links below it:</p>
+
+<table>
+	<tr><th>Link</th><th>Effect</th></tr>
+	<tr><td><span class="ui">Copy</span></td><td>Copies the SQL.</td></tr>
+	<tr><td><span class="ui">Insert</span></td><td>Inserts it at the cursor of the current script tab.</td></tr>
+	<tr><td><span class="ui">Replace Statement</span></td><td>Replaces the statement Joey was asked about, or the one at the cursor;
+		<span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> undoes it.</td></tr>
+	<tr><td><span class="ui">New Tab</span></td><td>Opens a new script tab with the SQL.</td></tr>
+	<tr><td><span class="ui">Execute...</span></td><td>Executes it in the current script tab after asking, with a warning if it
+		can change data or structure.</td></tr>
+</table>
+
+<p>The context menu of a message copies it as text or Markdown or saves it as a <code>.md</code> file; tables in answers can be
+copied for Excel. <span class="ui">Sent...</span> shows exactly what was sent to the model with the last question.</p>
+
+<h2>Asking about statements</h2>
+
+<p>These commands work on the selected text or the statement at the cursor. They are in Joey's tool bar, in
+<span class="menu">Query › Joey</span> and in the context menu of the editor:</p>
+
+<table>
+	<tr><th>Command</th><th>Keys</th><th>Joey...</th></tr>
+	<tr><td><span class="ui">Explain</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span></td><td>explains what the
+		statement does.</td></tr>
+	<tr><td><span class="ui">Improve</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></td><td>suggests an improved
+		version and names the changes.</td></tr>
+	<tr><td><span class="ui">Complete</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></span></td><td>completes an
+		unfinished statement.</td></tr>
+	<tr><td><span class="ui">Plan</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td><td>determines the execution
+		plan (without executing the statement) and analyzes it, for example suggests an index.</td></tr>
+	<tr><td><span class="ui">Explain Last Error</span></td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span></td><td>explains why
+		the last execution failed and how to fix it.</td></tr>
+</table>
+
+<p>When a statement fails or you explain a plan with <span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> while the panel is shown, the chat offers a link
+to ask Joey about it. The context menu of the <span class="ui">Run Log</span> has the same commands for a single entry.</p>
+
+<p>Further commands:</p>
+
+<ul>
+	<li>In the explorer, the context menu of a table or view has <span class="ui">Joey › Describe Table</span>,
+		<span class="ui">Example Queries</span> and <span class="ui">Documentation</span> (a Markdown description you can save).
+		On a schema or database, <span class="ui">Joey › Document Tables...</span> writes such a description for every selected
+		table and view into a folder.</li>
+	<li>The context menu of a result table has <span class="ui">Joey › Explain Result</span>.</li>
+	<li>The client command <code>/ai question</code> in a script asks Joey; the answer appears in the panel while the script goes
+		on.</li>
+</ul>
+
+<h2>What Joey sees</h2>
+
+<p>Joey only knows what is sent to him. The settings on the tab <span class="ui">Joey (AI)</span> decide what that may be:</p>
+
+<table>
+	<tr><th>Setting</th><th>Meaning</th></tr>
+	<tr><td><span class="ui">Send the database structure</span></td><td>Names, columns and keys of the tables help Joey to write
+		correct SQL. <span class="ui">Ask first</span> (the default) asks once per question, with <span class="ui">Send Once</span>,
+		<span class="ui">Always for This Connection</span> and <span class="ui">Don't Send</span>.</td></tr>
+	<tr><td><span class="ui">Let Joey look up tables, columns and definitions</span></td><td>Joey looks up what he needs while
+		answering, as far as the structure may be sent. Switch it off if the model does not support tools.</td></tr>
+	<tr><td><span class="ui">Let Joey run queries that only read</span></td><td>Joey may suggest a query to answer a question about
+		your data. You confirm it (<span class="ui">Run</span>, <span class="ui">Allow for This Chat</span> or
+		<span class="ui">Don't Run</span>); it runs on a separate connection, and up to 50 rows of its result are sent. Statements
+		that change something are always refused.</td></tr>
+	<tr><td><span class="ui">Send result rows with "Explain Result"</span></td><td>Whether <span class="ui">Explain Result</span>
+		may send rows (after asking) or only the statement and the columns.</td></tr>
+</table>
+
+<p><span class="ui">Notes...</span> in the tool bar keeps notes about the connection that Joey uses in every chat, for example
+"Amounts are in cents." Joey also searches this help to answer questions about rqoon.</p>
+
+<h2>Chats and memory</h2>
+
+<p>Every connection has its own chats; they are kept after a restart. <span class="ui">New Chat</span> starts a new one and keeps
+the current one. The <span class="ui">Chats</span> menu in the tool bar switches to another chat and has
+<span class="ui">Remember This Chat...</span> and <span class="ui">Manage Chats and Memory...</span>.</p>
+
+<p><strong>Remembering</strong>: Joey picks the points of a chat that are worth keeping, for example which tables belong together or
+what a column means, and uses them in every later chat with the connection. If <span class="ui">Show what Joey is going to
+remember</span> is checked in the settings, you can change the points first. Remembering a chat again replaces its points.</p>
+
+<p><span class="ui">Manage Chats and Memory...</span> opens a window with three tabs:</p>
+
+<ul>
+	<li><span class="ui">Chats</span>: open, rename, save or delete chats. The check box of a chat shows whether Joey remembers
+		it; unchecking it makes him forget its points.</li>
+	<li><span class="ui">Memory</span>: all points Joey remembers for the connection. Add, edit or delete them.</li>
+	<li><span class="ui">Sources</span>: see below.</li>
+</ul>
+
+<p>In a long chat, Joey summarizes the earlier conversation from time to time, so that it still fits the model; the chat itself
+stays complete.</p>
+
+<h2>Sources</h2>
+
+<p>Sources are folders and files, for example the source code of an application that uses the database. Joey can list, search and
+read them when they help to answer. Add them on the <span class="ui">Sources</span> tab (also <span class="ui">Sources...</span>
+in the <span class="ui">Chats</span> menu) with <span class="ui">Add Folder...</span>, <span class="ui">Add Files...</span> or by
+drag and drop. For a folder, <span class="ui">Files</span> can limit which files are read, for example
+<code>*.cs; *.sql</code>; folders such as <code>.git</code>, <code>bin</code> and <code>obj</code> are left out. A description tells
+Joey what the source contains.</p>
+
+<p>Before Joey reads, he asks (<span class="ui">Read for This Question</span> or <span class="ui">Don't Read</span>), unless
+<span class="ui">Joey may read the sources without asking</span> is checked. The names and the content of the files he reads are
+sent to the model.</p>
+
+<div class="tip">
+	<p>Joey makes mistakes. Check what he suggests before you execute it, especially statements that change data.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="windows.html"><small>Previous</small>Windows, tabs and sidebar</a>
+				<a class="next" href="plugins.html"><small>Next</small>Plug-ins</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

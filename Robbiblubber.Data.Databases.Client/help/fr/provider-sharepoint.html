@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Listes SharePoint – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/provider-sharepoint.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-sharepoint.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/provider-sharepoint.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules d&#39;extension</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Listes SharePoint</h1>
+
+<p class="lead">Le fournisseur SharePoint traite les listes d&#39;un site SharePoint comme des tables. Il lit et modifie les &#233;l&#233;ments &#224; l&#39;aide de requ&#234;tes SQL via Microsoft Graph, et permet de cr&#233;er et de modifier des listes et des colonnes. Il n&#233;cessite l&#39;inscription d&#39;une application dans Microsoft Entra ID.</p>
+
+<h2>Param&#232;tres de connexion</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Site</span></td><td>Adresse du site, par exemple
+		<code>https://contoso.sharepoint.com/sites/team</code>.</td></tr>
+	<tr><td><span class="ui">ID client</span></td><td>ID d&#39;application (client) de l&#39;inscription d&#39;application.</td></tr>
+	<tr><td><span class="ui">Tenant</span></td><td>Domaine ou ID du tenant ; si le champ est vide, il est d&#233;duit du site.</td></tr>
+	<tr><td><span class="ui">Connexion</span></td><td><span class="ui">Interactive (navigateur)</span>, <span class="ui">Code d&#39;appareil</span>, <span class="ui">Secret client (application uniquement)</span> ou <span class="ui">Certificat (application uniquement)</span> avec un
+		<span class="ui">Fichier de certificat</span> et un <span class="ui">Mot de passe du certificat</span>, ou une
+		<span class="ui">Empreinte du certificat</span> provenant du magasin de l&#39;utilisateur actuel. La bo&#238;te de dialogue n&#39;affiche que les param&#232;tres correspondant au mode de connexion choisi.</td></tr>
+</table>
+
+<p>Sous <span class="ui">Avanc&#233;</span>: <span class="ui">Se connecter avec le compte Windows (Web Account Manager)</span>,
+<span class="ui">M&#233;moriser la connexion</span> (y compris apr&#232;s un red&#233;marrage), <span class="ui">URI de redirection</span> (si le champ est vide, l&#39;URI utilis&#233; est
+<code>http://localhost</code>), <span class="ui">&#201;tendues</span> (si le champ est vide, les autorisations de l&#39;inscription d&#39;application sont demand&#233;es),
+<span class="ui">&#201;l&#233;ments par requ&#234;te</span> (500) et <span class="ui">D&#233;lai d&#39;expiration</span> (100 secondes).
+<span class="ui">Se d&#233;connecter</span> dans la bo&#238;te de dialogue de connexion supprime les informations d&#39;authentification m&#233;moris&#233;es ; &#224; la connexion suivante, vous devrez donc vous authentifier de nouveau.</p>
+
+<p>Avec <span class="ui">Code d&#39;appareil</span>, rqoon affiche le message de Microsoft Entra ID et copie le code dans le presse-papiers ;
+<span class="ui">Oui</span> ouvre la page de connexion dans le navigateur.</p>
+
+<h2>Explorateur</h2>
+
+<p>Le site contient les dossiers <span class="ui">Listes</span>, <span class="ui">Biblioth&#232;ques de documents</span> et
+<span class="ui">Listes syst&#232;me</span> (affich&#233; avec les objets syst&#232;me). Une liste comporte des <span class="ui">Colonnes</span> et des
+<span class="ui">Colonnes syst&#232;me</span>; <code>ID</code> est la cl&#233; primaire. La d&#233;finition d&#39;une liste est une instruction <code>CREATE TABLE</code>
+qu&#39;il est possible de r&#233;ex&#233;cuter sous un autre nom pour copier la liste sans ses &#233;l&#233;ments.</p>
+
+<p><span class="ui">Nouveau › Liste...</span>, <span class="ui">Nouveau › Colonne...</span> et <span class="ui">Propri&#233;t&#233;s...</span> ouvrent l&#39;&#233;diteur de liste, qui comprend les pages <span class="ui">G&#233;n&#233;ral</span>, <span class="ui">Colonnes</span> et <span class="ui">SQL</span>.
+<span class="ui">Supprimer</span> supprime une liste (dans la corbeille de SharePoint) ou une colonne.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li><code>SELECT</code> avec <code>WHERE</code>, <code>ORDER BY</code> et <code>TOP</code>; <code>INSERT</code>,
+		<code>UPDATE</code> et <code>DELETE</code>. Les noms de liste contenant des espaces sont plac&#233;s entre guillemets : <code>SELECT * FROM "Team Tasks"</code>.
+		Les param&#232;tres s&#39;&#233;crivent <code>@name</code>.</li>
+	<li>Les remarques du pilote, par exemple sur un filtre appliqu&#233; &#224; une colonne non index&#233;e, apparaissent dans le journal d&#39;ex&#233;cution.</li>
+	<li><code>CREATE TABLE</code>, <code>ALTER TABLE ... ADD COLUMN</code>, <code>ALTER COLUMN ... SET NOT NULL, SET DEFAULT ...,
+		SET DISPLAY '...'</code>, <code>DROP COLUMN</code> et <code>DROP TABLE</code> modifient des listes. Types : <code>TEXT(n)</code>,
+		<code>NOTE</code>, <code>NUMBER</code>, <code>CURRENCY</code>, <code>DATE</code>, <code>DATE_TIME</code>,
+		<code>BOOLEAN</code>, <code>CHOICE('a', 'b')</code>, <code>LOOKUP(list)</code>, <code>PERSON</code>,
+		<code>HYPERLINK</code> et autres ; options <code>NOT NULL</code>, <code>DEFAULT</code>, <code>UNIQUE</code>,
+		<code>INDEXED</code>, <code>DISPLAY</code> et <code>DESCRIPTION</code>. Il n&#39;est pas possible de renommer les listes.</li>
+	<li>Il n&#39;y a pas de transactions : chaque instruction prend effet imm&#233;diatement, et les commandes de validation (commit) et d&#39;annulation (rollback) ne sont pas
+		affich&#233;es.</li>
+</ul>
+
+<p>Dans l&#39;&#233;diteur de tableau, vous pouvez modifier, ins&#233;rer et supprimer des &#233;l&#233;ments ; un &#233;l&#233;ment dont l&#39;enregistrement &#233;choue reste marqu&#233; avec son erreur. Les biblioth&#232;ques de documents sont en lecture seule.</p>
+
+<div class="tip">
+	<p>Les listes dans Microsoft Graph sont d&#233;crites sous
+	<a href="https://learn.microsoft.com/graph/api/resources/list">list resource type</a>.</p>
+</div>
+			<div class="pager">
+
+			</div>
+		</main>
+	</div>
+</body>
+</html>

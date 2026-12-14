@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>H2 – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-h2.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-h2.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-h2.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html" class="current">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>H2</h1>
+
+<p class="lead">Der H2-Provider verbindet mit Datenbanken der Java-Datenbank H2, Version 2.x: Datenbankdateien, H2-Server und
+In-Memory-Datenbanken. Wie der <a href="provider-jdbc.html">JDBC-Provider</a> startet er im Hintergrund den Java-Host
+<code>rqhost</code>, der die Datenbank mit dem H2-Treiber öffnet. Der Provider ist optional; er ist verfügbar, wenn er bei der
+Installation von rqoon ausgewählt wurde.</p>
+
+<h2>Voraussetzungen</h2>
+
+<ul>
+	<li>Java 21 oder neuer. Verwendet wird <code>java</code> im Pfad, außer <span class="ui">Java-Laufzeit</span> nennt ein anderes.</li>
+	<li>Der H2-Treiber <code>h2.jar</code> (H2 2.x) im Ordner <code>drivers</code> neben <code>rqhost.jar</code>. Das Setup legt ihn
+		dort ab; eine Host-Konfiguration ist nicht nötig. H2 1.x wird nicht unterstützt.</li>
+</ul>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Verbindung</span></td><td><span class="ui">Datei</span> öffnet eine Datenbankdatei,
+		<span class="ui">Server</span> eine Datenbank auf einem H2-Server, <span class="ui">In-Memory</span> eine Datenbank, die bis zum
+		Ende des Hosts erhalten bleibt, <span class="ui">URL</span> eine beliebige JDBC-URL von H2.</td></tr>
+	<tr><td><span class="ui">Datenbankdatei</span></td><td>Bei <span class="ui">Datei</span>: die Datenbankdatei, zum Beispiel
+		<code>C:\Data\shop.mv.db</code>. H2 legt sie an, wenn es sie nicht gibt; <code>IFEXISTS=TRUE</code> in den Einstellungen
+		verhindert das.</td></tr>
+	<tr><td><span class="ui">Server</span>, <span class="ui">Port</span></td><td>Bei <span class="ui">Server</span>: der Rechner, auf
+		dem der H2-Server läuft, und sein TCP-Port, als Vorgabe 9092.</td></tr>
+	<tr><td><span class="ui">Datenbank</span></td><td>Bei <span class="ui">Server</span>: die Datenbank auf dem Server, zum Beispiel
+		<code>~/shop</code>. Bei <span class="ui">In-Memory</span>: der Name der Datenbank.</td></tr>
+	<tr><td><span class="ui">JDBC-URL</span></td><td>Bei <span class="ui">URL</span>: eine URL, die mit <code>jdbc:h2:</code> beginnt,
+		zum Beispiel <code>jdbc:h2:ssl://server/~/shop</code>.</td></tr>
+	<tr><td><span class="ui">Einstellungen</span></td><td>Werden an die URL angehängt, getrennt durch Strichpunkte, zum Beispiel
+		<code>AUTO_SERVER=TRUE;MODE=PostgreSQL</code>.</td></tr>
+	<tr><td><span class="ui">Benutzer</span>, <span class="ui">Kennwort</span></td><td>Als Vorgabe <code>sa</code>. Das Kennwort wird
+		nicht im Klartext gespeichert.</td></tr>
+	<tr><td><span class="ui">Zeitlimit für die Verbindung</span><br><span class="ui">Zeitlimit für Anweisungen</span>,
+		<span class="ui">Java-Laufzeit</span>, <span class="ui">Java-Optionen</span>, <span class="ui">Host (rqhost.jar)</span>,
+		<span class="ui">Host-Konfiguration</span></td><td>Wie beim <a href="provider-jdbc.html">JDBC-Provider</a>.</td></tr>
+</table>
+
+<p>Eine Datenbankdatei kann immer nur ein Prozess öffnen. Um sie in rqoon zu bearbeiten, während eine Anwendung sie verwendet,
+setzen Sie auf beiden Seiten <code>AUTO_SERVER=TRUE</code> oder verbinden Sie mit einem H2-Server.</p>
+
+<h2>H2 über JDBC</h2>
+
+<p>Eine H2-2.x-Datenbank, die mit dem JDBC-Provider und <span class="ui">Behandeln als</span> <code>auto</code> geöffnet wird, wird
+erkannt; der H2-Provider arbeitet dann als ihr Gast, mit demselben SQL-Dialekt und Explorer.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>Der Editor hebt das SQL von H2 mit seinen Schlüsselwörtern, Datentypen und Funktionen hervor; die Autovervollständigung zeigt
+		die Parameter der Funktionen.</li>
+	<li>Zeichenketten in <code>$$...$$</code>, zum Beispiel der Quelltext von <code>CREATE ALIAS</code>, sind eine Zeichenkette.
+		Bindevariablen werden <code>?</code> oder <code>:name</code> geschrieben; <code>@name</code> ist wie in H2 eine Variable der
+		Sitzung.</li>
+	<li>Wie die meisten Datenbanken schließt H2 die offene Transaktion mit jeder DDL-Anweisung ab, zum Beispiel
+		<code>CREATE TABLE</code>.</li>
+	<li><span class="menu">Abfrage › Ausführungsplan</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span>) zeigt den Plan,
+		den <code>EXPLAIN</code> liefert, als Baum.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<ul>
+	<li>Oberstes Element ist die Datenbank mit ihrer Version. Darunter liegen die Schemas: <code>PUBLIC</code> zuerst,
+		<code>INFORMATION_SCHEMA</code> zuletzt.</li>
+	<li>Jedes Schema hat <span class="ui">Tabellen</span>, <span class="ui">Sichten</span>, <span class="ui">Sequenzen</span>,
+		<span class="ui">Funktionen</span>, <span class="ui">Prozeduren</span> und <span class="ui">Domänen</span>.</li>
+	<li>Tabellen haben Spalten, Constraints, Indizes, Trigger und die Tabellen, die auf sie verweisen; Sichten haben Spalten und
+		Trigger.</li>
+	<li>Die Definitionen kommen von H2 selbst (<code>SCRIPT</code> und <code>DB_OBJECT_SQL</code>) und lassen sich so, wie sie sind,
+		erneut ausführen.</li>
+	<li>Aktionen: <span class="ui">Löschen</span> für Schemas, Tabellen, Sichten, Spalten, benannte Constraints, Indizes, Sequenzen,
+		Routinen, Domänen und Trigger; <span class="ui">Leeren</span> für Tabellen. Leeren löscht alle Zeilen mit
+		<code>DELETE</code>, weil H2 Tabellen, auf die andere Tabellen verweisen, nicht leert.</li>
+	<li><span class="ui">Neu › ...</span> und <span class="ui">Eigenschaften...</span> öffnen Designer für Schemas, Tabellen, Sichten,
+		Spalten, Constraints, Indizes, Sequenzen, Domänen, Funktionen und Trigger.</li>
+</ul>
+
+<h2>Export, Import und Sicherung</h2>
+
+<p><span class="ui">Exportieren...</span> (Datenbank, Schema, Ordner, Tabelle oder Sicht) schreibt mit <code>SCRIPT</code> von H2
+eine SQL-Skriptdatei oder einen neuen Skript-Tab; das Skript entsteht auf dem Client, auch bei einer Server-Datenbank. Sind alle
+Schemas ausgewählt, wird die ganze Datenbank exportiert, auf Wunsch mit Benutzern, Rollen und Rechten (Passwort-Hashes nur auf
+Wunsch); ausgewählte Schemas werden mit allen ihren Objekten exportiert; einzelne Tabellen und Sichten kommen mit den Sequenzen,
+Domänen und Funktionen ihrer Schemas. Optionen: Struktur, Daten, vorher <code>DROP ... IF EXISTS</code>, ein <code>INSERT</code>
+pro Zeile, Spaltennamen, Einstellungen.</p>
+
+<p><span class="ui">Importieren...</span> führt ein SQL-Skript auf der Datenbank oder einem Schema aus; bei einem Schema beziehen
+sich Namen ohne Schema auf dieses. H2 schreibt jede DDL-Anweisung sofort fest, die Anweisungen vor einem Fehler bleiben also
+ausgeführt. Der Tab <span class="ui">Ergebnis</span> listet die Fehler mit ihrer Zeile.</p>
+
+<p><span class="ui">Sichern...</span> (Datenbankdatei oder Server, nicht In-Memory) schreibt mit <code>BACKUP TO</code> eine
+ZIP-Datei mit den Datenbankdateien, eine konsistente Kopie, auch während die Datenbank benutzt wird. Die Datei liegt auf dem Rechner,
+auf dem die Datenbank läuft: bei einem Server gilt der Pfad auf dem Server, und H2 ersetzt dort eine vorhandene Datei ohne
+Rückfrage. Zum Wiederherstellen die Datenbank schließen und die Datei entpacken (oder <code>org.h2.tools.Restore</code>
+verwenden).</p>
+
+<div class="tip">
+	<p>H2 selbst ist in seiner <a href="https://h2database.com/html/main.html">Dokumentation</a> beschrieben, das SQL in der
+	<a href="https://h2database.com/html/commands.html">Befehlsreferenz</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-mongodb.html"><small>Zurück</small>MongoDB</a>
+				<a class="next" href="provider-odbc.html"><small>Weiter</small>ODBC</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

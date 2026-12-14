@@ -1,0 +1,84 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    definition.routine = L'hôte ne fournit pas le corps des routines.;
+    definition.view = Vue $NAME. L'hôte ne fournit pas sa requête.;
+    error.badcodec = Codec inconnu "$NAME" : utilisez msgpack ou json.;
+    error.badendpoint = Le point de terminaison n'est pas une adresse http ou https : $URL;
+    error.nodriver = L'hôte n'a pas de pilote JDBC pour "$NAME" : copiez ses fichiers jar dans $DIR ou configurez-le dans $FILE.;
+    error.nodsn = Saisissez un DSN PDO.;
+    error.noendpoint = Saisissez le point de terminaison de l'hôte.;
+    error.nohost = La connexion n'indique aucun hôte.;
+    error.nopdo = PHP n'a pas de pilote PDO pour "$NAME" : activez l'extension pdo_$NAME dans php.ini (php --ini affiche le fichier).;
+    error.nopdoconfig = L'hôte n'a pas de pilote PDO pour "$NAME" : activez l'extension PHP pdo_$NAME et le pilote dans $FILE.;
+    error.notarget = La connexion n'indique aucune base de données.;
+    error.nourl = Saisissez une URL JDBC.;
+    error.remote401 = L'hôte a rejeté le jeton : vérifiez le jeton dans les paramètres de connexion.;
+    error.remote403 = L'hôte a refusé l'accès : vérifiez sa configuration.;
+    error.remote404 = Il n'y a aucun hôte à l'adresse $URL : vérifiez le chemin du point de terminaison.;
+    error.remotecert = Le certificat de l'hôte n'est pas approuvé : installez-le\, ou celui de son émetteur\, dans Windows.;
+    error.remotenotarget = L'hôte n'a pas de connexion par défaut : saisissez une cible.;
+    error.remoteunreachable = Vérifiez l'adresse\, ainsi que le fait que l'hôte est en cours d'exécution et accessible depuis cet ordinateur.;
+    error.timeout = L'hôte n'a pas répondu dans un délai de $SECONDS secondes.;
+    property.constraint = Clé étrangère;
+    property.dbms = SGBD;
+    property.driver = Pilote;
+    property.endpoint = Point de terminaison;
+    property.ondelete = À la suppression;
+    property.onupdate = À la mise à jour;
+    property.parameters = Paramètres;
+    property.predicate = Condition;
+    property.process = Processus hôte;
+    property.remarks = Remarques;
+    property.returns = Retourne;
+    property.target = Cible;
+    property.version = Version;
+    setting.codec = Codec;
+    setting.codec.description = msgpack (par défaut) ou json \; json est plus facile à lire lors du débogage.;
+    setting.commandtimeout = Délai d'expiration des instructions (secondes);
+    setting.commandtimeout.description = 0 utilise la valeur par défaut de l'hôte\, généralement sans limite.;
+    setting.dsn = DSN PDO;
+    setting.dsn.description = Par exemple pgsql:host\=localhost\;dbname\=shop ou sqlite:C:\/Data\/shop.db.;
+    setting.endpoint = Point de terminaison;
+    setting.endpoint.description = Adresse de l'hôte\, par exemple https:\/\/server\/rq\/ ou http:\/\/localhost:8080\/.;
+    setting.hostconfig = Configuration de l'hôte;
+    setting.hostconfig.description = Vide pour rqhost.config à côté du fichier d'options s'il existe\, sinon à côté de rqhost.jar. Les pilotes JDBC y sont configurés.;
+    setting.hostjar = Hôte (rqhost.jar);
+    setting.hostjar.description = Vide pour l'hôte fourni avec le fournisseur.;
+    setting.hostscript = Hôte (rqhost.php);
+    setting.hostscript.description = Vide pour l'hôte fourni avec le fournisseur.;
+    setting.java = Environnement d'exécution Java;
+    setting.java.description = java utilise l'environnement d'exécution du chemin. Java 21 ou ultérieur.;
+    setting.javaoptions = Options Java;
+    setting.javaoptions.description = Par exemple -Xmx512m.;
+    setting.password = Mot de passe;
+    setting.php = Interpréteur PHP;
+    setting.php.description = php utilise l'interpréteur du chemin. PHP 8.2 ou ultérieur.;
+    setting.phphostconfig = Configuration de l'hôte;
+    setting.phphostconfig.description = Vide pour rqhost.config.php à côté du fichier d'options s'il existe. Sans configuration\, tous les pilotes PDO de PHP sont disponibles.;
+    setting.phpoptions = Options PHP;
+    setting.phpoptions.description = Par exemple -d extension\=pdo_pgsql ou -c C:\/PHP\/php.ini.;
+    setting.target = Cible;
+    setting.target.description = Chaîne de connexion que l'hôte ouvre\, par exemple sqlite:Data Source\=shop.db (.NET)\, jdbc:postgresql:\/\/db\/shop (Java) ou pgsql:host\=db\;dbname\=shop (PHP). Vide\, le choix est laissé à l'hôte.;
+    setting.timeout = Délai d'expiration de connexion (secondes);
+    setting.timeout.description = Inclut le démarrage de l'hôte. 0 attend sans limite.;
+    setting.token = Jeton;
+    setting.token.description = Jeton d'accès (bearer) de l'hôte\, vide si l'hôte n'en nécessite pas.;
+    setting.treatas = Traiter comme;
+    setting.treatas.description = auto reconnaît la base de données lors de la connexion\, generic utilise uniquement les métadonnées de l'hôte\, une clé de fournisseur\, comme postgresql\, utilise ce fournisseur.;
+    setting.url = URL JDBC;
+    setting.url.description = Par exemple jdbc:postgresql:\/\/localhost:5432\/shop ou jdbc:sqlite:C:\/Data\/shop.db.;
+    setting.username = Utilisateur;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.databases.remote;
+    lang = fr;
+    name = databases.remote.en;
+    prefixes = remote;
+    version = 1.0;
+}

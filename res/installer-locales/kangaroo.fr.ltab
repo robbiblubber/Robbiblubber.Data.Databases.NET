@@ -1,0 +1,23 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    button.cancel = &Annuler;
+    button.close = &Fermer;
+    button.install = &Installer;
+    intro.install = $NAME sera installé sur votre ordinateur.\nCliquez sur [Installer] pour commencer.;
+    language = Langue;
+    progress.done = Terminé.;
+    title = Programme d'installation Kangaroo;
+}
+
+header
+{
+    author = ;
+    key = lt.kangaroo;
+    lang = fr;
+    name = kangaroo.es;
+    prefixes = kangaroo;
+    version = 1.0;
+}

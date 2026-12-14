@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MongoDB – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/provider-mongodb.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/provider-mongodb.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/provider-mongodb.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html" class="current">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>MongoDB</h1>
+
+<p class="lead">Der MongoDB-Provider verbindet mit MongoDB 8.0 und neuer und mit MongoDB Atlas. Anweisungen werden in der Syntax von
+<code>mongosh</code> geschrieben, mit JavaScript; Ergebnisse lassen sich wie Tabellen bearbeiten. Er bietet Editoren für Collections,
+Indizes, Views, Benutzer und Rollen, Explain, laufende Operationen, den Profiler, Statistik, GridFS sowie Export, Import, Dump und
+Wiederherstellung.</p>
+
+<h2>Verbindungseinstellungen</h2>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Server</span></td><td>Host und Port, zum Beispiel <code>localhost:27017</code>; mehrere Hosts eines
+		Replikatsatzes durch Kommas getrennt. <span class="ui">DNS-Seedliste (mongodb+srv, Atlas)</span> nimmt einen Hostnamen wie
+		<code>cluster0.abcde.mongodb.net</code>.</td></tr>
+	<tr><td><span class="ui">Datenbank</span></td><td>Die Datenbank, in der das Fenster beginnt; leer beginnt in
+		<code>test</code>.</td></tr>
+	<tr><td><span class="ui">Anmeldung</span></td><td><span class="ui">Keine</span>, <span class="ui">Benutzer und Kennwort
+		(SCRAM)</span> mit <span class="ui">Benutzer</span>, <span class="ui">Kennwort</span> und
+		<span class="ui">Authentifizierungsdatenbank</span> oder <span class="ui">Client-Zertifikat (X.509)</span>.</td></tr>
+	<tr><td><span class="ui">TLS</span></td><td><span class="ui">Verbindung verschlüsseln (TLS)</span>,
+		<span class="ui">Zertifizierungsstellen (PEM)</span>, <span class="ui">Client-Zertifikat</span> (PEM mit Schlüssel oder PFX
+		mit <span class="ui">Zertifikatskennwort</span>) und <span class="ui">Ungültige Serverzertifikate akzeptieren</span>.</td></tr>
+	<tr><td><span class="ui">Replikatsatz</span></td><td>Der Name des Replikatsatzes, <span class="ui">Nur mit diesem Host
+		verbinden</span> und <span class="ui">Lesen von</span> (Primary, Secondary oder nächstes Mitglied).</td></tr>
+</table>
+
+<p>Unter <span class="ui">Erweitert</span>:</p>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Anwendungsname</span><br><span class="ui">Zeitlimit für die Verbindung</span></td><td><code>rqoon</code> und
+		15 Sekunden.</td></tr>
+	<tr><td><span class="ui">Schreibvorgänge wiederholen</span><br><span class="ui">Write Concern</span></td><td>Write Concern ist
+		<code>majority</code> oder eine Anzahl von Mitgliedern; leer verwendet die Vorgabe des Servers.</td></tr>
+	<tr><td><span class="ui">Dokumente anzeigen als</span></td><td><span class="ui">Eine Spalte je Feld</span> (Vorgabe) oder
+		<span class="ui">Ganzes Dokument in einer Spalte</span>.</td></tr>
+	<tr><td><span class="ui">Dokumente für die Spalten</span></td><td>Aus wie vielen Dokumenten (100) die Spalten eines Ergebnisses
+		gebildet werden. Felder, die erst in späteren Dokumenten vorkommen, stehen in der Spalte <code>$more</code>.</td></tr>
+	<tr><td><span class="ui">JavaScript</span></td><td>Standardmäßig an. Ohne läuft nur die Shell-Syntax.</td></tr>
+	<tr><td><span class="ui">SQL-Abfragen</span></td><td>Standardmäßig aus; siehe <a href="#sql">SQL</a>.</td></tr>
+	<tr><td><span class="ui">Befehlen den Zugriff auf<br>lokale Dateien erlauben</span></td><td>Für GridFS, Export, Import, Dump,
+		Wiederherstellung und <code>load()</code>.</td></tr>
+</table>
+
+<p>Die Verbindung lässt sich auch als URI in der erweiterten Verbindungszeichenfolge angeben, zum Beispiel
+<code>Uri=mongodb://localhost:27017/?replicaSet=rs0;Database=shop</code>. Ein Kennwort in der URI wird nicht gespeichert.</p>
+
+<h2>Shell-Syntax und JavaScript</h2>
+
+<pre>use shop
+db.people.insertMany([{ name: 'Ann', age: 31 }, { name: 'Bob', age: 25 }])
+db.people.find({ age: { $gt: 20 } })
+  .sort({ name: 1 })
+show collections</pre>
+
+<ul>
+	<li>Jede Zeile ist eine Anweisung und zeigt ihr eigenes Ergebnis. Eine Anweisung geht über die nächste Zeile weiter innerhalb
+		von Klammern, nach einem Operator, vor einer Zeile, die mit <code>.</code> beginnt, und in Blöcken von Funktionen,
+		Schleifen, <code>if</code> und <code>try</code>; <code>;</code> beendet eine Anweisung innerhalb einer Zeile.</li>
+	<li>Was die Shell-Syntax nicht abdeckt, läuft als JavaScript, zum Beispiel <code>const n = 3</code>, Funktionen und
+		<code>for</code>-Schleifen. Variablen und Funktionen bleiben für das Fenster definiert. <code>print()</code> und
+		<code>printjson()</code> schreiben in die Ausgabe.</li>
+	<li>Bind-Variablen beginnen mit <code>@</code>: <code>db.people.find({ name: @name })</code>.</li>
+	<li>Der Editor färbt Methoden und Operatoren, zeigt die Signaturen von Methoden und vervollständigt Collections, Methoden,
+		Felder (auch verschachtelte wie <code>"address.city"</code>), Operatoren und Pipeline-Stufen.</li>
+	<li><span class="menu">Abfrage › Abbrechen</span> (<span class="keys"><kbd>Umschalt</kbd>+<kbd>F5</kbd></span>) beendet auch Endlosschleifen.</li>
+</ul>
+
+<h3 id="sql">SQL</h3>
+
+<p>Mit <span class="ui">SQL-Abfragen</span> werden <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> und
+<code>DELETE</code> in die Shell-Syntax übersetzt (<code>find</code>, <code>aggregate</code>, <code>insertOne</code> ...); die
+Übersetzung erscheint in der Ausgabe. Abfragen unterstützen <code>INNER</code> und <code>LEFT JOIN</code>, <code>WHERE</code>,
+<code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code> und <code>OFFSET</code>, aber keine
+Unterabfragen.</p>
+
+<h3>Transaktionen</h3>
+
+<p>Transaktionen brauchen einen Replikatsatz oder einen Sharded Cluster. Im manuellen Modus beginnt der erste Schreibvorgang eine
+Transaktion, Lesen nicht. Änderungen an der Struktur, etwa <code>createIndex</code>, werden abgelehnt, solange eine Transaktion offen
+ist. Bricht der Server eine Transaktion wegen eines Fehlers ab, meldet rqoon das, und die Transaktion ist zurückgerollt. Ein Skript
+kann auch <code>startTransaction()</code>, <code>commitTransaction()</code> und <code>abortTransaction()</code> einer Sitzung
+verwenden.</p>
+
+<h3>Explain</h3>
+
+<p><span class="menu">Abfrage › Ausführungsplan</span> (<span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span>) führt <code>explain("executionStats")</code> aus
+und zeigt die Stufen des gewählten Plans mit zurückgegebenen Dokumenten, untersuchten Schlüsseln und Dokumenten und Zeiten. Ein
+Collection-Scan mit Filter bekommt eine Warnung. Schreibvorgänge werden nur erklärt, nichts wird geändert. Der Plan lässt sich als
+JSON speichern.</p>
+
+<h2>Explorer</h2>
+
+<p>Unter dem Server stehen die Datenbanken; <code>admin</code>, <code>config</code> und <code>local</code> sind Systemobjekte. Eine
+Datenbank hat die Ordner <span class="ui">Collections</span>, <span class="ui">Views</span>, <span class="ui">Time Series</span>,
+<span class="ui">System-Collections</span>, <span class="ui">Benutzer</span> und <span class="ui">Rollen</span>. Eine Collection hat
+ihre <span class="ui">Felder</span>, gelesen aus einer Stichprobe von Dokumenten mit Typen und Vorkommen, und ihre
+<span class="ui">Indizes</span>. Definitionen sind Shell-Anweisungen wie <code>db.createCollection(...)</code> und
+<code>createIndex(...)</code>.</p>
+
+<p><span class="ui">Neu › ...</span> und <span class="ui">Eigenschaften...</span> öffnen Editoren für Collections (normal, capped,
+Time Series und geclustert, mit Validierung und Sortierfolge), Indizes, Views, Benutzer und Rollen. Die letzte Seite dieser Editoren
+heißt <span class="ui">Shell</span>; sie zeigt die Anweisungen, die ausgeführt werden.</p>
+
+<h3>Aktionen</h3>
+
+<p>Je nach Objekt: <span class="ui">Löschen...</span>, <span class="ui">Alle Dokumente löschen...</span>,
+<span class="ui">Prüfen</span> und <span class="ui">Komprimieren...</span> für Collections, <span class="ui">Verbergen</span> und
+<span class="ui">Wieder verwenden</span> für Indizes. <kbd>F2</kbd> benennt eine Collection um. Die Bestätigung beim Löschen nennt die
+Views, die auf einer Collection beruhen, und die Benutzer und Rollen, die eine Rolle verlieren.</p>
+
+<h3>Befehle</h3>
+
+<table>
+	<tr><th>Befehl</th><th>Wirkung</th></tr>
+	<tr><td><span class="ui">Laufende Operationen...</span></td><td>Auf dem Server: die laufenden Operationen mit Namespace,
+		Laufzeit, Plan und Befehl, mit Filter. <span class="ui">Operation beenden...</span> und <span class="ui">Befehl in den
+		Editor kopieren</span>.</td></tr>
+	<tr><td><span class="ui">Profiler...</span></td><td>Auf einer Datenbank: die Stufe des Profilers und die Einträge von
+		<code>system.profile</code>.</td></tr>
+	<tr><td><span class="ui">Statistik...</span></td><td>Auf einer Datenbank: die Collections mit ihren Größen und die Indizes mit
+		Größe und Nutzung; ungenutzte Indizes sind markiert.</td></tr>
+	<tr><td><span class="ui">Berechtigungs-Assistent...</span></td><td>Erteilt oder entzieht Aktionen auf vielen Collections für
+		viele Rollen oder Rollen für viele Benutzer.</td></tr>
+	<tr><td><span class="ui">GridFS-Dateien...</span></td><td>Die Dateien eines GridFS-Buckets: hochladen, herunterladen, umbenennen
+		und löschen.</td></tr>
+</table>
+
+<h2>Dokumente bearbeiten</h2>
+
+<p>Ergebnisse von <code>find()</code> auf einer Collection lassen sich im Tabelleneditor und in Ergebnistabellen bearbeiten. Die
+Felder der obersten Ebene sind die Spalten, <code>_id</code> ist der Schlüssel. Änderungen werden mit <code>updateOne</code>,
+<code>insertOne</code> und <code>deleteOne</code> geschrieben; ein Dokument, das inzwischen jemand anderer geändert hat, ist ein
+Konflikt. Werte werden in der Shell-Syntax eingegeben, zum Beispiel <code>{ city: "Linz" }</code> oder
+<code>ObjectId("...")</code>. Der Filter des Tabelleneditors ist ein Abfragedokument wie <code>{ age: { $gt: 30 } }</code>, die
+Sortierung ein Sortierdokument. <span class="menu">Daten › Shell anzeigen...</span> zeigt die Anweisungen, bevor sie übernommen
+werden.</p>
+
+<p><span class="ui">Dokument bearbeiten...</span> und <span class="ui">Neues Dokument...</span> im Kontextmenü eines bearbeiteten
+Ergebnisses öffnen ein ganzes Dokument in der Shell-Syntax, mit verschachtelten Dokumenten und Arrays.</p>
+
+<h2>Export, Import, Dump und Wiederherstellung</h2>
+
+<ul>
+	<li><span class="ui">Exportieren...</span> auf einer Collection oder View schreibt die Dokumente, auf Wunsch gefiltert, sortiert
+		und begrenzt, als JSON (ein Dokument pro Zeile oder ein Array, in Relaxed oder Canonical Extended JSON oder in der
+		Shell-Syntax), CSV, TSV oder BSON.</li>
+	<li><span class="ui">Importieren...</span> auf einer Datenbank oder Collection liest solche Dateien. Modi: einfügen, passende
+		Dokumente ersetzen oder Felder übernehmen und die anderen einfügen, oder passende Dokumente löschen. Der Import läuft ohne
+		Transaktion.</li>
+	<li><span class="ui">Dump...</span> und <span class="ui">Wiederherstellen...</span> auf einer Datenbank schreiben und lesen einen
+		Dump im Format von <code>mongodump</code>, auf Wunsch mit gzip komprimiert. Benutzer und Rollen werden nicht gesichert.</li>
+</ul>
+
+<div class="tip">
+	<p>Die Shell-Syntax ist in der <a href="https://www.mongodb.com/docs/mongodb-shell/">Dokumentation der MongoDB Shell</a>
+	beschrieben.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-oracle.html"><small>Zurück</small>Oracle</a>
+				<a class="next" href="provider-h2.html"><small>Weiter</small>H2</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

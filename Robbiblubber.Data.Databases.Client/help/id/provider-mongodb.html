@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MongoDB – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-mongodb.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-mongodb.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-mongodb.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah sisi</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html" class="current">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>MongoDB</h1>
+
+<p class="lead">Provider MongoDB terhubung ke MongoDB 8.0 dan versi yang lebih baru, serta ke MongoDB Atlas. Pernyataan ditulis dengan sintaks
+<code>mongosh</code>, dengan JavaScript; hasilnya dapat diedit seperti tabel. Tersedia editor untuk koleksi, indeks, view, pengguna dan peran, serta Explain, operasi yang sedang berjalan, profiler, statistik, GridFS, dan fitur ekspor, impor, dump, dan restore.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Keterangan</th></tr>
+	<tr><td><span class="ui">Server</span></td><td>Host dan port, misalnya <code>localhost:27017</code>; untuk beberapa host dalam satu replica set, pisahkan dengan koma. <span class="ui">DNS seed list (mongodb+srv, Atlas)</span> memerlukan nama host seperti
+		<code>cluster0.abcde.mongodb.net</code>.</td></tr>
+	<tr><td><span class="ui">Database</span></td><td>Database tempat jendela dimulai; jika dikosongkan, jendela dimulai di <code>test</code>.</td></tr>
+	<tr><td><span class="ui">Metode masuk</span></td><td><span class="ui">Tidak ada</span>, <span class="ui">Pengguna dan kata sandi (SCRAM)</span>
+		dengan kolom <span class="ui">Pengguna</span>, <span class="ui">Kata sandi</span> dan <span class="ui">Database autentikasi</span>, atau
+		<span class="ui">Sertifikat klien (X.509)</span>.</td></tr>
+	<tr><td><span class="ui">TLS</span></td><td><span class="ui">Enkripsi koneksi (TLS)</span>, <span class="ui">Otoritas sertifikat (PEM)</span>, <span class="ui">Sertifikat klien</span> (PEM beserta kunci, atau PFX dengan
+		<span class="ui">Kata sandi sertifikat</span>) dan <span class="ui">Terima sertifikat server yang tidak valid</span>.</td></tr>
+	<tr><td><span class="ui">Replica set</span></td><td>Nama replica set, <span class="ui">Hanya terhubung ke host ini</span>, dan <span class="ui">Baca dari</span> (anggota primary, secondary, atau terdekat).</td></tr>
+</table>
+
+<p>Di bagian <span class="ui">Advanced</span>:</p>
+
+<table>
+	<tr><th>Pengaturan</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Application name</span><br><span class="ui">Connection timeout</span></td><td><code>rqoon</code> dan
+		15 detik.</td></tr>
+	<tr><td><span class="ui">Retry writes</span><br><span class="ui">Write concern</span></td><td>Write concern berisi
+		<code>majority</code> atau jumlah anggota. Jika dikosongkan, nilai default server yang digunakan.</td></tr>
+	<tr><td><span class="ui">Tampilkan dokumen sebagai</span></td><td><span class="ui">One column per field</span> (default) atau
+		<span class="ui">Whole document in one column</span>.</td></tr>
+	<tr><td><span class="ui">Dokumen untuk kolom</span></td><td>Jumlah dokumen (100) yang digunakan untuk membentuk kolom pada hasil.
+		Field yang hanya muncul di dokumen berikutnya ditampilkan di kolom <code>$more</code>.</td></tr>
+	<tr><td><span class="ui">JavaScript</span></td><td>Aktif secara default. Jika dinonaktifkan, hanya sintaks shell yang dijalankan.</td></tr>
+	<tr><td><span class="ui">Kueri SQL</span></td><td>Nonaktif secara default; lihat <a href="#sql">SQL</a>.</td></tr>
+	<tr><td><span class="ui">Izinkan perintah mengakses<br>file lokal</span></td><td>Untuk GridFS, export, import, dump, restore, dan
+		<code>load()</code>.</td></tr>
+</table>
+
+<p>Koneksi juga dapat ditentukan sebagai URI dalam enhanced connection string, misalnya
+<code>Uri=mongodb://localhost:27017/?replicaSet=rs0;Database=shop</code>. Kata sandi di dalam URI tidak disimpan.</p>
+
+<h2>Sintaks shell dan JavaScript</h2>
+
+<pre>use shop
+db.people.insertMany([{ name: 'Ann', age: 31 }, { name: 'Bob', age: 25 }])
+db.people.find({ age: { $gt: 20 } })
+  .sort({ name: 1 })
+show collections</pre>
+
+<ul>
+	<li>Setiap baris adalah satu pernyataan dan menampilkan hasilnya sendiri. Pernyataan dapat dilanjutkan ke baris berikutnya di dalam tanda kurung, setelah operator, sebelum baris yang diawali dengan <code>.</code>, dan dalam blok fungsi, perulangan, <code>if</code> dan
+		<code>try</code>; <code>;</code> mengakhiri sebuah pernyataan dalam satu baris.</li>
+	<li>Semua yang tidak tercakup oleh sintaks shell dijalankan sebagai JavaScript, misalnya <code>const n = 3</code>, fungsi, dan
+		<code>for</code> perulangan. Variabel dan fungsi tetap terdefinisi selama jendela masih terbuka. <code>print()</code> dan
+		<code>printjson()</code> menulis hasilnya ke output.</li>
+	<li>Variabel bind diawali dengan <code>@</code>: <code>db.people.find({ name: @name })</code>.</li>
+	<li>Editor memberi warna pada metode dan operator, menampilkan signature metode, serta melengkapi koleksi, metode, field
+		(termasuk field bertingkat seperti <code>"address.city"</code>), operator, dan tahap pipeline.</li>
+	<li><span class="menu">Query › Cancel</span> (<span class="keys"><kbd>Shift</kbd>+<kbd>F5</kbd></span>) juga menghentikan perulangan tanpa akhir.</li>
+</ul>
+
+<h3 id="sql">SQL</h3>
+
+<p>Jika <span class="ui">kueri SQL</span> diaktifkan, <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> dan
+<code>DELETE</code> diterjemahkan ke sintaks shell (<code>find</code>, <code>aggregate</code>, <code>insertOne</code> ...);
+hasil terjemahannya ditampilkan di output. Kueri mendukung <code>INNER</code> dan <code>LEFT JOIN</code>, <code>WHERE</code>,
+<code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code> dan <code>OFFSET</code>, tetapi tidak mendukung
+subkueri.</p>
+
+<h3>Transaksi</h3>
+
+<p>Transaksi memerlukan replica set atau sharded cluster. Dalam mode manual, operasi tulis pertama memulai transaksi, sedangkan operasi baca tidak. Perubahan
+pada struktur, seperti <code>createIndex</code>, ditolak selama transaksi masih terbuka. Jika server membatalkan transaksi
+karena terjadi error, rqoon akan memberi tahu dan transaksi di-rollback. Skrip juga dapat menggunakan
+<code>startTransaction()</code>, <code>commitTransaction()</code> dan <code>abortTransaction()</code> dari sebuah sesi.</p>
+
+<h3>Explain</h3>
+
+<p><span class="menu">Query › Explain (Ctrl+L)</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) menjalankan <code>explain("executionStats")</code> dan menampilkan
+tahap-tahap rencana eksekusi terpilih beserta jumlah dokumen yang dikembalikan, kunci dan dokumen yang diperiksa, serta waktu eksekusi. Pemindaian koleksi dengan filter akan
+diberi peringatan. Operasi tulis hanya dijelaskan rencananya dan tidak mengubah data. Rencana eksekusi dapat disimpan sebagai JSON.</p>
+
+<h2>Explorer</h2>
+
+<p>Item server berisi daftar database; <code>admin</code>, <code>config</code> dan <code>local</code> adalah objek sistem. Setiap database memiliki folder <span class="ui">Collections</span>, <span class="ui">Views</span>, <span class="ui">Time Series</span>,
+<span class="ui">System Collections</span>, <span class="ui">Users</span> dan <span class="ui">Roles</span>. Setiap collection memiliki
+<span class="ui">Fields</span>, yang dibaca dari sampel dokumen beserta tipe dan jumlah kemunculannya, serta
+<span class="ui">Indexes</span>. Definisi ditampilkan sebagai pernyataan shell, seperti <code>db.createCollection(...)</code> dan
+<code>createIndex(...)</code>.</p>
+
+<p><span class="ui">New › ...</span> dan <span class="ui">Properties...</span> membuka editor untuk collection (normal, capped, time series, dan clustered, lengkap dengan validasi dan collation), index, view, pengguna, dan role. Halaman terakhir pada editor-editor ini adalah
+<span class="ui">Shell</span>; halaman ini menampilkan pernyataan yang dijalankan.</p>
+
+<h3>Aksi</h3>
+
+<p>Bergantung pada objeknya: <span class="ui">Drop...</span>, <span class="ui">Delete All Documents...</span>,
+<span class="ui">Validate</span> dan <span class="ui">Compact...</span> untuk collection, <span class="ui">Hide</span> dan
+<span class="ui">Unhide</span> untuk indeks. <kbd>F2</kbd> mengganti nama koleksi. Dialog konfirmasi drop mencantumkan view yang bergantung pada koleksi tersebut, serta pengguna dan role yang akan kehilangan role.</p>
+
+<h3>Perintah</h3>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Current Operations...</span></td><td>Pada server: menampilkan operasi yang sedang berjalan beserta namespace, waktu eksekusi, rencana eksekusi (plan), dan perintahnya, dilengkapi filter. <span class="ui">Kill Operation...</span> dan <span class="ui">Copy Command to Editor</span>.</td></tr>
+	<tr><td><span class="ui">Profiler...</span></td><td>Pada database: menampilkan level profiler dan entri
+		<code>system.profile</code>.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>Pada database: menampilkan koleksi beserta ukurannya, serta indeks beserta ukuran dan penggunaannya; indeks yang tidak digunakan diberi tanda.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>Memberikan atau mencabut aksi pada banyak koleksi untuk banyak role, atau memberikan atau mencabut role untuk banyak pengguna.</td></tr>
+	<tr><td><span class="ui">GridFS Files...</span></td><td>File dalam sebuah bucket GridFS: unggah, unduh, ganti nama, dan hapus.</td></tr>
+</table>
+
+<h2>Mengedit dokumen</h2>
+
+<p>Hasil <code>find()</code> pada sebuah koleksi dapat diedit di editor tabel dan di tabel hasil. Field pada level teratas menjadi kolom, dan <code>_id</code> adalah kunci. Perubahan ditulis dengan <code>updateOne</code>, <code>insertOne</code> dan
+<code>deleteOne</code>; dokumen yang diubah oleh pihak lain pada saat yang sama akan menimbulkan konflik. Nilai dimasukkan dengan sintaks shell, misalnya <code>{ city: "Linz" }</code> atau <code>ObjectId("...")</code>. Filter pada editor tabel berupa dokumen kueri, misalnya <code>{ age: { $gt: 30 } }</code>, sedangkan pengurutan berupa dokumen sort. <span class="menu">Data › Show Shell...</span> menampilkan pernyataan sebelum diterapkan.</p>
+
+<p><span class="ui">Edit Document...</span> dan <span class="ui">New Document...</span> di menu konteks hasil yang diedit akan membuka seluruh dokumen dalam sintaks shell, termasuk dokumen bersarang dan array.</p>
+
+<h2>Ekspor, impor, dump, dan restore</h2>
+
+<ul>
+	<li><span class="ui">Export...</span> pada koleksi atau view menulis dokumen ke file, dengan opsi filter, pengurutan, dan batas jumlah, dalam format JSON (satu dokumen per baris atau berupa array, dalam Relaxed atau Canonical Extended JSON, atau dalam sintaks shell), CSV, TSV, atau BSON.</li>
+	<li><span class="ui">Import...</span> pada database atau koleksi membaca file-file tersebut. Mode yang tersedia: menyisipkan dokumen, mengganti atau menggabungkan dokumen yang cocok lalu menyisipkan dokumen lainnya, atau menghapus dokumen yang cocok. Proses impor berjalan tanpa transaksi.</li>
+	<li><span class="ui">Dump...</span> dan <span class="ui">Restore...</span> pada database menulis dan membaca dump dengan tata letak
+		<code>mongodump</code>, dengan opsi kompresi gzip. Pengguna dan role tidak disertakan dalam dump.</li>
+</ul>
+
+<div class="tip">
+	<p>Sintaks shell dijelaskan dalam
+	<a href="https://www.mongodb.com/docs/mongodb-shell/">dokumentasi MongoDB Shell</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-oracle.html"><small>Sebelumnya</small>Oracle</a>
+				<a class="next" href="provider-h2.html"><small>Berikutnya</small>H2</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

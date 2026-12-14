@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MySQL – Bantuan rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Bantuan rqoon</a>
+		<div class="languages"><a href="../en/provider-mysql.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-mysql.html" hreflang="de" lang="de" title="Deutsch">de</a> <a href="../fr/provider-mysql.html" hreflang="fr" lang="fr" title="Français">fr</a> <span title="Bahasa Indonesia">id</span></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Daftar Isi</h2>
+			<ul>
+				<li><a href="index.html">Memulai</a></li>
+				<li><a href="concepts.html">Dasar-dasar</a></li>
+				<li><a href="connections.html">Koneksi</a></li>
+				<li><a href="editor.html">Editor SQL</a></li>
+				<li><a href="running.html">Eksekusi dan hasil</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">Riwayat dan favorit</a></li>
+				<li><a href="windows.html">Jendela, tab, dan bilah samping</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Plugin</a></li>
+				<li><a href="settings.html">Pengaturan</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Pintasan keyboard</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Ikhtisar</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html" class="current">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>MySQL</h1>
+
+<p class="lead">Provider MySQL terhubung ke MySQL 8.0 dan versi yang lebih baru. Provider ini menyediakan editor untuk database, tabel, indeks, view, trigger, event, fungsi dan prosedur, serta pengguna dan peran beserta hak aksesnya. Selain itu, tersedia juga daftar proses, statistik, serta ekspor dan impor skrip SQL. <a href="provider-mariadb.html">MariaDB</a> memiliki provider tersendiri yang cara kerjanya sama.</p>
+
+<h2>Pengaturan koneksi</h2>
+
+<table>
+	<tr><th>Pengaturan</th><th>Keterangan</th></tr>
+	<tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Server dan port yang digunakan (3306).</td></tr>
+	<tr><td><span class="ui">Database default</span></td><td>Database yang dipakai untuk nama tanpa kualifikasi. Jika dikosongkan, koneksi dibuat tanpa database default.</td></tr>
+	<tr><td><span class="ui">User</span>, <span class="ui">Password</span></td><td>Akun yang digunakan untuk masuk.</td></tr>
+	<tr><td><span class="ui">SSL</span></td><td>Dari <span class="ui">Off</span> hingga <span class="ui">Required, yang mewajibkan sertifikat dari otoritas ttepercaya untuk host tersebut</span>; nilai defaultnya adalah <span class="ui">If the server supports it</span>.
+		<span class="ui">CA certificate</span> (jika dikosongkan, sertifikat dari penyimpanan sertifikat Windows yang digunakan), <span class="ui">Client certificate</span>, <span class="ui">Client key</span> dan <span class="ui">Client certificate password</span> untuk server yang mensyaratkannya.</td></tr>
+	<tr><td><span class="ui">Allow public key retrieval</span></td><td>Hanya diperlukan tanpa SSL, untuk akun dengan
+		<code>caching_sha2_password</code>.</td></tr>
+</table>
+
+<p>Di bagian <span class="ui">Advanced</span>: <span class="ui">Connection</span> (<span class="ui">TCP/IP</span>,
+<span class="ui">Named pipe (Windows)</span> dengan <span class="ui">Pipe name</span>, atau <span class="ui">Unix socket</span>),
+<span class="ui">Character set</span> (kosong: <code>utf8mb4</code>), <span class="ui">Application name</span>,
+<span class="ui">Connection timeout</span> dan <span class="ui">Statement timeout</span> (0: tanpa batas).</p>
+
+<p>Jika Anda mengubah jenis koneksi baru antara MySQL dan MariaDB, pengaturannya tetap dipertahankan. Provider yang terhubung ke produk lainnya tetap berfungsi, tetapi akan memberi tahu hal tersebut: sebagian besar fitur berjalan, namun provider yang sesuai lebih cocok digunakan.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>String ditulis dalam <code>'...'</code> dan <code>"..."</code>, nama ditulis dalam <code>`...`</code>, komentar ditulis dengan <code>--</code>,
+		<code>#</code> dan <code>/* */</code>.</li>
+	<li>Prosedur, fungsi, dan trigger dengan <code>BEGIN ... END</code> dijalankan sebagai satu pernyataan. <code>DELIMITER //</code> mengubah
+		delimiter hingga baris <code>DELIMITER</code> berikutnya atau hingga akhir skrip yang dijalankan, seperti pada klien <code>mysql</code>
+		.</li>
+	<li>Variabel pengguna (<code>@u</code>) tetap menjadi variabel server; variabel bind ditulis <code>:name</code>.</li>
+	<li>Peringatan dari server ditampilkan sebagai pesan pada pernyataan terkait; kesalahan sintaks menandai posisi yang ditunjukkan oleh server.</li>
+	<li>Pelengkapan otomatis mengenali pernyataan dan fungsi MySQL beserta parameternya. Mengetik <code>USE </code> menampilkan daftar
+		database; setelah <code>USE</code>, nama merujuk ke database yang baru. Objek dari database lain dimuat saat objek tersebut
+		disebutkan.</li>
+	<li><span class="menu">Query › Explain</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) menampilkan rencana eksekusi dari server dalam bentuk pohon.</li>
+</ul>
+
+<h2>Explorer</h2>
+
+<p>Explorer menampilkan server beserta database-nya, serta folder <span class="ui">Users</span> dan <span class="ui">Roles</span>.
+Setiap database memiliki <span class="ui">Tables</span>, <span class="ui">Views</span>, <span class="ui">Functions</span>,
+<span class="ui">Procedures</span> dan <span class="ui">Events</span>; setiap tabel memiliki kolom, constraint, indeks, trigger,
+partisi, dan <span class="ui">Referenced by</span>. Jika objek sistem ditampilkan, <code>information_schema</code>,
+<code>mysql</code>, <code>performance_schema</code> dan <code>sys</code> juga akan muncul. Definisi objek sama dengan hasil perintah <code>SHOW
+CREATE</code>.</p>
+
+<p><span class="ui">New › ...</span> dan <span class="ui">Properties...</span> membuka editor untuk database, tabel (dengan engine,
+collation, kolom turunan (generated column), unique key, check constraint, dan foreign key), indeks (termasuk indeks dengan ekspresi dan indeks invisible),
+view, trigger, event, function, procedure, user (dengan batasan dan role), serta role.</p>
+
+<h3>Actions</h3>
+
+<p>Menu ini bergantung pada objek yang dipilih: <span class="ui">Drop</span>, <span class="ui">Truncate</span>, <span class="ui">Analyze</span>,
+<span class="ui">Optimize</span>, <span class="ui">Check</span> dan <span class="ui">Rebuild</span> untuk tabel dan partisi,
+<span class="ui">Make Invisible</span> dan <span class="ui">Make Visible</span> untuk indeks, <span class="ui">Enable</span> dan
+<span class="ui">Disable</span> untuk event. Sebelum menghapus objek, rqoon menampilkan daftar objek yang bergantung padanya, misalnya foreign key dari tabel lain atau view yang definer-nya adalah sebuah pengguna.</p>
+
+<h3>Perintah</h3>
+
+<table>
+	<tr><th>Perintah</th><th>Fungsi</th></tr>
+	<tr><td><span class="ui">Process List...</span></td><td>Menampilkan koneksi pada server atau database, lengkap dengan pengguna, host, database, status, waktu, dan query. <span class="ui">Kill Query</span>, <span class="ui">Kill Connection...</span> dan
+		<span class="ui">Copy Query to Editor</span>.</td></tr>
+	<tr><td><span class="ui">Statistics...</span></td><td>Menampilkan tabel beserta engine, ukuran, jumlah baris, dan penggunaannya, serta indeks beserta penggunaannya.
+		<span class="ui">Only problems</span> hanya menampilkan item yang perlu diperhatikan.</td></tr>
+	<tr><td><span class="ui">Privileges...</span></td><td>Memberikan dan mencabut hak akses (privilege) pada objek, database, atau server.</td></tr>
+	<tr><td><span class="ui">Grant Wizard...</span></td><td>Memberikan atau mencabut hak akses pada banyak objek sekaligus.</td></tr>
+</table>
+
+<h2>Ekspor dan impor</h2>
+
+<p><span class="ui">Export...</span> pada server, database, folder, atau objek menulis struktur, data (dengan jumlah baris tertentu per <code>INSERT</code>), dan trigger ke file skrip SQL atau tab skrip baru. Perintah ini dapat menghapus objek terlebih dahulu dan memulai skrip dengan <code>CREATE DATABASE IF NOT EXISTS</code> dan <code>USE</code>. <span class="ui">Import...</span> menjalankan skrip semacam itu, termasuk yang memakai <code>DELIMITER</code>, dalam satu transaksi jika diinginkan; tab <span class="ui">Result</span> mencantumkan error yang terjadi.</p>
+
+<div class="tip">
+	<p>Pernyataan SQL pada MySQL dijelaskan di
+	<a href="https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html">dev.mysql.com</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="provider-sqlserver.html"><small>Sebelumnya</small>SQL Server</a>
+				<a class="next" href="provider-mariadb.html"><small>Berikutnya</small>MariaDB</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

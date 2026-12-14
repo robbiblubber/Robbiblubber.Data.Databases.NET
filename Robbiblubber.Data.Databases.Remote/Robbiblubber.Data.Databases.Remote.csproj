@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <RootNamespace>Robbiblubber.Data.Databases.Remote</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- rqhost.jar built by Maven in Robbiblubber.Data.Remote.JAVA; copied to the output if it exists -->
+    <RqHostJar>..\..\Robbiblubber.Data.Remote.JAVA\Robbiblubber.Data.Remote.Host\target\rqhost.jar</RqHostJar>
+    <!-- PHP host from Robbiblubber.Data.Remote.PHP; copied to rqhost-php in the output if it exists -->
+    <RqHostPhp>..\..\Robbiblubber.Data.Remote.PHP</RqHostPhp>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Data.Databases.Core\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Robbiblubber.Data.Databases.Core\Robbiblubber.Data.Databases.Core.csproj" />
+    <ProjectReference Include="..\..\Robbiblubber.Data.Remote.NET\Robbiblubber.Data.Remote\Robbiblubber.Data.Remote.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locale\databases.remote.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="locale\databases.remote.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="jdbc.provider;pdo.provider;remote.provider">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(RqHostJar)" Condition="Exists('$(RqHostJar)')" Link="rqhost.jar">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(RqHostPhp)\rqhost.php;$(RqHostPhp)\autoload.php" Condition="Exists('$(RqHostPhp)\rqhost.php')" Link="rqhost-php\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(RqHostPhp)\src\**\*.php" Condition="Exists('$(RqHostPhp)\rqhost.php')" Link="rqhost-php\src\%(RecursiveDir)%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

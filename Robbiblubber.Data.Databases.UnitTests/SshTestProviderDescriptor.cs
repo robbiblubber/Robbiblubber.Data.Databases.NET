@@ -1,0 +1,27 @@
+﻿namespace Robbiblubber.Data.Databases.UnitTests;
+
+
+
+/// <summary>This class implements the descriptor for <see cref="SshTestProvider"/>.</summary>
+[DbProvider(KEY, "SSH test")]
+public sealed class SshTestProviderDescriptor: DbProviderDescriptor<SshTestProvider>
+{
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	// public constants                                                                                                 //
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	/// <summary>Provider key.</summary>
+	public const string KEY = "sshtest";
+
+
+
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	// [override] DbProviderDescriptor                                                                                  //
+	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	/// <inheritdoc/>
+	public override ISqlLanguage Language
+	{
+		get { return AnsiLanguage.Instance; }
+	}
+}

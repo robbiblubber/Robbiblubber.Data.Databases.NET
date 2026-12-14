@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Joey – rqoon-Hilfe</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">rqoon-Hilfe</a>
+		<div class="languages"><a href="../en/joey.html" hreflang="en" lang="en" title="English">en</a> <span title="Deutsch">de</span> <a href="../fr/joey.html" hreflang="fr" lang="fr" title="Français">fr</a> <a href="../id/joey.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Inhalt</h2>
+			<ul>
+				<li><a href="index.html">Start</a></li>
+				<li><a href="concepts.html">Grundlagen</a></li>
+				<li><a href="connections.html">Verbindungen</a></li>
+				<li><a href="editor.html">SQL-Editor</a></li>
+				<li><a href="running.html">Ausführen und Ergebnisse</a></li>
+				<li><a href="explorer.html">Explorer</a></li>
+				<li><a href="history.html">History und Favoriten</a></li>
+				<li><a href="windows.html">Fenster, Tabs und Seitenleiste</a></li>
+				<li><a href="joey.html" class="current">Joey</a></li>
+				<li><a href="plugins.html">Plug-ins</a></li>
+				<li><a href="settings.html">Einstellungen</a></li>
+				<li><a href="shell.html">rqoon Shell</a></li>
+				<li><a href="shortcuts.html">Tastenkürzel</a></li>
+			</ul>
+			<h2>Provider</h2>
+			<ul>
+				<li><a href="providers.html">Übersicht</a></li>
+				<li><a href="provider-sqlite.html">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Remote</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>Joey</h1>
+
+<p class="lead">Joey ist der AI-Assistent von rqoon. Er beantwortet Fragen zu SQL, zu Ihrer Datenbank und zu rqoon, erklärt und
+verbessert Statements, erklärt Fehler und Ausführungspläne und kann die Struktur der Datenbank nachschlagen, Abfragen ausführen, die
+nur lesen, und Quellcode lesen, den Sie ihm freigeben. Joey ändert Ihre Datenbank nie selbst.</p>
+
+<h2>Einrichten</h2>
+
+<p>Joey braucht ein Sprachmodell. Er ist ausgeschaltet, bis Sie ihn unter <span class="menu">Extras › Einstellungen...</span>, Tab
+<span class="ui">Joey (AI)</span>, einrichten:</p>
+
+<ol class="steps">
+	<li>Setzen Sie das Häkchen bei <span class="ui">AI-Unterstützung einschalten</span>.</li>
+	<li>Klicken Sie auf <span class="ui">Modell einstellen...</span> und wählen Sie ein Modell: <strong>Ollama</strong> auf Ihrem
+		Computer (zum Beispiel <code>llama3.2</code>; rqoon startet oder installiert Ollama bei Bedarf), einen <strong>OpenAI
+		compatible</strong> Dienst mit Adresse und Schlüssel oder <strong>GitHub Copilot</strong>. Die Zeile darunter zeigt das
+		Modell und ob es lokal oder in der Cloud läuft.</li>
+	<li>Klicken Sie auf <span class="ui">OK</span>. Öffnen Sie Joey mit <span class="menu">Ansicht › Joey</span>
+		(<span class="keys"><kbd>Strg</kbd>+<kbd>J</kbd></span>).</li>
+</ol>
+
+<p><span class="ui">Geteilte Modelleinstellungen verwenden</span> verwendet dasselbe Modell wie andere robbiblubber.org-Anwendungen,
+zum Beispiel den Localization Editor. <span class="ui">Modelleinstellungen mit einem Passwort schützen</span> verschlüsselt die
+Einstellungen, zum Beispiel einen API-Schlüssel; rqoon fragt das Passwort dann einmal pro Sitzung ab.</p>
+
+<div class="note">
+	<p>Mit einem Cloud-Modell verlassen Ihre Fragen und was Joey mit ihnen sendet Ihren Computer. Joey sendet die Struktur der
+	Datenbank nur, wenn Sie es erlauben, Daten nur aus Abfragen, die Sie bestätigen, und Dateien nur aus den Quellen, die Sie
+	hinzufügen (siehe unten).</p>
+</div>
+
+<h2>Der Chat</h2>
+
+<p>Joeys Panel ist ein Tab des SQL-Fensters. Wie jedes Panel lässt es sich in ein eigenes Fenster abdocken oder in die Seitenleiste
+neben den Explorer verschieben; siehe <a href="windows.html">Fenster, Tabs und Seitenleiste</a>.</p>
+
+<p>Geben Sie eine Frage ein und drücken Sie <kbd>Enter</kbd> (<span class="keys"><kbd>Umschalt</kbd>+<kbd>Enter</kbd></span> beginnt eine neue Zeile). Die
+Antwort erscheint nach und nach; <span class="ui">Stopp</span> beendet sie. Joey antwortet in der Sprache der Frage.
+<kbd>Strg</kbd>+Mausrad, <span class="keys"><kbd>Strg</kbd>+<kbd>+</kbd></span> und <span class="keys"><kbd>Strg</kbd>+<kbd>-</kbd></span> zoomen den Chat, <span class="keys"><kbd>Strg</kbd>+<kbd>0</kbd></span>
+setzt den Zoom zurück.</p>
+
+<p>SQL in einer Antwort wird mit Syntaxfarben angezeigt, darunter stehen diese Links:</p>
+
+<table>
+	<tr><th>Link</th><th>Wirkung</th></tr>
+	<tr><td><span class="ui">Kopieren</span></td><td>Kopiert das SQL.</td></tr>
+	<tr><td><span class="ui">Einfügen</span></td><td>Fügt es am Cursor des aktuellen Skript-Tabs ein.</td></tr>
+	<tr><td><span class="ui">Statement ersetzen</span></td><td>Ersetzt das Statement, zu dem Joey gefragt wurde, oder das am Cursor;
+		<span class="keys"><kbd>Strg</kbd>+<kbd>Z</kbd></span> macht es rückgängig.</td></tr>
+	<tr><td><span class="ui">Neuer Tab</span></td><td>Öffnet einen neuen Skript-Tab mit dem SQL.</td></tr>
+	<tr><td><span class="ui">Ausführen...</span></td><td>Führt es nach einer Rückfrage im aktuellen Skript-Tab aus, mit einer
+		Warnung, wenn es Daten oder Struktur ändern kann.</td></tr>
+</table>
+
+<p>Das Kontextmenü einer Nachricht kopiert sie als Text oder Markdown oder speichert sie als <code>.md</code>-Datei; Tabellen in
+Antworten lassen sich für Excel kopieren. <span class="ui">Gesendet...</span> zeigt genau, was mit der letzten Frage an das Modell
+gesendet wurde.</p>
+
+<h2>Fragen zu Statements</h2>
+
+<p>Diese Befehle arbeiten mit dem markierten Text oder dem Statement am Cursor. Sie stehen in Joeys Symbolleiste, unter
+<span class="menu">Abfrage › Joey</span> und im Kontextmenü des Editors:</p>
+
+<table>
+	<tr><th>Befehl</th><th>Tasten</th><th>Joey...</th></tr>
+	<tr><td><span class="ui">Erklären</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>E</kbd></span></td><td>erklärt, was das
+		Statement macht.</td></tr>
+	<tr><td><span class="ui">Verbessern</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>I</kbd></span></td><td>schlägt eine
+		verbesserte Fassung vor und nennt die Änderungen.</td></tr>
+	<tr><td><span class="ui">Vervollständigen</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>K</kbd></span></td><td>vervollständigt
+		ein unfertiges Statement.</td></tr>
+	<tr><td><span class="ui">Plan</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>P</kbd></span></td><td>ermittelt den
+		Ausführungsplan (ohne das Statement auszuführen) und analysiert ihn, schlägt zum Beispiel einen Index vor.</td></tr>
+	<tr><td><span class="ui">Letzten Fehler erklären</span></td><td><span class="keys"><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>R</kbd></span></td><td>erklärt,
+		warum die letzte Ausführung fehlgeschlagen ist und wie man es behebt.</td></tr>
+</table>
+
+<p>Wenn ein Statement fehlschlägt oder Sie bei sichtbarem Panel mit <span class="keys"><kbd>Strg</kbd>+<kbd>L</kbd></span> einen Plan anzeigen, bietet der
+Chat einen Link an, um Joey dazu zu fragen. Das Kontextmenü des <span class="ui">Protokolls</span> hat dieselben Befehle für einen
+einzelnen Eintrag.</p>
+
+<p>Weitere Befehle:</p>
+
+<ul>
+	<li>Im Explorer hat das Kontextmenü einer Tabelle oder Sicht <span class="ui">Joey › Tabelle beschreiben</span>,
+		<span class="ui">Beispielabfragen</span> und <span class="ui">Dokumentation</span> (eine Beschreibung in Markdown, die Sie
+		speichern können). Auf einem Schema oder einer Datenbank schreibt <span class="ui">Joey › Tabellen dokumentieren...</span> eine
+		solche Beschreibung für jede ausgewählte Tabelle und Sicht in einen Ordner.</li>
+	<li>Das Kontextmenü einer Ergebnistabelle hat <span class="ui">Joey › Ergebnis erklären</span>.</li>
+	<li>Der Client-Befehl <code>/ai Frage</code> in einem Skript fragt Joey; die Antwort erscheint im Panel, während das Skript
+		weiterläuft.</li>
+</ul>
+
+<h2>Was Joey sieht</h2>
+
+<p>Joey weiß nur, was ihm gesendet wird. Die Einstellungen im Tab <span class="ui">Joey (AI)</span> legen fest, was das sein
+darf:</p>
+
+<table>
+	<tr><th>Einstellung</th><th>Bedeutung</th></tr>
+	<tr><td><span class="ui">Datenbankstruktur senden</span></td><td>Namen, Spalten und Schlüssel der Tabellen helfen Joey,
+		korrektes SQL zu schreiben. <span class="ui">Vorher fragen</span> (die Vorgabe) fragt einmal pro Frage, mit
+		<span class="ui">Einmal senden</span>, <span class="ui">Immer für diese Verbindung</span> und
+		<span class="ui">Nicht senden</span>.</td></tr>
+	<tr><td><span class="ui">Joey Tabellen, Spalten und Definitionen nachschlagen lassen</span></td><td>Joey schlägt beim Antworten
+		nach, was er braucht, soweit die Struktur gesendet werden darf. Schalten Sie es aus, wenn das Modell keine Tools
+		unterstützt.</td></tr>
+	<tr><td><span class="ui">Joey Abfragen ausführen lassen, die nur lesen</span></td><td>Joey darf eine Abfrage vorschlagen, um
+		eine Frage zu Ihren Daten zu beantworten. Sie bestätigen sie (<span class="ui">Ausführen</span>,
+		<span class="ui">Für diesen Chat erlauben</span> oder <span class="ui">Nicht ausführen</span>); sie läuft auf einer eigenen
+		Verbindung, und bis zu 50 Zeilen ihres Ergebnisses werden gesendet. Statements, die etwas ändern, werden immer
+		abgelehnt.</td></tr>
+	<tr><td><span class="ui">Ergebniszeilen bei „Ergebnis erklären“ senden</span></td><td>Ob <span class="ui">Ergebnis
+		erklären</span> Zeilen senden darf (nach Rückfrage) oder nur das Statement und die Spalten.</td></tr>
+</table>
+
+<p><span class="ui">Notizen...</span> in der Symbolleiste hält Notizen zur Verbindung fest, die Joey in jedem Chat verwendet, zum
+Beispiel „Beträge sind in Cent.“ Joey durchsucht außerdem diese Hilfe, um Fragen zu rqoon zu beantworten.</p>
+
+<h2>Chats und Gedächtnis</h2>
+
+<p>Jede Verbindung hat ihre eigenen Chats; sie bleiben nach einem Neustart erhalten. <span class="ui">Neuer Chat</span> beginnt
+einen neuen und behält den aktuellen. Das Menü <span class="ui">Chats</span> in der Symbolleiste wechselt zu einem anderen Chat und
+enthält <span class="ui">Diesen Chat merken...</span> und <span class="ui">Chats und Gedächtnis verwalten...</span>.</p>
+
+<p><strong>Merken</strong>: Joey wählt die Punkte eines Chats aus, die es wert sind, behalten zu werden, zum Beispiel welche Tabellen
+zusammengehören oder was eine Spalte bedeutet, und verwendet sie in jedem späteren Chat mit der Verbindung. Ist in den Einstellungen
+<span class="ui">Anzeigen, was Joey sich merken wird</span> angehakt, können Sie die Punkte vorher ändern. Wird ein Chat noch
+einmal gemerkt, ersetzt das seine Punkte.</p>
+
+<p><span class="ui">Chats und Gedächtnis verwalten...</span> öffnet ein Fenster mit drei Tabs:</p>
+
+<ul>
+	<li><span class="ui">Chats</span>: Chats öffnen, umbenennen, speichern oder löschen. Das Häkchen eines Chats zeigt, ob Joey ihn
+		sich merkt; wird es entfernt, vergisst Joey seine Punkte.</li>
+	<li><span class="ui">Gedächtnis</span>: alle Punkte, die Joey sich für die Verbindung merkt. Sie können sie hinzufügen,
+		bearbeiten oder löschen.</li>
+	<li><span class="ui">Quellen</span>: siehe unten.</li>
+</ul>
+
+<p>In einem langen Chat fasst Joey das frühere Gespräch von Zeit zu Zeit zusammen, damit es noch in das Modell passt; der Chat
+selbst bleibt vollständig.</p>
+
+<h2>Quellen</h2>
+
+<p>Quellen sind Ordner und Dateien, zum Beispiel der Quellcode einer Anwendung, die die Datenbank verwendet. Joey kann sie
+auflisten, durchsuchen und lesen, wenn sie beim Antworten helfen. Fügen Sie sie im Tab <span class="ui">Quellen</span> (auch
+<span class="ui">Quellen...</span> im Menü <span class="ui">Chats</span>) mit <span class="ui">Ordner hinzufügen...</span>,
+<span class="ui">Dateien hinzufügen...</span> oder per Drag &amp; Drop hinzu. Bei einem Ordner kann <span class="ui">Dateien</span>
+einschränken, welche Dateien gelesen werden, zum Beispiel <code>*.cs; *.sql</code>; Ordner wie <code>.git</code>,
+<code>bin</code> und <code>obj</code> werden ausgelassen. Eine Beschreibung sagt Joey, was die Quelle enthält.</p>
+
+<p>Bevor Joey liest, fragt er (<span class="ui">Für diese Frage lesen</span> oder <span class="ui">Nicht lesen</span>), außer
+<span class="ui">Joey darf die Quellen ohne Rückfrage lesen</span> ist angehakt. Die Namen und der Inhalt der Dateien, die er liest,
+werden an das Modell gesendet.</p>
+
+<div class="tip">
+	<p>Joey macht Fehler. Prüfen Sie, was er vorschlägt, bevor Sie es ausführen, vor allem Statements, die Daten ändern.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="windows.html"><small>Zurück</small>Fenster, Tabs und Seitenleiste</a>
+				<a class="next" href="plugins.html"><small>Weiter</small>Plug-ins</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

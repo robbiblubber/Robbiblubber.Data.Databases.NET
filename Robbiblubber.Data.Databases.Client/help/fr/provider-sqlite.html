@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SQLite – Aide de rqoon</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<a class="title" href="index.html">Aide de rqoon</a>
+		<div class="languages"><a href="../en/provider-sqlite.html" lang="en" hreflang="en" title="English">en</a> <a href="../de/provider-sqlite.html" hreflang="de" lang="de" title="Deutsch">de</a> <span title="Français">fr</span> <a href="../id/provider-sqlite.html" hreflang="id" lang="id" title="Bahasa Indonesia">id</a></div>
+	</header>
+	<div class="page">
+		<nav>
+			<h2>Sommaire</h2>
+			<ul>
+				<li><a href="index.html">Prise en main</a></li>
+				<li><a href="concepts.html">Notions de base</a></li>
+				<li><a href="connections.html">Connexions</a></li>
+				<li><a href="editor.html">&#201;diteur SQL</a></li>
+				<li><a href="running.html">Ex&#233;cution et r&#233;sultats</a></li>
+				<li><a href="explorer.html">Explorateur</a></li>
+				<li><a href="history.html">Historique et favoris</a></li>
+				<li><a href="windows.html">Fen&#234;tres, onglets et barre lat&#233;rale</a></li>
+				<li><a href="joey.html">Joey</a></li>
+				<li><a href="plugins.html">Modules externes</a></li>
+				<li><a href="settings.html">Param&#232;tres</a></li>
+				<li><a href="shell.html">Shell rqoon</a></li>
+				<li><a href="shortcuts.html">Raccourcis clavier</a></li>
+			</ul>
+			<h2>Fournisseurs</h2>
+			<ul>
+				<li><a href="providers.html">Vue d&#39;ensemble</a></li>
+				<li><a href="provider-sqlite.html" class="current">SQLite</a></li>
+				<li><a href="provider-postgresql.html">PostgreSQL</a></li>
+				<li><a href="provider-sqlserver.html">SQL Server</a></li>
+				<li><a href="provider-mysql.html">MySQL</a></li>
+				<li><a href="provider-mariadb.html">MariaDB</a></li>
+				<li><a href="provider-oracle.html">Oracle</a></li>
+				<li><a href="provider-mongodb.html">MongoDB</a></li>
+				<li><a href="provider-h2.html">H2</a></li>
+				<li><a href="provider-odbc.html">ODBC</a></li>
+				<li><a href="provider-jdbc.html">JDBC</a></li>
+				<li><a href="provider-pdo.html">PDO</a></li>
+				<li><a href="provider-remote.html">Acc&#232;s distant</a></li>
+			</ul>
+		</nav>
+		<main>
+<h1>SQLite</h1>
+
+<p class="lead">Le fournisseur SQLite permet d&#39;ouvrir des fichiers de base de donn&#233;es SQLite. Aucun serveur n&#39;est n&#233;cessaire : la base de donn&#233;es est un fichier unique, stock&#233; sur votre ordinateur ou dans un dossier r&#233;seau. Outre la fen&#234;tre SQL, il propose des &#233;diteurs pour les tables, les vues, les index, les d&#233;clencheurs et les tables virtuelles. Il prend &#233;galement en charge l&#39;exportation et l&#39;importation, la sauvegarde, la v&#233;rification de la base de donn&#233;es et les bases de donn&#233;es attach&#233;es.</p>
+
+<h2>Param&#232;tres de connexion</h2>
+
+<table>
+	<tr><th>Param&#232;tre</th><th>Signification</th></tr>
+	<tr><td><span class="ui">Fichier de base de donn&#233;es</span></td><td>Le fichier, par exemple <code>shop.db</code>. Un chemin relatif est interpr&#233;t&#233; par rapport au dossier du fichier de connexion. <code>:memory:</code> ouvre une base de donn&#233;es en m&#233;moire, qui dispara&#238;t &#224; la fermeture de la connexion.</td></tr>
+	<tr><td><span class="ui">Cr&#233;er le fichier s&#39;il n&#39;existe pas</span></td><td>D&#233;sactiv&#233;e par d&#233;faut, afin qu&#39;un chemin mal saisi ne cr&#233;e pas de base de donn&#233;es vide.</td></tr>
+	<tr><td><span class="ui">Lecture seule</span></td><td>Ouvre la base de donn&#233;es en lecture seule.</td></tr>
+	<tr><td><span class="ui">Appliquer les cl&#233;s &#233;trang&#232;res</span></td><td>Activ&#233;e par d&#233;faut. SQLite ne v&#233;rifie les cl&#233;s &#233;trang&#232;res que si cette option est activ&#233;e pour la connexion.</td></tr>
+	<tr><td><span class="ui">Bases de donn&#233;es attach&#233;es</span></td><td>Fichiers de base de donn&#233;es suppl&#233;mentaires que chaque connexion attache, &#224; raison d&#39;un par ligne, sous la forme <code>alias=file</code> ou simplement sous la forme d&#39;un fichier, par exemple <code>archive=archive.db</code>.</td></tr>
+</table>
+
+<p>En ligne de commande : <code>rqoon --provider sqlite --set File=C:\data\shop.db</code>.</p>
+
+<h2>SQL</h2>
+
+<ul>
+	<li>La saisie semi-automatique propose les tables, les vues et les colonnes de la base principale et des bases attach&#233;es, ainsi que les fonctions int&#233;gr&#233;es de SQLite avec leurs param&#232;tres.</li>
+	<li><span class="menu">Requ&#234;te › Expliquer</span> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>) affiche le r&#233;sultat de <code>EXPLAIN QUERY
+		PLAN</code> sous forme d&#39;arborescence, par exemple <code>SEARCH orders USING INDEX ...</code> ou <code>SCAN orders</code>. L&#39;instruction n&#39;est pas ex&#233;cut&#233;e.</li>
+	<li><span class="menu">Requ&#234;te › Annuler</span> interrompt l&#39;instruction en cours d&#39;ex&#233;cution.</li>
+	<li>SQLite peut &#233;galement annuler les instructions <code>CREATE</code>, <code>ALTER</code> et <code>DROP</code> ; en mode de transaction manuel, elles font partie de la transaction.</li>
+</ul>
+
+<h2>Explorateur</h2>
+
+<p>L&#39;explorateur affiche la base principale et les bases attach&#233;es, chacune avec ses <span class="ui">Tables</span>,
+<span class="ui">Vues</span>, et dans les tables : les <span class="ui">Colonnes</span>, <span class="ui">Contraintes</span>,
+<span class="ui">Index</span> et les <span class="ui">D&#233;clencheurs</span>. Les index que SQLite a cr&#233;&#233;s pour une cl&#233; primaire ou une contrainte
+<code>UNIQUE</code> sont affich&#233;s, mais ils ne peuvent pas &#234;tre modifi&#233;s.</p>
+
+<h3>Commandes de la base de donn&#233;es</h3>
+
+<table>
+	<tr><th>Commande</th><th>Effet</th></tr>
+	<tr><td><span class="ui">Nouveau › Table...</span>, <span class="ui">Vue...</span>,
+		<span class="ui">Table virtuelle...</span></td><td>Ouvre les &#233;diteurs d&#233;crits ci-dessous.</td></tr>
+	<tr><td><span class="ui">Exporter...</span>, <span class="ui">Importer...</span></td><td>Voir <a href="#export">Exportation et importation</a>.</td></tr>
+	<tr><td><span class="ui">Sauvegarder...</span>, <span class="ui">Restaurer...</span></td><td>Voir <a href="#backup">Sauvegarde</a>.</td></tr>
+	<tr><td><span class="ui">V&#233;rifier...</span></td><td>V&#233;rifie le fichier, les index et les contraintes (<code>integrity_check</code>, ou la commande plus rapide <code>quick_check</code> , qui ignore les index) ainsi que les cl&#233;s &#233;trang&#232;res (<code>foreign_key_check</code>). Les probl&#232;mes d&#233;tect&#233;s sont list&#233;s avec la v&#233;rification, la table, la ligne et le message. Sur une table, seule cette table est v&#233;rifi&#233;e.</td></tr>
+	<tr><td><span class="ui">Attacher une base de donn&#233;es...</span></td><td>Attache un autre fichier de base de donn&#233;es sous un alias, pour l&#39;explorateur et tous les onglets de la fen&#234;tre. <span class="ui">Enregistrer dans la connexion</span> l&#39;ajoute au param&#232;tre
+		<span class="ui">Bases de donn&#233;es attach&#233;es</span>. Les onglets dans lesquels une transaction est ouverte n&#39;attachent la base qu&#39;une fois cette transaction termin&#233;e.</td></tr>
+	<tr><td><span class="ui">D&#233;tacher la base de donn&#233;es...</span></td><td>Sur une base de donn&#233;es attach&#233;e : la d&#233;tache et, au choix, la supprime de la connexion enregistr&#233;e.</td></tr>
+	<tr><td><span class="ui">Compacter la base de donn&#233;es</span>, <span class="ui">Analyser</span>, <span class="ui">Reconstruire</span></td><td>Ces actions ex&#233;cutent respectivement <code>VACUUM</code>, <code>ANALYZE</code> et <code>REINDEX</code>.</td></tr>
+	<tr><td><span class="ui">Propri&#233;t&#233;s...</span></td><td>Affiche le nom, le fichier, la taille et l&#39;encodage de la base, et permet de d&#233;finir le mode de journalisation (par exemple WAL), l&#39;auto-vacuum, la taille de page, la version utilisateur et l&#39;identifiant d&#39;application. La modification de l&#39;auto-vacuum ou de la taille de page entra&#238;ne le compactage de la base de donn&#233;es.</td></tr>
+</table>
+
+<h3>&#201;diteurs</h3>
+
+<table>
+	<tr><th>&#201;diteur</th><th>Contenu</th></tr>
+	<tr><td>Table</td><td>Colonnes avec type, <span class="ui">Not Null</span>, valeur par d&#233;faut, collation et colonnes g&#233;n&#233;r&#233;es ; cl&#233; primaire ; <code>UNIQUE</code> et <code>CHECK</code> ; contraintes ; cl&#233;s &#233;trang&#232;res avec <span class="ui">On Delete</span> et
+		<span class="ui">On Update</span>; options <span class="ui">STRICT</span>, <span class="ui">WITHOUT ROWID</span> et
+		<span class="ui">AUTOINCREMENT</span>. Les modifications que <code>ALTER TABLE</code> ne permet pas d&#39;effectuer sont r&#233;alis&#233;es en recr&#233;ant la table et en y recopiant les lignes, ainsi que ses index et ses d&#233;clencheurs.</td></tr>
+	<tr><td>Vue</td><td>Nom, noms de colonnes facultatifs et requ&#234;te, avec un <span class="ui">Aper&#231;u</span> pouvant afficher jusqu&#39;&#224; 100 lignes.</td></tr>
+	<tr><td>Index</td><td>Colonnes et expressions avec ordre de tri et collation, option <span class="ui">Unique</span>, et un
+		<span class="ui">Filtre</span> pour cr&#233;er un index partiel.</td></tr>
+	<tr><td>D&#233;clencheur</td><td>Moment d&#39;ex&#233;cution (<code>BEFORE</code>, <code>AFTER</code>, ou <code>INSTEAD OF</code> sur les vues), &#233;v&#233;nement, colonnes pour <code>UPDATE OF</code>, condition <code>WHEN</code> et instructions &#224; ex&#233;cuter.</td></tr>
+	<tr><td>Table virtuelle</td><td>Table de recherche en texte int&#233;gral (FTS5) avec son tokeniseur, des index de pr&#233;fixes et, en option, une table de contenu que des d&#233;clencheurs maintiennent &#224; jour, ou index R*Tree.</td></tr>
+	<tr><td>Contraintes</td><td><span class="ui">Nouveau › Colonne...</span>, <span class="ui">Contrainte d&#39;unicit&#233;...</span>,
+		<span class="ui">Contrainte de v&#233;rification...</span> et <span class="ui">Cl&#233; &#233;trang&#232;re...</span> sur une table ouvrent l&#39;&#233;diteur de table sur l&#39;onglet correspondant.</td></tr>
+</table>
+
+<h2 id="export">Exportation et importation</h2>
+
+<p><span class="ui">Exporter...</span> sur la base de donn&#233;es, un dossier, une table ou une vue &#233;crit la structure (<code>CREATE ...</code>), les donn&#233;es (<code>INSERT</code>, avec un nombre de lignes par instruction), les index et les d&#233;clencheurs. Les objets d&#233;j&#224; existants peuvent &#234;tre supprim&#233;s au pr&#233;alable ou cr&#233;&#233;s avec <code>IF NOT EXISTS</code>; le script peut &#234;tre encadr&#233; par <code>BEGIN</code>/<code>COMMIT</code> et d&#233;sactiver les cl&#233;s &#233;trang&#232;res pendant son ex&#233;cution. La destination peut &#234;tre un fichier de script SQL, un nouvel onglet de script ou un nouveau fichier de base de donn&#233;es SQLite.</p>
+
+<p><span class="ui">Importer..., lanc&#233; sur la base de donn&#233;es, ex&#233;cute un script SQL, si vous le souhaitez au sein d&#39;une seule transaction, ou copie des tables et des vues depuis un autre fichier de base de donn&#233;es SQLite. Les tables existantes peuvent &#234;tre ignor&#233;es, remplac&#233;es ou compl&#233;t&#233;es avec les nouvelles lignes. L&#39;onglet R&#233;sultat r&#233;pertorie les erreurs avec leur num&#233;ro de ligne.</span> ex&#233;cute un script SQL sur la base de donn&#233;es, si vous le souhaitez au sein d&#39;une seule transaction, ou copie des tables et des vues depuis un autre fichier de base de donn&#233;es SQLite. Les tables existantes peuvent &#234;tre ignor&#233;es, remplac&#233;es ou compl&#233;t&#233;es par les nouvelles lignes. L&#39;onglet
+<span class="ui">R&#233;sultat</span> liste les erreurs avec le num&#233;ro de la ligne concern&#233;e.</p>
+
+<h2 id="backup">Sauvegarde</h2>
+
+<p><span class="ui">Sauvegarder...</span> cr&#233;e une copie coh&#233;rente de la base de donn&#233;es, m&#234;me lorsqu&#39;elle est en cours d&#39;utilisation, et peut la v&#233;rifier ensuite (<code>quick_check</code>). <span class="ui">Restaurer...</span> remplace tous les objets et toutes les lignes de la base de donn&#233;es par le contenu d&#39;une sauvegarde, apr&#232;s v&#233;rification du fichier et confirmation. Cette action est irr&#233;versible.</p>
+
+<div class="tip">
+	<p>Le langage SQL de SQLite est d&#233;crit &#224; l&#39;adresse <a href="https://sqlite.org/lang.html">sqlite.org/lang.html</a>.</p>
+</div>
+			<div class="pager">
+				<a class="prev" href="providers.html"><small>Pr&#233;c&#233;dent</small>Vue d&#39;ensemble</a>
+				<a class="next" href="provider-postgresql.html"><small>Suivant</small>PostgreSQL</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>
