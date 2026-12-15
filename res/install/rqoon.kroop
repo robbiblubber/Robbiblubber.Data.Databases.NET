@@ -17,7 +17,7 @@ installation
     publisher = robbiblubber.org;
     required = 4.0.0;
     source = ;
-    available = 4.0.0;
+    available = 4.0.2;
     uninstall = $INSTALLDIR\\kangaroo.exe -U -k rqoon;
     quietuninstall = $INSTALLDIR\\kangaroo.exe -U -S -k rqoon;
 
