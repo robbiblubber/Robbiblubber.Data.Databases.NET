@@ -61,7 +61,7 @@ packages
             {
                 recursive = false;
                 source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
-                patterns = Azure.Core.dll, Azure.Identity.Broker.dll, Azure.Identity.dll, BouncyCastle.Cryptography.dll, Microsoft.Bcl.AsyncInterfaces.dll, Microsoft.Data.Sqlite.dll, Microsoft.Extensions.Configuration.Abstractions.dll, Microsoft.Extensions.DependencyInjection.Abstractions.dll, Microsoft.Extensions.Diagnostics.Abstractions.dll, Microsoft.Extensions.FileProviders.Abstractions.dll, Microsoft.Extensions.Hosting.Abstractions.dll, Microsoft.Extensions.Logging.Abstractions.dll, Microsoft.Extensions.Options.dll, Microsoft.Extensions.Primitives.dll, Microsoft.Identity.Client.Broker.dll, Microsoft.Identity.Client.dll, Microsoft.Identity.Client.Extensions.Msal.dll, Microsoft.Identity.Client.NativeInterop.dll, Microsoft.IdentityModel.Abstractions.dll, MySqlConnector.dll, Renci.SshNet.dll, Robbiblubber.Data.Databases.ClientTest.deps.json, Robbiblubber.Data.Databases.ClientTest.dll, Robbiblubber.Data.Databases.Controls.dll, Robbiblubber.Data.Databases.Core.dll, Robbiblubber.Data.Databases.History.dll, Robbiblubber.Data.Databases.MySqlBase.Controls.dll, Robbiblubber.Data.Databases.MySqlBase.dll, Robbiblubber.Data.Databases.PlugIns.dll, Robbiblubber.Data.Databases.Remote.Controls.dll, Robbiblubber.Data.Databases.Remote.dll, Robbiblubber.Data.Databases.Ssh.dll, Robbiblubber.Data.Remote.dll, Robbiblubber.Install.Kangaroo.dll, Robbiblubber.Localization.Controls.dll, Robbiblubber.Localization.dll, Robbiblubber.Spellbook.Controls.dll, Robbiblubber.Spellbook.dll, rqoon.deps.json, rqoon.dll, rqoon.exe, rqoon.runtimeconfig.json, SQLitePCLRaw.batteries_v2.dll, SQLitePCLRaw.core.dll, SQLitePCLRaw.provider.e_sqlite3.dll, SshNet.Agent.dll, System.ClientModel.dll, System.Diagnostics.DiagnosticSource.dll, System.Memory.Data.dll, System.Security.Cryptography.ProtectedData.dll;
+                patterns = Azure.Core.dll, Azure.Identity.Broker.dll, Azure.Identity.dll, BouncyCastle.Cryptography.dll, Microsoft.Bcl.AsyncInterfaces.dll, Microsoft.Data.Sqlite.dll, Microsoft.Extensions.Configuration.Abstractions.dll, Microsoft.Extensions.DependencyInjection.Abstractions.dll, Microsoft.Extensions.Diagnostics.Abstractions.dll, Microsoft.Extensions.FileProviders.Abstractions.dll, Microsoft.Extensions.Hosting.Abstractions.dll, Microsoft.Extensions.Logging.Abstractions.dll, Microsoft.Extensions.Options.dll, Microsoft.Extensions.Primitives.dll, Microsoft.Identity.Client.Broker.dll, Microsoft.Identity.Client.dll, Microsoft.Identity.Client.Extensions.Msal.dll, Microsoft.Identity.Client.NativeInterop.dll, Microsoft.IdentityModel.Abstractions.dll, MySqlConnector.dll, Renci.SshNet.dll, Robbiblubber.Data.Databases.ClientTest.deps.json, Robbiblubber.Data.Databases.ClientTest.dll, Robbiblubber.Data.Databases.Controls.dll, Robbiblubber.Data.Databases.Core.dll, Robbiblubber.Data.Databases.History.dll, Robbiblubber.Data.Databases.MySqlBase.Controls.dll, Robbiblubber.Data.Databases.MySqlBase.dll, Robbiblubber.Data.Databases.PlugIns.dll, Robbiblubber.Data.Databases.Remote.Controls.dll, Robbiblubber.Data.Databases.Remote.dll, Robbiblubber.Data.Databases.Ssh.dll, Robbiblubber.Data.Remote.dll, Robbiblubber.Install.Kangaroo.dll, Robbiblubber.Localization.Controls.dll, Robbiblubber.Localization.dll, Robbiblubber.Spellbook.Controls.dll, Robbiblubber.Spellbook.dll, rqhost.jar, rqoon.deps.json, rqoon.dll, rqoon.exe, rqoon.runtimeconfig.json, SQLitePCLRaw.batteries_v2.dll, SQLitePCLRaw.core.dll, SQLitePCLRaw.provider.e_sqlite3.dll, SshNet.Agent.dll, System.ClientModel.dll, System.Diagnostics.DiagnosticSource.dll, System.Memory.Data.dll, System.Security.Cryptography.ProtectedData.dll;
             }
 
             lib.runtimes.win-x64.native
@@ -232,7 +232,15 @@ packages
             {
                 recursive = false;
                 source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
-                patterns = GitHub.Copilot.SDK.dll, Microsoft.Extensions.AI.Abstractions.dll, Robbiblubber.Data.Databases.PlugIns.AiAssistant.dll, Robbiblubber.Util.LanguageModels.Controls.dll, Robbiblubber.Util.LanguageModels.dll, Robbiblubber.Util.LocalOllama.dll;
+                patterns = Microsoft.Copilot.SDK.dll, Microsoft.Extensions.AI.Abstractions.dll, Robbiblubber.Data.Databases.PlugIns.AiAssistant.dll, Robbiblubber.Util.LanguageModels.Controls.dll, Robbiblubber.Util.LanguageModels.dll, Robbiblubber.Util.LocalOllama.dll;
+            }
+
+            lib.runtimes.win-x64.native
+            {
+                recursive = false;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win-x64\\native;
+                patterns = copilot_runtime.dll, copilot-launcher.exe, copilot-runtime.exe, copilot.exe, runtime.node;
+                target = runtimes\\win-x64\\native;
             }
         }
 
