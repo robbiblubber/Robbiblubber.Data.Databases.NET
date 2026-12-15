@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Runtime.Versioning;
 
 using Robbiblubber.Localization;
+using Robbiblubber.Spellbook;
 using Robbiblubber.Spellbook.Controls.Themes;
 
 
@@ -509,7 +510,11 @@ public sealed partial class ConnectionDialog: Form
 			status = "dbclient:text.testok".LookUp("The connection has been established.");
 		}
 		catch(OperationCanceledException) { status = "dbclient:text.testcancelled".LookUp("The test has been cancelled."); }
-		catch(Exception ex) { status = "dbclient:text.testfailed".LookUp("The connection failed: $message", ("message", ex.Message)); }
+		catch(Exception ex)
+		{
+			ErrorLog.Write(ex, "connection test: " + _Provider?.Name);
+			status = "dbclient:text.testfailed".LookUp("The connection failed: $message", ("message", DbErrors.GetMessage(ex, " ")));
+		}
 		finally
 		{
 			_TestCancel = null;

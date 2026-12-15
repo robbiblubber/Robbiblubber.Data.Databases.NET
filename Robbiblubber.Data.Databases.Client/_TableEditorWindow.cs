@@ -1037,7 +1037,9 @@ internal sealed class _TableEditorWindow: Form, _ISearchWindow
 			if(IsDisposed) { return false; }
 
 			if(await ConnectionSignInDialog.SignInAsync(this, p, ex)) { return await _OpenAsync(); }
-			_ShowError("rqoon:sql.connectfailed.long".LookUp("$NAME could not be connected.\n\n$MESSAGE", ("NAME", p.Name), ("MESSAGE", ex.Message)));
+			ErrorLog.Write(ex, "connect: " + p.Name);
+			_ShowError("rqoon:sql.connectfailed.long".LookUp("$NAME could not be connected.\n\n$MESSAGE", ("NAME", p.Name),
+															 ("MESSAGE", DbErrors.GetMessage(ex))));
 			return false;
 		}
 	}

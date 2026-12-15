@@ -15,10 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Npgsql" Version="11.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Robbiblubber.Data.Databases.Core\Robbiblubber.Data.Databases.Core.csproj" />
   </ItemGroup>
 
@@ -33,6 +29,10 @@
 
   <ItemGroup>
     <EmbeddedResource Include="functions\postgresql.functions" LogicalName="postgresql.functions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="11.0.0" />
   </ItemGroup>
 
 </Project>

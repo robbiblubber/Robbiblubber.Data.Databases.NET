@@ -35,6 +35,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="11.0.0" />
     <ProjectReference Include="..\..\Robbiblubber.Install.Kanagroo.NET\Robbiblubber.Install.Kangaroo\Robbiblubber.Install.Kangaroo.csproj" />
     <ProjectReference Include="..\..\Robbiblubber.Localization.NET\Robbiblubber.Localization.Controls\Robbiblubber.Localization.Controls.csproj" />
     <ProjectReference Include="..\Robbiblubber.Data.Databases.Controls\Robbiblubber.Data.Databases.Controls.csproj" />

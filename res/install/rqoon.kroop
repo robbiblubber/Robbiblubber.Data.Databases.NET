@@ -15,9 +15,9 @@ installation
     name = rqoon:install.name, rqoon;
     description = rqoon:install.description, The robbiblubber.org database developer studio.;
     publisher = robbiblubber.org;
-    required = 0.40.0;
+    required = 4.0.0;
     source = ;
-    available = 0.40.68;
+    available = 4.0.0;
     uninstall = $INSTALLDIR\\kangaroo.exe -U -k rqoon;
     quietuninstall = $INSTALLDIR\\kangaroo.exe -U -S -k rqoon;
 
@@ -60,54 +60,55 @@ packages
             lib
             {
                 recursive = false;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows;
-                patterns = *.exe, *.dll, *.json;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                patterns = Azure.Core.dll, Azure.Identity.Broker.dll, Azure.Identity.dll, BouncyCastle.Cryptography.dll, Microsoft.Bcl.AsyncInterfaces.dll, Microsoft.Data.Sqlite.dll, Microsoft.Extensions.Configuration.Abstractions.dll, Microsoft.Extensions.DependencyInjection.Abstractions.dll, Microsoft.Extensions.Diagnostics.Abstractions.dll, Microsoft.Extensions.FileProviders.Abstractions.dll, Microsoft.Extensions.Hosting.Abstractions.dll, Microsoft.Extensions.Logging.Abstractions.dll, Microsoft.Extensions.Options.dll, Microsoft.Extensions.Primitives.dll, Microsoft.Identity.Client.Broker.dll, Microsoft.Identity.Client.dll, Microsoft.Identity.Client.Extensions.Msal.dll, Microsoft.Identity.Client.NativeInterop.dll, Microsoft.IdentityModel.Abstractions.dll, MySqlConnector.dll, Renci.SshNet.dll, Robbiblubber.Data.Databases.ClientTest.deps.json, Robbiblubber.Data.Databases.ClientTest.dll, Robbiblubber.Data.Databases.Controls.dll, Robbiblubber.Data.Databases.Core.dll, Robbiblubber.Data.Databases.History.dll, Robbiblubber.Data.Databases.MySqlBase.Controls.dll, Robbiblubber.Data.Databases.MySqlBase.dll, Robbiblubber.Data.Databases.PlugIns.dll, Robbiblubber.Data.Databases.Remote.Controls.dll, Robbiblubber.Data.Databases.Remote.dll, Robbiblubber.Data.Databases.Ssh.dll, Robbiblubber.Data.Remote.dll, Robbiblubber.Install.Kangaroo.dll, Robbiblubber.Localization.Controls.dll, Robbiblubber.Localization.dll, Robbiblubber.Spellbook.Controls.dll, Robbiblubber.Spellbook.dll, rqoon.deps.json, rqoon.dll, rqoon.exe, rqoon.runtimeconfig.json, SQLitePCLRaw.batteries_v2.dll, SQLitePCLRaw.core.dll, SQLitePCLRaw.provider.e_sqlite3.dll, SshNet.Agent.dll, System.ClientModel.dll, System.Diagnostics.DiagnosticSource.dll, System.Memory.Data.dll, System.Security.Cryptography.ProtectedData.dll;
+            }
+
+            lib.runtimes.win-x64.native
+            {
+                recursive = false;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win-x64\\native;
+                patterns = e_sqlite3.dll, msalruntime.dll;
+                target = runtimes\\win-x64\\native;
+            }
+
+            lib.runtimes.win-x86.native
+            {
+                recursive = false;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win-x86\\native;
+                patterns = e_sqlite3.dll, msalruntime_x86.dll;
+                target = runtimes\\win-x86\\native;
+            }
+
+            lib.runtimes.win-arm64.native
+            {
+                recursive = false;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win-arm64\\native;
+                patterns = e_sqlite3.dll, msalruntime_arm64.dll;
+                target = runtimes\\win-arm64\\native;
             }
 
             locale
             {
                 recursive = true;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows\\locale;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\locale;
                 patterns = *.*;
                 target = locale;
-            }
-
-            runtimes
-            {
-                recursive = true;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows\\runtimes;
-                patterns = *.*;
-                target = runtimes;
             }
 
             help
             {
                 recursive = true;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Client\\bin\\Release\\net10.0-windows\\help;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\help;
                 patterns = *.*;
                 target = help;
             }
 
-            remote-lib
-            {
-                recursive = false;
-                patterns = *.dll, *.json, *.jar;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote\\bin\\Release\\net10.0;
-            }
-
-            remote-locale
+            rqhost-php
             {
                 recursive = true;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\rqhost-php;
                 patterns = *.*;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote\\bin\\Release\\net10.0\\locale;
-                target = locale;
-            }
-
-            remote-php
-            {
-                recursive = true;
-                patterns = *.*;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote\\bin\\Release\\net10.0\\rqhost-php;
                 target = rqhost-php;
             }
         }
@@ -206,16 +207,8 @@ packages
             lib
             {
                 recursive = false;
-                patterns = rqsh.*;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Shell\\bin\\Release\\net10.0;
-            }
-
-            runtimes
-            {
-                recursive = true;
-                patterns = *.*;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Shell\\bin\\Release\\net10.0\\runtimes;
-                target = runtimes;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                patterns = Robbiblubber.Util.ConsoleToolkit.dll, rqsh.deps.json, rqsh.dll, rqsh.exe, rqsh.runtimeconfig.json;
             }
         }
     }
@@ -238,24 +231,8 @@ packages
             lib
             {
                 recursive = false;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.AiAssistant\\bin\\Release\\net10.0-windows;
-                patterns = *.dll, *.json;
-            }
-
-            locale
-            {
-                recursive = true;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.AiAssistant\\bin\\Release\\net10.0-windows\\locale;
-                patterns = *.*;
-                target = locale;
-            }
-
-            runtimes
-            {
-                recursive = true;
-                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.AiAssistant\\bin\\Release\\net10.0-windows\\runtimes;
-                patterns = *.*;
-                target = runtimes;
+                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                patterns = GitHub.Copilot.SDK.dll, Microsoft.Extensions.AI.Abstractions.dll, Robbiblubber.Data.Databases.PlugIns.AiAssistant.dll, Robbiblubber.Util.LanguageModels.Controls.dll, Robbiblubber.Util.LanguageModels.dll, Robbiblubber.Util.LocalOllama.dll;
             }
         }
 
@@ -319,16 +296,8 @@ packages
                             lib
                             {
                                 recursive = false;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Controls\\bin\\Release\\net10.0-windows;
-                                patterns = *.dll, *.json;
-                            }
-
-                            locale
-                            {
-                                recursive = true;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                patterns = *.*;
-                                target = locale;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = Npgsql.dll, Robbiblubber.Data.Databases.PostgreSql.Controls.dll, Robbiblubber.Data.Databases.PostgreSql.dll;
                             }
                         }
 
@@ -353,8 +322,8 @@ packages
                                     lib
                                     {
                                         recursive = false;
-                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Aws\\bin\\Release\\net10.0;
-                                        patterns = *.dll, *.json;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                        patterns = AWSSDK.Core.dll, AWSSDK.Extensions.Numerics.dll, AWSSDK.RDS.dll, AWSSDK.SecurityToken.dll, AWSSDK.SSO.dll, AWSSDK.SSOOIDC.dll, Robbiblubber.Data.Databases.PostgreSql.Aws.dll, System.IO.Hashing.dll;
                                     }
                                 }
 
@@ -384,16 +353,8 @@ packages
                                     lib
                                     {
                                         recursive = false;
-                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Azure\\bin\\Release\\net10.0;
-                                        patterns = *.dll, *.json;
-                                    }
-
-                                    runtimes
-                                    {
-                                        recursive = true;
-                                        patterns = *.*;
-                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PostgreSql.Azure\\bin\\Release\\net10.0\\runtimes;
-                                        target = runtimes;
+                                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                        patterns = Robbiblubber.Data.Databases.PostgreSql.Azure.dll;
                                     }
                                 }
 
@@ -445,16 +406,8 @@ packages
                             lib
                             {
                                 recursive = false;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MariaDb.Controls\\bin\\Release\\net10.0-windows;
-                                patterns = *.dll, *.json;
-                            }
-
-                            locale
-                            {
-                                recursive = true;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MariaDb.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                patterns = *.*;
-                                target = locale;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = MySqlConnector.Authentication.Ed25519.dll, Robbiblubber.Data.Databases.MariaDb.Controls.dll, Robbiblubber.Data.Databases.MariaDb.dll;
                             }
                         }
 
@@ -488,16 +441,8 @@ packages
                             lib
                             {
                                 recursive = false;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MySql.Controls\\bin\\Release\\net10.0-windows;
-                                patterns = *.dll, *.json;
-                            }
-
-                            locale
-                            {
-                                recursive = true;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MySql.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                patterns = *.*;
-                                target = locale;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = Robbiblubber.Data.Databases.MySql.Controls.dll, Robbiblubber.Data.Databases.MySql.dll;
                             }
                         }
 
@@ -531,24 +476,24 @@ packages
                             lib
                             {
                                 recursive = false;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Oracle.Controls\\bin\\Release\\net10.0-windows;
-                                patterns = *.dll, *.json;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = Oracle.ManagedDataAccess.dll, Robbiblubber.Data.Databases.Oracle.Controls.dll, Robbiblubber.Data.Databases.Oracle.dll, System.DirectoryServices.Protocols.dll, System.Formats.Asn1.dll, System.Security.Cryptography.Pkcs.dll;
                             }
 
-                            locale
+                            lib.runtimes.win.lib.net8.0
                             {
-                                recursive = true;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Oracle.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                patterns = *.*;
-                                target = locale;
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win\\lib\\net8.0;
+                                patterns = System.DirectoryServices.Protocols.dll;
+                                target = runtimes\\win\\lib\\net8.0;
                             }
 
-                            runtimes
+                            lib.runtimes.win.lib.net10.0
                             {
-                                recursive = true;
-                                patterns = *.*;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Oracle.Controls\\bin\\Release\\net10.0-windows\\runtimes;
-                                target = runtimes;
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win\\lib\\net10.0;
+                                patterns = System.Security.Cryptography.Pkcs.dll;
+                                target = runtimes\\win\\lib\\net10.0;
                             }
                         }
 
@@ -582,24 +527,136 @@ packages
                             lib
                             {
                                 recursive = false;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.SqlServer.Controls\\bin\\Release\\net10.0-windows;
-                                patterns = *.dll, *.json;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = Microsoft.Bcl.Cryptography.dll, Microsoft.Data.SqlClient.dll, Microsoft.Data.SqlClient.Extensions.Abstractions.dll, Microsoft.Data.SqlClient.Internal.Logging.dll, Microsoft.Extensions.Caching.Abstractions.dll, Microsoft.Extensions.Caching.Memory.dll, Microsoft.SqlServer.Server.dll, Robbiblubber.Data.Databases.SqlServer.Azure.dll, Robbiblubber.Data.Databases.SqlServer.Controls.dll, Robbiblubber.Data.Databases.SqlServer.dll, System.Threading.RateLimiting.dll;
                             }
 
-                            locale
+                            lib.cs
                             {
-                                recursive = true;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.SqlServer.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                patterns = *.*;
-                                target = locale;
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\cs;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = cs;
                             }
 
-                            runtimes
+                            lib.de
                             {
-                                recursive = true;
-                                patterns = *.*;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.SqlServer.Controls\\bin\\Release\\net10.0-windows\\runtimes;
-                                target = runtimes;
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\de;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = de;
+                            }
+
+                            lib.es
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\es;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = es;
+                            }
+
+                            lib.fr
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\fr;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = fr;
+                            }
+
+                            lib.it
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\it;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = it;
+                            }
+
+                            lib.ja
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\ja;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = ja;
+                            }
+
+                            lib.ko
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\ko;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = ko;
+                            }
+
+                            lib.pl
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\pl;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = pl;
+                            }
+
+                            lib.ru
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\ru;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = ru;
+                            }
+
+                            lib.tr
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\tr;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = tr;
+                            }
+
+                            lib.pt-BR
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\pt-BR;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = pt-BR;
+                            }
+
+                            lib.zh-Hans
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\zh-Hans;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = zh-Hans;
+                            }
+
+                            lib.zh-Hant
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\zh-Hant;
+                                patterns = Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll, Microsoft.Data.SqlClient.resources.dll;
+                                target = zh-Hant;
+                            }
+
+                            lib.runtimes.win-x64.native
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win-x64\\native;
+                                patterns = Microsoft.Data.SqlClient.SNI.dll;
+                                target = runtimes\\win-x64\\native;
+                            }
+
+                            lib.runtimes.win-x86.native
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win-x86\\native;
+                                patterns = Microsoft.Data.SqlClient.SNI.dll;
+                                target = runtimes\\win-x86\\native;
+                            }
+
+                            lib.runtimes.win-arm64.native
+                            {
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win-arm64\\native;
+                                patterns = Microsoft.Data.SqlClient.SNI.dll;
+                                target = runtimes\\win-arm64\\native;
                             }
                         }
 
@@ -650,16 +707,8 @@ packages
                             lib
                             {
                                 recursive = false;
-                                patterns = *.dll, *.json;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MongoDb.Controls\\bin\\Release\\net10.0-windows;
-                            }
-
-                            locale
-                            {
-                                recursive = true;
-                                patterns = *.*;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.MongoDb.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                target = locale;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = Acornima.dll, DnsClient.dll, Jint.dll, MongoDB.Bson.dll, MongoDB.Driver.dll, Robbiblubber.Data.Databases.MongoDb.Controls.dll, Robbiblubber.Data.Databases.MongoDb.dll, Robbiblubber.Data.MongoDb.dll, Robbiblubber.Data.MongoDb.JavaScript.dll, Robbiblubber.Data.MongoDb.Sql.dll, SharpCompress.dll, Snappier.dll, ZstdSharp.dll;
                             }
                         }
 
@@ -710,24 +759,8 @@ packages
                             lib
                             {
                                 recursive = false;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Sqlite.Controls\\bin\\Release\\net10.0-windows;
-                                patterns = *.dll, *.json;
-                            }
-
-                            locale
-                            {
-                                recursive = true;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Sqlite.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                patterns = *.*;
-                                target = locale;
-                            }
-
-                            runtimes
-                            {
-                                recursive = true;
-                                patterns = *.*;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Sqlite.Controls\\bin\\Release\\net10.0-windows\\runtimes;
-                                target = runtimes;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = Robbiblubber.Data.Databases.Sqlite.Controls.dll, Robbiblubber.Data.Databases.Sqlite.dll;
                             }
                         }
 
@@ -761,16 +794,8 @@ packages
                             lib
                             {
                                 recursive = false;
-                                patterns = *.dll, *.json, h2.provider;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.H2.Controls\\bin\\Release\\net10.0-windows;
-                            }
-
-                            locale
-                            {
-                                recursive = true;
-                                patterns = *.*;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.H2.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                target = locale;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = h2.provider, Robbiblubber.Data.Databases.H2.Controls.dll, Robbiblubber.Data.Databases.H2.dll;
                             }
                         }
 
@@ -821,24 +846,16 @@ packages
                             lib
                             {
                                 recursive = false;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Odbc.Controls\\bin\\Release\\net10.0-windows;
-                                patterns = *.dll, *.json;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                                patterns = Robbiblubber.Data.Databases.Odbc.Controls.dll, Robbiblubber.Data.Databases.Odbc.dll, System.Data.Odbc.dll;
                             }
 
-                            locale
+                            lib.runtimes.win.lib.net10.0
                             {
-                                recursive = true;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Odbc.Controls\\bin\\Release\\net10.0-windows\\locale;
-                                patterns = *.*;
-                                target = locale;
-                            }
-
-                            runtimes
-                            {
-                                recursive = true;
-                                patterns = *.*;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Odbc.Controls\\bin\\Release\\net10.0-windows\\runtimes;
-                                target = runtimes;
+                                recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows\\runtimes\\win\\lib\\net10.0;
+                                patterns = System.Data.Odbc.dll;
+                                target = runtimes\\win\\lib\\net10.0;
                             }
                         }
 
@@ -872,8 +889,8 @@ packages
                             lib
                             {
                                 recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
                                 patterns = jdbc.provider;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote.Controls\\bin\\Release\\net10.0-windows;
                             }
                         }
 
@@ -1036,8 +1053,8 @@ packages
                             lib
                             {
                                 recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
                                 patterns = pdo.provider;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote.Controls\\bin\\Release\\net10.0-windows;
                             }
                         }
 
@@ -1071,8 +1088,8 @@ packages
                             lib
                             {
                                 recursive = false;
+                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
                                 patterns = remote.provider;
-                                source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.Remote.Controls\\bin\\Release\\net10.0-windows;
                             }
                         }
 
@@ -1125,31 +1142,8 @@ packages
                     lib
                     {
                         recursive = false;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport\\bin\\Release\\net10.0;
-                        patterns = *.dll, *.json;
-                    }
-
-                    locale
-                    {
-                        recursive = true;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport\\bin\\Release\\net10.0\\locale;
-                        patterns = *.*;
-                        target = locale;
-                    }
-
-                    controls.lib
-                    {
-                        recursive = false;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls\\bin\\Release\\net10.0-windows;
-                        patterns = *.dll, *.json;
-                    }
-
-                    controls.locale
-                    {
-                        recursive = true;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls\\bin\\Release\\net10.0-windows\\locale;
-                        patterns = *.*;
-                        target = locale;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                        patterns = Robbiblubber.Data.Databases.PlugIns.CsvSupport.Controls.dll, Robbiblubber.Data.Databases.PlugIns.CsvSupport.dll;
                     }
                 }
 
@@ -1183,31 +1177,8 @@ packages
                     lib
                     {
                         recursive = false;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport\\bin\\Release\\net10.0;
-                        patterns = *.dll, *.json;
-                    }
-
-                    locale
-                    {
-                        recursive = true;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport\\bin\\Release\\net10.0\\locale;
-                        patterns = *.*;
-                        target = locale;
-                    }
-
-                    controls.lib
-                    {
-                        recursive = false;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls\\bin\\Release\\net10.0-windows;
-                        patterns = *.dll, *.json;
-                    }
-
-                    controls.locale
-                    {
-                        recursive = true;
-                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls\\bin\\Release\\net10.0-windows\\locale;
-                        patterns = *.*;
-                        target = locale;
+                        source = C:\\home\\projects\\Robbiblubber.Data.Databases.NET\\Robbiblubber.Data.Databases.ClientTest\\bin\\Release\\net10.0-windows;
+                        patterns = Robbiblubber.Data.Databases.PlugIns.GuidSupport.Controls.dll, Robbiblubber.Data.Databases.PlugIns.GuidSupport.dll;
                     }
                 }
 
@@ -1263,6 +1234,30 @@ resources
     {
         source = resources;
         target = res.kroo;
+    }
+
+    en
+    {
+        source = rqoon.en.ltab;
+        target = locale\/rqoon.en.ltab;
+    }
+
+    de
+    {
+        source = rqoon.de.ltab;
+        target = locale\/rqoon.de.ltab;
+    }
+
+    fr
+    {
+        source = rqoon.fr.ltab;
+        target = locale\/rqoon.fr.ltab;
+    }
+
+    id
+    {
+        source = rqoon.id.ltab;
+        target = locale\/rqoon.id.ltab;
     }
 }
 

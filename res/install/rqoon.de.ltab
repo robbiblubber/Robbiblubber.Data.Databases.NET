@@ -1,0 +1,83 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    rqoon.ai.description = Der rqoon-KI-Assistent Joey.;
+    rqoon.ai.name = KI-Unterstützung;
+    rqoon.core.description = Erforderliche Komponenten des rqoon Database Developer Studio.;
+    rqoon.core.name = rqoon;
+    rqoon.desktop.description = Erstellt eine Desktop-Verknüpfung für rqoon.;
+    rqoon.desktop.name = Desktop-Verknüpfung;
+    rqoon.locale.default.description = Standard-Sprachpaket (Englisch\, Deutsch\, Französisch\, Indonesisch).;
+    rqoon.locale.default.name = Standardsprachen;
+    rqoon.locale.description = Sprachpakete für rqoon.;
+    rqoon.locale.name = Sprachpakete;
+    rqoon.plugins.csv.description = Das Plug-in CSV-Unterstützung ermöglicht den Import und Export von CSV-Dateien.;
+    rqoon.plugins.csv.name = CSV-Unterstützung;
+    rqoon.plugins.description = Plug-ins für rqoon.;
+    rqoon.plugins.guid.description = Das Plug-in GUID-Unterstützung ermöglicht die Erzeugung von GUIDs und eindeutigen Zeichenfolgen.;
+    rqoon.plugins.guid.name = GUID-Unterstützung;
+    rqoon.plugins.name = Plug-ins;
+    rqoon.prov.description = Datenbankanbieter.;
+    rqoon.prov.gen.description = Generische Datenbankanbieter.;
+    rqoon.prov.gen.jdbc.derby.description = JDBC-Treiber für Apache Derby.;
+    rqoon.prov.gen.jdbc.derby.name = Derby-Treiber;
+    rqoon.prov.gen.jdbc.description = Datenbankanbieter für JDBC-Verbindungen.;
+    rqoon.prov.gen.jdbc.h2.description = JDBC-Treiber für H2.;
+    rqoon.prov.gen.jdbc.h2.name = H2-Treiber;
+    rqoon.prov.gen.jdbc.name = JDBC;
+    rqoon.prov.gen.jdbc.pg.description = JDBC-Treiber für PostgreSQL.;
+    rqoon.prov.gen.jdbc.pg.name = PostgreSQL-Treiber;
+    rqoon.prov.gen.jdbc.sqlite.description = JDBC-Treiber für SQLite.;
+    rqoon.prov.gen.jdbc.sqlite.name = SQLite-Treiber;
+    rqoon.prov.gen.name = Generisch;
+    rqoon.prov.gen.odbc.description = Datenbankanbieter für ODBC-Verbindungen.;
+    rqoon.prov.gen.odbc.name = ODBC;
+    rqoon.prov.gen.pdo.description = Datenbankanbieter für PDO.;
+    rqoon.prov.gen.pdo.name = PDO;
+    rqoon.prov.gen.remote.description = Datenbankanbieter für robbiblubber.org Remote-Datenbanken.;
+    rqoon.prov.gen.remote.name = Remote;
+    rqoon.prov.lw.description = Anbieter für leichtgewichtige Datenbanken.;
+    rqoon.prov.lw.h2.description = Datenbankanbieter für H2.;
+    rqoon.prov.lw.h2.name = H2;
+    rqoon.prov.lw.name = Leichtgewichtig;
+    rqoon.prov.lw.sqlite.description = Datenbankanbieter für SQLite.;
+    rqoon.prov.lw.sqlite.name = SQLite;
+    rqoon.prov.name = Anbieter;
+    rqoon.prov.nosql.description = Anbieter für NoSQL-Datenbanken.;
+    rqoon.prov.nosql.mongo.description = Datenbankanbieter für MongoDB.;
+    rqoon.prov.nosql.mongo.name = MongoDB;
+    rqoon.prov.nosql.name = NoSQL;
+    rqoon.prov.rdbms.description = Anbieter für relationale Datenbanken.;
+    rqoon.prov.rdbms.mariadb.description = Datenbankanbieter für MariaDB.;
+    rqoon.prov.rdbms.mariadb.name = MariaDB;
+    rqoon.prov.rdbms.mssql.description = Datenbankanbieter für Microsoft SQL Server.;
+    rqoon.prov.rdbms.mssql.name = SQL Server;
+    rqoon.prov.rdbms.mysql.description = Datenbankanbieter für MySQL.;
+    rqoon.prov.rdbms.mysql.name = MySQL;
+    rqoon.prov.rdbms.name = RDBMS;
+    rqoon.prov.rdbms.oracle.description = Datenbankanbieter für Oracle.;
+    rqoon.prov.rdbms.oracle.name = Oracle;
+    rqoon.prov.rdbms.pg.aws.description = Unterstützung für PostgreSQL auf AWS.;
+    rqoon.prov.rdbms.pg.aws.name = AWS-Unterstützung;
+    rqoon.prov.rdbms.pg.azure.description = Unterstützung für PostgreSQL auf Microsoft Azure.;
+    rqoon.prov.rdbms.pg.azure.name = Azure-Unterstützung;
+    rqoon.prov.rdbms.pg.description = Datenbankanbieter für PostgreSQL.;
+    rqoon.prov.rdbms.pg.name = PostgreSQL;
+    rqoon.shell.description = Die rqsh-Shell.;
+    rqoon.shell.name = rqsh;
+    rqoon:install.description = Das Datenbank-Entwicklungsstudio von robbiblubber.org.;
+    rqoon:install.name = rqoon;
+    rqoon:install.registration = rqoon;
+}
+
+header
+{
+    author = ;
+    key = lt.rqoon;
+    lang = de;
+    name = rqoon.de;
+    prefixes = ;
+    version = 1.0;
+}

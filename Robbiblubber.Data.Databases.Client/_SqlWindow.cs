@@ -3455,9 +3455,10 @@ internal sealed partial class _SqlWindow: Form, _ISearchWindow
 
 			_Program._CloseSplash();
 			if(await ConnectionSignInDialog.SignInAsync(this, p, ex)) { return await _OpenAsync(p); }
-			_ShowMessage("rqoon:sql.connectfailed".LookUp("Connecting failed: $MESSAGE", ("MESSAGE", ex.Message)));
+			ErrorLog.Write(ex, "connect: " + p.Name);
+			_ShowMessage("rqoon:sql.connectfailed".LookUp("Connecting failed: $MESSAGE", ("MESSAGE", DbErrors.GetMessage(ex, " "))));
 			ThemedMessageBox.Show(this, "rqoon:sql.connectfailed.long".LookUp("$NAME could not be connected.\n\n$MESSAGE",
-																			  ("NAME", p.Name), ("MESSAGE", ex.Message)),
+																			  ("NAME", p.Name), ("MESSAGE", DbErrors.GetMessage(ex))),
 								  "rqoon:sql.connect".LookUp("Connect"), MessageBoxButtons.OK, MessageBoxIcon.Error);
 			return false;
 		}

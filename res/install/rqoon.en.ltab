@@ -49,8 +49,6 @@ data
     rqoon.prov.nosql.mongo.description = Database provider for MongoDB.;
     rqoon.prov.nosql.mongo.name = MongoDB;
     rqoon.prov.nosql.name = NoSQL;
-    rqoon.prov.odbc.description = Database provider for ODBC connections.;
-    rqoon.prov.odbc.name = ODBC;
     rqoon.prov.rdbms.description = Providers for relational databases.;
     rqoon.prov.rdbms.mariadb.description = Database provider for MariaDB.;
     rqoon.prov.rdbms.mariadb.name = MariaDB;
@@ -67,28 +65,8 @@ data
     rqoon.prov.rdbms.pg.azure.name = Azure Support;
     rqoon.prov.rdbms.pg.description = Database provider for PostgreSQL.;
     rqoon.prov.rdbms.pg.name = PostgreSQL;
-    rqoon.prov.std.description = Standard providers for common databases.;
-    rqoon.prov.std.mariadb.description = Database provider for MariaDB.;
-    rqoon.prov.std.mariadb.name = MariaDB;
-    rqoon.prov.std.mssql.description = Database provider for Microsoft SQL Server.;
-    rqoon.prov.std.mssql.name = SQL Server;
-    rqoon.prov.std.mysql.description = Database provider for MySQL.;
-    rqoon.prov.std.mysql.name = MySQL;
-    rqoon.prov.std.name = Standard;
-    rqoon.prov.std.oracle.description = Database provider for Oracle.;
-    rqoon.prov.std.oracle.name = Oracle;
-    rqoon.prov.std.pg.aws.description = Support for PostgreSQL on AWS.;
-    rqoon.prov.std.pg.aws.name = AWS Support;
-    rqoon.prov.std.pg.azure.description = Support for PostgreSQL on Microsoft Azure.;
-    rqoon.prov.std.pg.azure.name = Azure Support;
-    rqoon.prov.std.pg.description = Database provider for PostgreSQL.;
-    rqoon.prov.std.pg.name = PostgreSQL;
-    rqoon.prov.std.sqlite.description = Database provider for SQLite.;
-    rqoon.prov.std.sqlite.name = SQLite;
     rqoon.shell.description = The rqsh shell.;
     rqoon.shell.name = rqsh;
-    rqoon:core.description = Required components of the rqoon Database Developer Studio.;
-    rqoon:core.name = rqoon;
     rqoon:install.description = The robbiblubber.org database developer studio.;
     rqoon:install.name = rqoon;
     rqoon:install.registration = rqoon;
@@ -99,7 +77,7 @@ header
     author = ;
     key = lt.rqoon;
     lang = en;
-    name = rqoon-install.en;
+    name = rqoon.en;
     prefixes = ;
     version = 1.0;
 }
